@@ -1,122 +1,42 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router'
+import { modules, repo, sourceCount } from './curriculum'
+import type { Level, Module } from './curriculum'
+import { bubbleTrace, initialValues } from './trace'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+const nav = [['/','Overview'],['/roadmap','Roadmap'],['/visualize','Visualize'],['/practice','Practice'],['/dashboard','My progress']]
+const getStored = (key: string) => { try { return localStorage.getItem(key) } catch { return null } }
+const setStored = (key: string,value: string) => { try { localStorage.setItem(key,value) } catch { /* storage unavailable */ } }
+function getVisited(): string[] { try { const x: unknown = JSON.parse(getStored('dsa-visited') || '[]'); return Array.isArray(x) ? x.filter((v): v is string => typeof v==='string' && modules.some(m=>m.slug===v)) : [] } catch { return [] } }
+function Arrow(){return <span aria-hidden="true">↗</span>}
+function Brand(){return <Link to="/" className="brand"><span className="brandmark" aria-hidden="true">&lt;/&gt;</span><span>DSA<span className="accent">verse</span><small>ALGORITHM STUDIO</small></span></Link>}
+function Visualizer({compact=false}:{compact?:boolean}){
+ const [values,setValues]=useState(initialValues), [raw,setRaw]=useState(initialValues.join(', ')), [step,setStep]=useState(0), [playing,setPlaying]=useState(false), [speed,setSpeed]=useState(450), [error,setError]=useState('')
+ const frames=useMemo(()=>bubbleTrace(values),[values]); const frame=frames[step]; const finished=step===frames.length-1
+ useEffect(()=>{if(!playing || finished)return; const timer=window.setTimeout(()=>setStep(n=>n+1),speed);return ()=>window.clearTimeout(timer)},[playing,finished,speed,step])
+ const reset=()=>{setPlaying(false);setStep(0)}
+ function apply(){const parts=raw.split(',').map(x=>x.trim()); const next=parts.map(x=>/^\d+$/.test(x)?Number(x):NaN);try{bubbleTrace(next);setValues(next);reset();setError('')}catch(e){setError(e instanceof Error?e.message:'Invalid input')}}
+ return <section className="visual panel" aria-label="Bubble sort visualizer">
+  <div className="panelhead"><div className="windowdots"><i/><i/><i/></div><span className="mono">bubble_sort.cpp</span><span className="pill live">LIVE TRACE</span></div>
+  <div className="visualbody"><div className="visualtitle"><div><div className="eyebrow">ALGORITHM / 01</div><h2>Bubble sort</h2></div><span className="complexity mono">O(n²)</span></div>
+  {!compact&&<form className="inputrow" onSubmit={e=>{e.preventDefault();apply()}}><label className="sr-only" htmlFor="array-values">Array values, separated by commas</label><input id="array-values" value={raw} onChange={e=>setRaw(e.target.value)} placeholder="42, 18, 76"/><button className="btn secondary" type="submit">Apply input</button></form>}
+  {error&&<p role="alert" className="error">{error}</p>}
+  <div className="bars" aria-label={`Array: ${frame.values.join(', ')}`}>{frame.values.map((n,i)=><div className="barcolumn" key={i}><div className={`bar ${frame.sorted.includes(i)?'sorted':frame.active.includes(i)?'active':''}`} style={{height:`${n/Math.max(...frame.values)*80+15}%`}}><span>{n}</span></div><span className="index">{i}</span></div>)}</div>
+  <div className="trace-message" aria-live={playing&&!finished?'off':'polite'}><span className="dot"/>{frame.message}</div>
+  <input className="range" aria-label="Trace step" type="range" min={0} max={frames.length-1} value={step} onChange={e=>{setPlaying(false);setStep(Number(e.target.value))}}/>
+  <div className="controls"><button className="btn secondary" onClick={reset}>Reset</button><button className="btn secondary" disabled={step===0} onClick={()=>{setPlaying(false);setStep(n=>n-1)}}>Prev</button><button className="btn primary" onClick={()=>{if(finished){setStep(0);setPlaying(true)}else setPlaying(x=>!x)}}>{playing&&!finished?'Pause':finished?'Replay':'Play'}</button><button className="btn secondary" disabled={finished} onClick={()=>{setPlaying(false);setStep(n=>n+1)}}>Next</button></div>
+  {!compact&&<label className="speed">Speed <select value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value={900}>Slow</option><option value={450}>Normal</option><option value={180}>Fast</option></select></label>}
+  <div className="metrics"><div><small>STEP</small><strong>{step}/{frames.length-1}</strong></div><div><small>COMPARISONS</small><strong>{frame.comparisons}</strong></div><div><small>SWAPS</small><strong>{frame.swaps}</strong></div></div></div>
+ </section>
 }
-
-export default App
+function Home(){return <><section className="hero"><div className="hero-copy"><span className="pill"><span className="dot"/> OPEN LEARNING · C++</span><h1>Think in<br/> <span>algorithms.</span><br/>Build with clarity.</h1><p>Learn the idea. See it unfold. Write the code. A structured journey from your first C++ program to advanced graphs and dynamic programming.</p><div className="actions"><Link className="btn primary large" to="/roadmap">Start learning <Arrow/></Link><Link className="btn secondary large" to="/visualize">Explore the lab</Link></div><div className="herostats"><div><strong>20</strong><small>Core modules</small></div><div><strong>{sourceCount}</strong><small>Core source files</small></div><div><strong>Free</strong><small>Guest learning</small></div></div></div><Visualizer compact/></section><section className="section"><div className="sectionhead"><div><div className="eyebrow">YOUR WORKSPACE</div><h2>Learn by doing.</h2></div><Link to="/roadmap" className="textlink">View curriculum →</Link></div><div className="featuregrid">{[['01','Learn','Explore the 20-module curriculum and original source references.','/roadmap'],['02','Visualize','Inspect comparisons, swaps and array states, one step at a time.','/visualize'],['03','Practice','Preview available source exercises and the upcoming compiler workflow.','/practice'],['04','Track','Keep track of modules you have explored on this device.','/dashboard']].map(([id,title,desc,path])=><Link className="feature panel" to={path} key={id}><span className="featureicon mono">{id}</span><Arrow/><h3>{title}</h3><p>{desc}</p></Link>)}</div></section></>}
+function ModuleCard({m,visited}:{m:Module;visited:boolean}){return <Link className="module panel" to={`/learn/${m.slug}`}><div className="module-top"><span className="mono accent">{String(modules.indexOf(m)+1).padStart(2,'0')}</span><span className={`level ${m.level.toLowerCase()}`}>{m.level}</span></div><h3>{m.title}</h3><p>{m.topics.join(' · ')}</p><div className="module-bottom"><span>{m.count} source files</span><span>{visited?'Explored ✓':'Explore →'}</span></div></Link>}
+function Roadmap({visited}:{visited:string[]}){const [q,setQ]=useState(''),[level,setLevel]=useState<Level|'All'>('All');const filtered=modules.filter(m=>(level==='All'||m.level===level)&&`${m.title} ${m.topics.join(' ')}`.toLowerCase().includes(q.trim().toLowerCase()));return <section className="page"><div className="eyebrow">CURRICULUM / 20 MODULES</div><h1>Find your next step.</h1><p className="lede">Explore the repository's curriculum from foundations to advanced algorithms. Source counts are not yet verified lesson counts.</p><div className="filters"><input aria-label="Search modules" placeholder="Search topics, e.g. recursion" value={q} onChange={e=>setQ(e.target.value)}/><div className="filterbuttons">{(['All','Foundation','Intermediate','Advanced'] as const).map(l=><button key={l} className={`btn ${l===level?'primary':'secondary'}`} aria-pressed={l===level} onClick={()=>setLevel(l)}>{l}</button>)}</div></div><p className="muted">Showing {filtered.length} of {modules.length} modules</p><div className="modulegrid">{filtered.map(m=><ModuleCard key={m.slug} m={m} visited={visited.includes(m.slug)}/>)}</div>{!filtered.length&&<div className="empty panel">No matching modules. Try another search or level.</div>}</section>}
+function ModulePage({visited,onVisit}:{visited:string[];onVisit:(slug:string)=>void}){const {slug}=useParams(); const m=modules.find(x=>x.slug===slug); if(!m)return <Missing/>;return <section className="page"><Link className="textlink" to="/roadmap">← All modules</Link><div className="eyebrow spaced">MODULE {String(modules.indexOf(m)+1).padStart(2,'0')}</div><h1>{m.title}</h1><p className="lede">{m.count} source files · {m.level}</p><div className="panel contentpanel"><h2>Topics to explore</h2><div className="tags">{m.topics.map(t=><span key={t} className="pill">{t}</span>)}</div><p>These are curriculum topics. Full reviewed lessons and exercises are still in preparation.</p><div className="actions"><a className="btn secondary" href={`${repo}/tree/main/${m.folder}`} target="_blank" rel="noreferrer">View original C++ source <Arrow/></a><button className="btn primary" disabled={visited.includes(m.slug)} onClick={()=>onVisit(m.slug)}>{visited.includes(m.slug)?'Marked explored':'Mark module explored'}</button></div></div>{m.slug==='sorting'&&<div className="spaced"><Visualizer/></div>}</section>}
+function Practice(){return <section className="page"><div className="eyebrow">CODING ARENA / FOUNDATION</div><h1>Practice with purpose.</h1><p className="lede">Explore three existing examples while the browser compiler and verified test cases are being built.</p><div className="modulegrid">{[['Two Sum','Arrays','07_Arrays/15_twoSum.cpp'],['Binary Search','Searching','08_Binary_Search/1_binarySearch.cpp'],['Bubble Sort','Sorting','06_Sorting/2_bubble.cpp']].map(([title,topic,path])=><article className="panel module" key={path}><span className="pill">{topic}</span><h3>{title}</h3><p>Original repository example. Not yet a graded problem.</p><a className="textlink" href={`${repo}/blob/main/${path}`} target="_blank" rel="noreferrer">Inspect source ↗</a></article>)}</div><div className="panel contentpanel spaced"><h2>Compiler integration is pending</h2><p>No code is executed or graded in this milestone. The next engineering task is an isolated, cancellable C++ WebAssembly compiler proof of concept.</p><Link to="/visualize" className="btn primary">Use the working visualizer</Link></div></section>}
+function Dashboard({visited,clear}:{visited:string[];clear:()=>void}){return <section className="page"><div className="eyebrow">YOUR LEARNING / LOCAL PROGRESS</div><h1>Make progress visible.</h1><p className="lede">Explored modules are saved only in this browser. They are not a mastery score or a synced account.</p><div className="panel contentpanel"><div className="progress-title"><h2>{visited.length} / {modules.length} modules explored</h2><span className="mono accent">{Math.round(visited.length/modules.length*100)}%</span></div><progress max={modules.length} value={visited.length}/><div className="actions"><Link to="/roadmap" className="btn primary">Explore roadmap</Link><button disabled={!visited.length} className="btn secondary" onClick={clear}>Clear local progress</button></div></div><div className="modulegrid spaced">{modules.filter(m=>visited.includes(m.slug)).map(m=><ModuleCard m={m} visited key={m.slug}/>)}</div></section>}
+function Missing(){return <section className="page"><h1>Page not found.</h1><Link className="btn primary" to="/">Back to overview</Link></section>}
+function Search({onClose}:{onClose:()=>void}){const [q,setQ]=useState('');const ref=useRef<HTMLDialogElement>(null);useEffect(()=>{const dialog=ref.current;dialog?.showModal();return()=>dialog?.close()},[]);const found=modules.filter(m=>`${m.title} ${m.topics.join(' ')}`.toLowerCase().includes(q.trim().toLowerCase()));return <dialog className="searchdialog" ref={ref} onCancel={e=>{e.preventDefault();onClose()}} aria-label="Search curriculum"><div className="dialoghead"><input aria-label="Search curriculum" placeholder="Search modules and topics..." value={q} onChange={e=>setQ(e.target.value)}/><button className="btn secondary" onClick={onClose}>Esc / Close</button></div><div className="results">{found.map(m=><Link key={m.slug} to={`/learn/${m.slug}`} onClick={onClose}><span>{m.title}</span><small>{m.level} →</small></Link>)}{!found.length&&<p>No matching topics.</p>}</div></dialog>}
+function Shell(){const [theme,setTheme]=useState(()=>getStored('dsa-theme')==='light'?'light':'dark'),[search,setSearch]=useState(false),[visited,setVisited]=useState(getVisited),[api,setApi]=useState('Checking API');const loc=useLocation();useEffect(()=>{document.documentElement.dataset.theme=theme;setStored('dsa-theme',theme)},[theme]);useEffect(()=>{setStored('dsa-visited',JSON.stringify(visited))},[visited]);useEffect(()=>{window.scrollTo(0,0)},[loc.pathname]);useEffect(()=>{const handler=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSearch(x=>!x)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[]);useEffect(()=>{const ctrl=new AbortController();const timer=window.setTimeout(()=>ctrl.abort(),4000);fetch('/api/health',{signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error('offline');return r.json()}).then((data:unknown)=>{setApi(data&&typeof data==='object'&&'status' in data&&data.status==='healthy'?'API connected':'API unavailable')}).catch(()=>setApi('API unavailable')).finally(()=>clearTimeout(timer));return()=>{clearTimeout(timer);ctrl.abort()}},[]);return <><a className="skip" href="#main">Skip to content</a><header className="header"><div className="header-inner"><Brand/><nav aria-label="Main navigation">{nav.map(([path,label])=><NavLink end={path==='/'} key={path} to={path}>{label}</NavLink>)}</nav><div className="header-actions"><button className="btn secondary searchbtn" onClick={()=>setSearch(true)} aria-label="Search curriculum">Search <kbd>Ctrl K</kbd></button><button className="btn secondary themebtn" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} aria-label={`Switch to ${theme==='dark'?'light':'dark'} theme`}>{theme==='dark'?'Light':'Dark'}</button></div></div></header><main id="main" className="container"><Routes><Route path="/" element={<Home/>}/><Route path="/roadmap" element={<Roadmap visited={visited}/>}/><Route path="/learn/:slug" element={<ModulePage visited={visited} onVisit={slug=>setVisited(old=>old.includes(slug)?old:[...old,slug])}/>}/><Route path="/visualize" element={<section className="page"><div className="eyebrow">INTERACTIVE ALGORITHM LAB</div><h1>See the logic.</h1><p className="lede">Use custom values, play or step through the curated bubble sort trace. All processing happens in your browser.</p><Visualizer/></section>}/><Route path="/practice" element={<Practice/>}/><Route path="/dashboard" element={<Dashboard visited={visited} clear={()=>setVisited([])}/>}/><Route path="*" element={<Missing/>}/></Routes></main><footer className="footer"><div><Brand/><p>Learn. Visualize. Understand.</p></div><span className="api" role="status"><i className={api==='API connected'?'online':''}/>{api}</span><a href={repo} target="_blank" rel="noreferrer">Source repository ↗</a></footer>{search&&<Search onClose={()=>setSearch(false)}/>}</>}
+export default function App(){return <BrowserRouter><Shell/></BrowserRouter>}
