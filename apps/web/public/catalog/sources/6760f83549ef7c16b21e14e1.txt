@@ -1,0 +1,272 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+Problem : Coin Change (Minimum Coins)
+
+Given:
+
+coins[] -> Infinite supply of each coin
+
+amount  -> Target Amount
+
+Find the minimum number of coins required
+to make the target amount.
+
+If it is impossible, return -1.
+
+------------------------------------------------------------
+
+DP State
+
+dp[i][amount]
+
+=
+
+Minimum coins required to make amount
+
+using coins from index 0...i.
+
+------------------------------------------------------------
+
+Recurrence
+
+Not Pick
+
+dp[i-1][amount]
+
+Pick
+
+1 + dp[i][amount-coins[i]]
+
+(Notice i remains same because we can
+reuse the same coin.)
+
+Answer
+
+min(Pick, Non Pick)
+
+This is an Unbounded Knapsack problem.
+*/
+
+
+// ==========================================================
+// ===================== Recursion ===========================
+// TC : Exponential
+// SC : O(amount)
+// ==========================================================
+
+int solve(int i,
+          int amount,
+          vector<int> &coins){
+
+    if(i == 0){
+
+        if(amount % coins[0] == 0)
+            return amount / coins[0];
+
+        return 1e8;
+    }
+
+    int nonpick = solve(i-1,
+                        amount,
+                        coins);
+
+    int pick = 1e8;
+
+    if(coins[i] <= amount)
+        pick = 1 + solve(i,
+                         amount-coins[i],
+                         coins);
+
+    return min(nonpick,pick);
+}
+
+int recursion(vector<int> &coins,
+              int amount){
+
+    int n = coins.size();
+
+    int ans = solve(n-1,
+                    amount,
+                    coins);
+
+    if(ans >= 1e8)
+        return -1;
+
+    return ans;
+}
+
+
+
+// ==========================================================
+// ===================== Memoization =========================
+// TC : O(n × amount)
+// SC : O(n × amount) + O(amount)
+// ==========================================================
+
+int solveMemo(int i,
+              int amount,
+              vector<int> &coins,
+              vector<vector<int>> &dp){
+
+    if(i == 0){
+
+        if(amount % coins[0] == 0)
+            return amount / coins[0];
+
+        return 1e8;
+    }
+
+    if(dp[i][amount] != -1)
+        return dp[i][amount];
+
+    int nonpick = solveMemo(i-1,
+                            amount,
+                            coins,
+                            dp);
+
+    int pick = 1e8;
+
+    if(coins[i] <= amount)
+        pick = 1 + solveMemo(i,
+                             amount-coins[i],
+                             coins,
+                             dp);
+
+    return dp[i][amount] = min(nonpick,pick);
+}
+
+int memoization(vector<int> &coins,
+                int amount){
+
+    int n = coins.size();
+
+    vector<vector<int>> dp(n,
+                           vector<int>(amount+1,-1));
+
+    int ans = solveMemo(n-1,
+                        amount,
+                        coins,
+                        dp);
+
+    if(ans >= 1e8)
+        return -1;
+
+    return ans;
+}
+// ==========================================================
+// ===================== Tabulation ==========================
+// TC : O(n × amount)
+// SC : O(n × amount)
+// ==========================================================
+
+int tabulation(vector<int> &coins,
+               int amount){
+
+    int n = coins.size();
+
+    vector<vector<int>> dp(n,
+                           vector<int>(amount+1,1e8));
+
+    // Base Case
+
+    for(int c=0 ; c<=amount ; c++){
+
+        if(c % coins[0] == 0)
+            dp[0][c] = c / coins[0];
+    }
+
+    // Remaining States
+
+    for(int i=1 ; i<n ; i++){
+
+        for(int c=0 ; c<=amount ; c++){
+
+            int nonpick = dp[i-1][c];
+
+            int pick = 1e8;
+
+            if(coins[i] <= c)
+                pick = 1 + dp[i][c-coins[i]];
+
+            dp[i][c] = min(nonpick,pick);
+        }
+    }
+
+    if(dp[n-1][amount] >= 1e8)
+        return -1;
+
+    return dp[n-1][amount];
+}
+
+
+
+// ==========================================================
+// ================= Space Optimization ======================
+// TC : O(n × amount)
+// SC : O(amount)
+// ==========================================================
+
+int spaceOptimized(vector<int> &coins,
+                   int amount){
+
+    int n = coins.size();
+
+    vector<int> prev(amount+1,1e8);
+
+    // Base Case
+
+    for(int c=0 ; c<=amount ; c++){
+
+        if(c % coins[0] == 0)
+            prev[c] = c / coins[0];
+    }
+
+    // Remaining States
+
+    for(int i=1 ; i<n ; i++){
+
+        vector<int> curr(amount+1,1e8);
+
+        for(int c=0 ; c<=amount ; c++){
+
+            int nonpick = prev[c];
+
+            int pick = 1e8;
+
+            if(coins[i] <= c)
+                pick = 1 + curr[c-coins[i]];
+
+            curr[c] = min(nonpick,pick);
+        }
+
+        prev = curr;
+    }
+
+    if(prev[amount] >= 1e8)
+        return -1;
+
+    return prev[amount];
+}
+
+int main(){
+
+    vector<int> coins = {1,2,5};
+
+    int amount = 11;
+
+    cout << "Recursion          : "
+         << recursion(coins,amount) << endl;
+
+    cout << "Memoization        : "
+         << memoization(coins,amount) << endl;
+
+    cout << "Tabulation         : "
+         << tabulation(coins,amount) << endl;
+
+    cout << "Space Optimized    : "
+         << spaceOptimized(coins,amount) << endl;
+
+    return 0;
+}

@@ -1,0 +1,152 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+
+/*
+============================================================
+       Minimum Cost Grid Traversal with Parity Penalty
+============================================================
+Given an m x n grid and a penalty matrix. You start at (0, 0) 
+with an initial cost of 1 and an "odd" parity (1). You want 
+to reach (m-1, n-1) with the minimum cost.
+
+In each step, you change your parity (odd -> even -> odd).
+You have two options:
+1. Stay at the same position:
+   - Cost increases by `penalty[i][j]`.
+2. Move to an adjacent cell (r, c):
+   - Base cost increases by `(r + 1) * (c + 1)`.
+   - If your current parity is ODD (1), you can only move 
+     Right or Down for free. Otherwise, you pay `penalty[i][j]`.
+   - If your current parity is EVEN (0), you can only move 
+     Left or Up for free. Otherwise, you pay `penalty[i][j]`.
+
+------------------------------------------------------------
+Algorithm (Dijkstra's with State/Parity)
+1. Use a 3D distance array `dist[m][n][2]` to store the 
+   minimum cost to reach cell (i, j) with parity 0 or 1.
+2. Use a Min-Heap (Priority Queue) storing tuples of 
+   (cost, row, col, parity) to always process the cheapest 
+   paths first.
+3. For every popped state, attempt to:
+   a) Stay in place (flips parity, adds penalty).
+   b) Move to all 4 adjacent cells (flips parity, adds base 
+      cost + conditional penalty based on direction & parity).
+============================================================
+*/
+
+
+// ===================== Main Logic ===========================
+// TC : O(M * N * log(M * N)) | SC : O(M * N)
+
+long long minCost(int m, int n, vector<vector<int>>& penalty) {
+    
+    // dist[i][j][parity]
+    vector<vector<vector<ll>>> dist(m, vector<vector<ll>>(n, vector<ll>(2, LLONG_MAX)));
+    
+    // Initial state: Start at (0,0) with odd parity (1) and cost 1
+    dist[0][0][1] = 1;
+
+    // Min-Heap: {cost, row, col, parity}
+    priority_queue<tuple<ll, int, int, int>,
+                   vector<tuple<ll, int, int, int>>,
+                   greater<tuple<ll, int, int, int>>> pq;
+    
+    pq.emplace(1, 0, 0, 1);
+
+    while (!pq.empty()) {
+        auto [cost, i, j, parity] = pq.top();
+        pq.pop();
+
+        // If we found a cheaper way to this state already, skip it
+        if (cost > dist[i][j][parity]) continue;
+
+        // If we reached the destination, return the cost (Dijkstra guarantees minimum)
+        if (i == m - 1 && j == n - 1) return cost;
+
+        // Next parity will be flipped
+        int np = parity ^ 1;
+
+        // Option 1: Stay at the same position
+        if (cost + penalty[i][j] < dist[i][j][np]) {
+            dist[i][j][np] = cost + penalty[i][j];
+            pq.emplace(dist[i][j][np], i, j, np);
+        }
+
+        // Option 2: Move to adjacent cells
+        vector<int> deltaR = {0, 1, 0, -1}; // Right, Down, Left, Up
+        vector<int> deltaC = {1, 0, -1, 0};
+
+        for (int k = 0; k < 4; k++) {
+            int r = i + deltaR[k];
+            int c = j + deltaC[k];
+
+            // Bounds check
+            if (r < 0 || c < 0 || r >= m || c >= n) continue;
+
+            // Base movement cost (1-indexed coordinates)
+            ll newCost = cost + 1LL * (r + 1) * (c + 1);
+
+            bool ok = false;
+
+            if (parity) { // ODD parity
+                // Can move Right (k=0) or Down (k=1) without penalty
+                if (k < 2) {
+                    ok = true;
+                }
+            } else { // EVEN parity
+                // Can move Left (k=2) or Up (k=3) without penalty
+                if (k >= 2) {
+                    ok = true;
+                }
+            }
+
+            // Apply penalty if moving in a restricted direction for the current parity
+            if (!ok) {
+                newCost += penalty[i][j];
+            }
+
+            // Relaxation
+            if (newCost < dist[r][c][np]) {
+                dist[r][c][np] = newCost;
+                pq.emplace(newCost, r, c, np);
+            }
+        }
+    }
+
+    return -1;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    int m = 2, n = 2;
+    vector<vector<int>> penalty = {
+        {1, 2},
+        {3, 4}
+    };
+
+    cout << "Minimum Cost to reach destination: " << minCost(m, n, penalty) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(M * N * log(M * N)) 
+                   There are 2 * M * N states. In the worst 
+                   case, we push each state into the Priority 
+                   Queue multiple times, taking log(V) for 
+                   insertion and extraction.
+                   
+Space Complexity : O(M * N)
+                   For the 3D distance array of size 
+                   M * N * 2 and the Priority Queue which can 
+                   hold at most O(M * N) elements at once.
+============================================================
+*/

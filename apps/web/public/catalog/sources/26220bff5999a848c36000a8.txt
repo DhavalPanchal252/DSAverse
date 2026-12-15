@@ -1,0 +1,150 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+                Top K Frequent Elements
+============================================================
+Given an integer array `nums` and an integer `k`, return the 
+`k` most frequent elements. You may return the answer in 
+any order.
+
+------------------------------------------------------------
+Example
+nums = [1,1,1,2,2,3], k = 2
+Output: [1,2]
+Explanation: '1' occurs 3 times and '2' occurs 2 times. 
+These are the top 2 most frequent elements.
+
+------------------------------------------------------------
+Algorithms Provided:
+1. Max-Heap (Your Approach):
+   Count frequencies using an unordered_map. Push ALL unique 
+   elements into a Max-Heap based on their frequency. Pop 
+   the top `k` elements.
+
+2. Min-Heap (Optimal Approach):
+   Count frequencies using an unordered_map. Maintain a 
+   Min-Heap of size `k`. As you push elements, if the heap 
+   size exceeds `k`, pop the smallest frequency element. 
+   This keeps only the top `k` elements in memory!
+============================================================
+*/
+
+
+// ===================== Method 1: Max-Heap ===================
+// TC : O(N + M log M) | SC : O(M) where M is unique elements
+
+vector<int> topKFrequentMaxHeap(vector<int>& nums, int k) {
+    
+    // unordered_map provides O(1) average insertions
+    unordered_map<int, int> mapp;
+    vector<int> ans;
+
+    for (auto &i : nums) {
+        mapp[i]++;
+    }
+
+    // Max-Heap storing pairs of {frequency, element}
+    priority_queue<pair<int, int>> pq;
+
+    for (auto &i : mapp) {
+        pq.push({i.second, i.first});
+    }
+
+    // Extract the top K elements
+    while (k > 0 && !pq.empty()) {
+        ans.push_back(pq.top().second);
+        pq.pop();
+        k--;
+    }
+
+    return ans;
+}
+
+
+// ===================== Method 2: Min-Heap ===================
+// TC : O(N + M log K) | SC : O(M) where M is unique elements
+
+vector<int> topKFrequentMinHeap(vector<int>& nums, int k) {
+    
+    unordered_map<int, int> mapp;
+    for (auto &i : nums) {
+        mapp[i]++;
+    }
+
+    // Min-Heap storing pairs of {frequency, element}
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+
+    for (auto &i : mapp) {
+        pq.push({i.second, i.first});
+        
+        // If the heap grows larger than k, remove the element with the SMALLEST frequency
+        if (pq.size() > k) {
+            pq.pop();
+        }
+    }
+
+    vector<int> ans;
+    // The heap now contains exactly the k most frequent elements
+    while (!pq.empty()) {
+        ans.push_back(pq.top().second);
+        pq.pop();
+    }
+
+    return ans;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    vector<int> nums1 = {1, 1, 1, 2, 2, 3};
+    int k1 = 2;
+
+    cout << "--- Top K Frequent Elements ---" << endl;
+    cout << "Array: [1, 1, 1, 2, 2, 3] | k = 2" << endl;
+    
+    vector<int> ans1_max = topKFrequentMaxHeap(nums1, k1);
+    cout << "Max-Heap Output : ";
+    for (int num : ans1_max) cout << num << " ";
+    cout << endl;
+
+    vector<int> ans1_min = topKFrequentMinHeap(nums1, k1);
+    cout << "Min-Heap Output : ";
+    for (int num : ans1_min) cout << num << " ";
+    cout << "\n\n";
+
+
+    vector<int> nums2 = {1};
+    int k2 = 1;
+
+    cout << "Array: [1] | k = 1" << endl;
+    
+    vector<int> ans2_min = topKFrequentMinHeap(nums2, k2);
+    cout << "Min-Heap Output : ";
+    for (int num : ans2_min) cout << num << " ";
+    cout << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Why is Min-Heap better here?
+-----------------------------------------
+If an array has 1,000,000 unique elements and you only want 
+the top 3 (k = 3):
+
+Your Max-Heap approach will insert all 1,000,000 elements 
+into the heap, resulting in a massive heap that takes up O(N) 
+space and takes O(N log N) time to build and extract.
+
+The Min-Heap approach will never let the heap size exceed 3! 
+It pushes the new element, and if the size hits 4, it instantly 
+pops the smallest one out. This keeps the heap operations at 
+a tiny O(log 3), making the time complexity nearly O(N) and 
+drastically saving memory.
+============================================================
+*/

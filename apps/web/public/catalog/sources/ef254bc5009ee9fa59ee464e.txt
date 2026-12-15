@@ -1,0 +1,93 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+DP Steps:
+1. Represent the problem using index/state.
+2. Explore all possible choices.
+3. Combine the answers.
+   - Sum  -> Count ways
+   - Min  -> Minimum answer
+   - Max  -> Maximum answer
+*/
+
+// ================= Memoization (Top-Down) =================
+// State: dp[i] = Minimum cost to reach ith stone
+// TC: O(n * k)
+// SC: O(n) DP + O(n) Recursion Stack
+
+int solve(int n, vector<int> &height, vector<int> &dp, int k) {
+
+    if (n == 0)
+        return 0;
+
+    if (dp[n] != -1)
+        return dp[n];
+
+    int minCost = INT_MAX;
+
+    for (int j = 1; j <= k; j++) {
+
+        if (n - j >= 0) {
+
+            int jump = solve(n - j, height, dp, k) + abs(height[n] - height[n - j]);
+
+            minCost = min(minCost, jump);
+        }
+    }
+
+    return dp[n] = minCost;
+}
+
+// ================= Tabulation (Bottom-Up) =================
+// TC: O(n * k)
+// SC: O(n)
+
+int tabulation(vector<int> &height, int k) {
+
+    int n = height.size();
+
+    vector<int> dp(n);
+
+    dp[0] = 0;
+
+    for (int i = 1; i < n; i++) {
+
+        int minCost = INT_MAX;
+
+        for (int j = 1; j <= k; j++) {
+
+            if (i - j >= 0) {
+
+                int jump = dp[i - j] + abs(height[i] - height[i - j]);
+
+                minCost = min(minCost, jump);
+            }
+        }
+
+        dp[i] = minCost;
+    }
+
+    return dp[n - 1];
+}
+
+int main() {
+
+    int n;
+    cin >> n;
+
+    vector<int> height(n);
+
+    for (int i = 0; i < n; i++)
+        cin >> height[i];
+
+    int k;
+    cin >> k;
+
+    vector<int> dp(n, -1);
+
+    cout << "Memoization: " << solve(n - 1, height, dp, k) << "\n";
+    cout << "Tabulation: " << tabulation(height, k) << "\n";
+    
+    return 0;
+}

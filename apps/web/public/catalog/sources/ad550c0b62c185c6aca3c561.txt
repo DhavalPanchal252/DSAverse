@@ -1,0 +1,202 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+              Maximal Rectangle (2D Matrix)
+============================================================
+Given a rows x cols binary matrix filled with 0's and 1's, 
+find the largest rectangle containing only 1's and return 
+its area.
+
+------------------------------------------------------------
+Example
+matrix = [
+  ["1","0","1","0","0"],
+  ["1","0","1","1","1"],
+  ["1","1","1","1","1"],
+  ["1","0","0","1","0"]
+]
+Output: 6
+Explanation: The maximal rectangle is shown in the middle 
+bottom with an area of 6 (height 3, width 2).
+
+------------------------------------------------------------
+Algorithm (2D -> 1D Histogram Reduction)
+1. We can treat each row of the matrix as the base of a 
+   histogram.
+2. If we encounter a '1', we add it to the height of the 
+   current histogram bar. If we encounter a '0', the 
+   histogram bar drops to height 0 (breaking the rectangle).
+3. For each row's generated histogram, we calculate the 
+   "Largest Rectangle in Histogram" using a Monotonic Stack 
+   (finding Next Smaller Element and Previous Smaller Element).
+4. The maximum area across all rows is our final answer.
+============================================================
+*/
+
+class Solution {
+public:
+    // ===================== Helper Functions =====================
+    
+    // Finds the index of the Next Smaller Element for each bar
+    vector<int> findNse(vector<int> &hist) {
+        stack<int> st;
+        vector<int> nse(hist.size());
+
+        for (int i = hist.size() - 1; i >= 0; i--) {
+            while (!st.empty() && hist[i] <= hist[st.top()]) {
+                st.pop();
+            }
+            
+            // If no smaller element exists on the right, it can extend to the end
+            nse[i] = st.empty() ? hist.size() : st.top();
+            st.push(i);
+        }
+        return nse;
+    }
+    
+    // Finds the index of the Previous Smaller Element for each bar
+    vector<int> findPse(vector<int> &hist) {
+        stack<int> st;
+        vector<int> pse(hist.size());
+
+        for (int i = 0; i < hist.size(); i++) {
+            while (!st.empty() && hist[i] <= hist[st.top()]) {
+                st.pop();
+            }
+            
+            // If no smaller element exists on the left, it extends to the beginning (-1)
+            pse[i] = st.empty() ? -1 : st.top();
+            st.push(i);
+        }
+        return pse;
+    }
+    
+    // Calculates the maximum rectangle area for a given 1D histogram
+    int findMax(vector<int> &hist) {
+        vector<int> nse = findNse(hist);
+        vector<int> pse = findPse(hist);
+
+        int maxi = 0;
+        for (int i = 0; i < hist.size(); i++) {
+            
+            // Width = Right Boundary - Left Boundary - 1
+            int width = nse[i] - pse[i] - 1;
+            int area = hist[i] * width;
+
+            maxi = max(maxi, area);
+        }
+        return maxi;
+    }
+
+    // ===================== Main Logic ===========================
+    // TC : O(R * (C + C)) -> O(R * C) | SC : O(C)
+
+    int maximalRectangle(vector<vector<char>>& matrix) {
+        if (matrix.empty()) return 0;
+        
+        int maxi = 0;
+        int cols = matrix[0].size();
+        
+        // This array will act as our running histogram
+        vector<int> row(cols, 0);
+
+        for (int i = 0; i < matrix.size(); i++) {
+        
+            for (int j = 0; j < cols; j++) {
+                
+                // If '1', increase histogram height
+                if (matrix[i][j] == '1') {
+                    row[j]++;
+                } 
+                // If '0', the tower collapses to 0 height
+                else {
+                    row[j] = 0;
+                }
+            }
+            
+            // Find max area for the histogram formed up to row i
+            int currentMaxArea = findMax(row);
+            maxi = max(maxi, currentMaxArea);
+        }
+        
+        return maxi;
+    }
+};
+
+// ===================== Main / Driver ========================
+
+int main() {
+    Solution sol;
+    
+    vector<vector<char>> matrix = {
+        {'1', '0', '1', '0', '0'},
+        {'1', '0', '1', '1', '1'},
+        {'1', '1', '1', '1', '1'},
+        {'1', '0', '0', '1', '0'}
+    };
+
+    cout << "Maximal Rectangle Area: " << sol.maximalRectangle(matrix) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(Rows * Cols)
+                   For each row, we traverse the columns to 
+                   update the histogram heights (O(Cols)). 
+                   Then we calculate the max area of that 
+                   histogram using Monotonic Stacks, which 
+                   also takes strictly O(Cols) time.
+                   Total = O(Rows * Cols).
+                   
+Space Complexity : O(Cols)
+                   We use a 1D vector `row` of size Cols to 
+                   store the current histogram heights. The 
+                   NSE, PSE arrays, and the stack also take 
+                   O(Cols) space.
+
+============================================================
+Dry Run
+matrix = [
+  ["1","0","1","0","0"],
+  ["1","0","1","1","1"],
+  ["1","1","1","1","1"],
+  ["1","0","0","1","0"]
+]
+
+Row 0:
+Update Histogram: [1, 0, 1, 0, 0]
+Calculate findMax([1, 0, 1, 0, 0]):
+  - Max area is 1 (formed by single '1's)
+  maxi = 1
+
+Row 1:
+Update Histogram: [2, 0, 2, 1, 1]
+Calculate findMax([2, 0, 2, 1, 1]):
+  - '2' at index 2 spans width 1 -> Area = 2
+  - '1' at index 3 spans width 3 (indices 2 to 4) -> Area = 3
+  maxi = max(1, 3) = 3
+
+Row 2:
+Update Histogram: [3, 1, 3, 2, 2]
+Calculate findMax([3, 1, 3, 2, 2]):
+  - '2' at index 3 spans width 3 (indices 2 to 4) -> Area = 2 * 3 = 6
+  - '3' at index 2 spans width 1 -> Area = 3
+  - '1' at index 1 spans width 5 -> Area = 5
+  maxi = max(3, 6) = 6
+
+Row 3:
+Update Histogram: [4, 0, 0, 3, 0]  (Notice how 0s reset the bars!)
+Calculate findMax([4, 0, 0, 3, 0]):
+  - '4' at index 0 -> Area = 4
+  - '3' at index 3 -> Area = 3
+  maxi = max(6, 4) = 6
+
+Final Answer: 6
+============================================================
+*/

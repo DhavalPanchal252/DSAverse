@@ -1,0 +1,189 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+       Knuth-Morris-Pratt (KMP) Pattern Matching
+============================================================
+Given a text string and a pattern string, find all starting 
+indices where the pattern occurs in the text.
+
+------------------------------------------------------------
+Example
+text = "ababaca", pattern = "aba"
+Output: [0, 2]
+Explanation: "aba" is found starting at index 0 ("ababa"...) 
+and index 2 ("..abaca").
+
+------------------------------------------------------------
+Algorithm
+1. Build the Longest Prefix Suffix (LPS) array for the pattern. 
+   lps[i] stores the length of the longest proper prefix of 
+   pattern[0..i] that is also a suffix of it.
+2. Iterate through the text using pointer `i` and the pattern 
+   using pointer `j`.
+3. If characters match, increment both.
+4. If the whole pattern matches (`j == m`), record the starting 
+   index (`i - j`) and use the LPS array to backtrack `j` safely 
+   to find overlapping matches.
+5. If there is a mismatch, use the LPS array to shift `j` back 
+   to the longest valid prefix, avoiding redundant comparisons.
+============================================================
+*/
+
+
+// ===================== Helper Functions =====================
+
+// Computes the Longest Prefix Suffix (LPS) array for the pattern
+vector<int> buildLPS(const string &pattern) {
+    int m = pattern.size();
+    vector<int> lps(m, 0);
+    
+    int len = 0; // Length of the previous longest prefix suffix
+    int i = 1;
+
+    while (i < m) {
+        // Match found
+        if (pattern[i] == pattern[len]) {
+            len++;
+            lps[i] = len;
+            i++;
+        } 
+        // Mismatch
+        else {
+            if (len != 0) {
+                // Fall back to the previous longest valid prefix
+                len = lps[len - 1];
+            } else {
+                lps[i] = 0;
+                i++;
+            }
+        }
+    }
+
+    return lps;
+}
+
+
+// ===================== Main Logic ===========================
+// TC : O(N + M) | SC : O(M)
+
+vector<int> KMP(const string &text, const string &pattern) {
+    int n = text.size();
+    int m = pattern.size();
+    
+    // Edge case: Empty pattern is found at the start
+    if (m == 0) return {0};
+    
+    vector<int> lps = buildLPS(pattern);
+    vector<int> ans;
+
+    int i = 0; // Pointer for text
+    int j = 0; // Pointer for pattern
+
+    while (i < n) {
+        
+        // Match: advance both pointers
+        if (text[i] == pattern[j]) {
+            i++;
+            j++;
+        }
+
+        // Whole pattern is matched
+        if (j == m) {
+            ans.push_back(i - j);
+            
+            // Use LPS to find the next potential overlapping match
+            j = lps[j - 1];
+        } 
+        // Mismatch after some matches
+        else if (i < n && text[i] != pattern[j]) {
+            
+            if (j != 0) {
+                // Shift pattern pointer using LPS
+                j = lps[j - 1];
+            } else {
+                // If j is 0, just move to the next character in text
+                i++;
+            }
+        }
+    }
+
+    return ans;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string text = "ababaca";
+    string pattern = "aba";
+
+    cout << "--- KMP Pattern Matching ---" << endl;
+    cout << "Text    : " << text << endl;
+    cout << "Pattern : " << pattern << endl;
+    
+    vector<int> ans = KMP(text, pattern);
+    
+    cout << "Found at indices: ";
+    if (ans.empty()) {
+        cout << "None";
+    } else {
+        for (auto &idx : ans) {
+            cout << idx << " "; 
+        }
+    }
+    cout << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N + M) 
+                   Building the LPS array takes O(M) time. 
+                   Searching takes O(N) time because the `i` 
+                   pointer never moves backward and `j` falls 
+                   back optimally.
+                   
+Space Complexity : O(M) 
+                   For the `lps` array of size M (length of 
+                   the pattern). The space for the `ans` array 
+                   depends on the number of matches, up to O(N).
+
+============================================================
+Dry Run
+text = "ababaca", pattern = "aba"
+n = 7, m = 3
+
+1. Build LPS for "aba":
+   lps = [0, 0, 1]
+
+2. Search:
+   i = 0, j = 0: 'a' == 'a' -> i=1, j=1
+   i = 1, j = 1: 'b' == 'b' -> i=2, j=2
+   i = 2, j = 2: 'a' == 'a' -> i=3, j=3
+   
+   j == m (3 == 3): Match found! 
+   ans.push_back(i - j) -> ans = [0].
+   j = lps[j-1] = lps[2] = 1.
+
+   i = 3, j = 1: 'b' == 'b' -> i=4, j=2
+   i = 4, j = 2: 'a' == 'a' -> i=5, j=3
+   
+   j == m (3 == 3): Match found!
+   ans.push_back(i - j) -> ans = [0, 2].
+   j = lps[j-1] = lps[2] = 1.
+
+   i = 5, j = 1: 'c' != 'b' -> Mismatch! j = lps[0] = 0.
+   i = 5, j = 0: 'c' != 'a' -> Mismatch! j is 0, so i=6.
+   i = 6, j = 0: 'a' == 'a' -> i=7, j=1
+   
+   i == n (7 == 7): Loop terminates.
+
+Final Answer: [0, 2]
+============================================================
+*/

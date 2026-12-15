@@ -1,0 +1,161 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+===========================================
+        Kosaraju's Algorithm
+
+    Strongly Connected Components (SCC)
+
+-------------------------------------------
+
+Idea
+
+Step 1
+
+Perform DFS and store vertices
+according to their finishing time
+in a stack.
+
+Step 2
+
+Reverse all graph edges.
+
+Step 3
+
+Pop vertices from the stack.
+
+Run DFS on the reversed graph.
+
+Each DFS gives one SCC.
+
+Time Complexity
+
+O(V + E)
+
+Space Complexity
+
+O(V + E)
+
+===========================================
+*/
+
+void dfs(int node,
+         vector<int> adj[],
+         vector<int> &vis,
+         stack<int> &st) {
+
+    vis[node] = 1;
+
+    for (auto &adjNode : adj[node]) {
+
+        if (!vis[adjNode])
+            dfs(adjNode, adj, vis, st);
+    }
+
+    // Store according to finishing time
+
+    st.push(node);
+}
+
+void dfsReverse(int node,
+                vector<int> revAdj[],
+                vector<int> &vis) {
+
+    vis[node] = 1;
+
+    for (auto &adjNode : revAdj[node]) {
+
+        if (!vis[adjNode])
+            dfsReverse(adjNode, revAdj, vis);
+    }
+}
+
+int kosaraju(int V, vector<vector<int>> &edges) {
+
+    vector<int> adj[V];
+    vector<int> revAdj[V];
+
+    // Build original and reversed graph
+
+    for (auto &edge : edges) {
+
+        int u = edge[0];
+        int v = edge[1];
+
+        adj[u].push_back(v);
+        revAdj[v].push_back(u);
+    }
+
+    vector<int> vis(V, 0);
+    stack<int> st;
+
+    // Step 1 : DFS on original graph
+
+    for (int i = 0; i < V; i++) {
+
+        if (!vis[i])
+            dfs(i, adj, vis, st);
+    }
+
+    fill(vis.begin(), vis.end(), 0);
+
+    int scc = 0;
+
+    // Step 2 : DFS on reversed graph
+
+    while (!st.empty()) {
+
+        int node = st.top();
+        st.pop();
+
+        if (!vis[node]) {
+
+            scc++;
+
+            dfsReverse(node, revAdj, vis);
+        }
+    }
+
+    return scc;
+}
+
+int main() {
+
+    /*
+            Graph
+
+            0 ----> 2
+            ^       |
+            |       |
+            |       v
+            1 <---- 3
+
+            3 ----> 4
+
+        SCCs
+
+        {0,1,2,3}
+
+        {4}
+
+        Answer = 2
+    */
+
+    int V = 5;
+
+    vector<vector<int>> edges = {
+
+        {0,2},
+        {2,3},
+        {3,1},
+        {1,0},
+        {3,4}
+    };
+
+    cout << "Number of Strongly Connected Components = "
+         << kosaraju(V, edges)
+         << endl;
+
+    return 0;
+}

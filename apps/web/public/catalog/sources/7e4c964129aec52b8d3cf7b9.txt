@@ -1,0 +1,127 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+         Kth Largest Element in an Array
+============================================================
+Given an integer array nums and an integer k, return the 
+k-th largest element in the array. Note that it is the k-th 
+largest element in the sorted order, not the k-th distinct 
+element.
+
+------------------------------------------------------------
+Algorithms Provided:
+1. Min-Heap (Optimal):
+   Maintain a Min-Heap of size `k`. As we iterate through 
+   the array, we push elements into the heap. If the size 
+   exceeds `k`, we pop the smallest element. The top of the 
+   heap will eventually hold the k-th largest element.
+
+2. Max-Heap:
+   Push all elements into a Max-Heap. Pop the top `k-1` 
+   elements. The top of the heap is now the k-th largest.
+
+3. Sorting:
+   Sort the array in ascending order and return the element 
+   at index `N - k`.
+============================================================
+*/
+
+
+// ===================== Method 1: Min-Heap ===================
+// TC : O(N log k) | SC : O(k)
+
+int findKthLargestMinHeap(vector<int>& nums, int k) {
+    // Min-heap declaration
+    priority_queue<int, vector<int>, greater<int>> pq;
+
+    for (auto &i : nums) {
+        pq.push(i);
+
+        // If heap size exceeds k, remove the smallest element
+        if (pq.size() > k) {
+            pq.pop();
+        }
+    }
+
+    // The top of the min-heap is the k-th largest element
+    return pq.top();
+}
+
+
+// ===================== Method 2: Max-Heap ===================
+// TC : O(N log N + k log N) | SC : O(N)
+
+int findKthLargestMaxHeap(vector<int>& nums, int k) {
+    // Max-heap declaration
+    priority_queue<int> pq;
+
+    for (auto &i : nums) {
+        pq.push(i);
+    }
+
+    int i = k - 1;
+    
+    // Remove the largest k-1 elements
+    while (i > 0) {
+        pq.pop();
+        i--;
+    }
+
+    return pq.top();
+}
+
+
+// ===================== Method 3: Sorting ====================
+// TC : O(N log N) | SC : O(1) or O(log N) depending on sort
+
+int findKthLargestSorting(vector<int> nums, int k) {
+    // Note: Passed `nums` by value here to avoid mutating the 
+    // original array in the main() test driver. 
+    // In a real submission, pass by reference: vector<int>& nums
+
+    sort(nums.begin(), nums.end());
+
+    return nums[nums.size() - k];
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    vector<int> nums = {3, 2, 1, 5, 6, 4};
+    int k = 2;
+
+    cout << "--- Array: [3, 2, 1, 5, 6, 4] | k = 2 ---" << endl;
+    cout << "Min-Heap Method : " << findKthLargestMinHeap(nums, k) << endl;
+    cout << "Max-Heap Method : " << findKthLargestMaxHeap(nums, k) << endl;
+    cout << "Sorting Method  : " << findKthLargestSorting(nums, k) << endl << endl;
+
+    vector<int> nums2 = {3, 2, 3, 1, 2, 4, 5, 5, 6};
+    int k2 = 4;
+
+    cout << "--- Array: [3, 2, 3, 1, 2, 4, 5, 5, 6] | k = 4 ---" << endl;
+    cout << "Min-Heap Method : " << findKthLargestMinHeap(nums2, k2) << endl;
+    cout << "Max-Heap Method : " << findKthLargestMaxHeap(nums2, k2) << endl;
+    cout << "Sorting Method  : " << findKthLargestSorting(nums2, k2) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Which one should you use?
+-----------------------------------------
+1. Min-Heap is generally the preferred approach in interviews 
+   when asked to solve this because it handles data streams 
+   excellently. It only requires O(k) memory, which is highly 
+   efficient if N is massive and k is small.
+
+2. C++ Pro-Tip: You can actually achieve O(N) time complexity 
+   on average by using the built-in Quickselect algorithm via: 
+   `std::nth_element(nums.begin(), nums.begin() + nums.size() - k, nums.end());`
+   `return nums[nums.size() - k];`
+============================================================
+*/

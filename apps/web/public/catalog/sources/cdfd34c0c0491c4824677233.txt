@@ -1,0 +1,142 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+             Kth Largest Element in a Stream
+============================================================
+Design a class to find the kth largest element in a stream. 
+Note that it is the kth largest element in the sorted order, 
+not the kth distinct element.
+
+Implement KthLargest class:
+- KthLargest(int k, vector<int>& nums) Initializes the 
+  object with the integer k and the stream of integers nums.
+- int add(int val) Appends the integer val to the stream 
+  and returns the element representing the kth largest 
+  element in the stream.
+
+------------------------------------------------------------
+Example
+KthLargest kthLargest = new KthLargest(3, [4, 5, 8, 2]);
+kthLargest.add(3);   // return 4
+kthLargest.add(5);   // return 5
+kthLargest.add(10);  // return 5
+kthLargest.add(9);   // return 8
+kthLargest.add(4);   // return 8
+
+------------------------------------------------------------
+Algorithm (Min-Heap)
+1. Maintain a Min-Heap of size `k`. 
+2. The heap will always store the `k` largest elements seen 
+   so far. Because it's a Min-Heap, the smallest of those 
+   `k` largest elements will sit at the top.
+3. This top element is exactly the k-th largest element 
+   overall!
+4. When a new element comes in (`add`), we push it to the 
+   heap. If the heap size exceeds `k`, we pop the top 
+   element to maintain the size constraint.
+============================================================
+*/
+
+
+// ===================== Main Logic ===========================
+// Constructor TC : O(N log K) | SC : O(K)
+// Add Method TC  : O(log K)   | SC : O(K)
+
+class KthLargest {
+public:
+    // Min-Heap declaration
+    priority_queue<int, vector<int>, greater<int>> pq;
+    int k;
+    
+    KthLargest(int km, vector<int>& nums) {
+        k = km;
+        
+        // Initialize the heap with the initial stream array
+        for (auto &it : nums) {
+            pq.push(it);
+            
+            // Strictly maintain the heap size to k
+            if (pq.size() > k) {
+                pq.pop();
+            }
+        }
+    }
+    
+    int add(int val) {
+        // Push the new incoming stream value
+        pq.push(val);
+        
+        // If the size exceeds k, remove the smallest element
+        // (Changed from while to if, since we only add 1 element at a time)
+        if (pq.size() > k) {
+            pq.pop();
+        }
+
+        // The top of the min-heap is the k-th largest element
+        return pq.top();
+    }
+};
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    int k = 3;
+    vector<int> nums = {4, 5, 8, 2};
+
+    cout << "--- Kth Largest Element in a Stream ---" << endl;
+    cout << "Initial Stream: [4, 5, 8, 2] | k = 3\n\n";
+
+    // Instantiate the object
+    KthLargest* obj = new KthLargest(k, nums);
+
+    // Simulate adding to the stream
+    cout << "Add 3  -> Kth Largest is: " << obj->add(3) << endl;   // returns 4
+    cout << "Add 5  -> Kth Largest is: " << obj->add(5) << endl;   // returns 5
+    cout << "Add 10 -> Kth Largest is: " << obj->add(10) << endl;  // returns 5
+    cout << "Add 9  -> Kth Largest is: " << obj->add(9) << endl;   // returns 8
+    cout << "Add 4  -> Kth Largest is: " << obj->add(4) << endl;   // returns 8
+
+    // Free dynamically allocated memory
+    delete obj;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : 
+  - Constructor: O(N log K) because we iterate through N 
+    elements and push/pop from a heap of max size K.
+  - add() method: O(log K) because we push one element into 
+    the heap and potentially pop one out.
+                   
+Space Complexity : O(K) 
+                   The priority queue holds exactly K 
+                   elements at any given time, making it 
+                   highly memory efficient for endless streams!
+
+============================================================
+Dry Run
+Initial: nums = [4, 5, 8, 2], k = 3
+
+1. Constructor builds heap:
+   Push 4 -> pq = [4]
+   Push 5 -> pq = [4, 5]
+   Push 8 -> pq = [4, 5, 8]
+   Push 2 -> pq = [2, 4, 5, 8]. Size > 3, pop 2. -> pq = [4, 5, 8]
+
+2. add(3):
+   Push 3 -> pq = [3, 4, 5, 8]. Size > 3, pop 3. -> pq = [4, 5, 8]
+   Return top -> 4
+
+3. add(5):
+   Push 5 -> pq = [4, 5, 5, 8]. Size > 3, pop 4. -> pq = [5, 5, 8]
+   Return top -> 5
+============================================================
+*/

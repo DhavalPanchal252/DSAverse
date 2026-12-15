@@ -1,0 +1,165 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+==================================================
+            Critical Connections
+
+            Tarjan's Algorithm
+
+--------------------------------------------------
+
+Problem
+
+Find all the bridges in an undirected graph.
+
+A bridge is an edge whose removal
+increases the number of connected components.
+
+--------------------------------------------------
+
+Key Concepts
+
+1. Insertion Time (tin)
+
+Time when a node is first visited.
+
+2. Lowest Time (low)
+
+Earliest visited node reachable
+from the current node.
+
+--------------------------------------------------
+
+Bridge Condition
+
+For an edge
+
+u -------- v
+
+If
+
+low[v] > tin[u]
+
+then
+
+(u, v)
+
+is a bridge.
+
+--------------------------------------------------
+
+Time Complexity
+
+O(V + E)
+
+Space Complexity
+
+O(V)
+
+==================================================
+*/
+
+int timer = 1; // global variable
+
+void dfs(int u,
+         int parent,
+         vector<int> adj[],
+         vector<int> &vis,
+         vector<int> &tin,
+         vector<int> &low,
+         vector<vector<int>> &bridges) {
+
+    vis[u] = 1;
+
+    tin[u] = low[u] = timer;
+
+    timer++;
+
+    for(auto &v : adj[u]){
+
+        if(v == parent) continue;
+
+        if(!vis[v]){
+            dfs(v,u,adj,vis,tin,low,bridges);
+
+            low[u] = min(low[u] , low[v]);
+
+            if(low[v] > tin[u]){
+                bridges.push_back({u,v});
+            }
+        }
+        else{
+            low[u] = min(low[u] , low[v]);
+        }
+    }
+}
+
+vector<vector<int>> criticalConnections(
+    int n,
+    vector<vector<int>> &connections) {
+
+    vector<int> adj[n];
+
+    for(auto &it : connections){
+        int u = it[0];
+        int v = it[1];
+
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+
+
+    vector<int> vis(n, 0);
+    vector<int> tin(n);
+    vector<int> low(n);
+
+    vector<vector<int>> bridges;
+
+    dfs(0,-1,adj,vis,tin,low,bridges);
+
+
+    return bridges;
+}
+
+int main() {
+
+    /*
+            Graph
+
+            0 ----- 1
+            |       |
+            |       |
+            2 ----- 3 ----- 4
+
+            Bridges
+
+            (3,4)
+    */
+
+    int n = 5;
+
+    vector<vector<int>> connections = {
+
+        {0,1},
+        {1,3},
+        {3,4},
+        {3,2},
+        {2,0}
+    };
+
+    vector<vector<int>> bridges =
+        criticalConnections(n, connections);
+
+    cout << "Bridges are:\n";
+
+    for (auto &edge : bridges) {
+
+        cout << edge[0]
+             << " "
+             << edge[1]
+             << endl;
+    }
+
+    return 0;
+}

@@ -1,0 +1,75 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+House Robber II
+
+Houses are arranged in a circle.
+Therefore, the first and last houses are adjacent.
+
+We cannot rob both the first and last house.
+
+So solve two linear House Robber problems:
+
+1. Exclude the first house.
+2. Exclude the last house.
+
+Answer = max(case1, case2)
+*/
+
+// ================= Space Optimized =================
+// TC: O(n)
+// SC: O(1)
+
+int robLinear(vector<int> &nums, int start, int end) {
+
+    int prev = 0;
+    int prev2 = 0;
+
+    for (int i = start; i <= end; i++) {
+
+        int pick = nums[i];
+
+        if (i > start)
+            pick += prev2;
+
+        int notPick = prev;
+
+        int curr = max(pick, notPick);
+
+        prev2 = prev;
+        prev = curr;
+    }
+
+    return prev;
+}
+
+int houseRobber2(vector<int> &nums) {
+
+    int n = nums.size();
+
+    if (n == 1)
+        return nums[0];
+
+    int excludeFirst = robLinear(nums, 1, n - 1);
+
+    int excludeLast = robLinear(nums, 0, n - 2);
+
+    return max(excludeFirst, excludeLast);
+}
+
+int main() {
+
+    int n;
+    cin >> n;
+
+    vector<int> nums(n);
+
+    for (int i = 0; i < n; i++)
+        cin >> nums[i];
+
+    cout << "Maximum Robbery Amount: "
+         << houseRobber2(nums) << "\n";
+
+    return 0;
+}

@@ -1,0 +1,160 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+        Count Square Submatrices with All Ones
+============================================================
+Given a m * n matrix of ones and zeros, return how many 
+square submatrices have all ones.
+
+------------------------------------------------------------
+Example
+matrix = [
+  [0,1,1,1],
+  [1,1,1,1],
+  [0,1,1,1]
+]
+Output: 15
+Explanation: 
+There are 10 squares of side 1.
+There are 4 squares of side 2.
+There is  1 square of side 3.
+Total number of squares = 10 + 4 + 1 = 15.
+
+------------------------------------------------------------
+Algorithm (2D DP)
+1. `dp[i][j]` represents the side length of the MAXIMUM 
+   square whose bottom-right corner is at cell (i, j).
+2. The beautiful mathematical property here is that the 
+   side length of the maximum square ending at (i, j) is 
+   EXACTLY EQUAL to the NUMBER of squares ending at (i, j). 
+   (e.g., if the max square is 3x3, it means a 2x2 and a 
+   1x1 also end at that exact same bottom-right corner).
+3. Recurrence:
+   If matrix[i][j] == 1, 
+     dp[i][j] = 1 + min(Top, Left, Top-Left Diagonal)
+4. We maintain a running sum `ans` to count all squares.
+============================================================
+*/
+
+class Solution {
+public:
+    // ===================== Main Logic ===========================
+    // TC : O(N * M) | SC : O(N * M)
+
+    int countSquares(vector<vector<int>>& matrix) {
+        
+        int n = matrix.size();
+        int m = matrix[0].size();
+
+        vector<vector<int>> dp(n, vector<int>(m, 0));
+
+        int ans = 0;
+
+        // 1. Initialize first column
+        for(int i = 0; i < n; i++) {
+            dp[i][0] = matrix[i][0];
+            ans += dp[i][0];
+        } 
+
+        // 2. Initialize first row (Start at 1 to avoid double counting dp[0][0])
+        for(int i = 1; i < m; i++) {
+            dp[0][i] = matrix[0][i];
+            ans += dp[0][i];
+        } 
+
+        // 3. Build the rest of the DP table
+        for(int i = 1; i < n; i++) {
+            for(int j = 1; j < m; j++) {
+
+                if(matrix[i][j] == 0) {
+                    dp[i][j] = 0;
+                }
+                else {
+                    int mini = min({dp[i-1][j], dp[i][j-1], dp[i-1][j-1]});
+                    dp[i][j] = mini + 1;
+                }
+
+                ans += dp[i][j];
+            }
+        }
+
+        return ans;
+    }
+};
+
+// ===================== Main / Driver ========================
+
+int main() {
+    Solution sol;
+    
+    vector<vector<int>> matrix = {
+        {0, 1, 1, 1},
+        {1, 1, 1, 1},
+        {0, 1, 1, 1}
+    };
+
+    cout << "Total Square Submatrices: " << sol.countSquares(matrix) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N * M) 
+                   We visit every cell in the N x M matrix 
+                   exactly once.
+                   
+Space Complexity : O(N * M) 
+                   We create a 2D DP table of the same size.
+                   (Note: This can be optimized to O(M) if 
+                   we only store the previous row, but the 2D 
+                   array is cleaner to understand).
+
+============================================================
+Dry Run
+matrix = [
+  [0, 1, 1],
+  [1, 1, 1],
+  [0, 1, 1]
+]
+
+1. Initialize row 0 and col 0:
+   dp = [
+     [0, 1, 1],
+     [1, 0, 0],
+     [0, 0, 0]
+   ]
+   ans = 0 + 1 + 1 (row0) + 1 + 0 (col0) = 3
+
+2. Calculate for i=1, j=1 (val = 1):
+   min(Top:1, Left:1, Top-Left:0) = 0
+   dp[1][1] = 0 + 1 = 1
+   ans = 3 + 1 = 4
+
+3. Calculate for i=1, j=2 (val = 1):
+   min(Top:1, Left:1, Top-Left:1) = 1
+   dp[1][2] = 1 + 1 = 2
+   ans = 4 + 2 = 6
+
+4. Calculate for i=2, j=1 (val = 1):
+   min(Top:1, Left:0, Top-Left:1) = 0
+   dp[2][1] = 0 + 1 = 1
+   ans = 6 + 1 = 7
+
+5. Calculate for i=2, j=2 (val = 1):
+   min(Top:2, Left:1, Top-Left:1) = 1
+   dp[2][2] = 1 + 1 = 2
+   ans = 7 + 2 = 9
+
+Final DP Table:
+[0, 1, 1]
+[1, 1, 2]
+[0, 1, 2]
+
+Final Answer: 9
+============================================================
+*/

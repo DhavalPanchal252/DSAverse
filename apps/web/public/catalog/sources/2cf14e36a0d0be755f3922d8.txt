@@ -1,0 +1,193 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+              Minimum Cost to Cut a Stick
+============================================================
+Given a wooden stick of length `n` units and an array `cuts` 
+where cuts[i] is the position you must make a cut.
+
+The cost of making a cut is the length of the stick being cut.
+Return the minimum total cost of the cuts.
+
+------------------------------------------------------------
+Example
+n = 7, cuts = [1, 3, 4, 5]
+Output: 16
+Explanation:
+Stick is 7 units long: [0, 1, 2, 3, 4, 5, 6, 7]
+If we cut in order 3 -> 5 -> 1 -> 4:
+- Cut at 3: Cost = 7 (Piece length is 7). Pieces: [0,3], [3,7]
+- Cut at 5: Cost = 4 (Piece length 7-3=4). Pieces: [0,3], [3,5], [5,7]
+- Cut at 1: Cost = 3 (Piece length 3-0=3). Pieces: [0,1], [1,3], ...
+- Cut at 4: Cost = 2 (Piece length 5-3=2). 
+Total Cost = 7 + 4 + 3 + 2 = 16.
+
+------------------------------------------------------------
+Partition DP Pattern
+1. We modify the `cuts` array by adding 0 and n to it, and 
+   then SORT it. Sorting is mandatory so cuts don't overlap 
+   and we can define independent subproblems.
+2. For a subproblem from cut index `i` to `j`, the current 
+   stick length is `cuts[j+1] - cuts[i-1]`.
+3. Try making every valid cut `ind` between `i` and `j` as 
+   the FIRST cut for this subproblem.
+============================================================
+*/
+
+
+// ===================== Recursion ===========================
+// TC : Exponential O(2^c) | SC : O(c) auxiliary stack space
+
+int solve(int i, int j, vector<int>& cuts) {
+    if (i > j) return 0;
+    
+    int mini = 1e9;
+    
+    for (int ind = i; ind <= j; ind++) {
+        int cost = cuts[j + 1] - cuts[i - 1] 
+                 + solve(i, ind - 1, cuts) 
+                 + solve(ind + 1, j, cuts);
+                 
+        mini = min(mini, cost);
+    }
+    
+    return mini;
+}
+
+// Pass cuts by value to avoid modifying the original array in main
+int recursion(int n, vector<int> cuts) {
+    int c = cuts.size();
+    cuts.push_back(0);
+    cuts.push_back(n);
+    sort(cuts.begin(), cuts.end());
+    
+    return solve(1, c, cuts);
+}
+
+
+// ===================== Memoization =========================
+// TC : O(c^3) | SC : O(c^2) + O(c) stack
+
+int solveMemo(int i, int j, vector<int>& cuts, vector<vector<int>>& dp) {
+    if (i > j) return 0;
+    
+    if (dp[i][j] != -1) return dp[i][j];
+    
+    int mini = 1e9;
+    
+    for (int ind = i; ind <= j; ind++) {
+        int cost = cuts[j + 1] - cuts[i - 1] 
+                 + solveMemo(i, ind - 1, cuts, dp) 
+                 + solveMemo(ind + 1, j, cuts, dp);
+                 
+        mini = min(mini, cost);
+    }
+    
+    return dp[i][j] = mini;
+}
+
+int memoization(int n, vector<int> cuts) {
+    int c = cuts.size();
+    cuts.push_back(0);
+    cuts.push_back(n);
+    sort(cuts.begin(), cuts.end());
+    
+    vector<vector<int>> dp(c + 1, vector<int>(c + 1, -1));
+    return solveMemo(1, c, cuts, dp);
+}
+
+
+// ===================== Tabulation ==========================
+// TC : O(c^3) | SC : O(c^2)
+
+int tabulation(int n, vector<int> cuts) {
+    int c = cuts.size();
+    
+    cuts.push_back(0);
+    cuts.push_back(n);
+    sort(cuts.begin(), cuts.end());
+    
+    // dp size c+2 to safely handle ind+1 and ind-1 going out of 1..c bounds
+    vector<vector<int>> dp(c + 2, vector<int>(c + 2, 0));
+    
+    for (int i = c; i >= 1; i--) {
+        for (int j = i; j <= c; j++) {
+            
+            int mini = 1e9;
+            
+            for (int ind = i; ind <= j; ind++) {
+                
+                int cost = cuts[j + 1] - cuts[i - 1] 
+                         + dp[i][ind - 1] 
+                         + dp[ind + 1][j];
+                         
+                mini = min(mini, cost);
+            }
+            
+            dp[i][j] = mini;
+        }
+    }
+    
+    return dp[1][c];
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    int n = 7;
+    vector<int> cuts = {1, 3, 4, 5};
+
+    cout << "Recursion   : " << recursion(n, cuts) << endl;
+    cout << "Memoization : " << memoization(n, cuts) << endl;
+    cout << "Tabulation  : " << tabulation(n, cuts) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(c^3) 
+                   Where c is the number of cuts. Two loops 
+                   for the dp states (i, j) and one inner loop 
+                   for trying all partitions (ind).
+                   
+Space Complexity : O(c^2) 
+                   For the 2D DP table. Space optimization 
+                   is not possible for interval/partition DP.
+
+============================================================
+Dry Run (Tabulation)
+n = 7, cuts = [1, 3, 4, 5]
+After appending 0, 7 and sorting: cuts = [0, 1, 3, 4, 5, 7]
+Indices:                                 0  1  2  3  4  5
+c = 4.
+
+i = 4, j = 4 (Subproblem: cut at index 4, which is value 5)
+  Stick length = cuts[5] - cuts[3] = 7 - 4 = 3
+  ind = 4: cost = 3 + dp[4][3] + dp[5][4] = 3 + 0 + 0 = 3
+  dp[4][4] = 3
+
+i = 3, j = 3 (Subproblem: cut at index 3, which is value 4)
+  Stick length = cuts[4] - cuts[2] = 5 - 1 = 4 
+  ind = 3: cost = 4 + dp[3][2] + dp[4][3] = 4 + 0 + 0 = 4
+  dp[3][3] = 4
+
+... Building up to larger intervals ...
+
+i = 1, j = 4 (Full problem: cuts 1 through 4)
+  Stick length = cuts[5] - cuts[0] = 7 - 0 = 7
+  
+  Try first cut at ind=1 (value 1): cost = 7 + dp[1][0] + dp[2][4]
+  Try first cut at ind=2 (value 3): cost = 7 + dp[1][1] + dp[3][4]
+  Try first cut at ind=3 (value 4): cost = 7 + dp[1][2] + dp[4][4]
+  Try first cut at ind=4 (value 5): cost = 7 + dp[1][3] + dp[5][4]
+  
+  The minimum of these partitions gives dp[1][4] = 16.
+============================================================
+*/

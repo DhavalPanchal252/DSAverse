@@ -1,0 +1,186 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+           Partition Array for Maximum Sum
+============================================================
+Given an integer array arr and an integer k, partition the 
+array into (contiguous) subarrays of length at most k. 
+
+After partitioning, each subarray has their values changed to 
+become the maximum value of that subarray.
+
+Return the largest sum of the given array after partitioning.
+
+------------------------------------------------------------
+Example
+arr = [1, 15, 7, 9, 2, 5, 10], k = 3
+Output: 84
+Explanation: 
+The optimal partition is [1, 15, 7] | [9] | [2, 5, 10]
+- [1, 15, 7] becomes [15, 15, 15] -> sum = 45
+- [9] becomes [9] -> sum = 9
+- [2, 5, 10] becomes [10, 10, 10] -> sum = 30
+Total Sum = 45 + 9 + 30 = 84.
+
+------------------------------------------------------------
+Algorithm (Front Partition DP)
+1. We start at index `i` and try to make a partition ending 
+   at index `j`. 
+2. The length of this partition is `len = j - i + 1`. We are 
+   constrained such that `len` cannot exceed `k`, and `j` 
+   cannot exceed `n - 1`.
+3. For a chosen partition [i...j], the contribution to the 
+   sum is `len * maxElement(arr[i...j])`.
+4. We add this contribution to the result of the recursive 
+   subproblem starting at `j + 1`.
+5. We want to maximize this total sum across all possible 
+   valid cuts.
+============================================================
+*/
+
+
+// ===================== Recursion ===========================
+// TC : Exponential O(k^n) | SC : O(n) auxiliary stack space
+
+int solve(int i, int n, vector<int>& arr, int k) {
+    // Base Case: If we reach the end of the array
+    if (i == n) return 0;
+    
+    int maxAns = 0;
+    int len = 0;
+    int maxEle = 0;
+    
+    // Try all possible partitions of length 1 to k
+    for (int j = i; j < min(n, i + k); j++) {
+        len++;
+        maxEle = max(maxEle, arr[j]);
+        
+        int sum = (len * maxEle) + solve(j + 1, n, arr, k);
+        maxAns = max(maxAns, sum);
+    }
+    
+    return maxAns;
+}
+
+int recursion(vector<int>& arr, int k) {
+    int n = arr.size();
+    return solve(0, n, arr, k);
+}
+
+
+// ===================== Memoization =========================
+// TC : O(n * k) | SC : O(n) + O(n) stack
+
+int solveMemo(int i, int n, vector<int>& arr, int k, vector<int>& dp) {
+    if (i == n) return 0;
+    
+    if (dp[i] != -1) return dp[i];
+    
+    int maxAns = 0;
+    int len = 0;
+    int maxEle = 0;
+    
+    for (int j = i; j < min(n, i + k); j++) {
+        len++;
+        maxEle = max(maxEle, arr[j]);
+        
+        int sum = (len * maxEle) + solveMemo(j + 1, n, arr, k, dp);
+        maxAns = max(maxAns, sum);
+    }
+    
+    return dp[i] = maxAns;
+}
+
+int memoization(vector<int>& arr, int k) {
+    int n = arr.size();
+    vector<int> dp(n, -1);
+    return solveMemo(0, n, arr, k, dp);
+}
+
+
+// ===================== Tabulation ==========================
+// TC : O(n * k) | SC : O(n)
+
+int tabulation(vector<int>& arr, int k) {
+    int n = arr.size();
+    
+    // dp[i] stores the max sum starting from index i
+    vector<int> dp(n + 1, 0);
+    
+    // Process from right to left
+    for (int i = n - 1; i >= 0; i--) {
+        
+        int maxAns = 0;
+        int len = 0;
+        int maxEle = 0;
+        
+        // Try all partitions of length up to k
+        for (int j = i; j < min(n, i + k); j++) {
+            
+            len++;
+            maxEle = max(maxEle, arr[j]);
+            
+            int sum = (len * maxEle) + dp[j + 1];
+            maxAns = max(maxAns, sum);
+        }
+        
+        dp[i] = maxAns;
+    }
+    
+    return dp[0];
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    vector<int> arr = {1, 15, 7, 9, 2, 5, 10};
+    int k = 3;
+
+    cout << "Recursion   : " << recursion(arr, k) << endl;
+    cout << "Memoization : " << memoization(arr, k) << endl;
+    cout << "Tabulation  : " << tabulation(arr, k) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(n * k) 
+                   There are n states to compute. For each 
+                   state, we run a loop at most k times.
+                   
+Space Complexity : O(n) 
+                   For the 1D DP array of size n+1.
+
+============================================================
+Dry Run (Tabulation)
+arr = [1, 15, 7], k = 3
+n = 3
+
+Initial State:
+dp = [0, 0, 0, 0] (Size n+1)
+
+i = 2 (arr[2] = 7)
+  j = 2: len=1, maxEle=7. sum = 1*7 + dp[3] = 7 + 0 = 7.
+  dp[2] = 7
+
+i = 1 (arr[1] = 15)
+  j = 1: len=1, maxEle=15. sum = 1*15 + dp[2] = 15 + 7 = 22.
+  j = 2: len=2, maxEle=15. sum = 2*15 + dp[3] = 30 + 0 = 30.
+  dp[1] = max(22, 30) = 30
+
+i = 0 (arr[0] = 1)
+  j = 0: len=1, maxEle=1.  sum = 1*1 + dp[1] = 1 + 30 = 31.
+  j = 1: len=2, maxEle=15. sum = 2*15 + dp[2] = 30 + 7 = 37.
+  j = 2: len=3, maxEle=15. sum = 3*15 + dp[3] = 45 + 0 = 45.
+  dp[0] = max(31, 37, 45) = 45
+
+Final Answer: dp[0] = 45
+============================================================
+*/

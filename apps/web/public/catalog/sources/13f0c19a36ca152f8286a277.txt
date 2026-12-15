@@ -1,0 +1,183 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+    Find the Index of the First Occurrence in a String
+============================================================
+Given two strings `needle` and `haystack`, return the index 
+of the first occurrence of `needle` in `haystack`, or -1 if 
+`needle` is not part of `haystack`.
+
+------------------------------------------------------------
+Example
+haystack = "sadbutsad", needle = "sad"
+Output: 0
+Explanation: "sad" occurs at index 0 and 6. 
+The first occurrence is at index 0, so we return 0.
+
+haystack = "leetcode", needle = "leeto"
+Output: -1
+Explanation: "leeto" did not occur in "leetcode", so we return -1.
+
+------------------------------------------------------------
+Algorithm (Knuth-Morris-Pratt / KMP)
+1. Build the Longest Prefix Suffix (LPS) array for the `needle`. 
+   This tells us how far we can backtrack in the `needle` when 
+   a mismatch occurs, preventing us from unnecessarily re-evaluating 
+   characters in the `haystack`.
+2. Iterate through the `haystack` using a pointer `i`, and the 
+   `needle` using a pointer `j`.
+3. If characters match, increment both pointers.
+4. If `j` reaches the length of the `needle`, we found a match! 
+   The start index is `i - j`.
+5. If a mismatch occurs after some matches, we use the LPS array 
+   to shift the `needle` pointer `j` back to the longest valid 
+   prefix, rather than resetting it all the way to 0.
+============================================================
+*/
+
+
+// ===================== Helper Functions =====================
+
+// Computes the Longest Prefix Suffix (LPS) array
+vector<int> buildLPS(const string &s) {
+    int n = s.size();
+    vector<int> lps(n, 0);
+    
+    int len = 0; // Length of the previous longest prefix suffix
+    int i = 1;
+
+    while (i < n) {
+        if (s[len] == s[i]) {
+            len++;
+            lps[i] = len;
+            i++;
+        } 
+        else {
+            if (len != 0) {
+                // Fall back to the previous longest valid prefix
+                len = lps[len - 1];
+            } else {
+                lps[i] = 0;
+                i++;
+            }
+        }
+    }
+
+    return lps;
+}
+
+
+// ===================== Main Logic ===========================
+// TC : O(N + M) | SC : O(M)
+
+int strStr(string haystack, string needle) {
+    int n = haystack.size();
+    int m = needle.size();
+    
+    // Edge case: Empty needle is technically found at index 0
+    if (m == 0) return 0;
+    
+    vector<int> lps = buildLPS(needle);
+
+    int i = 0; // Pointer for haystack
+    int j = 0; // Pointer for needle
+
+    int ans = -1;
+
+    while (i < n) {
+        
+        // Match: advance both pointers
+        if (haystack[i] == needle[j]) {
+            i++;
+            j++;
+        }
+
+        // Full pattern match found
+        if (j == m) {
+            ans = i - j;
+            break; // Stop at the first occurrence
+            
+            // Note: If you wanted to find ALL occurrences, you would do:
+            // ans.push_back(i - j);
+            // j = lps[j - 1];
+        }
+        // Mismatch after j matches
+        else if (i < n && haystack[i] != needle[j]) {
+            
+            if (j != 0) {
+                // Use LPS to avoid moving `i` backward
+                j = lps[j - 1];
+            } else {
+                // If j is 0, we can't fall back, just advance `i`
+                i++;
+            }
+        }
+    }
+
+    return ans;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string haystack1 = "sadbutsad";
+    string needle1 = "sad";
+
+    string haystack2 = "leetcode";
+    string needle2 = "leeto";
+    
+    string haystack3 = "ababcabcabababd";
+    string needle3 = "ababd";
+
+    cout << "--- Searching ---" << endl;
+    cout << "Haystack: " << haystack1 << " | Needle: " << needle1 << endl;
+    cout << "First occurrence index: " << strStr(haystack1, needle1) << endl << endl;
+
+    cout << "Haystack: " << haystack2 << " | Needle: " << needle2 << endl;
+    cout << "First occurrence index: " << strStr(haystack2, needle2) << endl << endl;
+
+    cout << "Haystack: " << haystack3 << " | Needle: " << needle3 << endl;
+    cout << "First occurrence index: " << strStr(haystack3, needle3) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N + M) 
+                   Building the LPS array for the needle takes 
+                   O(M) time. The search process through the 
+                   haystack takes O(N) time because the `i` 
+                   pointer never moves backward, and `j` only 
+                   falls back efficiently.
+                   
+Space Complexity : O(M) 
+                   For allocating the `lps` array of size M 
+                   (the length of the needle).
+
+============================================================
+Dry Run
+haystack = "sadbutsad", needle = "sad"
+n = 9, m = 3
+
+1. Build LPS for "sad":
+   lps = [0, 0, 0]
+
+2. Search:
+   i = 0, j = 0: 's' == 's' -> i=1, j=1
+   i = 1, j = 1: 'a' == 'a' -> i=2, j=2
+   i = 2, j = 2: 'd' == 'd' -> i=3, j=3
+   
+   j == m (3 == 3): Match found!
+   ans = i - j = 3 - 3 = 0.
+   Break the loop.
+
+Final Answer: 0
+============================================================
+*/

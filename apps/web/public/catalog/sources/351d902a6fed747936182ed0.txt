@@ -1,0 +1,259 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+Problem : Coin Change II
+
+Given an infinite supply of every coin,
+find the total number of combinations
+to make the given amount.
+
+Return 0 if it is impossible.
+
+------------------------------------------------------------
+
+DP State
+
+dp[i][amount]
+
+=
+
+Number of ways to make amount
+
+using coins from index 0...i.
+
+------------------------------------------------------------
+
+Recurrence
+
+Not Pick
+
+dp[i-1][amount]
+
+Pick
+
+dp[i][amount-coins[i]]
+
+(same index because we can reuse the coin)
+
+Answer
+
+Pick + Not Pick
+
+------------------------------------------------------------
+
+This is an Unbounded Knapsack problem.
+
+Difference from Minimum Coins
+
+Minimum Coins
+
+Answer = min(Pick, Non Pick)
+
+Coin Change II
+
+Answer = Pick + Non Pick
+*/
+
+
+// ==========================================================
+// ===================== Recursion ===========================
+// TC : Exponential
+// SC : O(amount)
+// ==========================================================
+
+int solve(int i,
+          int amount,
+          vector<int> &coins){
+
+    // Base Case
+
+    if(i == 0){
+
+        if(amount % coins[0] == 0)
+            return 1;
+
+        return 0;
+    }
+
+    // Not Pick
+
+    int nonpick = solve(i-1, amount, coins);
+
+    // Pick
+
+    int pick = 0;
+
+    if(coins[i] <= amount)
+        pick = solve(i, amount-coins[i], coins);
+
+    return pick + nonpick;
+}
+
+int recursion(vector<int> &coins, int amount){
+
+    int n = coins.size();
+
+    return solve(n-1, amount, coins);
+}
+
+
+
+// ==========================================================
+// ===================== Memoization =========================
+// TC : O(n × amount)
+// SC : O(n × amount) + O(amount)
+// ==========================================================
+
+int solveMemo(int i, int amount, vector<int> &coins, vector<vector<int>> &dp){
+
+    // Base Case
+
+    if(i == 0){
+
+        if(amount % coins[0] == 0)
+            return 1;
+
+        return 0;
+    }
+
+    if(dp[i][amount] != -1)
+        return dp[i][amount];
+
+    // Not Pick
+
+    int nonpick = solveMemo(i-1, amount, coins, dp);
+
+    // Pick
+
+    int pick = 0;
+
+    if(coins[i] <= amount)
+        pick = solveMemo(i, amount-coins[i], coins, dp);
+
+    return dp[i][amount] = pick + nonpick;
+}
+
+int memoization(vector<int> &coins, int amount){
+
+    int n = coins.size();
+
+    vector<vector<int>> dp(n, vector<int>(amount+1,-1));
+
+    return solveMemo(n-1, amount, coins, dp);
+}
+
+// ==========================================================
+// ===================== Tabulation ==========================
+// TC : O(n × amount)
+// SC : O(n × amount)
+// ==========================================================
+
+int tabulation(vector<int> &coins, int amount){
+
+    int n = coins.size();
+
+    vector<vector<int>> dp(n, vector<int>(amount+1,0));
+
+    // Base Case
+
+    for(int i=0 ; i<n ; i++)
+        dp[i][0] = 1;
+
+    for(int target=1 ; target<=amount ; target++){
+
+        if(target % coins[0] == 0)
+            dp[0][target] = 1;
+    }
+
+    // Remaining States
+
+    for(int i=1 ; i<n ; i++){
+
+        for(int c=1 ; c<=amount ; c++){
+
+            int nonpick = dp[i-1][c];
+
+            int pick = 0;
+
+            if(coins[i] <= c)
+                pick = dp[i][c-coins[i]];
+
+            dp[i][c] = pick + nonpick;
+        }
+    }
+
+    return dp[n-1][amount];
+}
+
+
+
+// ==========================================================
+// ================= Space Optimization ======================
+// TC : O(n × amount)
+// SC : O(amount)
+// ==========================================================
+
+int spaceOptimized(vector<int> &coins, int amount){
+
+    int n = coins.size();
+
+    vector<int> prev(amount+1,0);
+
+    // Base Case
+
+    prev[0] = 1;
+
+    for(int target=1 ; target<=amount ; target++){
+
+        if(target % coins[0] == 0)
+            prev[target] = 1;
+    }
+
+    // Remaining States
+
+    for(int i=1 ; i<n ; i++){
+
+        vector<int> curr(amount+1,0);
+
+        curr[0] = 1;
+
+        for(int c=1 ; c<=amount ; c++){
+
+            int nonpick = prev[c];
+
+            int pick = 0;
+
+            if(coins[i] <= c)
+                pick = curr[c-coins[i]];
+
+            curr[c] = pick + nonpick;
+        }
+
+        prev = curr;
+    }
+
+    return prev[amount];
+}
+
+// ==========================================================
+int main(){
+
+    vector<int> coins = {1,2,5};
+
+    int amount = 5;
+
+    cout << "Recursion          : "
+         << recursion(coins,amount) << endl;
+
+    cout << "Memoization        : "
+         << memoization(coins,amount) << endl;
+
+    cout << "Tabulation         : "
+         << tabulation(coins,amount) << endl;
+
+    cout << "Space Optimized    : "
+         << spaceOptimized(coins,amount) << endl;
+
+    return 0;
+}

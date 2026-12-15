@@ -1,0 +1,113 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+        N x 4 State Machine Approach
+============================================================
+State: dp[i][tranNo] 
+tranNo ranges from 0 to 3, representing 4 distinct actions:
+0: First Buy       (Even -> BUY)
+1: First Sell      (Odd  -> SELL)
+2: Second Buy      (Even -> BUY)
+3: Second Sell     (Odd  -> SELL)
+
+When tranNo reaches 4, we have completed our 2 transactions.
+============================================================
+*/
+
+// ===================== Recursion ===========================
+// TC : O(2^n) | SC : O(n) auxiliary stack space
+
+int solveN4(int i, int tranNo, vector<int> &prices) {
+    if(i == prices.size() || tranNo == 4) return 0;
+
+    if(tranNo % 2 == 0) { // BUY state (0 or 2)
+        int buyStock = -prices[i] + solveN4(i+1, tranNo + 1, prices);
+        int skip = solveN4(i+1, tranNo, prices);
+        return max(buyStock, skip);
+    } 
+    // SELL state (1 or 3)
+    int sellStock = prices[i] + solveN4(i+1, tranNo + 1, prices);
+    int skip = solveN4(i+1, tranNo, prices);
+    return max(sellStock, skip);
+}
+
+int recursionN4(vector<int> &prices) {
+    return solveN4(0, 0, prices);
+}
+
+// ===================== Memoization =========================
+// TC : O(n * 4) | SC : O(n * 4) + O(n) stack
+
+int solveMemoN4(int i, int tranNo, vector<int> &prices, vector<vector<int>> &dp) {
+    if(i == prices.size() || tranNo == 4) return 0;
+    if(dp[i][tranNo] != -1) return dp[i][tranNo];
+
+    if(tranNo % 2 == 0) { // BUY
+        return dp[i][tranNo] = max(-prices[i] + solveMemoN4(i+1, tranNo + 1, prices, dp), 
+                                   solveMemoN4(i+1, tranNo, prices, dp));
+    } 
+    // SELL
+    return dp[i][tranNo] = max(prices[i] + solveMemoN4(i+1, tranNo + 1, prices, dp), 
+                               solveMemoN4(i+1, tranNo, prices, dp));
+}
+
+int memoizationN4(vector<int> &prices) {
+    int n = prices.size();
+    vector<vector<int>> dp(n, vector<int>(4, -1));
+    return solveMemoN4(0, 0, prices, dp);
+}
+
+// ===================== Tabulation ==========================
+// TC : O(n * 4) | SC : O(n * 4)
+
+int tabulationN4(vector<int> &prices) {
+    int n = prices.size();
+    vector<vector<int>> dp(n + 1, vector<int>(5, 0)); // Size 5 to handle tranNo == 4 base case
+
+    for(int i = n - 1; i >= 0; i--) {
+        for(int tranNo = 3; tranNo >= 0; tranNo--) {
+            if(tranNo % 2 == 0) { // BUY
+                dp[i][tranNo] = max(-prices[i] + dp[i+1][tranNo + 1], dp[i+1][tranNo]);
+            } else {              // SELL
+                dp[i][tranNo] = max(prices[i] + dp[i+1][tranNo + 1], dp[i+1][tranNo]);
+            }
+        }
+    }
+    return dp[0][0];
+}
+
+// ================= Space Optimization ======================
+// TC : O(n * 4) | SC : O(4) -> O(1)
+
+int spaceOptimizedN4(vector<int> &prices) {
+    int n = prices.size();
+    vector<int> next(5, 0); // Represents day i+1
+    vector<int> curr(5, 0); // Represents day i
+
+    for(int i = n - 1; i >= 0; i--) {
+        for(int tranNo = 3; tranNo >= 0; tranNo--) {
+            if(tranNo % 2 == 0) { // BUY
+                curr[tranNo] = max(-prices[i] + next[tranNo + 1], next[tranNo]);
+            } else {              // SELL
+                curr[tranNo] = max(prices[i] + next[tranNo + 1], next[tranNo]);
+            }
+        }
+        next = curr;
+    }
+    return next[0];
+}
+
+// ==========================================================
+
+int main() {
+    vector<int> prices = {3, 3, 5, 0, 0, 3, 1, 4};
+
+    cout << "N x 4 Recursion       : " << recursionN4(prices) << endl;
+    cout << "N x 4 Memoization     : " << memoizationN4(prices) << endl;
+    cout << "N x 4 Tabulation      : " << tabulationN4(prices) << endl;
+    cout << "N x 4 Space Optimized : " << spaceOptimizedN4(prices) << endl;
+
+    return 0;
+}

@@ -1,0 +1,122 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+Problem : Target Sum (LeetCode 494)
+
+We need to place '+' or '-' before every number such that
+
+Expression = Target
+
+Suppose,
+
+S1 = Sum of elements having '+'
+S2 = Sum of elements having '-'
+
+Then,
+
+S1 - S2 = Target
+S1 + S2 = TotalSum
+
+Adding both equations,
+
+2 * S1 = TotalSum + Target
+
+Therefore,
+
+Required Sum = (TotalSum + Target) / 2
+
+Now the problem becomes:
+
+Count the number of subsets having
+sum = Required Sum.
+
+DP State:
+
+dp[i][target]
+=
+Number of subsets having sum = target
+using elements from index 0...i.
+
+Recurrence:
+
+Not Pick = dp[i-1][target]
+
+Pick = dp[i-1][target-arr[i]]
+
+Answer = Pick + Not Pick
+*/
+
+
+// ==========================================================
+// ================= Space Optimized =========================
+// TC : O(n * target)
+// SC : O(target)
+// ==========================================================
+
+int spaceOptimized(vector<int> &nums, int target){
+
+    int totalSum = 0;
+
+    for(int x : nums)
+        totalSum += x;
+
+    // Impossible cases
+
+    if(abs(target) > totalSum)
+        return 0;
+
+    if((totalSum + target) % 2)
+        return 0;
+
+    int sum = (totalSum + target) / 2;
+
+    int n = nums.size();
+
+    vector<int> prev(sum+1,0);
+
+    // Base Case
+
+    if(nums[0] == 0)
+        prev[0] = 2;
+    else
+        prev[0] = 1;
+
+    if(nums[0] != 0 && nums[0] <= sum)
+        prev[nums[0]] = 1;
+
+    // Remaining States
+
+    for(int i=1 ; i<n ; i++){
+
+        vector<int> curr(sum+1,0);
+
+        for(int k=0 ; k<=sum ; k++){
+
+            int notpick = prev[k];
+
+            int pick = 0;
+
+            if(nums[i] <= k)
+                pick = prev[k-nums[i]];
+
+            curr[k] = pick + notpick;
+        }
+
+        prev = curr;
+    }
+
+    return prev[sum];
+}
+
+int main(){
+
+    vector<int> nums = {1,1,1,1,1};
+
+    int target = 3;
+
+    cout << "Target Sum Ways : "
+         << spaceOptimized(nums,target) << endl;
+
+    return 0;   
+}

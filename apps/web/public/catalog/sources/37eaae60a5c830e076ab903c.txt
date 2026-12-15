@@ -1,0 +1,234 @@
+/*
+============================================================
+            Longest Palindromic Subsequence (LPS)
+============================================================
+
+Given a string s, return the length of the
+Longest Palindromic Subsequence.
+
+Example:
+
+Input:
+bbbab
+
+Output:
+4
+
+Explanation:
+bbbb
+
+------------------------------------------------------------
+
+Key Observation
+
+A palindrome reads the same forward and backward.
+
+Reverse the string.
+
+Example:
+
+s       = bbbab
+reverse = babbb
+
+Now the problem becomes:
+
+Longest Common Subsequence(s, reverse)
+
+Hence,
+
+LPS = LCS(s, reverse)
+
+------------------------------------------------------------
+
+DP State
+
+dp[i][j]
+
+Length of LCS between
+
+s[0...i-1]
+and
+rev[0...j-1]
+
+------------------------------------------------------------
+
+Transition
+
+if(s[i-1] == rev[j-1])
+
+dp[i][j] = 1 + dp[i-1][j-1]
+
+else
+
+dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+
+------------------------------------------------------------
+
+Time Complexity
+
+Recursion       : O(2^(n+m))
+
+Memoization     : O(n²)
+
+Tabulation      : O(n²)
+
+Space Optimized : O(n)
+
+============================================================
+*/
+
+#include <bits/stdc++.h>
+using namespace std;
+
+
+
+//--------------------------------------------------------
+// Recursion
+//--------------------------------------------------------
+
+int helperRec(int i, int j, string &a, string &b){
+
+    if(i==0 || j==0)
+        return 0;
+
+    if(a[i-1]==b[j-1]){
+
+        return 1 + helperRec(i-1,j-1,a,b);
+    }
+
+    return max(helperRec(i-1,j,a,b),
+                helperRec(i,j-1,a,b));
+}
+
+int longestPalindromeSubseqRec(string s){
+
+    string rev=s;
+
+    reverse(rev.begin(),rev.end());
+
+    return helperRec(s.size(),rev.size(),s,rev);
+}
+
+//--------------------------------------------------------
+// Memoization
+//--------------------------------------------------------
+
+int helperMemo(int i,int j,
+                string &a,
+                string &b,
+                vector<vector<int>> &dp){
+
+    if(i==0 || j==0)
+        return 0;
+
+    if(dp[i][j]!=-1)
+        return dp[i][j];
+
+    if(a[i-1]==b[j-1]){
+
+        return dp[i][j]=1+helperMemo(i-1,j-1,a,b,dp);
+    }
+
+    return dp[i][j]=max(helperMemo(i-1,j,a,b,dp),
+                        helperMemo(i,j-1,a,b,dp));
+}
+
+int longestPalindromeSubseqMemo(string s){
+
+    string rev=s;
+
+    reverse(rev.begin(),rev.end());
+
+    int n=s.size();
+
+    vector<vector<int>> dp(n+1,vector<int>(n+1,-1));
+
+    return helperMemo(n,n,s,rev,dp);
+}
+
+//--------------------------------------------------------
+// Tabulation
+//--------------------------------------------------------
+
+int longestPalindromeSubseqTab(string s){
+
+    string rev=s;
+
+    reverse(rev.begin(),rev.end());
+
+    int n=s.size();
+
+    vector<vector<int>> dp(n+1,vector<int>(n+1,0));
+
+    for(int i=1;i<=n;i++){
+
+        for(int j=1;j<=n;j++){
+
+            if(s[i-1]==rev[j-1]){
+
+                dp[i][j]=1+dp[i-1][j-1];
+            }
+            else{
+
+                dp[i][j]=max(dp[i-1][j],dp[i][j-1]);
+            }
+        }
+    }
+
+    return dp[n][n];
+}
+
+//--------------------------------------------------------
+// Space Optimization
+//--------------------------------------------------------
+
+int longestPalindromeSubseqSpace(string s){
+
+    string rev=s;
+
+    reverse(rev.begin(),rev.end());
+
+    int n=s.size();
+
+    vector<int> prev(n+1,0),curr(n+1,0);
+
+    for(int i=1;i<=n;i++){
+
+        for(int j=1;j<=n;j++){
+
+            if(s[i-1]==rev[j-1]){
+
+                curr[j]=1+prev[j-1];
+            }
+            else{
+
+                curr[j]=max(prev[j],curr[j-1]);
+            }
+        }
+
+        prev=curr;
+
+    }
+
+    return prev[n];
+}
+
+
+int main(){
+
+    string s="bbbab";
+
+    cout<<"Recursion        : "
+        <<longestPalindromeSubseqRec(s)<<endl;
+
+    cout<<"Memoization      : "
+        <<longestPalindromeSubseqMemo(s)<<endl;
+
+    cout<<"Tabulation       : "
+        <<longestPalindromeSubseqTab(s)<<endl;
+
+    cout<<"Space Optimized  : "
+        <<longestPalindromeSubseqSpace(s)<<endl;
+
+    return 0;
+}

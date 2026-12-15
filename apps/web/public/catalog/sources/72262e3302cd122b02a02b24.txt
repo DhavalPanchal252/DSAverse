@@ -1,0 +1,169 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+         Minimum Add to Make Parentheses Valid
+============================================================
+Given a string s of '(' and ')' parentheses, we need to add 
+the minimum number of parentheses ( '(' or ')' ) at any 
+position to make the string valid.
+
+A parentheses string is valid if and only if:
+1. It is the empty string,
+2. It can be written as AB (A concatenated with B), where 
+   A and B are valid strings, or
+3. It can be written as (A), where A is a valid string.
+
+------------------------------------------------------------
+Example
+s = "())"
+Output: 1
+Explanation: We need to add one '(' at the beginning to 
+make it "()()".
+
+s = "((("
+Output: 3
+Explanation: We need to add three ')' at the end.
+
+------------------------------------------------------------
+Algorithm
+Method 1 (Stack):
+Push every character into a stack. If we encounter a closing 
+bracket ')' and the top of the stack is an open bracket '(', 
+they form a valid pair, so we pop the stack. Otherwise, we 
+push the character. At the end, the size of the stack is the 
+number of unmatched parentheses.
+
+Method 2 (Optimized Counters):
+Instead of a stack, we just use two integer counters:
+- `open`: Tracks the number of unmatched '(' we have seen.
+- `close`: Tracks the number of unmatched ')' we have seen.
+If we see '(', we increment `open`. 
+If we see ')', we either pair it with an `open` (open--) or 
+if no open brackets are available, it becomes an unmatched 
+`close` (close++).
+Final answer is open + close.
+============================================================
+*/
+
+
+// ===================== Method 1: Stack =====================
+// TC : O(n) | SC : O(n)
+
+int minAddToMakeValidStack(const string& s) {
+    stack<char> st;
+
+    for(auto &ch : s) {
+        // If we find a valid pair, pop the open bracket
+        if(!st.empty() && ch == ')' && st.top() == '(') {
+            st.pop();
+        } 
+        // Otherwise, push the current bracket
+        else {
+            st.push(ch);
+        }
+    }
+
+    // The remaining elements in the stack are unmatched
+    return st.size();
+}
+
+
+// ===================== Method 2: Optimized =================
+// TC : O(n) | SC : O(1)
+
+int minAddToMakeValidOptimized(const string& s) {
+    int open = 0;
+    int close = 0;
+
+    for(auto &ch : s) {
+        if(ch == '(') {
+            open++;
+        } 
+        else {
+            // If we have an unmatched open bracket, pair it!
+            if(open > 0) {
+                open--;
+            } 
+            // If no open brackets are available, this closing bracket is unmatched
+            else {
+                close++;
+            }
+        }
+    }
+
+    // Total additions needed is the sum of all unmatched brackets
+    return open + close;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string s1 = "())";
+    string s2 = "(((";
+    string s3 = "()))((";
+
+    cout << "--- String: " << s1 << " ---" << endl;
+    cout << "Stack Method     : " << minAddToMakeValidStack(s1) << endl;
+    cout << "Optimized Method : " << minAddToMakeValidOptimized(s1) << endl << endl;
+
+    cout << "--- String: " << s2 << " ---" << endl;
+    cout << "Stack Method     : " << minAddToMakeValidStack(s2) << endl;
+    cout << "Optimized Method : " << minAddToMakeValidOptimized(s2) << endl << endl;
+
+    cout << "--- String: " << s3 << " ---" << endl;
+    cout << "Stack Method     : " << minAddToMakeValidStack(s3) << endl;
+    cout << "Optimized Method : " << minAddToMakeValidOptimized(s3) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Stack Method
+Time Complexity  : O(n) - We iterate through the string once.
+Space Complexity : O(n) - In the worst case (e.g., "((((("), 
+                   the stack stores all n characters.
+
+Optimized Method
+Time Complexity  : O(n) - We iterate through the string once.
+Space Complexity : O(1) - We only use two integer variables.
+
+============================================================
+Dry Run (Optimized Method)
+s = "()))(("
+
+Initial State:
+open = 0, close = 0
+
+1. ch = '('
+   -> open++ (open = 1, close = 0)
+   
+2. ch = ')'
+   -> open > 0, so open-- (open = 0, close = 0)
+   
+3. ch = ')'
+   -> open == 0, so close++ (open = 0, close = 1)
+   
+4. ch = ')'
+   -> open == 0, so close++ (open = 0, close = 2)
+   
+5. ch = '('
+   -> open++ (open = 1, close = 2)
+   
+6. ch = '('
+   -> open++ (open = 2, close = 2)
+
+Final Result:
+open + close = 2 + 2 = 4
+
+We need 4 additions to make "()))((" valid:
+Add two '(' at the beginning, and two ')' at the end:
+"(( ()))(( ))"
+============================================================
+*/

@@ -1,0 +1,157 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+                    Hand of Straights
+============================================================
+Alice has some number of cards and she wants to rearrange 
+the cards into groups so that each group is of size 
+`groupSize`, and consists of `groupSize` consecutive cards.
+
+Given an integer array `hand` where `hand[i]` is the value 
+written on the ith card and an integer `groupSize`, return 
+true if she can rearrange the cards, or false otherwise.
+
+------------------------------------------------------------
+Example
+hand = [1,2,3,6,2,3,4,7,8], groupSize = 3
+Output: true
+Explanation: Alice's hand can be rearranged as:
+[1,2,3], [2,3,4], [6,7,8]
+
+------------------------------------------------------------
+Algorithm (Ordered Map)
+1. If the total number of cards is not perfectly divisible 
+   by `groupSize`, return false immediately.
+2. Count the frequencies of all cards using a `std::map`. 
+   A map is crucial here because it automatically keeps the 
+   keys (card values) sorted in ascending order.
+3. While the map is not empty, grab the absolute smallest 
+   card available (`mapp.begin()->first`). This MUST be the 
+   start of a new group.
+4. Try to form a sequence of `groupSize` cards starting 
+   from this minimum card.
+5. If any card in the sequence is missing, return false. 
+   Otherwise, decrement its frequency. If a card's frequency 
+   drops to 0, erase it from the map so the next `begin()` 
+   call gets the correct next smallest card.
+============================================================
+*/
+
+
+// ===================== Main Logic ===========================
+// TC : O(N log(unique_cards)) | SC : O(unique_cards)
+
+bool isNStraightHand(vector<int>& hand, int groupSize) {
+    
+    // Quick validation: total cards must be divisible by groupSize
+    if (hand.size() % groupSize != 0) return false;
+    
+    // Ordered map to store frequencies in ascending order
+    map<int, int> mapp;
+    for (auto &it : hand) {
+        mapp[it]++;
+    }
+
+    while (!mapp.empty()) {
+        // The smallest available card must start the next sequence
+        int start = mapp.begin()->first;
+
+        for (int i = 0; i < groupSize; i++) {
+            int card = start + i;
+
+            // If the required consecutive card is missing, we fail
+            if (mapp.find(card) == mapp.end()) {
+                return false;
+            }
+
+            // Use the card and decrement its count
+            mapp[card]--;
+
+            // If we run out of this card, erase it from the map
+            if (mapp[card] == 0) {
+                mapp.erase(card);
+            }
+        }
+    }
+
+    return true;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    vector<int> hand1 = {1, 2, 3, 6, 2, 3, 4, 7, 8};
+    int groupSize1 = 3;
+
+    cout << "--- Hand of Straights ---" << endl;
+    cout << "Hand: [1, 2, 3, 6, 2, 3, 4, 7, 8] | Group Size: 3" << endl;
+    cout << "Result: " << (isNStraightHand(hand1, groupSize1) ? "True" : "False") << endl << endl;
+
+    vector<int> hand2 = {1, 2, 3, 4, 5};
+    int groupSize2 = 4;
+
+    cout << "Hand: [1, 2, 3, 4, 5] | Group Size: 4" << endl;
+    cout << "Result: " << (isN  StraightHand(hand2, groupSize2) ? "True" : "False") << endl << endl;
+
+    vector<int> hand3 = {8, 10, 12};
+    int groupSize3 = 3;
+
+    cout << "Hand: [8, 10, 12] | Group Size: 3" << endl;
+    cout << "Result: " << (isNStraightHand(hand3, groupSize3) ? "True" : "False") << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N log(K)) where K is the number of 
+                   unique cards. Inserting N elements into 
+                   the map takes O(N log K). The while loop 
+                   iterates N times (since each element is 
+                   processed exactly once), and `map::find` 
+                   and `map::erase` take O(log K).
+                   
+Space Complexity : O(K) 
+                   To store up to K unique card frequencies 
+                   in the map.
+
+============================================================
+Dry Run
+hand = [1,2,3,6,2,3,4,7,8], groupSize = 3
+
+1. Map initialization:
+   mapp = {1:1, 2:2, 3:2, 4:1, 6:1, 7:1, 8:1}
+
+2. 1st Iteration:
+   start = 1
+   Sequence needed: 1, 2, 3
+   Found 1 -> mapp[1] becomes 0 (erased)
+   Found 2 -> mapp[2] becomes 1
+   Found 3 -> mapp[3] becomes 1
+   Current mapp: {2:1, 3:1, 4:1, 6:1, 7:1, 8:1}
+
+3. 2nd Iteration:
+   start = 2
+   Sequence needed: 2, 3, 4
+   Found 2 -> mapp[2] becomes 0 (erased)
+   Found 3 -> mapp[3] becomes 0 (erased)
+   Found 4 -> mapp[4] becomes 0 (erased)
+   Current mapp: {6:1, 7:1, 8:1}
+
+4. 3rd Iteration:
+   start = 6
+   Sequence needed: 6, 7, 8
+   Found 6 -> mapp[6] becomes 0 (erased)
+   Found 7 -> mapp[7] becomes 0 (erased)
+   Found 8 -> mapp[8] becomes 0 (erased)
+   Current mapp: {}
+
+5. Map is empty, loop ends. Return true.
+============================================================
+*/

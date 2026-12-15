@@ -1,0 +1,126 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+       Longest Increasing Subsequence (O(n log n))
+============================================================
+Given an integer array nums, return the length of the longest 
+strictly increasing subsequence.
+
+------------------------------------------------------------
+Example
+nums = [10, 9, 2, 5, 3, 7, 101, 18]
+Output: 4
+Explanation: 
+The longest increasing subsequence is [2, 3, 7, 101], 
+therefore the length is 4.
+
+------------------------------------------------------------
+Algorithm (Binary Search / Patience Sorting)
+We maintain a `temp` array. 
+1. If the current element nums[i] is strictly greater than 
+   the last element in `temp`, we append it. (It extends our 
+   current longest subsequence).
+2. Otherwise, we find the FIRST element in `temp` that is 
+   greater than or equal to nums[i] using binary search 
+   (lower_bound), and REPLACE it with nums[i].
+
+*CRITICAL NOTE*: The `temp` array at the end will give you 
+the correct LENGTH of the LIS, but the elements inside `temp` 
+might NOT form the actual valid subsequence.
+============================================================
+*/
+
+// ===================== Binary Search =======================
+// TC : O(n log n) | SC : O(n)
+
+int lengthOfLIS(vector<int>& nums) {
+    
+    int n = nums.size();
+    if(n == 0) return 0;
+
+    vector<int> temp;
+    temp.push_back(nums[0]);
+
+    for(int i = 1; i < n; i++) {
+        
+        // If strictly greater, it extends the increasing sequence
+        if(nums[i] > temp.back()) {
+            temp.push_back(nums[i]);
+        } 
+        // Otherwise, replace the first element >= nums[i]
+        else {
+            int ind = lower_bound(temp.begin(), temp.end(), nums[i]) - temp.begin();
+            temp[ind] = nums[i];
+        }
+    }
+
+    return temp.size();
+}
+
+
+// ==========================================================
+
+int main() {
+    vector<int> nums = {10, 9, 2, 5, 3, 7, 101, 18};
+
+    cout << "Length of Longest Increasing Subsequence: " 
+         << lengthOfLIS(nums) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(n log n) 
+                   We iterate through the array of size n. 
+                   For each element, lower_bound takes O(log n).
+Space Complexity : O(n) 
+                   In the worst case (strictly increasing array), 
+                   the `temp` array will store all n elements.
+
+============================================================
+Dry Run
+nums = [10, 9, 2, 5, 3, 7, 101, 18]
+
+i = 0 (val = 10)
+  temp = [10]
+
+i = 1 (val = 9)
+  9 is not > 10. 
+  lower_bound(9) replaces 10.
+  temp = [9]
+
+i = 2 (val = 2)
+  2 is not > 9. 
+  lower_bound(2) replaces 9.
+  temp = [2]
+
+i = 3 (val = 5)
+  5 > 2. Append it.
+  temp = [2, 5]
+
+i = 4 (val = 3)
+  3 is not > 5. 
+  lower_bound(3) replaces 5.
+  temp = [2, 3]
+
+i = 5 (val = 7)
+  7 > 3. Append it.
+  temp = [2, 3, 7]
+
+i = 6 (val = 101)
+  101 > 7. Append it.
+  temp = [2, 3, 7, 101]
+
+i = 7 (val = 18)
+  18 is not > 101. 
+  lower_bound(18) replaces 101.
+  temp = [2, 3, 7, 18]
+
+Final Length = temp.size() = 4.
+============================================================
+*/

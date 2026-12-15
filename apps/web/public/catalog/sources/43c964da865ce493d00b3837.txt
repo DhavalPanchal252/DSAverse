@@ -1,0 +1,231 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+DP Steps:
+1. Represent the problem using state.
+
+   State:
+   dp[i][target]
+   = Can we make 'target'
+     using elements from index 0...i ?
+
+2. Explore all possible choices.
+   - Pick current element
+   - Not Pick current element
+
+3. Combine the answers.
+   Answer = Pick || Not Pick
+
+Note:
+Partition Equal Subset Sum
+=
+Subset Sum(target = TotalSum / 2)
+*/
+
+// ==========================================================
+// ===================== Recursion ===========================
+// TC : O(2^n)
+// SC : O(n)
+// ==========================================================
+
+bool solve(int i, int target, vector<int> &nums){
+
+    if(target == 0)
+        return true;
+
+    if(i == 0)
+        return (nums[0] == target);
+
+    bool notpick = solve(i-1, target, nums);
+
+    bool pick = false;
+
+    if(target >= nums[i])
+        pick = solve(i-1, target-nums[i], nums);
+
+    return pick || notpick;
+}
+
+bool recursion(vector<int> &nums){
+
+    int sum = 0;
+
+    for(int x : nums)
+        sum += x;
+
+    if(sum % 2)
+        return false;
+
+    sum /= 2;
+
+    return solve(nums.size()-1, sum, nums);
+}
+
+// ==========================================================
+// ===================== Memoization =========================
+// TC : O(n*sum)
+// SC : O(n*sum) + O(n)
+// ==========================================================
+
+bool solveMemo(int i,
+               int target,
+               vector<int> &nums,
+               vector<vector<int>> &dp){
+
+    if(target == 0)
+        return dp[i][target] = true;
+
+    if(i == 0)
+        return dp[i][target] = (nums[0] == target);
+
+    if(dp[i][target] != -1)
+        return dp[i][target];
+
+    bool notpick = solveMemo(i-1, target, nums, dp);
+
+    bool pick = false;
+
+    if(target >= nums[i])
+        pick = solveMemo(i-1, target-nums[i], nums, dp);
+
+    return dp[i][target] = pick || notpick;
+}
+
+bool memoization(vector<int> &nums){
+
+    int sum = 0;
+
+    for(int x : nums)
+        sum += x;
+
+    if(sum % 2)
+        return false;
+
+    sum /= 2;
+
+    int n = nums.size();
+
+    vector<vector<int>> dp(n, vector<int>(sum+1,-1));
+
+    return solveMemo(n-1, sum, nums, dp);
+}
+
+// ==========================================================
+// ===================== Tabulation ==========================
+// TC : O(n*sum)
+// SC : O(n*sum)
+// ==========================================================
+
+bool tabulation(vector<int> &nums){
+
+    int sum = 0;
+
+    for(int x : nums)
+        sum += x;
+
+    if(sum % 2)
+        return false;
+
+    sum /= 2;
+
+    int n = nums.size();
+
+    vector<vector<bool>> dp(n, vector<bool>(sum+1,false));
+
+    // Base Case
+
+    for(int i=0;i<n;i++)
+        dp[i][0] = true;
+
+    if(nums[0] <= sum)
+        dp[0][nums[0]] = true;
+
+    for(int i=1;i<n;i++){
+
+        for(int target=1;target<=sum;target++){
+
+            bool notpick = dp[i-1][target];
+
+            bool pick = false;
+
+            if(target >= nums[i])
+                pick = dp[i-1][target-nums[i]];
+
+            dp[i][target] = pick || notpick;
+        }
+    }
+
+    return dp[n-1][sum];
+}
+
+// ==========================================================
+// ================= Space Optimized =========================
+// TC : O(n*sum)
+// SC : O(sum)
+// ==========================================================
+
+bool spaceOptimized(vector<int> &nums){
+
+    int sum = 0;
+
+    for(int x : nums)
+        sum += x;
+
+    if(sum % 2)
+        return false;
+
+    sum /= 2;
+
+    int n = nums.size();
+
+    vector<bool> prev(sum+1,false), curr(sum+1,false);
+
+    // Base Case
+
+    prev[0] = true;
+    curr[0] = true;
+
+    if(nums[0] <= sum)
+        prev[nums[0]] = true;
+
+    for(int i=1;i<n;i++){
+
+        for(int target=1;target<=sum;target++){
+
+            bool notpick = prev[target];
+
+            bool pick = false;
+
+            if(target >= nums[i])
+                pick = prev[target-nums[i]];
+
+            curr[target] = pick || notpick;
+        }
+
+        prev = curr;
+    }
+
+    return prev[sum];
+}
+
+// ==========================================================
+
+int main(){
+
+    vector<int> nums = {1,5,11,5};
+
+    cout << "Recursion          : "
+         << recursion(nums) << endl;
+
+    cout << "Memoization        : "
+         << memoization(nums) << endl;
+
+    cout << "Tabulation         : "
+         << tabulation(nums) << endl;
+
+    cout << "Space Optimized    : "
+         << spaceOptimized(nums) << endl;
+
+    return 0;
+}

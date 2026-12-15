@@ -1,0 +1,176 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+DP Steps:
+1. Represent the problem using state.
+   State:
+   dp[row][col] = Number of unique paths to reach (row, col).
+
+2. Explore all possible choices.
+   - Move Up
+   - Move Left
+
+3. Combine the answers.
+   Total Paths = Up + Left
+*/
+
+// ================= Recursion =================
+// TC : O(2^(m+n))
+// SC : O(m+n)
+
+int solve(int row, int col){
+
+    if(row < 0 || col < 0)
+        return 0;
+
+    if(row == 0 && col == 0)
+        return 1;
+
+    int left = solve(row, col - 1);
+    int up = solve(row - 1, col);
+
+    return left + up;
+}
+
+int recursion(int m, int n){
+
+    return solve(m - 1, n - 1);
+}
+
+// ===========================================================
+
+// ================= Memoization =================
+// TC : O(m*n)
+// SC : O(m*n) + O(m+n)
+
+int solveMemo(int row, int col,
+              vector<vector<int>> &dp){
+
+    if(row < 0 || col < 0)
+        return 0;
+
+    if(row == 0 && col == 0)
+        return dp[row][col] = 1;
+
+    if(dp[row][col] != -1)
+        return dp[row][col];
+
+    int left = solveMemo(row, col - 1, dp);
+    int up = solveMemo(row - 1, col, dp);
+
+    return dp[row][col] = left + up;
+}
+
+int memoization(int m, int n){
+
+    vector<vector<int>> dp(m, vector<int>(n, -1));
+
+    return solveMemo(m - 1, n - 1, dp);
+}
+
+// ===========================================================
+
+// ================= Tabulation =================
+// TC : O(m*n)
+// SC : O(m*n)
+
+int tabulation(int m, int n){
+
+    vector<vector<int>> dp(m, vector<int>(n, 0));
+
+    // Base Case
+
+    for(int row = 0; row < m; row++)
+        dp[row][0] = 1;
+
+    for(int col = 0; col < n; col++)
+        dp[0][col] = 1;
+
+    for(int row = 1; row < m; row++){
+
+        for(int col = 1; col < n; col++){
+
+            dp[row][col] =
+                dp[row - 1][col] +
+                dp[row][col - 1];
+        }
+    }
+
+    return dp[m - 1][n - 1];
+}
+
+// ===========================================================
+
+// ================= Space Optimized (2 Arrays) =================
+// TC : O(m*n)
+// SC : O(2*n)
+
+int spaceOptimized2N(int m, int n){
+
+    vector<int> prev(n, 1);
+
+    for(int row = 1; row < m; row++){
+
+        vector<int> curr(n, 1);
+
+        for(int col = 1; col < n; col++){
+
+            curr[col] =
+                prev[col] +
+                curr[col - 1];
+        }
+
+        prev = curr;
+    }
+
+    return prev[n - 1];
+}
+
+// ===========================================================
+
+// ================= Space Optimized (1 Array) =================
+// TC : O(m*n)
+// SC : O(n)
+
+int spaceOptimizedN(int m, int n){
+
+    vector<int> dp(n, 1);
+
+    for(int row = 1; row < m; row++){
+
+        for(int col = 1; col < n; col++){
+
+            dp[col] =
+                dp[col] +
+                dp[col - 1];
+        }
+    }
+
+    return dp[n - 1];
+}
+
+// ===========================================================
+
+int main(){
+
+    int m, n;
+    cin >> m >> n;
+
+    cout << "Recursion          : "
+         << recursion(m, n) << "\n";
+
+    cout << "Memoization        : "
+         << memoization(m, n) << "\n";
+
+    cout << "Tabulation         : "
+         << tabulation(m, n) << "\n";
+
+    cout << "Space Optimized(2N): "
+         << spaceOptimized2N(m, n) << "\n";
+
+    cout << "Space Optimized(N) : "
+         << spaceOptimizedN(m, n) << "\n";
+
+    return 0;
+}

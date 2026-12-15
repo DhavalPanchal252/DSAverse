@@ -1,0 +1,180 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+DP Steps:
+1. Represent the problem using state.
+   State:
+   dp[row][col] = Minimum path sum to reach (row,col).
+
+2. Explore all possible choices.
+   - Up
+   - Left
+
+3. Combine the answers.
+   Minimum Cost = grid[row][col] + min(Up, Left)
+*/
+
+// ================= Recursion =================
+// TC : O(2^(m+n))
+// SC : O(m+n)
+
+int solve(int row, int col, vector<vector<int>> &grid){
+
+    if(row < 0 || col < 0)
+        return INT_MAX;
+
+    if(row == 0 && col == 0)
+        return grid[0][0];
+
+    int up = solve(row - 1, col, grid);
+    int left = solve(row, col - 1, grid);
+
+    return grid[row][col] + min(up, left);
+}
+
+int recursion(vector<vector<int>> &grid){
+
+    int m = grid.size();
+    int n = grid[0].size();
+
+    return solve(m - 1, n - 1, grid);
+}
+
+// ==========================================================
+
+// ================= Memoization =================
+// TC : O(m*n)
+// SC : O(m*n) + O(m+n)
+
+int solveMemo(int row, int col,
+              vector<vector<int>> &grid,
+              vector<vector<int>> &dp){
+
+    if(row < 0 || col < 0)
+        return INT_MAX;
+
+    if(row == 0 && col == 0)
+        return dp[0][0] = grid[0][0];
+
+    if(dp[row][col] != -1)
+        return dp[row][col];
+
+    int up = solveMemo(row - 1, col, grid, dp);
+    int left = solveMemo(row, col - 1, grid, dp);
+
+    return dp[row][col] = grid[row][col] + min(up, left);
+}
+
+int memoization(vector<vector<int>> &grid){
+
+    int m = grid.size();
+    int n = grid[0].size();
+
+    vector<vector<int>> dp(m, vector<int>(n, -1));
+
+    return solveMemo(m - 1, n - 1, grid, dp);
+}
+
+// ==========================================================
+
+// ================= Tabulation =================
+// TC : O(m*n)
+// SC : O(m*n)
+
+int tabulation(vector<vector<int>> &grid){
+
+    int m = grid.size();
+    int n = grid[0].size();
+
+    vector<vector<int>> dp(m, vector<int>(n));
+
+    // Base Case
+
+    dp[0][0] = grid[0][0];
+
+    // First Row
+
+    for(int col = 1; col < n; col++)
+        dp[0][col] = grid[0][col] + dp[0][col - 1];
+
+    // First Column
+
+    for(int row = 1; row < m; row++)
+        dp[row][0] = grid[row][0] + dp[row - 1][0];
+
+    // Remaining Cells
+
+    for(int row = 1; row < m; row++){
+
+        for(int col = 1; col < n; col++){
+
+            int up = dp[row - 1][col];
+            int left = dp[row][col - 1];
+
+            dp[row][col] = grid[row][col] + min(up, left);
+        }
+    }
+
+    return dp[m - 1][n - 1];
+}
+
+// ==========================================================
+
+// ================= Space Optimized =================
+// TC : O(m*n)
+// SC : O(n)
+
+int spaceOptimized(vector<vector<int>> &grid){
+
+    int m = grid.size();
+    int n = grid[0].size();
+
+    vector<int> prev(n);
+
+    // First Row
+
+    prev[0] = grid[0][0];
+
+    for(int col = 1; col < n; col++)
+        prev[col] = grid[0][col] + prev[col - 1];
+
+    for(int row = 1; row < m; row++){
+
+        vector<int> curr(n);
+
+        // First Column
+
+        curr[0] = grid[row][0] + prev[0];
+
+        for(int col = 1; col < n; col++){
+
+            int up = prev[col];
+            int left = curr[col - 1];
+
+            curr[col] = grid[row][col] + min(up, left);
+        }
+
+        prev = curr;
+    }
+
+    return prev[n - 1];
+}
+
+// ==========================================================
+
+int main(){
+
+    vector<vector<int>> grid = {
+        {1,3,1},
+        {1,5,1},
+        {4,2,1}
+    };
+
+    cout << "Recursion          : " << recursion(grid) << "\n";
+    cout << "Memoization        : " << memoization(grid) << "\n";
+    cout << "Tabulation         : " << tabulation(grid) << "\n";
+    cout << "Space Optimized    : " << spaceOptimized(grid) << "\n";
+
+    return 0;
+}

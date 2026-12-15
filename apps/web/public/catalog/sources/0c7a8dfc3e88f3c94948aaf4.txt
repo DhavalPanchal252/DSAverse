@@ -1,0 +1,205 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+                Longest Happy Prefix
+============================================================
+A string is called a happy prefix if it is a non-empty 
+prefix which is also a suffix (excluding itself).
+
+Given a string s, return the longest happy prefix of s. 
+Return an empty string "" if no such prefix exists.
+
+------------------------------------------------------------
+Example
+s = "level"
+Output: "l"
+Explanation: s contains 4 prefix excluding itself 
+("l", "le", "lev", "leve"), and 4 suffix ("l", "el", "vel", "evel"). 
+The largest prefix which is also suffix is given by "l".
+
+------------------------------------------------------------
+Algorithm 1: Polynomial Rolling Hash (Your Approach)
+Computes prefix hashes. To compare a prefix and a suffix 
+of length `i`, we extract their hashes in O(1) time. We 
+align their base powers by multiplying the prefix hash 
+by p^(n-i) and check for equality.
+
+Algorithm 2: KMP LPS Array (Optimal Approach)
+The Longest Prefix Suffix (LPS) array used in the KMP 
+string matching algorithm literally computes this exact 
+problem. The value at lps[n-1] holds the exact length of 
+the longest happy prefix for the entire string!
+============================================================
+*/
+
+const long long MOD = 1e9 + 7;
+const long long p = 31;
+
+
+// ===================== Method 1: Hashing ====================
+// TC : O(N) | SC : O(N)
+
+vector<long long> getPower(int n) {
+    vector<long long> power(n + 1);
+    power[0] = 1;
+    
+    for (int i = 1; i <= n; i++) {
+        power[i] = (power[i - 1] * p) % MOD;
+    }
+    
+    return power;
+}
+
+vector<long long> getPrefixHash(int n, const string &s, const vector<long long> &power) {
+    vector<long long> prefixHash(n);
+    prefixHash[0] = s[0] - 'a' + 1;
+    
+    for (int i = 1; i < n; i++) {
+        // 1LL ensures the multiplication happens in 64-bit space before modulo
+        long long val = (1LL * (s[i] - 'a' + 1) * power[i]) % MOD;
+        prefixHash[i] = (prefixHash[i - 1] + val) % MOD;
+    }
+    
+    return prefixHash;
+}
+
+long long getHash(int l, int r, const vector<long long> &prefixHash) {
+    if (l == 0) return prefixHash[r];
+    return (prefixHash[r] - prefixHash[l - 1] + MOD) % MOD;
+}
+
+string longestPrefixHashing(string s) {
+    int n = s.size();
+    if (n <= 1) return "";
+    
+    vector<long long> power = getPower(n);
+    vector<long long> prefixHash = getPrefixHash(n, s, power);
+    
+    // Check from longest possible prefix (n-1) down to 1
+    for (int i = n - 1; i >= 1; i--) {
+        
+        long long prefixString = getHash(0, i - 1, prefixHash);
+        long long suffixString = getHash(n - i, n - 1, prefixHash);
+        
+        // Normalize prefix hash to match the suffix's power alignment
+        prefixString = (prefixString * power[n - i]) % MOD;
+        
+        if (prefixString == suffixString) {
+            // Collision check
+            if (s.compare(0, i, s, n - i, i) == 0) {
+                return s.substr(0, i);
+            }
+        }
+    }
+    
+    return "";
+}
+
+
+// ===================== Method 2: KMP Array ==================
+// TC : O(N) | SC : O(N) (No modulo, no hash collisions)
+
+string longestPrefixKMP(string s) {
+    int n = s.size();
+    if (n <= 1) return "";
+    
+    // lps[i] stores the length of the longest prefix which 
+    // is also a suffix for the substring s[0...i]
+    vector<int> lps(n, 0);
+    
+    int len = 0; // Length of previous longest prefix suffix
+    int i = 1;
+    
+    while (i < n) {
+        if (s[i] == s[len]) {
+            len++;
+            lps[i] = len;
+            i++;
+        } 
+        else {
+            if (len != 0) {
+                // Fall back to the previous longest prefix
+                len = lps[len - 1];
+            } else {
+                lps[i] = 0;
+                i++;
+            }
+        }
+    }
+    
+    // lps[n-1] contains the length of the longest happy prefix
+    int happyPrefixLength = lps[n - 1];
+    
+    return s.substr(0, happyPrefixLength);
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string s1 = "level";
+    string s2 = "ababab";
+    string s3 = "leetcode";
+
+    cout << "--- String: " << s1 << " ---" << endl;
+    cout << "Hashing Method : '" << longestPrefixHashing(s1) << "'" << endl;
+    cout << "KMP Method     : '" << longestPrefixKMP(s1) << "'" << endl << endl;
+
+    cout << "--- String: " << s2 << " ---" << endl;
+    cout << "Hashing Method : '" << longestPrefixHashing(s2) << "'" << endl;
+    cout << "KMP Method     : '" << longestPrefixKMP(s2) << "'" << endl << endl;
+
+    cout << "--- String: " << s3 << " ---" << endl;
+    cout << "Hashing Method : '" << longestPrefixHashing(s3) << "'" << endl;
+    cout << "KMP Method     : '" << longestPrefixKMP(s3) << "'" << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Hashing Method
+Time Complexity  : O(N) building prefix and power arrays. 
+                   O(1) lookups. String comparison takes O(N) 
+                   but only runs on a hash match. Overall O(N).
+Space Complexity : O(N) for `power` and `prefixHash`.
+
+KMP Method
+Time Complexity  : O(N) strictly. We iterate through the string 
+                   once to build the LPS array.
+Space Complexity : O(N) for the `lps` array.
+
+============================================================
+Dry Run (KMP Method)
+s = "ababab"
+n = 6
+
+1. Initialize lps = [0, 0, 0, 0, 0, 0], len = 0, i = 1
+
+2. i = 1 (b): s[1] != s[0] ('b' != 'a'). len == 0.
+   lps[1] = 0. i = 2.
+
+3. i = 2 (a): s[2] == s[0] ('a' == 'a').
+   len = 1. lps[2] = 1. i = 3.
+
+4. i = 3 (b): s[3] == s[1] ('b' == 'b').
+   len = 2. lps[3] = 2. i = 4.
+
+5. i = 4 (a): s[4] == s[2] ('a' == 'a').
+   len = 3. lps[4] = 3. i = 5.
+
+6. i = 5 (b): s[5] == s[3] ('b' == 'b').
+   len = 4. lps[5] = 4. i = 6.
+
+Final lps array: [0, 0, 1, 2, 3, 4]
+
+The value at lps[5] is 4.
+The longest happy prefix length is 4.
+Return s.substr(0, 4) -> "abab".
+============================================================
+*/

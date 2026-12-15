@@ -1,0 +1,157 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+                   Shortest Palindrome
+============================================================
+Given a string s, you can convert it to a palindrome by 
+adding characters in front of it. Find and return the 
+shortest palindrome you can find by performing this 
+transformation.
+
+------------------------------------------------------------
+Example
+s = "aacecaaa"
+Output: "aaacecaaa"
+
+s = "abcd"
+Output: "dcbabcd"
+
+------------------------------------------------------------
+Algorithm (KMP / LPS Array)
+1. The problem essentially asks us to find the longest 
+   palindromic prefix of the string `s`. Once we find it, 
+   we just take the remaining suffix, reverse it, and 
+   prepend it to the front.
+2. To find the longest palindromic prefix efficiently, we 
+   can use the KMP LPS (Longest Prefix Suffix) array.
+3. We create a new string: `combined = s + '#' + reverse(s)`.
+   (The '#' acts as a boundary to prevent the reversed string 
+   from overlapping with the original string during LPS calculation).
+4. We compute the LPS array for this `combined` string.
+5. The last value of the LPS array (`lps.back()`) will exactly 
+   equal the length of the longest palindromic prefix of `s`!
+6. Extract the unmatched suffix, reverse it, and attach it 
+   to the front of `s`.
+============================================================
+*/
+
+
+// ===================== Helper Functions =====================
+
+// Computes the Longest Prefix Suffix (LPS) array
+vector<int> buildLPS(const string &s) {
+    int n = s.size();
+    vector<int> lps(n, 0);
+    
+    int len = 0; // Length of the previous longest prefix suffix
+    int i = 1;
+
+    while (i < n) {
+        if (s[len] == s[i]) {
+            len++;
+            lps[i] = len;
+            i++;
+        } 
+        else {
+            if (len != 0) {
+                // Fall back to the previous longest valid prefix
+                len = lps[len - 1];
+            } else {
+                lps[i] = 0;
+                i++;
+            }
+        }
+    }
+
+    return lps;
+}
+
+
+// ===================== Main Logic ===========================
+// TC : O(N) | SC : O(N)
+
+string shortestPalindrome(string s) {
+    int n = s.size();
+    if (n <= 1) return s;
+
+    // 1. Create the reversed string
+    string rev = s;
+    reverse(rev.begin(), rev.end());
+
+    // 2. Concatenate with a unique separator
+    string combined = s + '#' + rev;    
+
+    // 3. Build LPS array for the combined string
+    vector<int> lps = buildLPS(combined);
+
+    // 4. The last value gives the length of the longest palindromic prefix
+    int longestPalindromicPrefixLength = lps.back();
+
+    // 5. Extract the remaining suffix that is NOT part of the palindrome
+    string remainingSuffix = s.substr(longestPalindromicPrefixLength);
+
+    // 6. Reverse the suffix and prepend it to the original string
+    reverse(remainingSuffix.begin(), remainingSuffix.end());
+    
+    return remainingSuffix + s;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string s1 = "aacecaaa";
+    string s2 = "abcd";
+    string s3 = "a";
+
+    cout << "--- Shortest Palindrome ---" << endl;
+    cout << "Original : " << s1 << endl;
+    cout << "Shortest : " << shortestPalindrome(s1) << endl << endl;
+
+    cout << "Original : " << s2 << endl;
+    cout << "Shortest : " << shortestPalindrome(s2) << endl << endl;
+
+    cout << "Original : " << s3 << endl;
+    cout << "Shortest : " << shortestPalindrome(s3) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N) 
+                   Reversing the string takes O(N). Building 
+                   the LPS array for a string of length 2N+1 
+                   takes O(N). Substring and final concatenation 
+                   also take O(N).
+                   
+Space Complexity : O(N) 
+                   For storing the reversed string, the 
+                   combined string, and the LPS array.
+
+============================================================
+Dry Run
+s = "abcd"
+
+1. rev = "dcba"
+2. combined = "abcd#dcba"
+3. Build LPS for "abcd#dcba":
+   a b c d # d c b a
+   0 0 0 0 0 0 0 0 1
+   (The only prefix that is also a suffix is "a" of length 1)
+   
+4. longestPalindromicPrefixLength = lps.back() = 1.
+   (The longest palindromic prefix in "abcd" is just "a").
+
+5. remainingSuffix = s.substr(1) = "bcd".
+6. Reverse remainingSuffix = "dcb".
+7. Return "dcb" + "abcd" = "dcbabcd".
+
+Final Answer: "dcbabcd"
+============================================================
+*/

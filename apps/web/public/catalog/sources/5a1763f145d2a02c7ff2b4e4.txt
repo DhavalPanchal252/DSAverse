@@ -1,0 +1,210 @@
+/*
+============================================================
+           Delete Operation for Two Strings
+                (LeetCode 583)
+============================================================
+
+Given two strings word1 and word2.
+
+You can only perform one operation:
+
+Delete a character from either string.
+
+Return the minimum number of deletions required
+to make the two strings equal.
+
+------------------------------------------------------------
+
+Example
+
+word1 = "sea"
+
+word2 = "eat"
+
+Delete 's' from word1
+Delete 't' from word2
+
+Result
+
+"ea"
+
+Answer = 2
+
+------------------------------------------------------------
+
+Key Observation
+
+We should keep the characters that already appear
+in both strings.
+
+The longest common part is the
+
+Longest Common Subsequence (LCS)
+
+Suppose
+
+LCS = k
+
+Then
+
+Delete from word1
+
+=
+
+n - k
+
+Delete from word2
+
+=
+
+m - k
+
+Therefore
+
+Minimum Deletions
+
+=
+
+(n - LCS)
+
++
+
+(m - LCS)
+
+------------------------------------------------------------
+
+Formula
+
+LCS = Longest Common Subsequence
+
+Delete from word1 = n - LCS
+
+Delete from word2 = m - LCS
+
+Answer
+
+=
+
+(n - LCS)
+
++
+
+(m - LCS)
+
+------------------------------------------------------------
+
+DP State
+
+dp[i][j]
+
+Length of LCS between
+
+word1[0...i-1]
+
+and
+
+word2[0...j-1]
+
+------------------------------------------------------------
+
+Transition
+
+if(word1[i-1] == word2[j-1])
+
+dp[i][j] = 1 + dp[i-1][j-1]
+
+else
+
+dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+
+------------------------------------------------------------
+
+Time Complexity
+
+Tabulation      : O(n × m)
+
+Space Optimized : O(m)
+
+============================================================
+*/
+
+#include <bits/stdc++.h>
+using namespace std;
+
+//--------------------------------------------------------
+// Tabulation
+//--------------------------------------------------------
+
+int minDistanceTab(string word1, string word2){
+
+    int n = word1.size();
+    int m = word2.size();
+
+    vector<vector<int>> dp(n+1, vector<int>(m+1,0));
+
+    for(int i=1;i<=n;i++){
+
+        for(int j=1;j<=m;j++){
+
+            if(word1[i-1] == word2[j-1]){
+
+                dp[i][j] = 1 + dp[i-1][j-1];
+            }
+            else{
+
+                dp[i][j] = max(dp[i-1][j], dp[i][j-1]);
+            }
+        }
+    }
+
+    int lcs = dp[n][m];
+
+    return (n - lcs) + (m - lcs);
+}
+
+//--------------------------------------------------------
+// Space Optimization
+//--------------------------------------------------------
+
+int minDistanceSpace(string word1, string word2){
+
+    int n = word1.size();
+    int m = word2.size();
+
+    vector<int> prev(m+1,0), curr(m+1,0);
+
+    for(int i=1;i<=n;i++){
+
+        for(int j=1;j<=m;j++){
+
+            if(word1[i-1] == word2[j-1]){
+
+                curr[j] = 1 + prev[j-1];
+            }
+            else{
+
+                curr[j] = max(prev[j], curr[j-1]);
+            }
+        }
+
+        prev = curr;
+    }
+
+    int lcs = prev[m];
+
+    return (n - lcs) + (m - lcs);
+}
+
+int main(){
+
+    string word1 = "sea";
+    string word2 = "eat";
+
+    cout << "Tabulation       : "
+         << minDistanceTab(word1, word2) << endl;
+
+    cout << "Space Optimized  : "
+         << minDistanceSpace(word1, word2) << endl;
+
+    return 0;
+}

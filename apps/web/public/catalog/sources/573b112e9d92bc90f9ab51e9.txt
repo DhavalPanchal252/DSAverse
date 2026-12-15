@@ -1,0 +1,358 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+Problem : Edit Distance
+
+Given two strings,
+
+Find the minimum number of operations
+required to convert
+string a
+into
+string b.
+
+Allowed Operations
+
+1. Insert
+2. Delete
+3. Replace
+
+------------------------------------------------------------
+
+Why Index Shifting?
+
+Suppose
+
+a = "horse"
+b = "ros"
+
+If we use 0-based indexing,
+
+helper(0,0)
+
+is NOT a base case because
+
+a[0] and b[0]
+
+still need to be compared.
+
+The natural base case becomes
+
+i < 0 || j < 0
+
+which is inconvenient for DP.
+
+Therefore,
+
+we shift indices by one.
+
+Original String
+
+a[0]....a[n-1]
+
+becomes
+
+dp indices
+
+1......n
+
+Now
+
+i = 0
+
+means
+
+"No characters left."
+
+Hence,
+
+Base Cases
+
+if(i == 0)
+    return j;
+
+Need j insertions.
+
+if(j == 0)
+    return i;
+
+Need i deletions.
+
+------------------------------------------------------------
+
+DP State
+
+dp[i][j]
+
+=
+
+Minimum operations
+
+to convert
+
+a[0...i-1]
+
+into
+
+b[0...j-1]
+
+------------------------------------------------------------
+
+Recurrence
+
+Characters Match
+
+↓
+
+dp[i-1][j-1]
+
+Characters Do Not Match
+
+↓
+
+1 +
+
+min(
+
+Insert  -> dp[i][j-1],
+
+Delete  -> dp[i-1][j],
+
+Replace -> dp[i-1][j-1]
+
+)
+
+------------------------------------------------------------
+
+Answer
+
+dp[n][m]
+*/
+
+
+// ==========================================================
+// ===================== Recursion ===========================
+// TC : O(3^(n+m))
+// SC : O(n+m)
+// ==========================================================
+
+int solve(int i, int j, string &a, string &b){
+
+    // Base Cases
+
+    if(i == 0)
+        return j;
+
+    if(j == 0)
+        return i;
+
+    // Characters Match
+
+    if(a[i-1] == b[j-1])
+        return solve(i-1, j-1, a, b);
+
+    // Insert
+    int insertOp = solve(i, j-1, a, b);
+
+    // Delete
+    int deleteOp = solve(i-1, j, a, b);
+
+    // Replace
+    int replaceOp = solve(i-1, j-1, a, b);
+
+    return 1 + min({insertOp, deleteOp, replaceOp});
+}
+
+int recursion(string &a, string &b){
+
+    int n = a.size();
+    int m = b.size();
+
+    return solve(n, m, a, b);
+}
+
+
+
+// ==========================================================
+// ===================== Memoization =========================
+// TC : O(n × m)
+// SC : O(n × m) + O(n+m)
+// ==========================================================
+
+int solveMemo(int i, int j,
+              string &a,
+              string &b,
+              vector<vector<int>> &dp){
+
+    // Base Cases
+
+    if(i == 0)
+        return j;
+
+    if(j == 0)
+        return i;
+
+    if(dp[i][j] != -1)
+        return dp[i][j];
+
+    // Characters Match
+
+    if(a[i-1] == b[j-1])
+        return dp[i][j] =
+               solveMemo(i-1, j-1, a, b, dp);
+
+    // Insert
+    int insertOp = solveMemo(i, j-1, a, b, dp);
+
+    // Delete
+    int deleteOp = solveMemo(i-1, j, a, b, dp);
+
+    // Replace
+    int replaceOp = solveMemo(i-1, j-1, a, b, dp);
+
+    return dp[i][j] =
+           1 + min({insertOp, deleteOp, replaceOp});
+}
+
+int memoization(string &a, string &b){
+
+    int n = a.size();
+    int m = b.size();
+
+    vector<vector<int>> dp(n+1,
+                           vector<int>(m+1,-1));
+
+    return solveMemo(n, m, a, b, dp);
+}
+
+
+
+// ==========================================================
+// ===================== Tabulation ==========================
+// TC : O(n × m)
+// SC : O(n × m)
+// ==========================================================
+
+int tabulation(string &a, string &b){
+
+    int n = a.size();
+    int m = b.size();
+
+    vector<vector<int>> dp(n+1,
+                           vector<int>(m+1,0));
+
+    // Base Cases
+
+    for(int i=0;i<=n;i++)
+        dp[i][0] = i;
+
+    for(int j=0;j<=m;j++)
+        dp[0][j] = j;
+
+    // Remaining States
+
+    for(int i=1;i<=n;i++){
+
+        for(int j=1;j<=m;j++){
+
+            // Characters Match
+
+            if(a[i-1] == b[j-1])
+                dp[i][j] = dp[i-1][j-1];
+
+            // Characters Do Not Match
+
+            else{
+
+                int insertOp = dp[i][j-1];
+                int deleteOp = dp[i-1][j];
+                int replaceOp = dp[i-1][j-1];
+
+                dp[i][j] =
+                    1 + min({insertOp,
+                             deleteOp,
+                             replaceOp});
+            }
+        }
+    }
+
+    return dp[n][m];
+}
+
+
+
+// ==========================================================
+// ================= Space Optimization ======================
+// TC : O(n × m)
+// SC : O(m)
+// ==========================================================
+
+int spaceOptimized(string &a, string &b){
+
+    int n = a.size();
+    int m = b.size();
+
+    vector<int> prev(m+1,0),
+                curr(m+1,0);
+
+    // Base Case
+
+    for(int j=0;j<=m;j++)
+        prev[j] = j;
+
+    for(int i=1;i<=n;i++){
+
+        curr[0] = i;
+
+        for(int j=1;j<=m;j++){
+
+            // Characters Match
+
+            if(a[i-1] == b[j-1])
+                curr[j] = prev[j-1];
+
+            // Characters Do Not Match
+
+            else{
+
+                int insertOp = curr[j-1];
+                int deleteOp = prev[j];
+                int replaceOp = prev[j-1];
+
+                curr[j] =
+                    1 + min({insertOp,
+                             deleteOp,
+                             replaceOp});
+            }
+        }
+
+        prev = curr;
+    }
+
+    return prev[m];
+}
+
+
+
+// ==========================================================
+
+int main(){
+
+    string a = "horse";
+    string b = "ros";
+
+    cout << "Recursion          : "
+         << recursion(a,b) << endl;
+
+    cout << "Memoization        : "
+         << memoization(a,b) << endl;
+
+    cout << "Tabulation         : "
+         << tabulation(a,b) << endl;
+
+    cout << "Space Optimized    : "
+         << spaceOptimized(a,b) << endl;
+
+    return 0;
+}

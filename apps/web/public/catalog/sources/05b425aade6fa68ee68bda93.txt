@@ -1,0 +1,172 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+                   Count and Say
+============================================================
+The count-and-say sequence is a sequence of digit strings 
+defined by the recursive formula:
+- countAndSay(1) = "1"
+- countAndSay(n) is the way you would "say" the digit string 
+  from countAndSay(n-1).
+
+To determine how you "say" a digit string, split it into the 
+minimal number of substrings such that each substring contains 
+exactly one unique digit. Then for each substring, say the 
+number of digits, then say the digit. Finally, concatenate 
+every said digit.
+
+------------------------------------------------------------
+Example
+n = 4
+Output: "1211"
+Explanation:
+countAndSay(1) = "1"
+countAndSay(2) = say "1" = one 1 = "11"
+countAndSay(3) = say "11" = two 1's = "21"
+countAndSay(4) = say "21" = one 2 + one 1 = "12" + "11" = "1211"
+
+------------------------------------------------------------
+Algorithm
+1. We need to generate the sequences step-by-step from 1 to n.
+2. For any given string, we iterate through its characters.
+3. We maintain a count of consecutive identical characters.
+4. When the character changes (or we reach the end), we append 
+   the count and the character itself to our new result string.
+5. This process can be done recursively (calling n-1) or 
+   iteratively (building up from 1 to n).
+============================================================
+*/
+
+
+// ===================== Method 1: Recursion =================
+// TC : O(2^n) | SC : O(2^n) auxiliary stack space
+
+string countAndSayRecursive(int n) {
+    // Base Case
+    if (n == 1) return "1";
+
+    // Recursively get the string for (n-1)
+    string ans = countAndSayRecursive(n - 1);
+
+    int s = ans.size();
+    int i = 0;
+    string res;
+
+    // Build the string for n based on (n-1)
+    while (i < s) {
+        int cnt = 0;
+        char curr = ans[i];
+
+        // Count consecutive matching characters
+        while (i < s && ans[i] == curr) {
+            cnt++;
+            i++;
+        }
+
+        res += to_string(cnt);
+        res += curr;
+    }
+
+    return res;
+}
+
+
+// ===================== Method 2: Iteration =================
+// TC : O(2^n) | SC : O(2^n) to store the result strings
+
+string countAndSayIterative(int n) {
+    // Base Case for n = 1
+    string ans = "1";
+    
+    // Iteratively build the string up to n
+    for (int j = 2; j <= n; j++) {
+        
+        int s = ans.size();
+        int i = 0;
+        string res;
+
+        while (i < s) {
+            int cnt = 0;
+            char curr = ans[i];
+
+            while (i < s && ans[i] == curr) {
+                cnt++;
+                i++;
+            }
+
+            res += to_string(cnt);
+            res += curr;
+        }
+
+        // Update ans for the next iteration
+        ans = res;
+    }
+    
+    return ans;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    int n = 5;
+
+    cout << "--- Count and Say for n = " << n << " ---" << endl;
+    cout << "Recursive Method : " << countAndSayRecursive(n) << endl;
+    cout << "Iterative Method : " << countAndSayIterative(n) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(2^n) (Approximate)
+                   The length of the string grows exponentially 
+                   with each iteration. Generating the next 
+                   string takes time proportional to the length 
+                   of the current string.
+                   
+Space Complexity : O(2^n) (Approximate)
+                   To store the generated strings. The recursive 
+                   approach also uses O(n) auxiliary stack space.
+
+============================================================
+Dry Run (Iterative)
+n = 5
+
+Initial State:
+j = 1 -> ans = "1"
+
+Iteration j = 2:
+  ans = "1"
+  i = 0, curr = '1', cnt = 1 (Loop terminates as it reaches end)
+  res = to_string(1) + '1' = "11"
+  ans = "11"
+
+Iteration j = 3:
+  ans = "11"
+  i = 0, curr = '1', cnt = 2 (Loop iterates twice over '1's)
+  res = to_string(2) + '1' = "21"
+  ans = "21"
+
+Iteration j = 4:
+  ans = "21"
+  i = 0, curr = '2', cnt = 1 -> res = "12"
+  i = 1, curr = '1', cnt = 1 -> res = "12" + "11" = "1211"
+  ans = "1211"
+
+Iteration j = 5:
+  ans = "1211"
+  i = 0, curr = '1', cnt = 1 -> res = "11"
+  i = 1, curr = '2', cnt = 1 -> res = "11" + "12" = "1112"
+  i = 2, curr = '1', cnt = 2 -> res = "1112" + "21" = "111221"
+  ans = "111221"
+
+Final Result for n = 5: "111221"
+============================================================
+*/

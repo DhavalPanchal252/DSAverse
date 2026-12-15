@@ -1,0 +1,160 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+              Repeated Substring Pattern
+============================================================
+Given a string s, check if it can be constructed by taking a 
+substring of it and appending multiple copies of the substring 
+together.
+
+------------------------------------------------------------
+Example
+s = "abab"
+Output: true (It is the substring "ab" twice).
+
+s = "aba"
+Output: false
+
+s = "abcabcabcabc"
+Output: true (It is the substring "abc" four times).
+
+------------------------------------------------------------
+Algorithm (KMP - LPS Array)
+1. The Longest Prefix Suffix (LPS) array stores the length 
+   of the longest proper prefix that is also a suffix.
+2. If a string is formed by repeating a block of length L, 
+   say k times, the total length is N = k * L.
+3. The longest prefix that is also a suffix for this string 
+   will naturally consist of (k - 1) blocks. 
+   Therefore, `largest = lps[N - 1] = (k - 1) * L`.
+4. We can find the length of the base repeating block by 
+   subtracting the LPS length from the total string length: 
+   `Base Length = N - largest`.
+5. If the string is genuinely formed by repeating this base 
+   block, the total length N must be perfectly divisible by 
+   the base length: `N % (N - largest) == 0`.
+============================================================
+*/
+
+
+// ===================== Helper Functions =====================
+
+// Computes the Longest Prefix Suffix (LPS) array (from KMP algorithm)
+vector<int> buildLPS(const string &s) {
+    int n = s.size();
+    vector<int> lps(n, 0);
+    
+    int len = 0; // Length of the previous longest prefix suffix
+    int i = 1;
+
+    while (i < n) {
+        if (s[i] == s[len]) {
+            len++;
+            lps[i] = len;
+            i++;
+        } 
+        else {
+            if (len != 0) {
+                // Fall back to the previous longest valid prefix
+                len = lps[len - 1];
+            } else {
+                lps[i] = 0;
+                i++;
+            }
+        }
+    }
+
+    return lps;
+}
+
+
+// ===================== Main Logic ===========================
+// TC : O(N) | SC : O(N)
+
+bool repeatedSubstringPattern(string s) {
+    int n = s.size();
+    
+    // 1. Build the LPS array
+    vector<int> lps = buildLPS(s);
+
+    // 2. Get the longest happy prefix length for the whole string
+    int largest = lps[n - 1];
+
+    // If there is no repeating prefix-suffix, it cannot be formed by repetitions
+    if (largest == 0) return false;
+
+    // 3. Mathematical check: Does the remaining block perfectly divide the total length?
+    return n % (n - largest) == 0;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string s1 = "abab";
+    string s2 = "aba";
+    string s3 = "abcabcabcabc";
+
+    cout << "--- String: " << s1 << " ---" << endl;
+    cout << "Repeated Substring Pattern? : " 
+         << (repeatedSubstringPattern(s1) ? "True" : "False") << endl << endl;
+
+    cout << "--- String: " << s2 << " ---" << endl;
+    cout << "Repeated Substring Pattern? : " 
+         << (repeatedSubstringPattern(s2) ? "True" : "False") << endl << endl;
+
+    cout << "--- String: " << s3 << " ---" << endl;
+    cout << "Repeated Substring Pattern? : " 
+         << (repeatedSubstringPattern(s3) ? "True" : "False") << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N) 
+                   Building the LPS array requires traversing 
+                   the string of length N exactly once. The 
+                   while loop pointers only ever advance or 
+                   fallback in bounded amortized O(N) steps.
+                   
+Space Complexity : O(N) 
+                   For allocating the `lps` array of size N.
+
+============================================================
+Dry Run
+s = "abcabcabcabc"
+n = 12
+
+1. Build LPS array:
+   i=0: 'a' -> lps[0] = 0
+   i=1: 'b' -> lps[1] = 0
+   i=2: 'c' -> lps[2] = 0
+   i=3: 'a' == s[0] -> lps[3] = 1
+   i=4: 'b' == s[1] -> lps[4] = 2
+   i=5: 'c' == s[2] -> lps[5] = 3
+   ...
+   i=11: 'c' == s[8] -> lps[11] = 9
+
+   LPS Array = [0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+2. Check conditions:
+   largest = lps[11] = 9. (This is the length of "abcabcabc")
+   
+   Is largest > 0? Yes (9 > 0).
+   
+   Base repeating block length = n - largest
+                               = 12 - 9 
+                               = 3 ("abc").
+
+   Is (n % base_length) == 0?
+   12 % 3 == 0 -> TRUE.
+
+Final Answer: True
+============================================================
+*/

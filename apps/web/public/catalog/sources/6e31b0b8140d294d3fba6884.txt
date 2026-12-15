@@ -1,0 +1,189 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+           Longest Increasing Subsequence (LIS)
+============================================================
+Given an integer array nums, return the length of the longest 
+strictly increasing subsequence.
+
+A subsequence is an array that can be derived from another 
+array by deleting some or no elements without changing the 
+order of the remaining elements.
+
+------------------------------------------------------------
+Example
+nums = [10, 9, 2, 5, 3, 7, 101, 18]
+Output: 4
+Explanation: 
+The longest increasing subsequence is [2, 3, 7, 101], 
+therefore the length is 4.
+
+------------------------------------------------------------
+DP State (Coordinate Shift)
+dp[i][prev + 1] = LIS starting from day i, given 'prev' index
+
+We use 'prev + 1' instead of 'prev' because 'prev' starts 
+at -1 (meaning no element has been picked yet). Array indices 
+cannot be negative, so we shift everything to the right by 1.
+
+-1 becomes 0
+ 0 becomes 1
+ 1 becomes 2 ... and so on.
+
+------------------------------------------------------------
+Recurrence
+Not Take = helper(i+1, prev)
+Take     = 1 + helper(i+1, i)  (Only if prev == -1 OR nums[i] > nums[prev])
+
+Answer: helper(0, -1)
+============================================================
+*/
+
+// ===================== Recursion ===========================
+// TC : O(2^n) | SC : O(n) auxiliary stack space
+
+int solve(int i, int prev, vector<int>& nums, int n) {
+    if(i == n) return 0;
+
+    // Option 1: Don't take the current element
+    int notTake = solve(i + 1, prev, nums, n);
+    
+    // Option 2: Take the current element (if valid)
+    int take = 0;
+    if(prev == -1 || nums[i] > nums[prev]) {
+        take = 1 + solve(i + 1, i, nums, n);
+    }
+
+    return max(take, notTake);
+}
+
+int recursion(vector<int>& nums) {
+    return solve(0, -1, nums, nums.size());
+}
+
+// ===================== Memoization =========================
+// TC : O(n^2) | SC : O(n^2) + O(n) stack
+
+int solveMemo(int i, int prev, vector<int>& nums, int n, vector<vector<int>>& dp) {
+    if(i == n) return 0;
+    
+    // Use prev + 1 to safely access the DP array
+    if(dp[i][prev + 1] != -1) return dp[i][prev + 1];
+
+    int notTake = solveMemo(i + 1, prev, nums, n, dp);
+    
+    int take = 0;
+    if(prev == -1 || nums[i] > nums[prev]) {
+        take = 1 + solveMemo(i + 1, i, nums, n, dp);
+    }
+
+    return dp[i][prev + 1] = max(take, notTake);
+}
+
+int memoization(vector<int>& nums) {
+    int n = nums.size();
+    // Size is n x (n+1) to accommodate the +1 coordinate shift
+    vector<vector<int>> dp(n, vector<int>(n + 1, -1));
+    return solveMemo(0, -1, nums, n, dp);
+}
+
+// ===================== Tabulation ==========================
+// TC : O(n^2) | SC : O(n^2)
+
+int tabulation(vector<int>& nums) {
+    int n = nums.size();
+    vector<vector<int>> dp(n + 1, vector<int>(n + 1, 0));
+
+    // Evaluate backwards
+    for(int i = n - 1; i >= 0; i--) {
+        // prev always comes strictly BEFORE i, so we start at i-1
+        for(int prev = i - 1; prev >= -1; prev--) {
+            
+            // notTake maps to prev + 1
+            int notTake = dp[i + 1][prev + 1];
+            
+            // take maps to i + 1 (since current i becomes the new prev)
+            int take = 0;
+            if(prev == -1 || nums[i] > nums[prev]) {
+                take = 1 + dp[i + 1][i + 1]; 
+            }
+
+            dp[i][prev + 1] = max(take, notTake);
+        }
+    }
+    
+    // prev = -1 is stored at index 0
+    return dp[0][0];
+}
+
+// ================= Space Optimization ======================
+// TC : O(n^2) | SC : O(n)
+
+int spaceOptimized(vector<int>& nums) {
+    int n = nums.size();
+    vector<int> next(n + 1, 0);
+    vector<int> curr(n + 1, 0);
+
+    for(int i = n - 1; i >= 0; i--) {
+        for(int prev = i - 1; prev >= -1; prev--) {
+            
+            int notTake = next[prev + 1];
+            
+            int take = 0;
+            if(prev == -1 || nums[i] > nums[prev]) {
+                take = 1 + next[i + 1];
+            }
+
+            curr[prev + 1] = max(take, notTake);
+        }
+        // Advance arrays. std::swap is O(1) and faster than next = curr
+        swap(curr, next); 
+    }
+    
+    return next[0];
+}
+
+// ==========================================================
+
+int main() {
+    vector<int> nums = {10, 9, 2, 5, 3, 7, 101, 18};
+
+    cout << "Recursion          : " << recursion(nums) << endl;
+    cout << "Memoization        : " << memoization(nums) << endl;
+    cout << "Tabulation         : " << tabulation(nums) << endl;
+    cout << "Space Optimized    : " << spaceOptimized(nums) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Recursion          -> TC: O(2^n) | SC: O(n) aux stack
+Memoization        -> TC: O(n^2) | SC: O(n^2) + O(n) aux stack
+Tabulation         -> TC: O(n^2) | SC: O(n^2)
+Space Optimization -> TC: O(n^2) | SC: O(n) linear space
+
+============================================================
+Dry Run
+nums = [2, 5, 3]
+
+i = 2 (nums[2] = 3)
+  prev = 1 (nums[1] = 5) -> 3 !> 5 -> take = 0, notTake = 0 -> dp = 0
+  prev = 0 (nums[0] = 2) -> 3 > 2  -> take = 1, notTake = 0 -> dp = 1
+  prev = -1              -> Valid  -> take = 1, notTake = 0 -> dp = 1
+
+i = 1 (nums[1] = 5)
+  prev = 0 (nums[0] = 2) -> 5 > 2  -> take = 1 + dp[2][prev=1] (which is 0) -> dp = 1
+  prev = -1              -> Valid  -> take = 1 + 0 = 1, notTake = dp[2][-1] (which is 1)
+                            -> max(1, 1) = 1
+
+The +1 index shift safely keeps -1 mapped to index 0, allowing
+a 2D array to process negative state trackers flawlessly.
+
+Final Answer = dp[0][0] = 2 (Subsequence: [2, 5] or [2, 3])
+============================================================
+*/

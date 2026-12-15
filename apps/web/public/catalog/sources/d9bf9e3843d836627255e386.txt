@@ -1,0 +1,172 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+                    Task Scheduler
+============================================================
+
+Method 1 : Max Heap Simulation
+--------------------------------
+Idea:
+- Count the frequency of every task.
+- Store the frequencies in a max heap.
+- In one scheduling cycle we can execute at most (n + 1)
+  different tasks.
+- After executing a task, if it still has remaining frequency,
+  store it temporarily.
+- After the cycle finishes, push those tasks back into the heap.
+- If tasks are still remaining, fill the unused slots of the
+  cycle with idle intervals.
+
+Time Complexity:
+O(N log K)
+
+N = Total number of tasks
+K = Number of distinct tasks (K <= 26)
+
+Since K <= 26,
+log(K) is constant.
+
+=> Overall complexity is practically O(N).
+
+Space Complexity:
+O(K)
+
+============================================================
+Method 2 : Greedy / Mathematical Formula
+------------------------------------------------------------
+
+Suppose the most frequent task occurs maxFreq times.
+
+Example:
+
+A _ _ A _ _ A _ _ A
+
+There are (maxFreq - 1) gaps.
+
+Each gap requires n cooling slots.
+
+So total frame size becomes
+
+(maxFreq - 1) * (n + 1)
+
+Finally, place every task having maximum frequency
+at the end of those frames.
+
+Formula:
+
+(maxFreq - 1) * (n + 1) + maxFreqTasksCount
+
+Sometimes there are enough tasks to fill all idle slots.
+
+Therefore,
+
+answer =
+max(totalTasks,
+    (maxFreq - 1) * (n + 1) + maxFreqTasksCount)
+
+Time : O(N)
+Space : O(1)
+
+============================================================
+*/
+
+
+// ===================== Method 1 : Max Heap =====================
+
+int leastIntervalHeap(vector<char>& tasks, int n) {
+
+    unordered_map<char, int> freqMap;
+
+    for (char ch : tasks)
+        freqMap[ch]++;
+
+    // Max Heap
+    priority_queue<pair<int, char>> pq;
+
+    for (auto &it : freqMap)
+        pq.push({it.second, it.first});
+
+    int time = 0;
+
+    while (!pq.empty()) {
+
+        vector<pair<char, int>> remainingTasks;
+
+        // One scheduling cycle has length (n + 1)
+        int cycle = n + 1;
+
+        while (!pq.empty() && cycle > 0) {
+
+            int freq = pq.top().first;
+            char ch = pq.top().second;
+            pq.pop();
+
+            freq--;
+
+            if (freq > 0)
+                remainingTasks.push_back(make_pair(ch, freq));
+
+            time++;
+            cycle--;
+        }
+
+        // Push unfinished tasks back.
+        for (auto &it : remainingTasks)
+            pq.push({it.second, it.first});
+
+        // Heap not empty means more tasks remain,
+        // so unused slots become idle intervals.
+        if (!pq.empty())
+            time += cycle;
+    }
+
+    return time;
+}
+
+
+// ===================== Method 2 : Math =====================
+
+int leastIntervalMath(vector<char>& tasks, int n) {
+
+    vector<int> freq(26, 0);
+
+    int maxFreq = 0;
+
+    for (char ch : tasks) {
+        freq[ch - 'A']++;
+        maxFreq = max(maxFreq, freq[ch - 'A']);
+    }
+
+    int maxFreqTasksCount = 0;
+
+    for (int f : freq)
+        if (f == maxFreq)
+            maxFreqTasksCount++;
+
+    int intervals =
+        (maxFreq - 1) * (n + 1) + maxFreqTasksCount;
+
+    return max(intervals, (int)tasks.size());
+}
+
+
+// ===================== Driver =====================
+
+int main() {
+
+    vector<char> tasks1 = {'A','A','A','B','B','B'};
+    cout << leastIntervalHeap(tasks1,2) << endl;
+    cout << leastIntervalMath(tasks1,2) << endl;
+
+    vector<char> tasks2 = {'A','C','A','B','D','B'};
+    cout << leastIntervalHeap(tasks2,1) << endl;
+    cout << leastIntervalMath(tasks2,1) << endl;
+
+    vector<char> tasks3 = {'A','A','A','A','A','A','B','C','D','E','F','G'};
+    cout << leastIntervalHeap(tasks3,2) << endl;
+    cout << leastIntervalMath(tasks3,2) << endl;
+
+    return 0;
+}

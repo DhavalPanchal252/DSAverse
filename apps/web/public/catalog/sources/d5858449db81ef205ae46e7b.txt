@@ -1,0 +1,163 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+              Find Median from Data Stream
+============================================================
+The median is the middle value in an ordered integer list. 
+If the size of the list is even, there is no middle value, 
+and the median is the mean of the two middle values.
+
+Implement the MedianFinder class:
+- MedianFinder() initializes the MedianFinder object.
+- void addNum(int num) adds the integer num from the data 
+  stream to the data structure.
+- double findMedian() returns the median of all elements so 
+  far.
+
+------------------------------------------------------------
+Example
+MedianFinder medianFinder = new MedianFinder();
+medianFinder.addNum(1);    // arr = [1]
+medianFinder.addNum(2);    // arr = [1, 2]
+medianFinder.findMedian(); // return 1.5 (i.e., (1 + 2) / 2)
+medianFinder.addNum(3);    // arr = [1, 2, 3]
+medianFinder.findMedian(); // return 2.0
+
+------------------------------------------------------------
+Algorithm (Two Heaps)
+1. Maintain two heaps:
+   - A Max-Heap (`maxheap`) to store the smaller half of the numbers.
+   - A Min-Heap (`minheap`) to store the larger half of the numbers.
+2. The `maxheap` is allowed to have at most 1 more element 
+   than the `minheap`.
+3. Insertion Logic:
+   - If `maxheap` is empty or the number is <= `maxheap.top()`, 
+     push it to `maxheap`. Else, push to `minheap`.
+4. Balancing Logic:
+   - If `maxheap` gets too big (size > `minheap` size + 1), 
+     move its top to `minheap`.
+   - If `minheap` gets bigger than `maxheap`, move its top 
+     to `maxheap` (ensuring `maxheap` is always the one with 
+     the extra element if the total count is odd).
+5. Median:
+   - If sizes are equal, average the two tops.
+   - If sizes are odd, return `maxheap.top()`.
+============================================================
+*/
+
+
+// ===================== Main Logic ===========================
+// Constructor TC : O(1)
+// AddNum TC      : O(log N)
+// FindMedian TC  : O(1)
+// SC             : O(N)
+
+class MedianFinder {
+public:
+    priority_queue<int> maxheap; // Stores the smaller half
+    priority_queue<int, vector<int>, greater<int>> minheap; // Stores the larger half
+    
+    MedianFinder() {
+        // Initialization if needed
+    }
+    
+    void addNum(int num) {
+        
+        // 1. Insert into the correct heap
+        if (maxheap.empty() || num <= maxheap.top()) {
+            maxheap.push(num);
+        } else {
+            minheap.push(num);
+        }
+
+        // 2. Balance the heaps
+        // maxheap is allowed to have exactly 1 more element than minheap
+        if (maxheap.size() > minheap.size() + 1) {
+            minheap.push(maxheap.top());
+            maxheap.pop();
+        }
+        
+        // minheap should never be strictly larger than maxheap
+        if (minheap.size() > maxheap.size()) {
+            maxheap.push(minheap.top());
+            minheap.pop();
+        }
+    }
+    
+    double findMedian() {
+        // If sizes are equal, the total number of elements is even
+        if (minheap.size() == maxheap.size()) {
+            // Cast to double individually to prevent integer overflow during addition
+            return ((double)minheap.top() + (double)maxheap.top()) / 2.0;
+        }
+
+        // If total number of elements is odd, maxheap holds the median
+        return (double)maxheap.top();
+    }
+};
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    cout << "--- Find Median from Data Stream ---" << endl;
+    
+    MedianFinder* obj = new MedianFinder();
+    
+    cout << "Adding 1..." << endl;
+    obj->addNum(1);
+    cout << "Current Median: " << obj->findMedian() << endl << endl;
+    
+    cout << "Adding 2..." << endl;
+    obj->addNum(2);
+    cout << "Current Median: " << obj->findMedian() << endl << endl;
+    
+    cout << "Adding 3..." << endl;
+    obj->addNum(3);
+    cout << "Current Median: " << obj->findMedian() << endl << endl;
+
+    cout << "Adding 5..." << endl;
+    obj->addNum(5);
+    cout << "Current Median: " << obj->findMedian() << endl << endl;
+
+    cout << "Adding 0..." << endl;
+    obj->addNum(0);
+    cout << "Current Median: " << obj->findMedian() << endl;
+
+    // Free dynamically allocated memory
+    delete obj;
+
+    return 0;
+}
+
+/*
+============================================================
+Dry Run
+Operations: add(1), add(2), add(3)
+
+1. addNum(1):
+   maxheap is empty -> maxheap.push(1).
+   maxheap = [1], minheap = [].
+   Sizes: max(1), min(0). Balanced.
+   findMedian() -> maxheap.top() = 1.0
+
+2. addNum(2):
+   2 > maxheap.top() (1) -> minheap.push(2).
+   maxheap = [1], minheap = [2].
+   Sizes: max(1), min(1). Balanced.
+   findMedian() -> (1 + 2) / 2.0 = 1.5
+
+3. addNum(3):
+   3 > maxheap.top() (1) -> minheap.push(3).
+   maxheap = [1], minheap = [2, 3].
+   Sizes: max(1), min(2). Imbalanced! 
+   minheap is larger, so move minheap.top() to maxheap.
+   maxheap.push(2), minheap.pop(2).
+   maxheap = [2, 1], minheap = [3].
+   Sizes: max(2), min(1). Balanced.
+   findMedian() -> maxheap.top() = 2.0
+============================================================
+*/

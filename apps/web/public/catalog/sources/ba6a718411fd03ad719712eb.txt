@@ -1,0 +1,200 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+                Repeated String Match
+============================================================
+Given two strings a and b, return the minimum number of times 
+you should repeat string a so that string b is a substring 
+of it. If it is impossible for b to be a substring of a after 
+repeating it, return -1.
+
+------------------------------------------------------------
+Example
+a = "abcd", b = "cdabcdab"
+Output: 3
+Explanation: We return 3 because by repeating a three times 
+"abcdabcdabcd", b is a substring of it.
+
+------------------------------------------------------------
+Algorithm (Rabin-Karp / Polynomial Rolling Hash)
+1. To cover string `b`, string `a` must be repeated at least 
+   `repeat = (b.size() + a.size() - 1) / a.size()` times.
+2. We create a `text` string by repeating `a` exactly `repeat` 
+   times.
+3. We check if `b` is a substring of `text` using Rabin-Karp 
+   (String Hashing).
+4. If it's not found, we append `a` one more time (making it 
+   `repeat + 1` times) and check again. This covers the edge 
+   case where `b` starts near the end of the first `a` and 
+   overflows into the final repeated segment.
+5. If it is still not found, it's mathematically impossible, 
+   so we return -1.
+============================================================
+*/
+
+const long long MOD = 1000000007;
+const long long p = 31;
+
+
+// ===================== Helper Functions =====================
+
+// Precomputes the powers of p modulo MOD
+vector<long long> getPower(int n) {
+    vector<long long> power(n + 1);
+    power[0] = 1;
+    
+    for (int i = 1; i <= n; i++) {
+        power[i] = (power[i - 1] * p) % MOD;
+    }
+    
+    return power;
+}
+
+// Precomputes the prefix hashes for O(1) substring hash retrieval
+vector<long long> getPrefix(string &s, int n, const vector<long long> &power) {
+    vector<long long> prefix(n);
+    
+    prefix[0] = s[0] - 'a' + 1;
+    
+    for (int i = 1; i < n; i++) {
+        // 1LL prevents integer overflow before the modulo operation
+        long long val = (1LL * (s[i] - 'a' + 1) * power[i]) % MOD;
+        prefix[i] = (prefix[i - 1] + val) % MOD;
+    }
+    
+    return prefix;
+}
+
+// Extracts the un-normalized hash of a substring from l to r
+long long getHash(int l, int r, const vector<long long> &prefix) {
+    if (l == 0) return prefix[r];
+    
+    return (prefix[r] - prefix[l - 1] + MOD) % MOD;
+}
+
+
+// ===================== Main Logic ===========================
+// TC : O(N + M) | SC : O(N + M)
+
+int repeatedStringMatch(string a, string b) {
+    int n = a.size();
+    int m = b.size();
+    
+    // Minimum times `a` needs to be repeated to match `b`'s length
+    int repeat = (m + n - 1) / n;
+    
+    string text = "";
+    for (int i = 0; i < repeat; i++) {
+        text += a;
+    }
+    
+    // We only need to check twice:
+    // 1) `repeat` copies
+    // 2) `repeat + 1` copies
+    for (int attempt = 0; attempt < 2; attempt++) {
+        
+        int len = text.size();
+        
+        vector<long long> powerText = getPower(len);
+        vector<long long> powerPattern = getPower(m);
+        
+        vector<long long> prefixText = getPrefix(text, len, powerText);
+        vector<long long> prefixPattern = getPrefix(b, m, powerPattern);
+        
+        long long patternHash = prefixPattern[m - 1];
+        
+        // Sliding window over `text`
+        for (int i = 0; i + m <= len; i++) {
+            
+            long long windowHash = getHash(i, i + m - 1, prefixText);
+            
+            // Normalize pattern hash to match the window's starting power base
+            long long currPatternHash = (patternHash * powerText[i]) % MOD;
+            
+            if (windowHash == currPatternHash) {
+                // Hash match! Double-check with string comparison to rule out collisions
+                if (text.compare(i, m, b) == 0) {
+                    return repeat + attempt;
+                }
+            }
+        }
+        
+        // Append one more `a` for the second attempt (repeat + 1)
+        text += a;
+    }
+    
+    return -1;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string a1 = "abcd";
+    string b1 = "cdabcdab";
+
+    string a2 = "a";
+    string b2 = "aa";
+    
+    string a3 = "abc";
+    string b3 = "wxyz";
+
+    cout << "--- String a: " << a1 << " | String b: " << b1 << " ---" << endl;
+    cout << "Repeats required: " << repeatedStringMatch(a1, b1) << endl << endl;
+
+    cout << "--- String a: " << a2 << " | String b: " << b2 << " ---" << endl;
+    cout << "Repeats required: " << repeatedStringMatch(a2, b2) << endl << endl;
+
+    cout << "--- String a: " << a3 << " | String b: " << b3 << " ---" << endl;
+    cout << "Repeats required: " << repeatedStringMatch(a3, b3) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N + M) 
+                   Constructing the `text` string takes time 
+                   proportional to the length of the string, 
+                   which is bounded by O(N + M). The Rabin-Karp 
+                   sliding window also takes O(N + M) since 
+                   comparisons are O(1) via hashing.
+                   
+Space Complexity : O(N + M) 
+                   For creating the repeated `text` string and 
+                   storing the `prefix` and `power` arrays.
+
+============================================================
+Dry Run
+a = "abcd", b = "cdabcdab"
+n = 4, m = 8
+
+1. Calculate Minimum Repeats:
+   repeat = (8 + 4 - 1) / 4 = 11 / 4 = 2.
+   Initial text = "abcd" + "abcd" = "abcdabcd".
+
+2. First Attempt (attempt = 0, repeat = 2):
+   text = "abcdabcd" (Length = 8)
+   Is "cdabcdab" (Length = 8) inside "abcdabcd"?
+   We check the hash for window i=0 to i=7.
+   Mismatch!
+
+3. Second Attempt (attempt = 1, text += "abcd"):
+   text = "abcdabcdabcd" (Length = 12)
+   We slide a window of size 8 over this new string.
+   
+   i = 0: "abcdabcd" -> Mismatch
+   i = 1: "bcdabcda" -> Mismatch
+   i = 2: "cdabcdab" -> MATCH!
+   Hash collision verified by string comparison.
+   
+   Returns repeat + attempt = 2 + 1 = 3.
+
+Final Answer: 3
+============================================================
+*/

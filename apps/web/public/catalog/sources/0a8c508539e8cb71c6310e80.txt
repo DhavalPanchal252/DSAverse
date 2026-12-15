@@ -1,0 +1,155 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+                   Z-Algorithm (Z-Function)
+============================================================
+The Z-function for a string `s` is an array of length n 
+where the i-th element is the length of the longest 
+substring starting from `s[i]` which is also a prefix of `s`.
+
+It operates using a sliding window [L, R] called the "Z-box", 
+which represents the rightmost substring that is also a 
+prefix of `s`.
+
+------------------------------------------------------------
+Common Application: Pattern Matching
+To find all occurrences of `pattern` in `text`:
+1. Create a combined string: `s = pattern + "$" + text` 
+   (where "$" is a character not present in either string).
+2. Compute the Z-array for this combined string.
+3. Any index `i` where `z[i] == pattern.length()` means the 
+   pattern was found starting at that position in the text!
+============================================================
+*/
+
+
+// ===================== Main Logic ===========================
+// TC : O(N) | SC : O(N)
+
+vector<int> zFunction(string s) {
+    int n = s.size();
+    vector<int> z(n);
+
+    int L = 0;
+    int R = 0;
+
+    for (int i = 1; i < n; i++) {
+
+        // Case 1: i is inside the Z-box
+        if (i <= R) {
+            z[i] = min(z[i - L], R - i + 1);
+        }
+
+        // Try to extend the match beyond R
+        while (i + z[i] < n && s[z[i]] == s[i + z[i]]) {
+            z[i]++;
+        }
+
+        // Update the Z-box if we extended further
+        if (i + z[i] - 1 > R) {
+            L = i;
+            R = i + z[i] - 1;
+        }
+    }
+
+    return z;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    // Example 1: Standard Z-array generation
+    string s = "aabcaabxaaaz";
+    vector<int> z = zFunction(s);
+
+    cout << "--- Z-Array Generation ---" << endl;
+    cout << "String: " << s << endl;
+    cout << "Z-Arr : ";
+    for (int val : z) {
+        cout << val << " ";
+    }
+    cout << "\n\n";
+
+    // Example 2: Pattern Matching Application
+    string text = "abacaba";
+    string pattern = "aba";
+    string combined = pattern + "$" + text;
+    
+    vector<int> zMatch = zFunction(combined);
+    int m = pattern.size();
+
+    cout << "--- Pattern Matching ---" << endl;
+    cout << "Text    : " << text << endl;
+    cout << "Pattern : " << pattern << endl;
+    cout << "Combined: " << combined << endl;
+    cout << "Found at indices: ";
+
+    bool found = false;
+    for (int i = 0; i < combined.size(); i++) {
+        // If Z-value equals pattern length, we found a match!
+        if (zMatch[i] == m) {
+            // Subtract (pattern length + 1) to get the index in the original text
+            cout << (i - m - 1) << " "; 
+            found = true;
+        }
+    }
+    
+    if (!found) cout << "None";
+    cout << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N) 
+                   Although there is a nested `while` loop, 
+                   the right boundary `R` of the Z-box only 
+                   moves forward. `R` can increase at most 
+                   N times over the entire algorithm, making 
+                   the overall time strictly linear.
+                   
+Space Complexity : O(N) 
+                   For returning the Z-array of size N.
+
+============================================================
+Dry Run
+s = "aabcaabx"
+n = 8
+z = [0, 0, 0, 0, 0, 0, 0, 0]
+L = 0, R = 0
+
+i = 1 (s[1] = 'a'):
+  i > R (1 > 0). While loop: s[z[1]] == s[1+z[1]] -> s[0] == s[1] ('a' == 'a'). z[1] = 1.
+  Next: s[1] != s[2] ('a' != 'b'). Loop ends.
+  z[1] = 1. Update Box: L = 1, R = 1.
+
+i = 2 (s[2] = 'b'):
+  i > R (2 > 1). While loop fails immediately: s[0] != s[2] ('a' != 'b').
+  z[2] = 0. No box update.
+
+i = 3 (s[3] = 'c'):
+  i > R (3 > 1). While loop fails: s[0] != s[3] ('a' != 'c').
+  z[3] = 0. No box update.
+
+i = 4 (s[4] = 'a'):
+  i > R (4 > 1). While loop: 
+  s[0]==s[4] ('a'=='a'), s[1]==s[5] ('a'=='a'), s[2]==s[6] ('b'=='b')
+  s[3]!=s[7] ('c'!='x').
+  z[4] = 3. Update Box: L = 4, R = 6.
+
+i = 5 (s[5] = 'a'):
+  i <= R (5 <= 6). We are inside the box!
+  z[5] = min(z[5-4], 6-5+1) = min(z[1], 2) = min(1, 2) = 1.
+  While loop: s[1] != s[6] ('a' != 'b'). Fails immediately.
+  z[5] = 1. No box update.
+
+Final Z-array: [0, 1, 0, 0, 3, 1, 0, 0]
+============================================================
+*/

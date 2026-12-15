@@ -1,0 +1,206 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+              Longest Duplicate Substring
+============================================================
+Given a string s, consider all duplicated substrings: 
+(contiguous) substrings of s that occur 2 or more times. 
+The occurrences may overlap.
+
+Return any duplicated substring that has the longest 
+possible length. If s does not have a duplicated substring, 
+the answer is "".
+
+------------------------------------------------------------
+Example
+s = "banana"
+Output: "ana"
+
+s = "abcd"
+Output: ""
+
+------------------------------------------------------------
+Algorithm (Binary Search + Rolling Hash)
+1. The length of the longest duplicate substring must lie 
+   between 1 and n-1. We can Binary Search this length.
+2. For a guessed length `mid`, we use a sliding window of 
+   size `mid` and compute its Polynomial Rolling Hash.
+3. *Crucial Trick*: Substrings starting at different indices 
+   have different base powers. To compare them in a hash map, 
+   we "normalize" the hash by multiplying it by `power[n - i - 1]`. 
+   This shifts all hashes to align at the same maximum power.
+4. If a hash collision occurs, we do a literal string 
+   comparison to rule out false positives.
+5. If a duplicate of length `mid` exists, we search for 
+   longer substrings (left = mid + 1). Otherwise, we search 
+   shorter ones (right = mid - 1).
+============================================================
+*/
+
+const long long MOD = 1e9 + 7;
+const long long p = 31;
+
+
+// ===================== Helper Functions =====================
+
+// Precomputes the powers of p modulo MOD
+vector<long long> getPower(int n) {
+    vector<long long> power(n + 1);
+    power[0] = 1;
+    
+    for (int i = 1; i <= n; i++) {
+        power[i] = (power[i - 1] * p) % MOD;
+    }
+    
+    return power;
+}
+
+// Precomputes the prefix hashes for O(1) substring hash retrieval
+vector<long long> getPrefix(int n, const string &s, const vector<long long> &power) {
+    vector<long long> prefix(n);
+    prefix[0] = s[0] - 'a' + 1;
+    
+    for (int i = 1; i < n; i++) {
+        long long val = s[i] - 'a' + 1;
+        prefix[i] = (prefix[i - 1] + val * power[i]) % MOD;
+    }
+    
+    return prefix;
+}
+
+// Extracts the un-normalized hash of a substring s[l...r]
+long long getHash(int l, int r, const vector<long long> &prefix) {
+    if (l == 0) return prefix[r];
+    return (prefix[r] - prefix[l - 1] + MOD) % MOD;
+}
+
+// Checks if there is any duplicated substring of length `len`
+int check(const string &s, int len, const vector<long long> &power, const vector<long long> &prefix) {
+    int n = s.size();
+    
+    // Hash -> Array of starting indices
+    unordered_map<long long, vector<int>> mapp; 
+
+    for (int i = 0; i + len <= n; i++) {
+        
+        long long hash = getHash(i, i + len - 1, prefix);
+
+        // Normalize the hash so substrings starting at different 
+        // indices can be compared fairly without division.
+        hash = (hash * power[n - i - 1]) % MOD;
+
+        // If the hash already exists, check for collisions
+        if (mapp.count(hash)) {
+            for (int start : mapp[hash]) {
+                // Exact string comparison to rule out hash collisions
+                if (s.compare(start, len, s, i, len) == 0) {
+                    return i;
+                }
+            }
+        }
+
+        // Add the current start index to the map
+        mapp[hash].push_back(i);
+    }
+
+    return -1;
+}
+
+
+// ===================== Main Logic ===========================
+// TC : O(N log N) | SC : O(N)
+
+string longestDupSubstring(string s) {
+    int n = s.size();
+    
+    // Binary search boundaries for substring length
+    int l = 1, r = n - 1;
+
+    int bestStart = -1;
+    int bestLen = 0;
+
+    vector<long long> power = getPower(n);
+    vector<long long> prefix = getPrefix(n, s, power);
+
+    while (l <= r) {
+        
+        int mid = l + (r - l) / 2;
+        int ind = check(s, mid, power, prefix);
+
+        // If we found a duplicate of length `mid`, try to find a longer one
+        if (ind != -1) {
+            bestStart = ind;
+            bestLen = mid;
+            l = mid + 1;
+        } 
+        // Otherwise, try shorter lengths
+        else {
+            r = mid - 1;
+        }
+    }
+
+    if (bestStart == -1) return "";
+    
+    return s.substr(bestStart, bestLen);
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string s1 = "banana";
+    string s2 = "abcd";
+
+    cout << "String: " << s1 << endl;
+    cout << "Longest Duplicate Substring: '" << longestDupSubstring(s1) << "'" << endl << endl;
+
+    cout << "String: " << s2 << endl;
+    cout << "Longest Duplicate Substring: '" << longestDupSubstring(s2) << "'" << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N log N) in average case.
+                   Binary search takes O(log N) iterations.
+                   Inside the loop, `check` takes O(N) time 
+                   using Rolling Hash. 
+                   (Worst case is O(N^2 log N) if there are 
+                   massive amounts of hash collisions, but 
+                   with a good modulus and base, it is O(N)).
+                   
+Space Complexity : O(N) 
+                   For the `power` array, `prefix` array, and 
+                   the `unordered_map` used in `check`.
+
+============================================================
+Dry Run (Binary Search Focus)
+s = "banana"
+n = 6
+l = 1, r = 5
+
+Iteration 1:
+  mid = 3. check("banana", 3)
+  Windows of length 3: "ban", "ana", "nan", "ana"
+  At index 1: "ana". At index 3: "ana".
+  Hash collision matches exact string! 
+  Returns index 3.
+  Update: bestStart = 3, bestLen = 3. l = mid + 1 = 4.
+
+Iteration 2:
+  mid = 4. check("banana", 4)
+  Windows of length 4: "bana", "anan", "nana"
+  No duplicates found. Returns -1.
+  Update: r = mid - 1 = 3.
+
+Loop ends because l (4) > r (3).
+
+Return s.substr(3, 3) -> "ana".
+============================================================
+*/

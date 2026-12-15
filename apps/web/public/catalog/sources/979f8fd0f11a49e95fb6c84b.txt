@@ -1,0 +1,156 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+DP Steps:
+1. Represent the problem using state.
+
+   State:
+   dp[i][target]
+   = Can we make 'target'
+     using elements from index 0...i ?
+
+2. Explore all possible choices.
+   - Pick current element
+   - Not Pick current element
+
+3. Combine the answers.
+   Answer = Pick || Not Pick
+
+4. Find the minimum difference.
+   Difference = abs(target - (totalSum - target))
+*/
+
+// ==========================================================
+// ===================== Tabulation ==========================
+// TC : O(n * totalSum)
+// SC : O(n * totalSum)
+// ==========================================================
+
+int tabulation(vector<int> &nums){
+
+    int n = nums.size();
+
+    int totalSum = 0;
+
+    for(int i = 0; i < n; i++)
+        totalSum += nums[i];
+
+    vector<vector<bool>> dp(n, vector<bool>(totalSum + 1, false));
+
+    // Base Case
+
+    for(int i = 0; i < n; i++)
+        dp[i][0] = true;
+
+    if(nums[0] <= totalSum)
+        dp[0][nums[0]] = true;
+
+    // Remaining States
+
+    for(int i = 1; i < n; i++){
+
+        for(int target = 1; target <= totalSum; target++){
+
+            bool notpick = dp[i-1][target];
+
+            bool pick = false;
+
+            if(target >= nums[i])
+                pick = dp[i-1][target - nums[i]];
+
+            dp[i][target] = pick || notpick;
+        }
+    }
+
+    int mini = INT_MAX;
+
+    // Only check till totalSum/2
+
+    for(int target = 0; target <= totalSum/2; target++){
+
+        if(dp[n-1][target]){
+
+            mini = min(mini,
+                       abs(target - (totalSum - target)));
+        }
+    }
+
+    return mini;
+}
+
+// ==========================================================
+// ================= Space Optimized =========================
+// TC : O(n * totalSum)
+// SC : O(totalSum)
+// ==========================================================
+
+int spaceOptimized(vector<int> &nums){
+
+    int n = nums.size();
+
+    int totalSum = 0;
+
+    for(int i = 0; i < n; i++)
+        totalSum += nums[i];
+
+    vector<bool> prev(totalSum + 1, false);
+    vector<bool> curr(totalSum + 1, false);
+
+    // Base Case
+
+    prev[0] = true;
+    curr[0] = true;
+
+    if(nums[0] <= totalSum)
+        prev[nums[0]] = true;
+
+    // Remaining States
+
+    for(int i = 1; i < n; i++){
+
+        for(int target = 1; target <= totalSum; target++){
+
+            bool notpick = prev[target];
+
+            bool pick = false;
+
+            if(target >= nums[i])
+                pick = prev[target - nums[i]];
+
+            curr[target] = pick || notpick;
+        }
+
+        prev = curr;
+    }
+
+    int mini = INT_MAX;
+
+    // Only check till totalSum/2
+
+    for(int target = 0; target <= totalSum/2; target++){
+
+        if(prev[target]){
+
+            mini = min(mini,
+                       abs(target - (totalSum - target)));
+        }
+    }
+
+    return mini;
+}
+
+// ==========================================================
+
+int main(){
+
+    vector<int> nums = {1, 6, 11, 5};
+
+    cout << "Tabulation         : "
+         << tabulation(nums) << endl;
+
+    cout << "Space Optimized    : "
+         << spaceOptimized(nums) << endl;
+
+    return 0;
+}

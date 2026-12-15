@@ -1,0 +1,270 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+Problem : Count Partitions with Given Difference
+
+Formula:
+
+S1 - S2 = diff
+S1 + S2 = totalSum
+
+Adding both,
+
+2*S1 = totalSum + diff
+
+Target = (totalSum + diff)/2
+
+Now the problem becomes:
+
+Count the number of subsets having sum = Target.
+*/
+
+
+// ==========================================================
+// ===================== Recursion ===========================
+// TC : O(2^n)
+// SC : O(n)
+// ==========================================================
+
+int solve(int i,
+          int target,
+          vector<int> &arr){
+
+    if(i == 0){
+
+        if(target == 0 && arr[0] == 0)
+            return 2;
+
+        if(target == 0 || target == arr[0])
+            return 1;
+
+        return 0;
+    }
+
+    int notpick = solve(i-1, target, arr);
+
+    int pick = 0;
+
+    if(arr[i] <= target)
+        pick = solve(i-1, target-arr[i], arr);
+
+    return pick + notpick;
+}
+
+int recursion(vector<int> &arr, int diff){
+
+    int totalSum = 0;
+
+    for(int x : arr)
+        totalSum += x;
+
+    if(diff > totalSum)
+        return 0;
+
+    if((totalSum + diff) % 2)
+        return 0;
+
+    int target = (totalSum + diff)/2;
+
+    return solve(arr.size()-1, target, arr);
+}
+
+
+
+// ==========================================================
+// ===================== Memoization =========================
+// TC : O(n*target)
+// SC : O(n*target)+O(n)
+// ==========================================================
+
+int solveMemo(int i,
+              int target,
+              vector<int> &arr,
+              vector<vector<int>> &dp){
+
+    if(i == 0){
+
+        if(target == 0 && arr[0] == 0)
+            return 2;
+
+        if(target == 0 || target == arr[0])
+            return 1;
+
+        return 0;
+    }
+
+    if(dp[i][target] != -1)
+        return dp[i][target];
+
+    int notpick = solveMemo(i-1, target, arr, dp);
+
+    int pick = 0;
+
+    if(arr[i] <= target)
+        pick = solveMemo(i-1, target-arr[i], arr, dp);
+
+    return dp[i][target] = pick + notpick;
+}
+
+int memoization(vector<int> &arr, int diff){
+
+    int totalSum = 0;
+
+    for(int x : arr)
+        totalSum += x;
+
+    if(diff > totalSum)
+        return 0;
+
+    if((totalSum + diff) % 2)
+        return 0;
+
+    int target = (totalSum + diff)/2;
+
+    int n = arr.size();
+
+    vector<vector<int>> dp(n,
+                           vector<int>(target+1,-1));
+
+    return solveMemo(n-1, target, arr, dp);
+}
+
+// ==========================================================
+// ===================== Tabulation ==========================
+// TC : O(n * target)
+// SC : O(n * target)
+// ==========================================================
+
+int tabulation(vector<int> &arr, int diff){
+
+    int totalSum = 0;
+
+    for(int x : arr)
+        totalSum += x;
+
+    if(diff > totalSum)
+        return 0;
+
+    if((totalSum + diff) % 2)
+        return 0;
+
+    int target = (totalSum + diff) / 2;
+
+    int n = arr.size();
+
+    vector<vector<int>> dp(n, vector<int>(target+1,0));
+
+    // Base Case
+
+    if(arr[0] == 0)
+        dp[0][0] = 2;
+    else
+        dp[0][0] = 1;
+
+    if(arr[0] != 0 && arr[0] <= target)
+        dp[0][arr[0]] = 1;
+
+    // Remaining States
+
+    for(int i=1 ; i<n ; i++){
+
+        for(int k=0 ; k<=target ; k++){
+
+            int notpick = dp[i-1][k];
+
+            int pick = 0;
+
+            if(arr[i] <= k)
+                pick = dp[i-1][k-arr[i]];
+
+            dp[i][k] = pick + notpick;
+        }
+    }
+
+    return dp[n-1][target];
+}
+
+
+
+// ==========================================================
+// ================= Space Optimized =========================
+// TC : O(n * target)
+// SC : O(target)
+// ==========================================================
+
+int spaceOptimized(vector<int> &arr, int diff){
+
+    int totalSum = 0;
+
+    for(int x : arr)
+        totalSum += x;
+
+    if(diff > totalSum)
+        return 0;
+
+    if((totalSum + diff) % 2)
+        return 0;
+
+    int target = (totalSum + diff) / 2;
+
+    int n = arr.size();
+
+    vector<int> prev(target+1,0);
+
+    // Base Case
+
+    if(arr[0] == 0)
+        prev[0] = 2;
+    else
+        prev[0] = 1;
+
+    if(arr[0] != 0 && arr[0] <= target)
+        prev[arr[0]] = 1;
+
+    // Remaining States
+
+    for(int i=1 ; i<n ; i++){
+
+        vector<int> curr(target+1,0);
+
+        for(int k=0 ; k<=target ; k++){
+
+            int notpick = prev[k];
+
+            int pick = 0;
+
+            if(arr[i] <= k)
+                pick = prev[k-arr[i]];
+
+            curr[k] = pick + notpick;
+        }
+
+        prev = curr;
+    }
+
+    return prev[target];
+}
+
+// ==========================================================
+
+int main(){
+
+    vector<int> arr = {5,2,6,4};
+
+    int diff = 3;
+
+    cout << "Recursion          : "
+         << recursion(arr,diff) << endl;
+
+    cout << "Memoization        : "
+         << memoization(arr,diff) << endl;
+
+    cout << "Tabulation         : "
+         << tabulation(arr,diff) << endl;
+
+    cout << "Space Optimized    : "
+         << spaceOptimized(arr,diff) << endl;
+
+    return 0;
+}

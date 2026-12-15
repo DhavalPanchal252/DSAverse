@@ -1,0 +1,335 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+DP Steps:
+1. Represent the problem using state.
+
+   State:
+   dp[i][j1][j2]
+   = Maximum chocolates collected starting from row i,
+     when Robot-1 is at column j1
+     and Robot-2 is at column j2.
+
+2. Explore all possible choices.
+
+   Robot-1 :
+   -> Left Diagonal
+   -> Down
+   -> Right Diagonal
+
+   Robot-2 :
+   -> Left Diagonal
+   -> Down
+   -> Right Diagonal
+
+   Total transitions = 3 x 3 = 9
+
+3. Combine the answers.
+
+   If both robots are on same cell:
+       grid[i][j1]
+
+   Else:
+       grid[i][j1] + grid[i][j2]
+
+   + Maximum among all 9 moves.
+*/
+
+
+// ==========================================================
+// ===================== Recursion ===========================
+// TC : O(9^n)
+// SC : O(n)
+// ==========================================================
+
+int solve(int i,
+          int j1,
+          int j2,
+          int n,
+          int m,
+          vector<vector<int>> &grid){
+
+    if(j1 < 0 || j2 < 0 || j1 >= m || j2 >= m)
+        return -1e8;
+
+    if(i == n-1){
+
+        if(j1 == j2)
+            return grid[i][j1];
+
+        return grid[i][j1] + grid[i][j2];
+    }
+
+    int maxi = -1e8;
+
+    for(int x=-1;x<=1;x++){
+
+        for(int y=-1;y<=1;y++){
+
+            int value;
+
+            if(j1==j2)
+                value = grid[i][j1];
+            else
+                value = grid[i][j1] + grid[i][j2];
+
+            value += solve(i+1,
+                           j1+x,
+                           j2+y,
+                           n,
+                           m,
+                           grid);
+
+            maxi = max(maxi,value);
+        }
+    }
+
+    return maxi;
+}
+
+int recursion(vector<vector<int>> &grid){
+
+    int n = grid.size();
+    int m = grid[0].size();
+
+    return solve(0,0,m-1,n,m,grid);
+}
+
+
+
+// ==========================================================
+// ===================== Memoization =========================
+// TC : O(n*m*m*9)
+// SC : O(n*m*m)+O(n)
+// ==========================================================
+
+int solveMemo(int i,
+              int j1,
+              int j2,
+              int n,
+              int m,
+              vector<vector<int>> &grid,
+              vector<vector<vector<int>>> &dp){
+
+    if(j1<0 || j2<0 || j1>=m || j2>=m)
+        return -1e8;
+
+    if(i==n-1){
+
+        if(j1==j2)
+            return dp[i][j1][j2]=grid[i][j1];
+
+        return dp[i][j1][j2]=grid[i][j1]+grid[i][j2];
+    }
+
+    if(dp[i][j1][j2]!=-1)
+        return dp[i][j1][j2];
+
+    int maxi=-1e8;
+
+    for(int x=-1;x<=1;x++){
+
+        for(int y=-1;y<=1;y++){
+
+            int value;
+
+            if(j1==j2)
+                value=grid[i][j1];
+            else
+                value=grid[i][j1]+grid[i][j2];
+
+            value+=solveMemo(i+1,
+                             j1+x,
+                             j2+y,
+                             n,
+                             m,
+                             grid,
+                             dp);
+
+            maxi=max(maxi,value);
+        }
+    }
+
+    return dp[i][j1][j2]=maxi;
+}
+
+int memoization(vector<vector<int>> &grid){
+
+    int n=grid.size();
+    int m=grid[0].size();
+
+    vector<vector<vector<int>>> dp(
+        n,
+        vector<vector<int>>(m,
+        vector<int>(m,-1)));
+
+    return solveMemo(0,0,m-1,n,m,grid,dp);
+}
+
+// ==========================================================
+// ===================== Tabulation ==========================
+// TC : O(n*m*m*9)
+// SC : O(n*m*m)
+// ==========================================================
+
+int tabulation(vector<vector<int>> &grid){
+
+    int n = grid.size();
+    int m = grid[0].size();
+
+    vector<vector<vector<int>>> dp(
+        n,
+        vector<vector<int>>(m,
+        vector<int>(m,0)));
+
+    // Base Case
+
+    for(int j1=0;j1<m;j1++){
+
+        for(int j2=0;j2<m;j2++){
+
+            if(j1==j2)
+                dp[n-1][j1][j2]=grid[n-1][j1];
+            else
+                dp[n-1][j1][j2]=grid[n-1][j1]+grid[n-1][j2];
+        }
+    }
+
+    // Remaining Rows
+
+    for(int i=n-2;i>=0;i--){
+
+        for(int j1=0;j1<m;j1++){
+
+            for(int j2=0;j2<m;j2++){
+
+                int maxi=-1e8;
+
+                for(int x=-1;x<=1;x++){
+
+                    for(int y=-1;y<=1;y++){
+
+                        int value;
+
+                        if(j1==j2)
+                            value=grid[i][j1];
+                        else
+                            value=grid[i][j1]+grid[i][j2];
+
+                        if(j1+x>=0 && j1+x<m &&
+                           j2+y>=0 && j2+y<m)
+
+                            value+=dp[i+1][j1+x][j2+y];
+
+                        else
+                            value=-1e8;
+
+                        maxi=max(maxi,value);
+                    }
+                }
+
+                dp[i][j1][j2]=maxi;
+            }
+        }
+    }
+
+    return dp[0][0][m-1];
+}
+
+
+
+// ==========================================================
+// ================= Space Optimized =========================
+// TC : O(n*m*m*9)
+// SC : O(m*m)
+// ==========================================================
+
+int spaceOptimized(vector<vector<int>> &grid){
+
+    int n = grid.size();
+    int m = grid[0].size();
+
+    vector<vector<int>> prev(m,vector<int>(m));
+
+    // Base Case
+
+    for(int j1=0;j1<m;j1++){
+
+        for(int j2=0;j2<m;j2++){
+
+            if(j1==j2)
+                prev[j1][j2]=grid[n-1][j1];
+            else
+                prev[j1][j2]=grid[n-1][j1]+grid[n-1][j2];
+        }
+    }
+
+    // Remaining Rows
+
+    for(int i=n-2;i>=0;i--){
+
+        vector<vector<int>> curr(m,vector<int>(m));
+
+        for(int j1=0;j1<m;j1++){
+
+            for(int j2=0;j2<m;j2++){
+
+                int maxi=-1e8;
+
+                for(int x=-1;x<=1;x++){
+
+                    for(int y=-1;y<=1;y++){
+
+                        int value;
+
+                        if(j1==j2)
+                            value=grid[i][j1];
+                        else
+                            value=grid[i][j1]+grid[i][j2];
+
+                        if(j1+x>=0 && j1+x<m &&
+                           j2+y>=0 && j2+y<m)
+
+                            value+=prev[j1+x][j2+y];
+
+                        else
+                            value=-1e8;
+
+                        maxi=max(maxi,value);
+                    }
+                }
+
+                curr[j1][j2]=maxi;
+            }
+        }
+
+        prev=curr;
+    }
+
+    return prev[0][m-1];
+}
+int main(){
+
+    vector<vector<int>> grid = {
+
+        {2,3,1,2},
+        {3,4,2,2},
+        {5,6,3,5}
+
+    };
+
+    cout << "Recursion          : "
+         << recursion(grid) << endl;
+
+    cout << "Memoization        : "
+         << memoization(grid) << endl;
+
+    cout << "Tabulation         : "
+         << tabulation(grid) << endl;
+
+    cout << "Space Optimized    : "
+         << spaceOptimized(grid) << endl;
+
+    return 0;
+}

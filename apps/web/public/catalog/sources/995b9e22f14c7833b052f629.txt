@@ -1,0 +1,168 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+   Best Time to Buy and Sell Stock with Transaction Fee
+============================================================
+You are given an integer array prices and an integer fee.
+Find the maximum profit you can achieve. You may complete 
+as many transactions as you like, but you must pay the 
+transaction fee for each transaction.
+
+Note: You must sell the stock before buying again.
+The fee can be paid either when buying or when selling. 
+In this implementation, we deduct it when BUYING.
+
+------------------------------------------------------------
+Example
+prices = [1,3,2,8,4,9], fee = 2
+Output: 8
+Explanation: 
+Buy on day 1 (price = 1, fee = 2) -> Cost = -3
+Sell on day 4 (price = 8)         -> Profit = 5
+Buy on day 5 (price = 4, fee = 2) -> Cost = -6
+Sell on day 6 (price = 9)         -> Profit = 3
+Total Profit = 5 + 3 = 8
+
+------------------------------------------------------------
+DP State
+dp[i][buy] = Max profit starting from day i
+buy = 1 -> We are allowed to BUY.
+buy = 0 -> We own a stock, so we are allowed to SELL.
+
+------------------------------------------------------------
+Recurrence
+buy == 1: max(-prices[i] - fee + helper(i+1, 0), helper(i+1, 1))
+buy == 0: max( prices[i]       + helper(i+1, 1), helper(i+1, 0))
+
+Answer: helper(0, 1)
+============================================================
+*/
+
+// ===================== Recursion ===========================
+// TC : O(2^n) | SC : O(n) auxiliary stack space
+
+int solve(int i, int buy, vector<int>& prices, int fee) {
+    if(i == prices.size()) return 0;
+
+    if(buy) {
+        int buyStock = -prices[i] - fee + solve(i + 1, 0, prices, fee);
+        int skip = solve(i + 1, 1, prices, fee);
+        return max(buyStock, skip);
+    } 
+    
+    int sellStock = prices[i] + solve(i + 1, 1, prices, fee);
+    int skip = solve(i + 1, 0, prices, fee);
+    return max(sellStock, skip);
+}
+
+int recursion(vector<int>& prices, int fee) {
+    return solve(0, 1, prices, fee);
+}
+
+// ===================== Memoization =========================
+// TC : O(n * 2) | SC : O(n * 2) + O(n) stack
+
+int solveMemo(int i, int buy, vector<int>& prices, int fee, vector<vector<int>>& dp) {
+    if(i == prices.size()) return 0;
+    if(dp[i][buy] != -1) return dp[i][buy];
+
+    if(buy) {
+        return dp[i][buy] = max(-prices[i] - fee + solveMemo(i + 1, 0, prices, fee, dp), 
+                                solveMemo(i + 1, 1, prices, fee, dp));
+    } 
+    
+    return dp[i][buy] = max(prices[i] + solveMemo(i + 1, 1, prices, fee, dp), 
+                            solveMemo(i + 1, 0, prices, fee, dp));
+}
+
+int memoization(vector<int>& prices, int fee) {
+    int n = prices.size();
+    vector<vector<int>> dp(n, vector<int>(2, -1));
+    return solveMemo(0, 1, prices, fee, dp);
+}
+
+// ===================== Tabulation ==========================
+// TC : O(n * 2) | SC : O(n * 2)
+
+int tabulation(vector<int>& prices, int fee) {
+    int n = prices.size();
+    vector<vector<int>> dp(n + 1, vector<int>(2, 0)); 
+
+    for(int i = n - 1; i >= 0; i--) {
+        for(int buy = 0; buy <= 1; buy++) {
+            if(buy) {
+                dp[i][buy] = max(-prices[i] - fee + dp[i + 1][0], dp[i + 1][1]);
+            } else {
+                dp[i][buy] = max(prices[i] + dp[i + 1][1], dp[i + 1][0]);
+            }
+        }
+    }
+    return dp[0][1];
+}
+
+// ================= Space Optimization ======================
+// TC : O(n * 2) | SC : O(1)
+
+int spaceOptimized(vector<int>& prices, int fee) {
+    int n = prices.size();
+    
+    vector<int> next(2, 0); 
+    vector<int> curr(2, 0);  
+
+    for(int i = n - 1; i >= 0; i--) {
+        for(int buy = 0; buy <= 1; buy++) {
+            if(buy) {
+                curr[buy] = max(-prices[i] - fee + next[0], next[1]);
+            } else {
+                curr[buy] = max(prices[i] + next[1], next[0]);
+            }
+        }
+        next = curr;
+    }
+    return next[1]; 
+}
+
+// ==========================================================
+
+int main() {
+    vector<int> prices = {1, 3, 2, 8, 4, 9};
+    int fee = 2;
+
+    cout << "Recursion          : " << recursion(prices, fee) << endl;
+    cout << "Memoization        : " << memoization(prices, fee) << endl;
+    cout << "Tabulation         : " << tabulation(prices, fee) << endl;
+    cout << "Space Optimized    : " << spaceOptimized(prices, fee) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Recursion          -> TC: O(2^n) | SC: O(n) aux stack
+Memoization        -> TC: O(n)   | SC: O(n) + O(n) aux stack
+Tabulation         -> TC: O(n)   | SC: O(n)
+Space Optimization -> TC: O(n)   | SC: O(1) constant space
+
+============================================================
+Dry Run
+prices = [1, 3, 2, 8, 4, 9], fee = 2
+
+Day 5 (Price: 9)
+Buy = 1 -> max(-9 - 2 + next[0], next[1]) = max(-11, 0) = 0
+Sell = 0 -> max(9 + next[1], next[0]) = max(9 + 0, 0) = 9
+
+Day 4 (Price: 4)
+Buy = 1 -> max(-4 - 2 + dp[5][0], dp[5][1]) = max(-6 + 9, 0) = 3
+Sell = 0 -> max(4 + dp[5][1], dp[5][0]) = max(4 + 0, 9) = 9
+
+The DP successfully determines that on Day 4, buying costs 
+6 (price 4 + fee 2), but yields 9 profit the next day, resulting 
+in a net gain of 3 for that transaction block!
+
+Final Answer = dp[0][1] = 8
+============================================================
+*/

@@ -1,0 +1,209 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+==================================================
+            Articulation Points
+
+            Tarjan's Algorithm
+
+--------------------------------------------------
+
+Problem
+
+Find all articulation points
+(cut vertices) in an undirected graph.
+
+An articulation point is a vertex
+whose removal increases the number
+of connected components.
+
+--------------------------------------------------
+
+Key Concepts
+
+1. Insertion Time (tin)
+
+Time when a node is first visited.
+
+2. Lowest Time (low)
+
+Earliest visited node reachable
+from the current node.
+
+--------------------------------------------------
+
+Articulation Point Conditions
+
+1. Root Node
+
+If the root has more than one
+DFS child, it is an articulation point.
+
+2. Non-Root Node
+
+For an edge
+
+u -------- v
+
+If
+
+low[v] >= tin[u]
+
+then
+
+u
+
+is an articulation point.
+
+--------------------------------------------------
+
+Time Complexity
+
+O(V + E)
+
+Space Complexity
+
+O(V)
+
+==================================================
+*/
+
+int timer = 1;
+
+void dfs(int node,
+         int parent,
+         vector<int> adj[],
+         vector<int> &vis,
+         vector<int> &tin,
+         vector<int> &low,
+         vector<int> &marked) {
+
+    vis[node] = 1;
+
+    tin[node] = low[node] = timer++;
+
+    int child = 0;
+
+    for (auto &adjNode : adj[node]) {
+
+        if (adjNode == parent)
+            continue;
+
+        if (!vis[adjNode]) {
+
+            dfs(adjNode,
+                node,
+                adj,
+                vis,
+                tin,
+                low,
+                marked);
+
+            low[node] =
+                min(low[node], low[adjNode]);
+
+            if (low[adjNode] >= tin[node] &&
+                parent != -1) {
+
+                marked[node] = 1;
+            }
+
+            child++;
+        }
+        else {
+
+            low[node] =
+                min(low[node], tin[adjNode]);
+        }
+    }
+
+    if (parent == -1 && child > 1)
+        marked[node] = 1;
+}
+
+vector<int> articulationPoints(
+    int V,
+    vector<int> adj[]) {
+
+    vector<int> vis(V, 0);
+    vector<int> tin(V);
+    vector<int> low(V);
+    vector<int> marked(V, 0);
+
+    for (int i = 0; i < V; i++) {
+
+        if (!vis[i])
+            dfs(i,
+                -1,
+                adj,
+                vis,
+                tin,
+                low,
+                marked);
+    }
+
+    vector<int> ans;
+
+    for (int i = 0; i < V; i++) {
+
+        if (marked[i])
+            ans.push_back(i);
+    }
+
+    if (ans.empty())
+        return {-1};
+
+    return ans;
+}
+
+int main() {
+
+    /*
+            Graph
+
+                  0
+                 / \
+                1---2
+                     |
+                     |
+                     3
+                    / \
+                   4---5
+
+        Articulation Points
+
+        2
+        3
+    */
+
+    int V = 6;
+
+    vector<int> adj[V];
+
+    auto addEdge = [&](int u, int v) {
+
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    };
+
+    addEdge(0,1);
+    addEdge(1,2);
+    addEdge(2,0);
+    addEdge(2,3);
+    addEdge(3,4);
+    addEdge(4,5);
+    addEdge(5,3);
+
+    vector<int> ans =
+        articulationPoints(V, adj);
+
+    cout << "Articulation Points:\n";
+
+    for (auto &node : ans)
+        cout << node << " ";
+
+    cout << endl;
+
+    return 0;
+}

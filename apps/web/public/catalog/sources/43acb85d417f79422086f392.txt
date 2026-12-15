@@ -1,0 +1,223 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+DP Steps:
+1. Represent the problem using state.
+   State:
+   dp[row][col] = Minimum falling path sum starting from (row,col).
+
+2. Explore all possible choices.
+   - Down Left
+   - Down
+   - Down Right
+
+3. Combine the answers.
+   Minimum Cost = matrix[row][col] + min(DownLeft, Down, DownRight)
+*/
+
+// ================= Recursion =================
+// TC : O(3^n)
+// SC : O(n)
+
+int solve(int row, int col, vector<vector<int>> &matrix, int n){
+
+    // Invalid State
+
+    if(row < 0 || col < 0 || col >= n)
+        return INT_MAX;
+
+    // Base Case
+
+    if(row == n - 1)
+        return matrix[row][col];
+
+    int left = solve(row + 1, col - 1, matrix, n);
+    if(left != INT_MAX)
+        left += matrix[row][col];
+
+    int middle = solve(row + 1, col, matrix, n);
+    if(middle != INT_MAX)
+        middle += matrix[row][col];
+
+    int right = solve(row + 1, col + 1, matrix, n);
+    if(right != INT_MAX)
+        right += matrix[row][col];
+
+    return min({left, middle, right});
+}
+
+int recursion(vector<vector<int>> &matrix){
+
+    int n = matrix.size();
+
+    int ans = INT_MAX;
+
+    for(int col = 0; col < n; col++)
+        ans = min(ans, solve(0, col, matrix, n));
+
+    return ans;
+}
+
+// ==========================================================
+
+// ================= Memoization =================
+// TC : O(n²)
+// SC : O(n²) + O(n)
+
+const int INF = 1e9;
+
+int solveMemo(int row, int col,
+              vector<vector<int>> &matrix,
+              int n,
+              vector<vector<int>> &dp){
+
+    if(row < 0 || col < 0 || col >= n)
+        return INT_MAX;
+
+    if(row == n - 1)
+        return dp[row][col] = matrix[row][col];
+
+    if(dp[row][col] != INF)
+        return dp[row][col];
+
+    int left = solveMemo(row + 1, col - 1, matrix, n, dp);
+    if(left != INT_MAX)
+        left += matrix[row][col];
+
+    int middle = solveMemo(row + 1, col, matrix, n, dp);
+    if(middle != INT_MAX)
+        middle += matrix[row][col];
+
+    int right = solveMemo(row + 1, col + 1, matrix, n, dp);
+    if(right != INT_MAX)
+        right += matrix[row][col];
+
+    return dp[row][col] = min({left, middle, right});
+}
+
+int memoization(vector<vector<int>> &matrix){
+
+    int n = matrix.size();
+
+    vector<vector<int>> dp(n, vector<int>(n, INF));
+
+    int ans = INT_MAX;
+
+    for(int col = 0; col < n; col++)
+        ans = min(ans, solveMemo(0, col, matrix, n, dp));
+
+    return ans;
+}
+
+// ==========================================================
+
+// ================= Tabulation =================
+// TC : O(n²)
+// SC : O(n²)
+
+int tabulation(vector<vector<int>> &matrix){
+
+    int n = matrix.size();
+
+    vector<vector<int>> dp(n, vector<int>(n));
+
+    // Base Case
+
+    for(int col = 0; col < n; col++)
+        dp[n - 1][col] = matrix[n - 1][col];
+
+    // Remaining Rows
+
+    for(int row = n - 2; row >= 0; row--){
+
+        for(int col = 0; col < n; col++){
+
+            int left = INT_MAX;
+            if(col > 0)
+                left = matrix[row][col] + dp[row + 1][col - 1];
+
+            int middle = matrix[row][col] + dp[row + 1][col];
+
+            int right = INT_MAX;
+            if(col < n - 1)
+                right = matrix[row][col] + dp[row + 1][col + 1];
+
+            dp[row][col] = min({left, middle, right});
+        }
+    }
+
+    int ans = INT_MAX;
+
+    for(int col = 0; col < n; col++)
+        ans = min(ans, dp[0][col]);
+
+    return ans;
+}
+
+// ==========================================================
+
+// ================= Space Optimized =================
+// TC : O(n²)
+// SC : O(n)
+
+int spaceOptimized(vector<vector<int>> &matrix){
+
+    int n = matrix.size();
+
+    vector<int> prev(n);
+
+    // Base Case
+
+    for(int col = 0; col < n; col++)
+        prev[col] = matrix[n - 1][col];
+
+    // Remaining Rows
+
+    for(int row = n - 2; row >= 0; row--){
+
+        vector<int> curr(n);
+
+        for(int col = 0; col < n; col++){
+
+            int left = INT_MAX;
+            if(col > 0)
+                left = matrix[row][col] + prev[col - 1];
+
+            int middle = matrix[row][col] + prev[col];
+
+            int right = INT_MAX;
+            if(col < n - 1)
+                right = matrix[row][col] + prev[col + 1];
+
+            curr[col] = min({left, middle, right});
+        }
+
+        prev = curr;
+    }
+
+    int ans = INT_MAX;
+
+    for(int col = 0; col < n; col++)
+        ans = min(ans, prev[col]);
+
+    return ans;
+}
+
+// ==========================================================
+
+int main(){
+
+    vector<vector<int>> matrix = {
+        {2,1,3},
+        {6,5,4},
+        {7,8,9}
+    };
+
+    cout << "Recursion          : " << recursion(matrix) << "\n";
+    cout << "Memoization        : " << memoization(matrix) << "\n";
+    cout << "Tabulation         : " << tabulation(matrix) << "\n";
+    cout << "Space Optimized    : " << spaceOptimized(matrix) << "\n";
+
+    return 0;
+}   

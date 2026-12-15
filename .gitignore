@@ -39,3 +39,6 @@ test-results/
 *.exe
 *.o
 *.out
+
+# Generated compiler assets
+/apps/web/public/compiler/

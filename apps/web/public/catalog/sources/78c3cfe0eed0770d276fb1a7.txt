@@ -1,0 +1,340 @@
+/*
+============================================================
+                Distinct Subsequences (LeetCode 115)
+============================================================
+
+Given two strings s and t,
+
+Return the number of distinct subsequences of s
+which equals t.
+
+------------------------------------------------------------
+
+Example 1
+
+s = "rabbbit"
+
+t = "rabbit"
+
+Output
+
+3
+
+Explanation
+
+There are three different ways to remove one 'b'
+from "rabbbit" to obtain "rabbit".
+
+------------------------------------------------------------
+
+Example 2
+
+s = "babgbag"
+
+t = "bag"
+
+Output
+
+5
+
+------------------------------------------------------------
+
+Key Observation
+
+At every character of s,
+
+we have two choices.
+
+If
+
+s[i] == t[j]
+
+then
+
+1) Take this character
+
+2) Skip this character
+
+If they don't match,
+
+we can only skip the current character.
+
+------------------------------------------------------------
+
+Recurrence
+
+if(s[i-1]==t[j-1])
+
+dp[i][j]
+
+=
+
+dp[i-1][j-1]
+
++
+
+dp[i-1][j]
+
+-----------------------------------------
+
+else
+
+dp[i][j]
+
+=
+
+dp[i-1][j]
+
+------------------------------------------------------------
+
+DP State
+
+dp[i][j]
+
+=
+
+Number of ways to form
+
+t[0...j-1]
+
+using
+
+s[0...i-1]
+
+------------------------------------------------------------
+
+Base Cases
+
+dp[i][0] = 1
+
+Because an empty string can always be formed by
+choosing nothing.
+
+-----------------------------------------
+
+dp[0][j] = 0
+
+A non-empty string cannot be formed from
+an empty source string.
+
+------------------------------------------------------------
+
+Time Complexity
+
+Recursion          : O(2^n)
+
+Memoization        : O(n*m)
+
+Tabulation         : O(n*m)
+
+Space Optimization : O(m)
+
+============================================================
+*/
+
+#include<bits/stdc++.h>
+using namespace std;
+
+
+//------------------------------------------------------------
+// Recursion
+//------------------------------------------------------------
+
+int helperRec(int i,int j,string &s,string &t){
+
+    if(j==0)
+        return 1;
+
+    if(i==0)
+        return 0;
+
+    if(s[i-1]==t[j-1]){
+
+        return helperRec(i-1,j-1,s,t)
+             + helperRec(i-1,j,s,t);
+    }
+
+    return helperRec(i-1,j,s,t);
+}
+
+int numDistinctRec(string s,string t){
+
+    return helperRec(s.size(),t.size(),s,t);
+}
+
+
+//------------------------------------------------------------
+// Memoization
+//------------------------------------------------------------
+
+long long helperMemo(int i,
+                     int j,
+                     string &s,
+                     string &t,
+                     vector<vector<long long>> &dp){
+
+    if(j==0)
+        return 1;
+
+    if(i==0)
+        return 0;
+
+    if(dp[i][j]!=-1)
+        return dp[i][j];
+
+    if(s[i-1]==t[j-1]){
+
+        return dp[i][j]=
+            helperMemo(i-1,j-1,s,t,dp)
+          + helperMemo(i-1,j,s,t,dp);
+    }
+
+    return dp[i][j]=
+        helperMemo(i-1,j,s,t,dp);
+}
+
+int numDistinctMemo(string s,string t){
+
+    int n=s.size();
+    int m=t.size();
+
+    vector<vector<long long>> dp(
+        n+1,
+        vector<long long>(m+1,-1)
+    );
+
+    return helperMemo(n,m,s,t,dp);
+}
+
+
+//------------------------------------------------------------
+// Tabulation
+//------------------------------------------------------------
+
+int numDistinctTab(string s,string t){
+
+    int n=s.size();
+    int m=t.size();
+
+    vector<vector<long long>> dp(
+        n+1,
+        vector<long long>(m+1,0)
+    );
+
+    for(int i=0;i<=n;i++)
+        dp[i][0]=1;
+
+    for(int i=1;i<=n;i++){
+
+        for(int j=1;j<=m;j++){
+
+            if(s[i-1]==t[j-1]){
+
+                dp[i][j]=
+                    dp[i-1][j-1]
+                  + dp[i-1][j];
+            }
+            else{
+
+                dp[i][j]=dp[i-1][j];
+            }
+        }
+    }
+
+    return dp[n][m];
+}
+
+
+//------------------------------------------------------------
+// Space Optimization (2 Arrays)
+//------------------------------------------------------------
+
+int numDistinctSpace(string s,string t){
+
+    int n=s.size();
+    int m=t.size();
+
+    vector<long long> prev(m+1,0),
+                      curr(m+1,0);
+
+    prev[0]=1;
+
+    for(int i=1;i<=n;i++){
+
+        curr[0]=1;
+
+        for(int j=1;j<=m;j++){
+
+            if(s[i-1]==t[j-1]){
+
+                curr[j]=
+                    prev[j-1]
+                  + prev[j];
+            }
+            else{
+
+                curr[j]=prev[j];
+            }
+        }
+
+        prev=curr;
+    }
+
+    return prev[m];
+}
+
+
+//------------------------------------------------------------
+// Space Optimization (Single Array)
+//------------------------------------------------------------
+
+int numDistinctOptimal(string s,string t){
+
+    int n=s.size();
+    int m=t.size();
+
+    vector<long long> dp(m+1,0);
+
+    dp[0]=1;
+
+    for(int i=1;i<=n;i++){
+
+        for(int j=m;j>=1;j--){
+
+            if(s[i-1]==t[j-1]){
+
+                dp[j]+=dp[j-1];
+            }
+        }
+    }
+
+    return dp[m];
+}
+
+
+//------------------------------------------------------------
+// Driver
+//------------------------------------------------------------
+
+int main(){
+
+    string s="babgbag";
+    string t="bag";
+
+    cout<<"Recursion          : "
+        <<numDistinctRec(s,t)<<endl;
+
+    cout<<"Memoization        : "
+        <<numDistinctMemo(s,t)<<endl;
+
+    cout<<"Tabulation         : "
+        <<numDistinctTab(s,t)<<endl;
+
+    cout<<"Space Optimized    : "
+        <<numDistinctSpace(s,t)<<endl;
+
+    cout<<"Single Array DP    : "
+        <<numDistinctOptimal(s,t)<<endl;
+
+    return 0;
+}

@@ -1,0 +1,145 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+                Longest Happy Prefix
+============================================================
+A string is called a happy prefix if it is a non-empty 
+prefix which is also a suffix (excluding itself).
+
+Given a string s, return the longest happy prefix of s. 
+Return an empty string "" if no such prefix exists.
+
+------------------------------------------------------------
+Example
+s = "level"
+Output: "l"
+Explanation: s contains 4 prefix excluding itself 
+("l", "le", "lev", "leve"), and 4 suffix ("l", "el", "vel", "evel"). 
+The largest prefix which is also suffix is given by "l".
+
+s = "ababab"
+Output: "abab"
+Explanation: "abab" is the largest prefix which is also suffix.
+
+------------------------------------------------------------
+Algorithm (KMP - LPS Array)
+1. This problem is a direct application of the KMP algorithm's 
+   LPS (Longest Prefix Suffix) array.
+2. The LPS array stores the length of the longest proper 
+   prefix that is also a suffix for every substring ending 
+   at index `i`.
+3. By building the LPS array for the entire string `s`, the 
+   last value (`lps[n-1]`) will exactly represent the length 
+   of the longest happy prefix for the entire string.
+4. We then simply return the substring from index 0 of that 
+   calculated length.
+============================================================
+*/
+
+
+// ===================== Main Logic ===========================
+// TC : O(N) | SC : O(N)
+
+string longestPrefix(string s) {
+    int n = s.size();
+    if (n == 0) return "";
+    
+    // lps[i] stores the length of the longest proper prefix 
+    // which is also a suffix for s[0...i]
+    vector<int> lps(n, 0);
+
+    int len = 0; // Length of the previous longest prefix suffix
+    int i = 1;
+
+    while (i < n) {
+        
+        // Match found
+        if (s[len] == s[i]) {
+            len++;
+            lps[i] = len;
+            i++;
+        } 
+        // Mismatch
+        else {
+            if (len != 0) {
+                // Fall back to the previous longest valid prefix
+                len = lps[len - 1];
+            } else {
+                // No matching prefix found, lps[i] remains 0
+                i++;
+            }
+        }
+    }
+
+    // lps[n-1] contains the length of the longest happy prefix
+    return s.substr(0, lps[n - 1]);
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string s1 = "level";
+    string s2 = "ababab";
+    string s3 = "leetcode";
+
+    cout << "--- Longest Happy Prefix ---" << endl;
+    
+    cout << "String: " << s1 << endl;
+    cout << "Output: '" << longestPrefix(s1) << "'" << endl << endl;
+
+    cout << "String: " << s2 << endl;
+    cout << "Output: '" << longestPrefix(s2) << "'" << endl << endl;
+
+    cout << "String: " << s3 << endl;
+    cout << "Output: '" << longestPrefix(s3) << "'" << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N)
+                   We traverse the string of length N exactly 
+                   once. The while loop pointers `i` and `len` 
+                   run in strictly amortized linear time because 
+                   `len` is decremented at most as many times 
+                   as it is incremented.
+                   
+Space Complexity : O(N)
+                   We allocate a vector `lps` of size N to 
+                   store the prefix lengths.
+
+============================================================
+Dry Run
+s = "ababab"
+n = 6
+
+1. Initialize lps = [0, 0, 0, 0, 0, 0], len = 0, i = 1
+
+2. i = 1 (b): s[len] != s[i] ('a' != 'b'). len == 0.
+   i++ -> 2.
+
+3. i = 2 (a): s[len] == s[i] ('a' == 'a').
+   len++ -> 1. lps[2] = 1. i++ -> 3.
+
+4. i = 3 (b): s[len] == s[i] ('b' == 'b').
+   len++ -> 2. lps[3] = 2. i++ -> 4.
+
+5. i = 4 (a): s[len] == s[i] ('a' == 'a').
+   len++ -> 3. lps[4] = 3. i++ -> 5.
+
+6. i = 5 (b): s[len] == s[i] ('b' == 'b').
+   len++ -> 4. lps[5] = 4. i++ -> 6.
+
+Final lps array: [0, 0, 1, 2, 3, 4]
+
+The value at lps[n-1] -> lps[5] is 4.
+Return s.substr(0, 4) -> "abab".
+============================================================
+*/

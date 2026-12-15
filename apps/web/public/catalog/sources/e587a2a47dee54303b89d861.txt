@@ -1,0 +1,141 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+              Longest Bitonic Subsequence
+============================================================
+A subsequence is called Bitonic if it first strictly 
+increases and then strictly decreases. 
+(Note: Your logic strictly requires both an increasing left 
+side and a decreasing right side to form a true peak).
+
+Given an array of integers, find the length of the longest 
+bitonic subsequence.
+
+------------------------------------------------------------
+Example
+nums = [1, 11, 2, 10, 4, 5, 2, 1]
+Output: 6
+Explanation: 
+The longest bitonic subsequence is [1, 2, 10, 5, 2, 1] 
+or [1, 2, 4, 5, 2, 1]. Both have a length of 6.
+
+------------------------------------------------------------
+Algorithm (LIS + LDS)
+1. Calculate the Longest Increasing Subsequence (LIS) for 
+   every element from Left to Right. (dp array: lis)
+2. Calculate the Longest Decreasing Subsequence (LDS) for 
+   every element from Right to Left. (dp array: lds)
+3. Iterate through the array treating each element as a 'Peak'.
+4. The longest bitonic sequence peaking at index i will be 
+   lis[i] + lds[i] - 1 (We subtract 1 because the peak 
+   element is counted twice).
+============================================================
+*/
+
+
+// ===================== Main Logic ===========================
+// TC : O(n^2) | SC : O(n)
+
+int longestBitonicSequence(int n, vector<int>& nums) {
+    
+    // lis[i] stores the LIS ending at index i
+    // lds[i] stores the LDS starting at index i
+    vector<int> lis(n, 1), lds(n, 1);
+    
+    // 1. Calculate LIS from left to right
+    for(int i = 1; i < n; i++) {
+        for(int prev = 0; prev < i; prev++) {
+            
+            if(nums[prev] < nums[i] && lis[prev] + 1 > lis[i]) {
+                lis[i] = lis[prev] + 1;
+            }
+        }
+    }
+    
+    // 2. Calculate LDS from right to left
+    for(int i = n - 2; i >= 0; i--) {
+        for(int prev = n - 1; prev > i; prev--) {
+            
+            if(nums[prev] < nums[i] && lds[prev] + 1 > lds[i]) {
+                lds[i] = lds[prev] + 1;
+            }
+        }
+    }
+    
+    int maxi = 0;
+    
+    // 3. Find the maximum bitonic length
+    for(int i = 0; i < n; i++) {
+        
+        // This condition guarantees it's a TRUE peak 
+        // (it must increase from the left AND decrease to the right)
+        if(lis[i] > 1 && lds[i] > 1) {
+            maxi = max(maxi, lis[i] + lds[i] - 1);
+        }
+    }
+    
+    return maxi;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    vector<int> nums = {1, 2, 5, 3, 2};
+    int n = nums.size();
+
+    cout << "Length of Longest Bitonic Subsequence: " 
+         << longestBitonicSequence(n, nums) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(n^2) 
+                   We run two nested loops to build the `lis` 
+                   array, and two nested loops for the `lds` array.
+                   
+Space Complexity : O(n) 
+                   We use two arrays (`lis` and `lds`) of size n.
+
+============================================================
+Dry Run
+nums = [1, 2, 5, 3, 2]
+
+Step 1: Build LIS (Left to Right)
+  i=0 (1): lis = [1]
+  i=1 (2): 2>1 -> lis = [1, 2]
+  i=2 (5): 5>2 -> lis = [1, 2, 3]
+  i=3 (3): 3>2 -> lis = [1, 2, 3, 3]
+  i=4 (2): 2>1 -> lis = [1, 2, 3, 3, 2]
+  Result LIS: [1, 2, 3, 3, 2]
+
+Step 2: Build LDS (Right to Left)
+  i=4 (2): lds = [_, _, _, _, 1]
+  i=3 (3): 3>2 -> lds = [_, _, _, 2, 1]
+  i=2 (5): 5>3 -> lds = [_, _, 3, 2, 1]
+  i=1 (2): No elements on the right are smaller -> lds = [_, 1, 3, 2, 1]
+  i=0 (1): No elements on the right are smaller -> lds = [1, 1, 3, 2, 1]
+  Result LDS: [1, 1, 3, 2, 1]
+
+Step 3: Combine and Find Peak
+  i=0 (val 1): lis=1, lds=1 -> Ignore (not a peak)
+  i=1 (val 2): lis=2, lds=1 -> Ignore (not a peak)
+  
+  i=2 (val 5): lis=3, lds=3 
+               -> Valid Peak! Length = 3 + 3 - 1 = 5
+               
+  i=3 (val 3): lis=3, lds=2 
+               -> Valid Peak! Length = 3 + 2 - 1 = 4
+               
+  i=4 (val 2): lis=2, lds=1 -> Ignore (not a peak)
+
+Max Length = 5.
+============================================================
+*/

@@ -1,0 +1,208 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+              Palindrome Partitioning II
+============================================================
+Given a string s, partition s such that every substring of 
+the partition is a palindrome.
+
+Return the minimum cuts needed for a palindrome partitioning 
+of s.
+
+------------------------------------------------------------
+Example
+s = "aab"
+Output: 1
+Explanation: 
+The palindrome partitioning ["aa", "b"] could be produced 
+using 1 cut.
+
+------------------------------------------------------------
+Algorithm (Front Partition DP)
+1. We start at index `i` and try to make a cut at every index 
+   `k` from `i` to `n-1`.
+2. If the substring s[i...k] is a palindrome, it's a valid 
+   partition. We make 1 cut, and recursively ask for the 
+   minimum cuts needed for the remaining string from `k+1`.
+3. If we reach the end of the string (i == n), no more cuts 
+   are needed, so return 0.
+4. Because the loop adds 1 cut for the final substring that 
+   reaches the end, we subtract 1 from our final answer.
+============================================================
+*/
+
+
+// ===================== Helper Functions =====================
+
+// Basic palindrome check for pure recursion
+bool isPalindrome(int i, int j, string &s) {
+    while (i < j) {
+        if (s[i] != s[j]) return false;
+        i++;
+        j--;
+    }
+    return true;
+}
+
+// Memoized palindrome check (used in Memoization and Tabulation)
+bool checkPal(int i, int j, string &s, vector<vector<int>> &pal) {
+    if (pal[i][j] != -1) return pal[i][j];
+    
+    int left = i, right = j;
+    while (left < right) {
+        if (s[left] != s[right]) {
+            return pal[i][j] = false;
+        }
+        left++;
+        right--;
+    }
+    return pal[i][j] = true;
+}
+
+
+// ===================== Recursion ===========================
+// TC : Exponential O(2^n) | SC : O(n) auxiliary stack space
+
+int solve(int i, string &s, int n) {
+    if (i == n) return 0;
+    
+    int ways = INT_MAX;
+    
+    for (int k = i; k < n; k++) {
+        if (isPalindrome(i, k, s)) {
+            int cnt = 1 + solve(k + 1, s, n);
+            ways = min(ways, cnt);
+        }
+    }
+    
+    return ways;
+}
+
+int recursion(string s) {
+    int n = s.size();
+    if (n == 0 || n == 1) return 0;
+    
+    return solve(0, s, n) - 1;
+}
+
+
+// ===================== Memoization =========================
+// TC : O(n^3) | SC : O(n^2) + O(n) stack
+
+int solveMemo(int i, string &s, int n, vector<int> &dp, vector<vector<int>> &pal) {
+    if (i == n) return 0;
+    
+    if (dp[i] != -1) return dp[i];
+    
+    int ways = INT_MAX;
+    
+    for (int k = i; k < n; k++) {
+        
+        // Use memoized palindrome check to save time
+        if (checkPal(i, k, s, pal)) {
+            int cnt = 1 + solveMemo(k + 1, s, n, dp, pal);
+            ways = min(ways, cnt);
+        }
+    }
+    
+    return dp[i] = ways;
+}
+
+int memoization(string s) {
+    int n = s.size();
+    if (n == 0 || n == 1) return 0;
+    
+    vector<int> dp(n, -1);
+    vector<vector<int>> pal(n, vector<int>(n, -1));
+    
+    return solveMemo(0, s, n, dp, pal) - 1;
+}
+
+
+// ===================== Tabulation ==========================
+// TC : O(n^3) overall (due to string traversal in check) | SC : O(n^2)
+
+int tabulation(string s) {
+    int n = s.size();
+    if (n == 0 || n == 1) return 0;
+    
+    // dp array of size n+1 to safely handle dp[k+1] when k = n-1
+    vector<int> dp(n + 1, 0);
+    vector<vector<int>> pal(n, vector<int>(n, -1));
+    
+    for (int i = n - 1; i >= 0; i--) {
+        
+        int ways = INT_MAX;
+        
+        for (int k = i; k < n; k++) {
+            
+            if (checkPal(i, k, s, pal)) {
+                int cnt = 1 + dp[k + 1];
+                ways = min(ways, cnt);
+            }
+        }
+        
+        dp[i] = ways;
+    }
+    
+    return dp[0] - 1;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string s = "aab";
+
+    cout << "Recursion   : " << recursion(s) << endl;
+    cout << "Memoization : " << memoization(s) << endl;
+    cout << "Tabulation  : " << tabulation(s) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(n^3) 
+                   There are n states (i from 0 to n-1).
+                   Inside, a loop runs up to n times.
+                   Inside the loop, checkPal can take O(n) in 
+                   the worst case to verify a palindrome.
+                   (Note: Precomputing the palindrome table 
+                   can reduce this to strictly O(n^2)).
+                   
+Space Complexity : O(n^2) 
+                   For the 2D `pal` table used to memoize 
+                   the palindrome checks.
+
+============================================================
+Dry Run (Tabulation)
+s = "aab"
+n = 3
+
+Initial State:
+dp = [0, 0, 0, 0] (Size n+1, all 0)
+
+i = 2 (Substring "b")
+  k = 2 ("b" is palindrome) -> cnt = 1 + dp[3] = 1 + 0 = 1
+  dp[2] = 1
+
+i = 1 (Substring "ab")
+  k = 1 ("a" is palindrome) -> cnt = 1 + dp[2] = 1 + 1 = 2
+  k = 2 ("ab" is NOT palindrome) -> Ignore
+  dp[1] = 2
+
+i = 0 (Substring "aab")
+  k = 0 ("a" is palindrome) -> cnt = 1 + dp[1] = 1 + 2 = 3
+  k = 1 ("aa" is palindrome) -> cnt = 1 + dp[2] = 1 + 1 = 2
+  k = 2 ("aab" is NOT palindrome) -> Ignore
+  dp[0] = min(3, 2) = 2
+
+Final Answer: dp[0] - 1 = 2 - 1 = 1
+============================================================
+*/

@@ -1,0 +1,145 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+                   Minimum Cost of Ropes
+============================================================
+Given an array `arr` containing the lengths of N ropes, we 
+need to connect these ropes into one rope. The cost to 
+connect two ropes is equal to the sum of their lengths. 
+Find the minimum cost to connect all the ropes.
+
+------------------------------------------------------------
+Example
+arr = [4, 3, 2, 6]
+Output: 29
+Explanation: 
+1. Connect 2 and 3 (Cost = 5). Ropes become [4, 6, 5].
+2. Connect 4 and 5 (Cost = 9). Ropes become [6, 9].
+3. Connect 6 and 9 (Cost = 15). Ropes become [15].
+Total cost = 5 + 9 + 15 = 29.
+
+------------------------------------------------------------
+Algorithm (Min-Heap / Greedy)
+1. To minimize the total cost, we should always connect the 
+   two shortest ropes available. This is a classic Greedy 
+   approach.
+2. We push all the rope lengths into a Min-Heap.
+3. While there is more than 1 rope in the heap, we extract 
+   the two smallest ropes, add their lengths to get the 
+   connection cost, and add this cost to our total cost.
+4. We then push the newly formed combined rope back into 
+   the heap.
+5. Repeat until only one rope remains.
+============================================================
+*/
+
+
+// ===================== Main Logic ===========================
+// TC : O(N log N) | SC : O(N)
+
+// Note: Using long long for cost is highly recommended as the 
+// total sum can exceed the 32-bit integer limit for large inputs.
+long long minCost(vector<int>& arr) {
+    
+    long long cost = 0;
+    
+    // Min-heap to always get the two smallest elements
+    priority_queue<int, vector<int>, greater<int>> pq;
+    
+    for (auto &i : arr) {
+        pq.push(i);
+    }
+    
+    // Continue combining until only 1 rope is left
+    while (pq.size() > 1) {
+        
+        int first = pq.top();
+        pq.pop();
+        
+        int second = pq.top();
+        pq.pop();
+        
+        // Cost to connect the two smallest ropes
+        long long sum = first + second;
+        
+        // Add to total cost
+        cost += sum;
+        
+        // Push the combined rope back into the heap
+        pq.push(sum);
+    }
+    
+    return cost;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    vector<int> arr1 = {4, 3, 2, 6};
+    vector<int> arr2 = {4, 2, 7, 6, 9};
+    vector<int> arr3 = {10};
+
+    cout << "--- Minimum Cost of Ropes ---" << endl;
+    
+    cout << "Ropes: [4, 3, 2, 6]" << endl;
+    cout << "Minimum Cost: " << minCost(arr1) << endl << endl;
+
+    cout << "Ropes: [4, 2, 7, 6, 9]" << endl;
+    cout << "Minimum Cost: " << minCost(arr2) << endl << endl;
+
+    cout << "Ropes: [10]" << endl;
+    cout << "Minimum Cost: " << minCost(arr3) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N log N) 
+                   Inserting N elements into the priority 
+                   queue takes O(N log N). The while loop 
+                   runs N - 1 times, and each iteration 
+                   performs two pops and one push, which take 
+                   O(log N). Thus, the overall time is 
+                   O(N log N).
+                   
+Space Complexity : O(N) 
+                   The priority queue stores all N elements 
+                   initially, taking linear space.
+
+============================================================
+Dry Run
+arr = [4, 3, 2, 6]
+
+1. Build Min-Heap: 
+   pq = [2, 3, 4, 6]
+   cost = 0
+
+2. Iteration 1:
+   first = 2, second = 3
+   sum = 5
+   cost = 0 + 5 = 5
+   Push 5 -> pq = [4, 5, 6]
+
+3. Iteration 2:
+   first = 4, second = 5
+   sum = 9
+   cost = 5 + 9 = 14
+   Push 9 -> pq = [6, 9]
+
+4. Iteration 3:
+   first = 6, second = 9
+   sum = 15
+   cost = 14 + 15 = 29
+   Push 15 -> pq = [15]
+
+5. pq.size() == 1. Loop terminates.
+   Return cost = 29.
+============================================================
+*/

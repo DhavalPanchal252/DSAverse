@@ -1,0 +1,186 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+       Pattern Searching (Polynomial Rolling Hash)
+============================================================
+Given a text string `txt` and a pattern string `pat`, find 
+all starting indices where `pat` occurs in `txt`.
+
+------------------------------------------------------------
+Example
+txt = "ababc"
+pat = "ab"
+Output: [0, 2]
+Explanation: "ab" is found starting at index 0 and index 2.
+
+------------------------------------------------------------
+Algorithm
+1. Precompute the powers of a prime (p = 31) modulo 1e9+7.
+2. Build the prefix hash array for both the `txt` and `pat`.
+3. The hash of the entire pattern is retrieved from the last 
+   index of the pattern's prefix hash array.
+4. Iterate through `txt` with a sliding window of size M 
+   (where M is the length of `pat`).
+5. Retrieve the un-normalized hash of the current window in 
+   O(1) time.
+6. To match them, instead of dividing the window's hash by 
+   p^i (which requires expensive modular multiplicative inverse), 
+   we multiply the pattern's hash by p^i. If they match, we 
+   found an occurrence!
+============================================================
+*/
+
+const long long MOD = 1e9 + 7;
+
+// ===================== Helper Functions =====================
+
+// Precomputes the powers of p modulo MOD
+vector<long long> getPower(int n) {
+    vector<long long> power(n);
+    long long p = 31;
+    
+    power[0] = 1;
+    for (int i = 1; i < n; i++) {
+        power[i] = (power[i - 1] * p) % MOD;
+    }
+    
+    return power;
+}
+
+// Precomputes the prefix hashes for O(1) substring hash retrieval
+vector<long long> getPrefix(string &s, vector<long long> &power, int n) {
+    vector<long long> prefix(n);
+    
+    prefix[0] = s[0] - 'a' + 1;
+    
+    for (int i = 1; i < n; i++) {
+        int val = s[i] - 'a' + 1;
+        prefix[i] = (prefix[i - 1] + val * power[i]) % MOD;
+    }
+    
+    return prefix;
+}
+
+// Extracts the un-normalized hash of a substring s[l...r]
+long long getHash(int l, int r, vector<long long> &prefixTxt) {
+    if (l == 0) return prefixTxt[r];
+    
+    return (prefixTxt[r] - prefixTxt[l - 1] + MOD) % MOD;
+}
+
+
+// ===================== Main Logic ===========================
+// TC : O(N + M) | SC : O(N + M)
+
+vector<int> search(string &pat, string &txt) {
+    int n = txt.size();
+    int m = pat.size();
+    
+    // Edge case: pattern is longer than text
+    if (m > n) return {};
+    
+    // 1. Precompute powers and prefix hashes
+    vector<long long> power = getPower(max(n, m));
+    vector<long long> prefixTxt = getPrefix(txt, power, n);
+    vector<long long> prefixPat = getPrefix(pat, power, m);
+    
+    vector<int> ans;
+    
+    // 2. Total hash of the pattern
+    long long hash_pat = prefixPat[m - 1];
+    
+    // 3. Slide the window over txt
+    for (int i = 0; i <= n - m; i++) {
+        
+        // Hash of window txt[i ... i+m-1]
+        long long window = getHash(i, i + m - 1, prefixTxt);
+        
+        // Multiply pattern hash by power[i] to align the base powers
+        if ((hash_pat * power[i]) % MOD == window) {
+            ans.push_back(i); // Note: Returning 0-based indices
+        }
+    }
+    
+    return ans;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string txt = "ababc";
+    string pat = "ab";
+
+    vector<int> occurrences = search(pat, txt);
+
+    cout << "Text    : " << txt << endl;
+    cout << "Pattern : " << pat << endl;
+    cout << "Found at indices: ";
+    
+    if (occurrences.empty()) {
+        cout << "None";
+    } else {
+        for (int idx : occurrences) {
+            cout << idx << " ";
+        }
+    }
+    cout << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N + M) 
+                   Building the power and prefix arrays takes 
+                   linear time. The sliding window loop runs 
+                   in O(N - M) iterations, doing O(1) work 
+                   each time. Overall time is linear.
+                   
+Space Complexity : O(N + M) 
+                   For the `power`, `prefixTxt`, and `prefixPat` 
+                   arrays.
+
+============================================================
+Dry Run
+txt = "ababc", pat = "ab"
+n = 5, m = 2
+p = 31
+
+1. Precomputations:
+   Values: a=1, b=2, c=3
+   power = [1, 31, 961, 29791, 923521]
+   
+   prefixPat ("ab"):
+   prefixPat[0] = 1 * 1 = 1
+   prefixPat[1] = 1 + (2 * 31) = 63
+   hash_pat = 63
+
+   prefixTxt ("ababc"):
+   prefixTxt[0] = 1
+   prefixTxt[1] = 63
+   prefixTxt[2] = 63 + (1 * 961) = 1024
+   prefixTxt[3] = 1024 + (2 * 29791) = 60606
+   ...
+
+2. Sliding Window:
+   i = 0: window = getHash(0, 1) = prefixTxt[1] = 63
+          Check: (hash_pat * power[0]) % MOD == window
+                 (63 * 1) == 63 -> Match! ans.push_back(0)
+
+   i = 1: window = getHash(1, 2) = prefixTxt[2] - prefixTxt[0] = 1024 - 1 = 1023
+          Check: (hash_pat * power[1]) % MOD == window
+                 (63 * 31) == 1023 -> 1953 != 1023 -> No Match
+
+   i = 2: window = getHash(2, 3) = prefixTxt[3] - prefixTxt[1] = 60606 - 63 = 60543
+          Check: (hash_pat * power[2]) % MOD == window
+                 (63 * 961) == 60543 -> Match! ans.push_back(2)
+
+Final Answer: [0, 2]
+============================================================
+*/

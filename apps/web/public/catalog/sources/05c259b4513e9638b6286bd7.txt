@@ -1,0 +1,264 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+                     Burst Balloons
+============================================================
+You are given n balloons, indexed from 0 to n - 1. Each 
+balloon is painted with a number on it represented by an 
+array nums. You are asked to burst all the balloons.
+
+If you burst the ith balloon, you will get 
+nums[i - 1] * nums[i] * nums[i + 1] coins. 
+If i - 1 or i + 1 goes out of bounds of the array, then treat 
+it as if there is a balloon with a 1 painted on it.
+
+Return the maximum coins you can collect by bursting the 
+balloons wisely.
+
+------------------------------------------------------------
+Understanding the Logic (Referencing image_8a7c02.jpg)
+------------------------------------------------------------
+Reverse Thinking: Bursting LAST instead of FIRST
+
+If we pick a balloon to burst FIRST, its neighbors merge.
+This creates overlapping dependencies making DP impossible!
+
+Instead, as shown in the visual reference, we pick a balloon 'k' 
+to burst LAST in the range [i, j]. 
+
+Why? If 'k' is the last to burst in [i, j], then its left and 
+right neighbors at the exact moment it bursts are GUARANTEED 
+to be nums[i-1] and nums[j+1] (which are outside the range and 
+haven't burst yet).
+
+This cleanly splits the problem into two INDEPENDENT subproblems:
+1. Left Subproblem:  Solve for range [i, k-1]
+2. Right Subproblem: Solve for range [k+1, j]
+
+Recurrence:
+Cost = (nums[i-1] * nums[k] * nums[j+1]) 
+       + solve(i, k-1) 
+       + solve(k+1, j)
+============================================================
+*/
+/*
+========================================================================================
+                      BURST BALLOONS: REVERSE THINKING VISUALIZATION 
+                                 (Ref: image_8ada55.jpg)
+========================================================================================
+Legend:
+ [ ] : Current subproblem window (from i to j)
+ ( ) : The balloon chosen to burst LAST (k)
+  x  : Balloons NOT chosen to burst last in this specific step
+ Outside numbers : The boundaries (nums[i-1] and nums[j+1]) which act as dummies.
+========================================================================================
+========================================================================================
+LEVEL 1: The Root Problem
+========================================================================================
+We decide to burst '7' LAST in the entire array.
+Because it bursts last, its left and right neighbors are the outer dummy 1s.
+
+               i           k           j
+   index:  0   1   2   3   4   5   6   7
+   nums:   1 [ 1   5   8  (7)  4   3 ] 1  <-- outer 1s are dummies
+           -----------------------------
+           Ans += 1 * 7 * 1 = 7
+
+                         |
+           --------------+--------------
+          |                             |
+          V                             V
+========================================================================================
+LEVEL 2: The Left and Right Subproblems
+========================================================================================
+Now, '7' acts as the right boundary for the left side, and the left boundary for the right side!
+(Remember, 7 isn't burst yet when we are solving these smaller brackets).
+
+      LEFT BRANCH                                 RIGHT BRANCH
+      Pick '5' to burst LAST here.                Pick '4' to burst LAST here.
+
+           i   k   j                                      i,k  j
+       0   1   2   3   4                              4   5   6   7
+       1 [ 1  (5)  8 ] 7                              7 [(4)  3 ] 1
+       -----------------                              -------------
+       Ans += 1 * 5 * 7 = 35                          Ans += 7 * 4 * 1 = 28
+
+               |                                              |
+        -------+-------                                   ----+----
+       |               |                                 |         |
+       V               V                                 V         V
+========================================================================================
+LEVEL 3: The Final Single-Balloon Subproblems
+========================================================================================
+At this level, the boundaries are the balloons we decided to burst LAST in Level 2.
+
+   Pick '1' LAST          Pick '8' LAST               (Left of 4    Pick '3' LAST
+                                                       is empty)
+     i,k,j                  i,k,j                                     i,k,j
+   0   1   2              2   3   4                                 5   6   7
+   1 [(1)] 5              5 [(8)] 7                                 4 [(3)] 1
+   ---------              ---------                                 ---------
+   Ans += 1*1*5=5         Ans += 5*8*7=280                          Ans += 4*3*1=12
+
+========================================================================================
+*/
+
+// ===================== Recursion ===========================
+// TC : Exponential O(2^n) | SC : O(n) auxiliary stack space
+
+int solve(int i, int j, vector<int>& nums) {
+    // Base Case: If the window is invalid, no coins can be collected
+    if (i > j) return 0;
+    
+    int maxi = INT_MIN;
+    
+    // Try bursting every balloon 'k' LAST in the range [i, j]
+    for (int k = i; k <= j; k++) {
+        
+        int coins = nums[i - 1] * nums[k] * nums[j + 1] 
+                  + solve(i, k - 1, nums) 
+                  + solve(k + 1, j, nums);
+                  
+        maxi = max(maxi, coins);
+    }
+    
+    return maxi;
+}
+
+int recursion(vector<int> nums) {
+    int n = nums.size();
+    
+    // Add dummy '1's at the boundaries
+    nums.insert(nums.begin(), 1);
+    nums.push_back(1);
+    
+    return solve(1, n, nums);
+}
+
+
+// ===================== Memoization =========================
+// TC : O(n^3) | SC : O(n^2) + O(n) stack
+
+int solveMemo(int i, int j, vector<int>& nums, vector<vector<int>>& dp) {
+    if (i > j) return 0;
+    
+    if (dp[i][j] != -1) return dp[i][j];
+    
+    int maxi = INT_MIN;
+    
+    for (int k = i; k <= j; k++) {
+        
+        int coins = nums[i - 1] * nums[k] * nums[j + 1] 
+                  + solveMemo(i, k - 1, nums, dp) 
+                  + solveMemo(k + 1, j, nums, dp);
+                  
+        maxi = max(maxi, coins);
+    }
+    
+    return dp[i][j] = maxi;
+}
+
+int memoization(vector<int> nums) {
+    int n = nums.size();
+    
+    nums.insert(nums.begin(), 1);
+    nums.push_back(1);
+    
+    // Size n+2 to accommodate the dummy boundary balloons
+    vector<vector<int>> dp(n + 2, vector<int>(n + 2, -1));
+    return solveMemo(1, n, nums, dp);
+}
+
+
+// ===================== Tabulation ==========================
+// TC : O(n^3) | SC : O(n^2)
+
+int tabulation(vector<int> nums) {
+    int n = nums.size();
+    
+    nums.insert(nums.begin(), 1);
+    nums.push_back(1);
+    
+    vector<vector<int>> dp(n + 2, vector<int>(n + 2, 0));
+    
+    // Bottom-up evaluation: i goes from n down to 1
+    for (int i = n; i >= 1; i--) {
+        
+        // j goes from i up to n (window expands outwards)
+        for (int j = i; j <= n; j++) {
+            
+            int maxi = INT_MIN;
+            
+            for (int k = i; k <= j; k++) {
+                
+                int coins = nums[i - 1] * nums[k] * nums[j + 1] 
+                          + dp[i][k - 1] 
+                          + dp[k + 1][j];
+                          
+                maxi = max(maxi, coins);
+            }
+            
+            dp[i][j] = maxi;
+        }
+    }
+    
+    return dp[1][n];
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    // Using the exact array from image_8a7c02.jpg (ignoring the dummies for input)
+    vector<int> nums = {1, 5, 8, 7, 4, 3};
+
+    cout << "Recursion   : " << recursion(nums) << endl;
+    cout << "Memoization : " << memoization(nums) << endl;
+    cout << "Tabulation  : " << tabulation(nums) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(n^3) 
+                   Two loops define the interval size and 
+                   starting point (i, j), and one inner loop 
+                   iterates through the pivot 'k'.
+                   
+Space Complexity : O(n^2) 
+                   For the 2D DP table.
+
+============================================================
+Dry Run (Based exactly on image_8a7c02.jpg)
+Original: [1, 5, 8, 7, 4, 3]
+With dummies: [1, 1, 5, 8, 7, 4, 3, 1]
+Indices:      0  1  2  3  4  5  6  7
+
+Root Problem: Range [1, 6]. 
+Let's choose k = 4 (Value 7) to burst LAST.
+
+Cost of bursting k = 4:
+nums[i-1] * nums[k] * nums[j+1] -> nums[0] * nums[4] * nums[7]
+1 * 7 * 1 = 7. (This matches the "Ans += 7" at the top of the image).
+
+Now the problem splits into two chunks:
+1. Left: Range [1, 3] (Values: 1, 5, 8)
+   Boundaries acting as dummies for this chunk are nums[0]=1 and nums[4]=7.
+   Let's pick k = 2 (Value 5) to burst last in this chunk.
+   Cost = nums[0] * nums[2] * nums[4] = 1 * 5 * 7 = 35.
+
+2. Right: Range [5, 6] (Values: 4, 3)
+   Boundaries acting as dummies for this chunk are nums[4]=7 and nums[7]=1.
+   Let's pick k = 5 (Value 4) to burst last in this chunk.
+   Cost = nums[4] * nums[5] * nums[7] = 7 * 4 * 1 = 28.
+
+This recursive breakdown guarantees that whenever a balloon is 
+calculated, its direct un-burst neighbors are definitively known!
+============================================================
+*/

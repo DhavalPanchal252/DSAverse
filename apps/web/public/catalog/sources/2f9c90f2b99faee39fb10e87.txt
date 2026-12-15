@@ -1,0 +1,159 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+===========================================================
+        Longest Common Substring (LCSubstring)
+===========================================================
+
+Given two strings s1 and s2, find the length of the
+Longest Common Substring.
+
+Difference between LCS and LCSubstring:
+
+LCS:
+------
+abcde
+ace
+
+Answer = 3 ("ace")
+
+Characters need NOT be contiguous.
+
+------------------------------------------------------------
+
+LCSubstring:
+------------
+abcde
+abfce
+
+Answer = 2 ("ab")
+
+Characters MUST be contiguous.
+
+------------------------------------------------------------
+
+DP State:
+
+dp[i][j] =
+Length of longest common substring ending at
+
+s1[i-1]
+and
+s2[j-1]
+
+------------------------------------------------------------
+
+Transition
+
+if(s1[i-1] == s2[j-1])
+
+dp[i][j] = 1 + dp[i-1][j-1]
+
+else
+
+dp[i][j] = 0
+
+Why 0?
+
+Because substring must be continuous.
+If characters don't match,
+the current substring immediately breaks.
+
+------------------------------------------------------------
+
+Time Complexity
+
+Recursion      : Exponential
+Memoization    : O(n*m)
+Tabulation     : O(n*m)
+Space Optimized: O(m)
+
+===========================================================
+*/
+
+
+
+// --------------------------------------------------
+// Tabulation
+// --------------------------------------------------
+
+int longestCommonSubstringTab(string s1, string s2) {
+
+    int n = s1.size();
+    int m = s2.size();
+
+    vector<vector<int>> dp(n+1, vector<int>(m+1,0));
+
+    int maxi = 0;
+
+    for(int i=1;i<=n;i++){
+
+        for(int j=1;j<=m;j++){
+
+            if(s1[i-1]==s2[j-1]){
+
+                dp[i][j]=1+dp[i-1][j-1];
+
+                maxi=max(maxi,dp[i][j]);
+            }
+            else{
+
+                dp[i][j]=0;
+            }
+        }
+    }
+
+    return maxi;
+}
+
+// --------------------------------------------------
+// Space Optimization
+// --------------------------------------------------
+
+int longestCommonSubstringSpace(string s1, string s2) {
+
+    int n = s1.size();
+    int m = s2.size();
+
+    vector<int> prev(m+1,0), curr(m+1,0);
+
+    int maxi = 0;
+
+    for(int i=1;i<=n;i++){
+
+        for(int j=1;j<=m;j++){
+
+            if(s1[i-1]==s2[j-1]){
+
+                curr[j]=1+prev[j-1];
+
+                maxi=max(maxi,curr[j]);
+            }
+            else{
+
+                curr[j]=0;
+            }
+        }
+
+        prev=curr;
+    }
+
+    return maxi;
+}
+
+
+int main() {
+
+
+    string s1 = "abcjklp";
+    string s2 = "acjkp";
+
+    cout << "Tabulation       : "
+         << longestCommonSubstringTab(s1,s2) << endl;
+
+    cout << "Space Optimized  : "
+         << longestCommonSubstringSpace(s1,s2) << endl;
+
+    return 0;
+}

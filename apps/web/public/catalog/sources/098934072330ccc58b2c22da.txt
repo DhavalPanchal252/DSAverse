@@ -1,0 +1,183 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+              Distinct Echo Substrings
+============================================================
+Return the number of distinct non-empty substrings of `text` 
+that can be written as the concatenation of some string with 
+itself (i.e., it can be written as "a + a" where "a" is some 
+string).
+
+------------------------------------------------------------
+Example
+text = "abcabcabc"
+Output: 3
+Explanation: The 3 substrings are "abcabc", "bcabca" and 
+"cabcab".
+
+------------------------------------------------------------
+Algorithm (Polynomial Rolling Hash)
+1. Precompute powers and prefix hashes for O(1) substring 
+   hash lookups.
+2. Iterate over all possible even-length windows 
+   (`window = 2, 4, 6...`).
+3. For each window, extract the hash of the `leftHalf` and 
+   the `rightHalf`.
+4. Multiply `leftHalf` by `power[window/2]` so that its base 
+   power aligns with the `rightHalf`.
+5. If the hashes match, double-check using exact string 
+   comparison to avoid hash collisions.
+6. To store the distinct valid "echo" substrings in a set, 
+   we take the hash of the ENTIRE window and normalize it 
+   by multiplying by `power[n - i - 1]`. This ensures that 
+   identical echo substrings found at different indices yield 
+   the exact same hash in the `unordered_set`.
+============================================================
+*/
+
+const long long MOD = 1e9 + 7;
+const long long p = 31;
+
+
+// ===================== Helper Functions =====================
+
+// Precomputes the powers of p modulo MOD
+vector<long long> getPower(int n) {
+    vector<long long> power(n + 1);
+    power[0] = 1;
+    
+    for (int i = 1; i <= n; i++) {
+        power[i] = (power[i - 1] * p) % MOD;
+    }
+    
+    return power;
+}
+
+// Precomputes the prefix hashes for O(1) substring hash retrieval
+vector<long long> getPrefix(int n, const string &s, const vector<long long> &power) {
+    vector<long long> prefix(n);
+    prefix[0] = s[0] - 'a' + 1;
+    
+    for (int i = 1; i < n; i++) {
+        long long val = (1LL * (s[i] - 'a' + 1) * power[i]) % MOD;
+        prefix[i] = (prefix[i - 1] + val) % MOD;
+    }
+    
+    return prefix;
+}
+
+// Extracts the un-normalized hash of a substring from l to r
+long long getHash(int l, int r, const vector<long long> &prefix) {
+    if (l == 0) return prefix[r];
+    return (prefix[r] - prefix[l - 1] + MOD) % MOD;
+}
+
+
+// ===================== Main Logic ===========================
+// TC : O(N^2) | SC : O(N)
+
+int distinctEchoSubstrings(string text) {
+    int n = text.size();
+    
+    vector<long long> power = getPower(n);
+    vector<long long> prefix = getPrefix(n, text, power);
+    
+    unordered_set<long long> st;
+    
+    // Check all possible even window sizes
+    for (int window = 2; window <= n; window += 2) {
+        
+        int half = window / 2;
+        
+        for (int i = 0; i + window <= n; i++) {
+            
+            long long leftHalf = getHash(i, i + half - 1, prefix);
+            long long rightHalf = getHash(i + half, i + window - 1, prefix);
+            
+            // Align the left half's power base with the right half
+            leftHalf = (leftHalf * power[half]) % MOD;
+            
+            // If hashes match
+            if (leftHalf == rightHalf) {
+                
+                // Double check for collisions
+                if (text.compare(i, half, text, i + half, half) == 0) {
+                    
+                    long long wholeHash = getHash(i, i + window - 1, prefix);
+                    
+                    // Normalize the whole window's hash to safely store in the set
+                    // This aligns all matching substrings to the same maximum power
+                    wholeHash = (wholeHash * power[n - i - 1]) % MOD;
+                    
+                    st.insert(wholeHash);
+                }   
+            }
+        }
+    }
+    
+    return st.size();
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string s1 = "abcabcabc";
+    string s2 = "leetcodeleetcode";
+
+    cout << "--- String: " << s1 << " ---" << endl;
+    cout << "Distinct Echo Substrings: " << distinctEchoSubstrings(s1) << endl << endl;
+
+    cout << "--- String: " << s2 << " ---" << endl;
+    cout << "Distinct Echo Substrings: " << distinctEchoSubstrings(s2) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : O(N^2)
+                   The outer loop runs for even lengths up to N. 
+                   The inner loop runs O(N) times. Hash checks 
+                   are O(1). The `compare` function takes O(N), 
+                   but it only runs on valid hash matches, 
+                   making the overall average time O(N^2).
+                   
+Space Complexity : O(N)
+                   We use O(N) space for the `prefix` and 
+                   `power` arrays. The `unordered_set` also 
+                   takes space proportional to the number of 
+                   unique valid echo substrings.
+
+============================================================
+Dry Run
+text = "abcabcabc"
+n = 9
+
+Window = 6 (half = 3)
+  i = 0: leftHalf = hash("abc"), rightHalf = hash("abc" at idx 3)
+         leftHalf * power[3] == rightHalf -> MATCH.
+         wholeHash of "abcabc" is normalized and added to `st`.
+  
+  i = 1: leftHalf = hash("bca"), rightHalf = hash("bca" at idx 4)
+         leftHalf * power[3] == rightHalf -> MATCH.
+         wholeHash of "bcabca" is normalized and added to `st`.
+         
+  i = 2: leftHalf = hash("cab"), rightHalf = hash("cab" at idx 5)
+         leftHalf * power[3] == rightHalf -> MATCH.
+         wholeHash of "cabcab" is normalized and added to `st`.
+
+  i = 3: leftHalf = hash("abc" at idx 3), rightHalf = hash("abc" at idx 6)
+         leftHalf * power[3] == rightHalf -> MATCH.
+         wholeHash of "abcabc" (from idx 3 to 8).
+         When normalized, it yields the EXACT SAME hash as i=0.
+         `st` does not grow! (It is a duplicate echo substring).
+
+Final set size = 3.
+============================================================
+*/

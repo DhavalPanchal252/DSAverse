@@ -1,0 +1,4093 @@
+{
+  "version": 1,
+  "repository": "https://github.com/DhavalPanchal252/DSA-CPP",
+  "commit": "009e6e3b07aae942da0d1e125a3a70ccf652648f",
+  "counts": {
+    "basics": 31,
+    "stl": 22,
+    "maths": 9,
+    "recursion": 36,
+    "hashing": 6,
+    "sorting": 8,
+    "arrays": 41,
+    "binary-search": 32,
+    "strings": 14,
+    "linked-lists": 32,
+    "stack-queue": 32,
+    "bit-manipulation": 25,
+    "sliding-window": 13,
+    "heaps": 12,
+    "greedy": 15,
+    "binary-trees": 35,
+    "bst": 14,
+    "graphs": 58,
+    "dp": 58,
+    "advanced-strings": 15
+  },
+  "items": [
+    {
+      "id": "01a98d891dcd01cb028b4fa9",
+      "module": "basics",
+      "path": "01_BASICS/1_hello.cpp",
+      "title": "Hello",
+      "bytes": 640,
+      "lines": 22
+    },
+    {
+      "id": "434a1fa421185c7c8b027091",
+      "module": "basics",
+      "path": "01_BASICS/2_datatypes.cpp",
+      "title": "Datatypes",
+      "bytes": 380,
+      "lines": 22
+    },
+    {
+      "id": "00fd55e3af418391f935bc2b",
+      "module": "basics",
+      "path": "01_BASICS/3_string_getline.cpp",
+      "title": "String getline",
+      "bytes": 346,
+      "lines": 18
+    },
+    {
+      "id": "b661f3644f1fe21c7b1a1c78",
+      "module": "basics",
+      "path": "01_BASICS/4_ifElse.cpp",
+      "title": "If Else",
+      "bytes": 397,
+      "lines": 24
+    },
+    {
+      "id": "01e1cd8be6cfcb84febc767f",
+      "module": "basics",
+      "path": "01_BASICS/5_array.cpp",
+      "title": "Array",
+      "bytes": 429,
+      "lines": 24
+    },
+    {
+      "id": "f973cd2379d7a86d4acdd79d",
+      "module": "basics",
+      "path": "01_BASICS/6_string.cpp",
+      "title": "String",
+      "bytes": 200,
+      "lines": 16
+    },
+    {
+      "id": "adcc178db034c6a44b14f78d",
+      "module": "basics",
+      "path": "01_BASICS/7_Loops.cpp",
+      "title": "Loops",
+      "bytes": 404,
+      "lines": 26
+    },
+    {
+      "id": "f5c0919ca9c93ac85dac92f2",
+      "module": "basics",
+      "path": "01_BASICS/8_functions.cpp",
+      "title": "Functions",
+      "bytes": 411,
+      "lines": 27
+    },
+    {
+      "id": "43d938d2041d355d5407e38f",
+      "module": "basics",
+      "path": "01_BASICS/9_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 247,
+      "lines": 24
+    },
+    {
+      "id": "abe5fb985194517cc20979d7",
+      "module": "basics",
+      "path": "01_BASICS/10_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 236,
+      "lines": 22
+    },
+    {
+      "id": "fe545e1c324223d0f0b36f4d",
+      "module": "basics",
+      "path": "01_BASICS/11_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 245,
+      "lines": 23
+    },
+    {
+      "id": "1de2ae4521690a8a86c9977d",
+      "module": "basics",
+      "path": "01_BASICS/12_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 217,
+      "lines": 19
+    },
+    {
+      "id": "e269b52445864aacd5382d3a",
+      "module": "basics",
+      "path": "01_BASICS/13_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 234,
+      "lines": 22
+    },
+    {
+      "id": "6a25ab942a7dfd6e32372049",
+      "module": "basics",
+      "path": "01_BASICS/14_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 245,
+      "lines": 23
+    },
+    {
+      "id": "7f440251ea25a328cfa56900",
+      "module": "basics",
+      "path": "01_BASICS/15_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 478,
+      "lines": 30
+    },
+    {
+      "id": "2d32abe1f036038876a94fca",
+      "module": "basics",
+      "path": "01_BASICS/16_pattern .cpp",
+      "title": "Pattern",
+      "bytes": 640,
+      "lines": 36
+    },
+    {
+      "id": "ad729749a417c41caaf5f307",
+      "module": "basics",
+      "path": "01_BASICS/17_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 636,
+      "lines": 34
+    },
+    {
+      "id": "559d11f9d7cf16f2710c00d8",
+      "module": "basics",
+      "path": "01_BASICS/18_patterns.cpp",
+      "title": "Patterns",
+      "bytes": 1125,
+      "lines": 56
+    },
+    {
+      "id": "5572170704fc17d12cc64bf2",
+      "module": "basics",
+      "path": "01_BASICS/19_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 357,
+      "lines": 31
+    },
+    {
+      "id": "6c2b48dcc9b07d9db3cb5246",
+      "module": "basics",
+      "path": "01_BASICS/20_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 340,
+      "lines": 26
+    },
+    {
+      "id": "395a510b7cb76cfa2c6aa1ce",
+      "module": "basics",
+      "path": "01_BASICS/21_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 501,
+      "lines": 31
+    },
+    {
+      "id": "a19d40c0cb891e7879cc10df",
+      "module": "basics",
+      "path": "01_BASICS/22_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 533,
+      "lines": 32
+    },
+    {
+      "id": "d96171de4dfceb8589cb28aa",
+      "module": "basics",
+      "path": "01_BASICS/23_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 331,
+      "lines": 24
+    },
+    {
+      "id": "86462a638eef0de18bc43aa9",
+      "module": "basics",
+      "path": "01_BASICS/24_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 331,
+      "lines": 24
+    },
+    {
+      "id": "15f7c33909333d0b9cc79c8c",
+      "module": "basics",
+      "path": "01_BASICS/25_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 351,
+      "lines": 26
+    },
+    {
+      "id": "64a20b5be77534f73756b72d",
+      "module": "basics",
+      "path": "01_BASICS/26_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 784,
+      "lines": 41
+    },
+    {
+      "id": "82a483eca9c2b270684bd7c7",
+      "module": "basics",
+      "path": "01_BASICS/27_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 299,
+      "lines": 22
+    },
+    {
+      "id": "19fa8a8e2a1b1824fa42e22d",
+      "module": "basics",
+      "path": "01_BASICS/28_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 1160,
+      "lines": 62
+    },
+    {
+      "id": "bca3cb69dc965c3fcc8e3937",
+      "module": "basics",
+      "path": "01_BASICS/29_patterns.cpp",
+      "title": "Patterns",
+      "bytes": 946,
+      "lines": 53
+    },
+    {
+      "id": "006dd0061ba494cf26bfa2c3",
+      "module": "basics",
+      "path": "01_BASICS/30_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 448,
+      "lines": 27
+    },
+    {
+      "id": "d5ea9fdb07fd2019ebb8fb00",
+      "module": "basics",
+      "path": "01_BASICS/31_pattern.cpp",
+      "title": "Pattern",
+      "bytes": 551,
+      "lines": 30
+    },
+    {
+      "id": "0d7cb14bf75c086454ff0573",
+      "module": "stl",
+      "path": "02_STL/deque.cpp",
+      "title": "Deque",
+      "bytes": 647,
+      "lines": 26
+    },
+    {
+      "id": "bdc70bfc39543719dff2e38c",
+      "module": "stl",
+      "path": "02_STL/iterator_begin.cpp",
+      "title": "Iterator begin",
+      "bytes": 512,
+      "lines": 17
+    },
+    {
+      "id": "d8c1ab62a0254122f5e3bdcb",
+      "module": "stl",
+      "path": "02_STL/iterator_end.cpp",
+      "title": "Iterator end",
+      "bytes": 428,
+      "lines": 16
+    },
+    {
+      "id": "3f0752f15e6d9c1dc1e3fde9",
+      "module": "stl",
+      "path": "02_STL/iterator_loop.cpp",
+      "title": "Iterator loop",
+      "bytes": 422,
+      "lines": 23
+    },
+    {
+      "id": "3bc153f7af4e051ed7109698",
+      "module": "stl",
+      "path": "02_STL/lists.cpp",
+      "title": "Lists",
+      "bytes": 314,
+      "lines": 18
+    },
+    {
+      "id": "2ccf17f9327b0028928bd9e7",
+      "module": "stl",
+      "path": "02_STL/lower_bound.cpp",
+      "title": "Lower bound",
+      "bytes": 740,
+      "lines": 32
+    },
+    {
+      "id": "8b6ef5f2464b4acb1bc76d52",
+      "module": "stl",
+      "path": "02_STL/map.cpp",
+      "title": "Map",
+      "bytes": 1048,
+      "lines": 35
+    },
+    {
+      "id": "f1ec883aa817b7cba7a325de",
+      "module": "stl",
+      "path": "02_STL/maxElement.cpp",
+      "title": "Max Element",
+      "bytes": 163,
+      "lines": 10
+    },
+    {
+      "id": "0b8aad2e38c6af0c7bc84a61",
+      "module": "stl",
+      "path": "02_STL/multisets.cpp",
+      "title": "Multisets",
+      "bytes": 1320,
+      "lines": 63
+    },
+    {
+      "id": "b57b6372eabb7a572e680a5d",
+      "module": "stl",
+      "path": "02_STL/pairs.cpp",
+      "title": "Pairs",
+      "bytes": 525,
+      "lines": 23
+    },
+    {
+      "id": "ae27f929b192bd00d84b42ab",
+      "module": "stl",
+      "path": "02_STL/permutation.cpp",
+      "title": "Permutation",
+      "bytes": 308,
+      "lines": 12
+    },
+    {
+      "id": "0ffd354739fe2e947141e7de",
+      "module": "stl",
+      "path": "02_STL/popcount.cpp",
+      "title": "Popcount",
+      "bytes": 268,
+      "lines": 13
+    },
+    {
+      "id": "4d495bb5a2b3968421388736",
+      "module": "stl",
+      "path": "02_STL/priorityQueue.cpp",
+      "title": "Priority Queue",
+      "bytes": 672,
+      "lines": 33
+    },
+    {
+      "id": "a51cf0156b827172a1cf2a2f",
+      "module": "stl",
+      "path": "02_STL/queue.cpp",
+      "title": "Queue",
+      "bytes": 339,
+      "lines": 21
+    },
+    {
+      "id": "a2268f1609565b366a7a4dfb",
+      "module": "stl",
+      "path": "02_STL/sets.cpp",
+      "title": "Sets",
+      "bytes": 891,
+      "lines": 30
+    },
+    {
+      "id": "dba094fe479e4112b17800bb",
+      "module": "stl",
+      "path": "02_STL/sort_2.cpp",
+      "title": "Sort 2",
+      "bytes": 709,
+      "lines": 27
+    },
+    {
+      "id": "c2659a12fea1cd9b5f8b846d",
+      "module": "stl",
+      "path": "02_STL/sort.cpp",
+      "title": "Sort",
+      "bytes": 399,
+      "lines": 24
+    },
+    {
+      "id": "0753380185ac4bca2f0edda4",
+      "module": "stl",
+      "path": "02_STL/stack.cpp",
+      "title": "Stack",
+      "bytes": 533,
+      "lines": 28
+    },
+    {
+      "id": "f9fc89a4fb89c4a613103e6b",
+      "module": "stl",
+      "path": "02_STL/unorderSet.cpp",
+      "title": "Unorder Set",
+      "bytes": 198,
+      "lines": 10
+    },
+    {
+      "id": "cc5aef2ed4a6fdf5d6fef2c3",
+      "module": "stl",
+      "path": "02_STL/vector_erase.cpp",
+      "title": "Vector erase",
+      "bytes": 486,
+      "lines": 24
+    },
+    {
+      "id": "d471af4b7b18b531d58e21b4",
+      "module": "stl",
+      "path": "02_STL/vector.cpp",
+      "title": "Vector",
+      "bytes": 869,
+      "lines": 28
+    },
+    {
+      "id": "8a27fd64a57f42dc49e8de76",
+      "module": "stl",
+      "path": "02_STL/vector.insert.cpp",
+      "title": "Vector.insert",
+      "bytes": 653,
+      "lines": 31
+    },
+    {
+      "id": "4b0a6bbbb87f208fe2bf3110",
+      "module": "maths",
+      "path": "03_MATHS/24_SieveofEratosthenes.cpp",
+      "title": "Sieveof Eratosthenes",
+      "bytes": 1256,
+      "lines": 63
+    },
+    {
+      "id": "bad77ae1f803f5f4493ea598",
+      "module": "maths",
+      "path": "03_MATHS/armstrong.cpp",
+      "title": "Armstrong",
+      "bytes": 472,
+      "lines": 25
+    },
+    {
+      "id": "175cee96dd63c058c3ceea95",
+      "module": "maths",
+      "path": "03_MATHS/count_digits.cpp",
+      "title": "Count digits",
+      "bytes": 263,
+      "lines": 18
+    },
+    {
+      "id": "4ff72658c83b42acb38d65e8",
+      "module": "maths",
+      "path": "03_MATHS/divisors.cpp",
+      "title": "Divisors",
+      "bytes": 946,
+      "lines": 54
+    },
+    {
+      "id": "ce22be678063cd75aba4e15f",
+      "module": "maths",
+      "path": "03_MATHS/gcd.cpp",
+      "title": "Gcd",
+      "bytes": 1532,
+      "lines": 69
+    },
+    {
+      "id": "4be083a2031d521e25c94f91",
+      "module": "maths",
+      "path": "03_MATHS/palindrom.cpp",
+      "title": "Palindrom",
+      "bytes": 565,
+      "lines": 23
+    },
+    {
+      "id": "99ca4bc42331ea8ffde643cc",
+      "module": "maths",
+      "path": "03_MATHS/prime_factorization.cpp",
+      "title": "Prime factorization",
+      "bytes": 1232,
+      "lines": 62
+    },
+    {
+      "id": "8cb619cec96adf949c618f18",
+      "module": "maths",
+      "path": "03_MATHS/prime.cpp",
+      "title": "Prime",
+      "bytes": 350,
+      "lines": 24
+    },
+    {
+      "id": "058534bdc8c4fe116687337d",
+      "module": "maths",
+      "path": "03_MATHS/reverse_number.cpp",
+      "title": "Reverse number",
+      "bytes": 506,
+      "lines": 21
+    },
+    {
+      "id": "ac9dc1e29b0bd8c9ea675a56",
+      "module": "recursion",
+      "path": "04_Recursion/1_Basic/fact.cpp",
+      "title": "Fact",
+      "bytes": 206,
+      "lines": 13
+    },
+    {
+      "id": "d814c08f9138504d6c7b4c3e",
+      "module": "recursion",
+      "path": "04_Recursion/1_Basic/fibonacci.cpp",
+      "title": "Fibonacci",
+      "bytes": 408,
+      "lines": 22
+    },
+    {
+      "id": "8c5854d55c9d2c4fffdd52d1",
+      "module": "recursion",
+      "path": "04_Recursion/1_Basic/palindrom_NIceQ.cpp",
+      "title": "Palindrom N Ice Q",
+      "bytes": 1117,
+      "lines": 38
+    },
+    {
+      "id": "00bcf9ef273ef76903d61956",
+      "module": "recursion",
+      "path": "04_Recursion/1_Basic/palindrom.cpp",
+      "title": "Palindrom",
+      "bytes": 321,
+      "lines": 18
+    },
+    {
+      "id": "d0905d4a18db4e469b6a149f",
+      "module": "recursion",
+      "path": "04_Recursion/1_Basic/print.cpp",
+      "title": "Print",
+      "bytes": 209,
+      "lines": 20
+    },
+    {
+      "id": "e22574364d3d71dd3d1d164b",
+      "module": "recursion",
+      "path": "04_Recursion/1_Basic/printName.cpp",
+      "title": "Print Name",
+      "bytes": 224,
+      "lines": 19
+    },
+    {
+      "id": "ebb1da010dd907164f16227c",
+      "module": "recursion",
+      "path": "04_Recursion/1_Basic/printNum.cpp",
+      "title": "Print Num",
+      "bytes": 538,
+      "lines": 44
+    },
+    {
+      "id": "1d4be36b68ee15ddc7308e81",
+      "module": "recursion",
+      "path": "04_Recursion/1_Basic/reverseArray.cpp",
+      "title": "Reverse Array",
+      "bytes": 541,
+      "lines": 35
+    },
+    {
+      "id": "333ea8a0800a8076031e43ec",
+      "module": "recursion",
+      "path": "04_Recursion/1_Basic/sumN.cpp",
+      "title": "Sum N",
+      "bytes": 206,
+      "lines": 14
+    },
+    {
+      "id": "8b7eb5fc4441793361755404",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/1_stoi.cpp",
+      "title": "Stoi",
+      "bytes": 717,
+      "lines": 45
+    },
+    {
+      "id": "64c449357163b4eb8a4d3c5c",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/2_power.cpp",
+      "title": "Power",
+      "bytes": 457,
+      "lines": 34
+    },
+    {
+      "id": "d62b20acc59dd116210f2a58",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/3_CountGoodNumbers.cpp",
+      "title": "Count Good Numbers",
+      "bytes": 1811,
+      "lines": 98
+    },
+    {
+      "id": "0e051457e9450b4f2bdb6795",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/4_sortStack.cpp",
+      "title": "Sort Stack",
+      "bytes": 678,
+      "lines": 52
+    },
+    {
+      "id": "00d28d99b2ba634f5395b0eb",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/5_reverseStack.cpp",
+      "title": "Reverse Stack",
+      "bytes": 829,
+      "lines": 62
+    },
+    {
+      "id": "15b9bc35a51c6cec414e1006",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/6_StringsWithoutAdjacentZeros.cpp",
+      "title": "Strings Without Adjacent Zeros",
+      "bytes": 1290,
+      "lines": 69
+    },
+    {
+      "id": "2da757d9ea0fef757fe34555",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/7_PowerSet.cpp",
+      "title": "Power Set",
+      "bytes": 2337,
+      "lines": 127
+    },
+    {
+      "id": "516371e8c11da44011151410",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/8_SubsequenceWithsumK.cpp",
+      "title": "Subsequence Withsum K",
+      "bytes": 4735,
+      "lines": 268
+    },
+    {
+      "id": "58ee3964d02df7ebc9c8ee0b",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/9_CountSubsequenceWithsumK.cpp",
+      "title": "Count Subsequence Withsum K",
+      "bytes": 2298,
+      "lines": 129
+    },
+    {
+      "id": "1743d2e465c07a13ad3564a0",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/10_GenerateSubsequenceWithsumK.cpp",
+      "title": "Generate Subsequence Withsum K",
+      "bytes": 773,
+      "lines": 52
+    },
+    {
+      "id": "8bd95e02ad3441e181d7ee2f",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/11_GenerateOnlyOneSubsequenceWithsumK.cpp",
+      "title": "Generate Only One Subsequence Withsum K",
+      "bytes": 876,
+      "lines": 55
+    },
+    {
+      "id": "8641fa8dde7a5f4a6d03c1ac",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/12_CombinationSum.cpp",
+      "title": "Combination Sum",
+      "bytes": 2946,
+      "lines": 148
+    },
+    {
+      "id": "f792eedee818f7b12e1e2d64",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/13_CombinationSum2.cpp",
+      "title": "Combination Sum2",
+      "bytes": 3225,
+      "lines": 173
+    },
+    {
+      "id": "c1ce041a9ad7eaa52e2cc716",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/14_SubsetSum.cpp",
+      "title": "Subset Sum",
+      "bytes": 2385,
+      "lines": 129
+    },
+    {
+      "id": "9e8207cfd54bcf9c3c0a7404",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/15_Subset2.cpp",
+      "title": "Subset2",
+      "bytes": 3649,
+      "lines": 206
+    },
+    {
+      "id": "6a666c0c203094317962a36b",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/16_permutation.cpp",
+      "title": "Permutation",
+      "bytes": 3739,
+      "lines": 206
+    },
+    {
+      "id": "8207f7cb8cd43510027c83d6",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/17_combinationSum3.cpp",
+      "title": "Combination Sum3",
+      "bytes": 2326,
+      "lines": 128
+    },
+    {
+      "id": "cea3e2ec24820db9ca16438b",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/18_LetterCombinationsOfPhoneNumber.cpp",
+      "title": "Letter Combinations Of Phone Number",
+      "bytes": 2225,
+      "lines": 124
+    },
+    {
+      "id": "97d5c979371e2ca6d4e420f9",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/19_GenerateParentheses.cpp",
+      "title": "Generate Parentheses",
+      "bytes": 2477,
+      "lines": 151
+    },
+    {
+      "id": "a8ae7fec897f4261bfac8554",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/20_PalindromePartitioning.cpp",
+      "title": "Palindrome Partitioning",
+      "bytes": 3147,
+      "lines": 185
+    },
+    {
+      "id": "85f53fc3aecf7201c12fc35e",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/21_N_queen.cpp",
+      "title": "N queen",
+      "bytes": 3496,
+      "lines": 211
+    },
+    {
+      "id": "6db5f8e1a2b7ac4296189f82",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/22_RatInMaze.cpp",
+      "title": "Rat In Maze",
+      "bytes": 3351,
+      "lines": 195
+    },
+    {
+      "id": "e9180a9eb1ac85f399d9db61",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/23_McoloringProblem.cpp",
+      "title": "Mcoloring Problem",
+      "bytes": 3485,
+      "lines": 215
+    },
+    {
+      "id": "f59e64df768368dd9272ee1a",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/24_sudoku.cpp",
+      "title": "Sudoku",
+      "bytes": 3259,
+      "lines": 187
+    },
+    {
+      "id": "179cdc1b5e0735dcfa9ff8d7",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/25_WordSearch.cpp",
+      "title": "Word Search",
+      "bytes": 3390,
+      "lines": 208
+    },
+    {
+      "id": "2d882573536c717cf2aaf130",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/26_WordBreak.cpp",
+      "title": "Word Break",
+      "bytes": 2865,
+      "lines": 183
+    },
+    {
+      "id": "aa79d8768ce3f44b51f0d1c8",
+      "module": "recursion",
+      "path": "04_Recursion/2_Advanced/27_ExpressionAddOperators.cpp",
+      "title": "Expression Add Operators",
+      "bytes": 4155,
+      "lines": 242
+    },
+    {
+      "id": "cadd144a1cb31fe800f6852e",
+      "module": "hashing",
+      "path": "05_Hashing/1_brute_force.cpp",
+      "title": "Brute force",
+      "bytes": 553,
+      "lines": 25
+    },
+    {
+      "id": "7dfeaf6fcc684fc951116a4e",
+      "module": "hashing",
+      "path": "05_Hashing/2_optimized_approach.cpp",
+      "title": "Optimized approach",
+      "bytes": 582,
+      "lines": 37
+    },
+    {
+      "id": "d1676d705b1e7f04181f893c",
+      "module": "hashing",
+      "path": "05_Hashing/3_char_hashing.cpp",
+      "title": "Char hashing",
+      "bytes": 537,
+      "lines": 25
+    },
+    {
+      "id": "7af2e4982b236f57f0f9a168",
+      "module": "hashing",
+      "path": "05_Hashing/4_optimized_approach.cpp",
+      "title": "Optimized approach",
+      "bytes": 723,
+      "lines": 34
+    },
+    {
+      "id": "70ef271deb319664348e19bb",
+      "module": "hashing",
+      "path": "05_Hashing/5_using_map.cpp",
+      "title": "Using map",
+      "bytes": 636,
+      "lines": 38
+    },
+    {
+      "id": "8a40b88fdc2e5a4811628eb0",
+      "module": "hashing",
+      "path": "05_Hashing/6_highestFreq.cpp",
+      "title": "Highest Freq",
+      "bytes": 1123,
+      "lines": 52
+    },
+    {
+      "id": "168fbb4ad6de8c119d41dbd2",
+      "module": "sorting",
+      "path": "06_Sorting/1_selection.cpp",
+      "title": "Selection",
+      "bytes": 659,
+      "lines": 32
+    },
+    {
+      "id": "16e1d8fc2b5c15f5904cf206",
+      "module": "sorting",
+      "path": "06_Sorting/2_bubble.cpp",
+      "title": "Bubble",
+      "bytes": 810,
+      "lines": 38
+    },
+    {
+      "id": "3855d26a1f039e51e6be4ffa",
+      "module": "sorting",
+      "path": "06_Sorting/3_insertion.cpp",
+      "title": "Insertion",
+      "bytes": 611,
+      "lines": 31
+    },
+    {
+      "id": "d763a0b8e1be2c49c84d1ca9",
+      "module": "sorting",
+      "path": "06_Sorting/4_merge.cpp",
+      "title": "Merge",
+      "bytes": 1236,
+      "lines": 71
+    },
+    {
+      "id": "b2e551a2127158e071ed03c0",
+      "module": "sorting",
+      "path": "06_Sorting/5_quick.cpp",
+      "title": "Quick",
+      "bytes": 802,
+      "lines": 47
+    },
+    {
+      "id": "5a52041b87e919253b8c8b14",
+      "module": "sorting",
+      "path": "06_Sorting/6_bubble_recursion.cpp",
+      "title": "Bubble recursion",
+      "bytes": 479,
+      "lines": 32
+    },
+    {
+      "id": "0c6e70b20d8b0257b2138aba",
+      "module": "sorting",
+      "path": "06_Sorting/7_insertion_recursion.cpp",
+      "title": "Insertion recursion",
+      "bytes": 656,
+      "lines": 33
+    },
+    {
+      "id": "9146003f45cd2049b81b16cf",
+      "module": "sorting",
+      "path": "06_Sorting/8_selection_recursion.cpp",
+      "title": "Selection recursion",
+      "bytes": 706,
+      "lines": 36
+    },
+    {
+      "id": "4f406c155c4d299b3219bf55",
+      "module": "arrays",
+      "path": "07_Arrays/1_largestElement.cpp",
+      "title": "Largest Element",
+      "bytes": 518,
+      "lines": 31
+    },
+    {
+      "id": "911d20110d28fdf1a92ec19b",
+      "module": "arrays",
+      "path": "07_Arrays/2_secondLargestSmallestEle.cpp",
+      "title": "Second Largest Smallest Ele",
+      "bytes": 2955,
+      "lines": 127
+    },
+    {
+      "id": "a0d4be1ed1b9387821dc0b3a",
+      "module": "arrays",
+      "path": "07_Arrays/3_sortedArray.cpp",
+      "title": "Sorted Array",
+      "bytes": 719,
+      "lines": 39
+    },
+    {
+      "id": "6c7a2f6ad1d324ee579b2895",
+      "module": "arrays",
+      "path": "07_Arrays/4_removeDup.cpp",
+      "title": "Remove Dup",
+      "bytes": 796,
+      "lines": 52
+    },
+    {
+      "id": "79a2628278346264a6519ae7",
+      "module": "arrays",
+      "path": "07_Arrays/5_leftRotatebyOne.cpp",
+      "title": "Left Rotateby One",
+      "bytes": 910,
+      "lines": 58
+    },
+    {
+      "id": "e726425041d7f5293faf43e7",
+      "module": "arrays",
+      "path": "07_Arrays/6_bubble_recursion.cpp",
+      "title": "Bubble recursion",
+      "bytes": 0,
+      "lines": 0
+    },
+    {
+      "id": "3baeecfe50ffc6310b33db62",
+      "module": "arrays",
+      "path": "07_Arrays/6_leftRotatebyD.cpp",
+      "title": "Left Rotateby D",
+      "bytes": 1120,
+      "lines": 73
+    },
+    {
+      "id": "22a282d18f6b77c5e388ceb5",
+      "module": "arrays",
+      "path": "07_Arrays/7_movesZeroesToEnd.cpp",
+      "title": "Moves Zeroes To End",
+      "bytes": 1771,
+      "lines": 89
+    },
+    {
+      "id": "5852fe2791ad8e4b69922c7f",
+      "module": "arrays",
+      "path": "07_Arrays/8_linearSearch.cpp",
+      "title": "Linear Search",
+      "bytes": 528,
+      "lines": 34
+    },
+    {
+      "id": "7eeb827c2b82b04c732aa1ac",
+      "module": "arrays",
+      "path": "07_Arrays/9_findUnionOfTwoSortedArray.cpp",
+      "title": "Find Union Of Two Sorted Array",
+      "bytes": 2225,
+      "lines": 92
+    },
+    {
+      "id": "8fa998ced6fc8ca72d45cbf0",
+      "module": "arrays",
+      "path": "07_Arrays/10_findIntersectionOfTwoSortedArray.cpp",
+      "title": "Find Intersection Of Two Sorted Array",
+      "bytes": 1314,
+      "lines": 79
+    },
+    {
+      "id": "f1834f657d73d4edf722a8b7",
+      "module": "arrays",
+      "path": "07_Arrays/11_findMissingNumber.cpp",
+      "title": "Find Missing Number",
+      "bytes": 1204,
+      "lines": 74
+    },
+    {
+      "id": "882b64ca46c18557b4d6814a",
+      "module": "arrays",
+      "path": "07_Arrays/12_maximumConsecutiveOnes.cpp",
+      "title": "Maximum Consecutive Ones",
+      "bytes": 508,
+      "lines": 34
+    },
+    {
+      "id": "4425e2b8d3ff5ee1bef6b38e",
+      "module": "arrays",
+      "path": "07_Arrays/13_numberThatAppearsOnes.cpp",
+      "title": "Number That Appears Ones",
+      "bytes": 1037,
+      "lines": 61
+    },
+    {
+      "id": "71120a4a4650f21fed6a3df2",
+      "module": "arrays",
+      "path": "07_Arrays/14_longestSubarrayWithsum.cpp",
+      "title": "Longest Subarray Withsum",
+      "bytes": 2535,
+      "lines": 118
+    },
+    {
+      "id": "5e403c945b84765a1bc3a6de",
+      "module": "arrays",
+      "path": "07_Arrays/15_twoSum.cpp",
+      "title": "Two Sum",
+      "bytes": 1512,
+      "lines": 81
+    },
+    {
+      "id": "576a42755fb404c30d8d65e0",
+      "module": "arrays",
+      "path": "07_Arrays/16_sortArrayOf_0s_1s_2s.cpp",
+      "title": "Sort Array Of 0s 1s 2s",
+      "bytes": 1224,
+      "lines": 72
+    },
+    {
+      "id": "cb821821a46bcdb039bc7bed",
+      "module": "arrays",
+      "path": "07_Arrays/17_majorityElementHalf.cpp",
+      "title": "Majority Element Half",
+      "bytes": 1452,
+      "lines": 87
+    },
+    {
+      "id": "5ac1139fd62447b7e24e693e",
+      "module": "arrays",
+      "path": "07_Arrays/18_maximumSubarraySum.cpp",
+      "title": "Maximum Subarray Sum",
+      "bytes": 1134,
+      "lines": 67
+    },
+    {
+      "id": "31f81e8082bc88e60518c1d9",
+      "module": "arrays",
+      "path": "07_Arrays/19_profitMaximizeStockProce.cpp",
+      "title": "Profit Maximize Stock Proce",
+      "bytes": 764,
+      "lines": 45
+    },
+    {
+      "id": "263314ae272d466c14ce1b04",
+      "module": "arrays",
+      "path": "07_Arrays/20_alternativePosNeg.cpp",
+      "title": "Alternative Pos Neg",
+      "bytes": 1018,
+      "lines": 54
+    },
+    {
+      "id": "a32a99cb36fbf991fd368ddd",
+      "module": "arrays",
+      "path": "07_Arrays/21_alternativePosNeg2.cpp",
+      "title": "Alternative Pos Neg2",
+      "bytes": 1153,
+      "lines": 53
+    },
+    {
+      "id": "4c20480c41ec8dc969a415e2",
+      "module": "arrays",
+      "path": "07_Arrays/22_next_permutation.cpp",
+      "title": "Next permutation",
+      "bytes": 1056,
+      "lines": 54
+    },
+    {
+      "id": "53776181969861f7b0a6533d",
+      "module": "arrays",
+      "path": "07_Arrays/23_leaders.cpp",
+      "title": "Leaders",
+      "bytes": 889,
+      "lines": 52
+    },
+    {
+      "id": "8484827dcb10d454b572f7c4",
+      "module": "arrays",
+      "path": "07_Arrays/24_longestConsecutiveSequence.cpp",
+      "title": "Longest Consecutive Sequence",
+      "bytes": 2306,
+      "lines": 113
+    },
+    {
+      "id": "665db872c2d931def653fd6b",
+      "module": "arrays",
+      "path": "07_Arrays/25_setMatrixZeros.cpp",
+      "title": "Set Matrix Zeros",
+      "bytes": 3119,
+      "lines": 131
+    },
+    {
+      "id": "0ba8bdbfdd5b3f74eddd417d",
+      "module": "arrays",
+      "path": "07_Arrays/26_rotateImageBy90degree.cpp",
+      "title": "Rotate Image By90degree",
+      "bytes": 1216,
+      "lines": 59
+    },
+    {
+      "id": "6d7fbd11a7b5c98ef0f7a94d",
+      "module": "arrays",
+      "path": "07_Arrays/27_matrixInSpiralManner.cpp",
+      "title": "Matrix In Spiral Manner",
+      "bytes": 1243,
+      "lines": 58
+    },
+    {
+      "id": "43ebb23ee785f77d1345a993",
+      "module": "arrays",
+      "path": "07_Arrays/28_countSubarraysWthGivenSum.cpp",
+      "title": "Count Subarrays Wth Given Sum",
+      "bytes": 1247,
+      "lines": 69
+    },
+    {
+      "id": "6e2eb13751b031d6e98138d2",
+      "module": "arrays",
+      "path": "07_Arrays/29_pascalsTriangle.cpp",
+      "title": "Pascals Triangle",
+      "bytes": 1995,
+      "lines": 101
+    },
+    {
+      "id": "ea845af79ea118141c78d0f3",
+      "module": "arrays",
+      "path": "07_Arrays/30_majorityElementThird.cpp",
+      "title": "Majority Element Third",
+      "bytes": 2391,
+      "lines": 118
+    },
+    {
+      "id": "25bf0ecc58444cdfd72a2626",
+      "module": "arrays",
+      "path": "07_Arrays/31_threeSum.cpp",
+      "title": "Three Sum",
+      "bytes": 2569,
+      "lines": 116
+    },
+    {
+      "id": "1170373756369581fddece9c",
+      "module": "arrays",
+      "path": "07_Arrays/32_fourSum.cpp",
+      "title": "Four Sum",
+      "bytes": 3132,
+      "lines": 135
+    },
+    {
+      "id": "2667e03857f5078242331795",
+      "module": "arrays",
+      "path": "07_Arrays/33_longestSubarrayWthZeroSum.cpp",
+      "title": "Longest Subarray Wth Zero Sum",
+      "bytes": 1049,
+      "lines": 61
+    },
+    {
+      "id": "a4ae30310e7c51dea2ac97e5",
+      "module": "arrays",
+      "path": "07_Arrays/34_SubarraysWithXorK.cpp",
+      "title": "Subarrays With Xor K",
+      "bytes": 935,
+      "lines": 55
+    },
+    {
+      "id": "92c9ef1c07ead36e94e16021",
+      "module": "arrays",
+      "path": "07_Arrays/35_mergeOverlappingSubIntervals.cpp",
+      "title": "Merge Overlapping Sub Intervals",
+      "bytes": 1623,
+      "lines": 80
+    },
+    {
+      "id": "e79d45c08dd64d64867ed9fc",
+      "module": "arrays",
+      "path": "07_Arrays/36_mergeTwoSortedArraysWithoutExtraSpace.cpp",
+      "title": "Merge Two Sorted Arrays Without Extra Space",
+      "bytes": 640,
+      "lines": 31
+    },
+    {
+      "id": "e17533398055ffd483c376dd",
+      "module": "arrays",
+      "path": "07_Arrays/37_repeatingAndMissingNumbers.cpp",
+      "title": "Repeating And Missing Numbers",
+      "bytes": 2449,
+      "lines": 87
+    },
+    {
+      "id": "a31a1176c6e0f4683de8aa9f",
+      "module": "arrays",
+      "path": "07_Arrays/38_countInversions.cpp",
+      "title": "Count Inversions",
+      "bytes": 1403,
+      "lines": 78
+    },
+    {
+      "id": "63fc80b9d7d2293547563710",
+      "module": "arrays",
+      "path": "07_Arrays/39_reversePair.cpp",
+      "title": "Reverse Pair",
+      "bytes": 1625,
+      "lines": 75
+    },
+    {
+      "id": "bf715e2160fcb2159333a6a7",
+      "module": "arrays",
+      "path": "07_Arrays/40_maximumProductSubarray.cpp",
+      "title": "Maximum Product Subarray",
+      "bytes": 902,
+      "lines": 50
+    },
+    {
+      "id": "d276005ee713f8bcf365f8fd",
+      "module": "binary-search",
+      "path": "08_Binary_Search/1_binarySearch.cpp",
+      "title": "Binary Search",
+      "bytes": 850,
+      "lines": 48
+    },
+    {
+      "id": "e347c41737ec0a60f61d8eda",
+      "module": "binary-search",
+      "path": "08_Binary_Search/2_lowerBound.cpp",
+      "title": "Lower Bound",
+      "bytes": 1053,
+      "lines": 57
+    },
+    {
+      "id": "102131076a424dbbac4652b0",
+      "module": "binary-search",
+      "path": "08_Binary_Search/3_upperBound.cpp",
+      "title": "Upper Bound",
+      "bytes": 1050,
+      "lines": 57
+    },
+    {
+      "id": "ed07ccecd300c4d1e15ecdb6",
+      "module": "binary-search",
+      "path": "08_Binary_Search/4_searchInsertPosition.cpp",
+      "title": "Search Insert Position",
+      "bytes": 202,
+      "lines": 5
+    },
+    {
+      "id": "bfdaacd7cda467b5cd96992a",
+      "module": "binary-search",
+      "path": "08_Binary_Search/5_floor.cpp",
+      "title": "Floor",
+      "bytes": 1169,
+      "lines": 63
+    },
+    {
+      "id": "e9cac13c44e33ed5c841b4e6",
+      "module": "binary-search",
+      "path": "08_Binary_Search/6_ceil.cpp",
+      "title": "Ceil",
+      "bytes": 1238,
+      "lines": 62
+    },
+    {
+      "id": "f2ed8de7e87c484e31c5808f",
+      "module": "binary-search",
+      "path": "08_Binary_Search/7_firstLastOccurance.cpp",
+      "title": "First Last Occurance",
+      "bytes": 887,
+      "lines": 50
+    },
+    {
+      "id": "d96be81512d7ea917dd60de2",
+      "module": "binary-search",
+      "path": "08_Binary_Search/8_countNumberWithDuplicates.cpp",
+      "title": "Count Number With Duplicates",
+      "bytes": 968,
+      "lines": 51
+    },
+    {
+      "id": "218ab40d7dc097109f75f4d3",
+      "module": "binary-search",
+      "path": "08_Binary_Search/9_searchInRotatedSortedArray.cpp",
+      "title": "Search In Rotated Sorted Array",
+      "bytes": 1146,
+      "lines": 63
+    },
+    {
+      "id": "e1697f08a3d099068d719016",
+      "module": "binary-search",
+      "path": "08_Binary_Search/10_searchInRotatedSortedDuplicateArray.cpp",
+      "title": "Search In Rotated Sorted Duplicate Array",
+      "bytes": 1462,
+      "lines": 73
+    },
+    {
+      "id": "28e3a93417e808b3a6214fbb",
+      "module": "binary-search",
+      "path": "08_Binary_Search/11_minimumInRoatetedArray.cpp",
+      "title": "Minimum In Roateted Array",
+      "bytes": 2883,
+      "lines": 118
+    },
+    {
+      "id": "1bff2e12ad66960a305f09be",
+      "module": "binary-search",
+      "path": "08_Binary_Search/12_noOfTimesRotated.cpp",
+      "title": "No Of Times Rotated",
+      "bytes": 1507,
+      "lines": 67
+    },
+    {
+      "id": "33ef7c63f27415215256716b",
+      "module": "binary-search",
+      "path": "08_Binary_Search/13_singleElementInSortedArray.cpp",
+      "title": "Single Element In Sorted Array",
+      "bytes": 2618,
+      "lines": 107
+    },
+    {
+      "id": "5156b3f559dee4557c6fba45",
+      "module": "binary-search",
+      "path": "08_Binary_Search/14_peakElement.cpp",
+      "title": "Peak Element",
+      "bytes": 1039,
+      "lines": 52
+    },
+    {
+      "id": "a376e405486e9a12750fedd9",
+      "module": "binary-search",
+      "path": "08_Binary_Search/15_sqrtOfNumber.cpp",
+      "title": "Sqrt Of Number",
+      "bytes": 757,
+      "lines": 45
+    },
+    {
+      "id": "01e85645a40c3b0ecdf85d62",
+      "module": "binary-search",
+      "path": "08_Binary_Search/16_nthRootOfNumber.cpp",
+      "title": "Nth Root Of Number",
+      "bytes": 799,
+      "lines": 45
+    },
+    {
+      "id": "8514a915ea0881ef6b7fa214",
+      "module": "binary-search",
+      "path": "08_Binary_Search/17_kokoEatingBananas.cpp",
+      "title": "Koko Eating Bananas",
+      "bytes": 1131,
+      "lines": 60
+    },
+    {
+      "id": "c5e443df5f24c948f774c7ef",
+      "module": "binary-search",
+      "path": "08_Binary_Search/18_minimumDaysToMakeBouquets.cpp",
+      "title": "Minimum Days To Make Bouquets",
+      "bytes": 1414,
+      "lines": 69
+    },
+    {
+      "id": "8d9b9acf44595d6e4234852d",
+      "module": "binary-search",
+      "path": "08_Binary_Search/19_smallestDivisorGivenThreshold.cpp",
+      "title": "Smallest Divisor Given Threshold",
+      "bytes": 1181,
+      "lines": 61
+    },
+    {
+      "id": "f9a7f3b5a0bb61283d4139d5",
+      "module": "binary-search",
+      "path": "08_Binary_Search/20_capacityToShipPackagesWithinDays.cpp",
+      "title": "Capacity To Ship Packages Within Days",
+      "bytes": 1297,
+      "lines": 64
+    },
+    {
+      "id": "bf26e23200ca060d8f1e4a6c",
+      "module": "binary-search",
+      "path": "08_Binary_Search/21_KthMissingPositiveNumber.cpp",
+      "title": "Kth Missing Positive Number",
+      "bytes": 1821,
+      "lines": 53
+    },
+    {
+      "id": "3d9299463c8c2052512f3f42",
+      "module": "binary-search",
+      "path": "08_Binary_Search/22_aggressiveCows.cpp",
+      "title": "Aggressive Cows",
+      "bytes": 1522,
+      "lines": 73
+    },
+    {
+      "id": "963b94fb9c253c4f82fcc675",
+      "module": "binary-search",
+      "path": "08_Binary_Search/23_bookAllocationProblem.cpp",
+      "title": "Book Allocation Problem",
+      "bytes": 1805,
+      "lines": 76
+    },
+    {
+      "id": "52c3467258d292740888c5d8",
+      "module": "binary-search",
+      "path": "08_Binary_Search/24_splitArrayLargestSum.cpp",
+      "title": "Split Array Largest Sum",
+      "bytes": 1540,
+      "lines": 70
+    },
+    {
+      "id": "856fe7c377d493a32007e638",
+      "module": "binary-search",
+      "path": "08_Binary_Search/25_minimizeMaxDistancetoGasStation.cpp",
+      "title": "Minimize Max Distanceto Gas Station",
+      "bytes": 36,
+      "lines": 1
+    },
+    {
+      "id": "e246b41f65e399959d277579",
+      "module": "binary-search",
+      "path": "08_Binary_Search/25_paintersPartitionProblem.cpp",
+      "title": "Painters Partition Problem",
+      "bytes": 1791,
+      "lines": 71
+    },
+    {
+      "id": "7ab6fbbe5a984218b127b6c0",
+      "module": "binary-search",
+      "path": "08_Binary_Search/26_medianOfTwoSortedArrays.cpp",
+      "title": "Median Of Two Sorted Arrays",
+      "bytes": 3012,
+      "lines": 142
+    },
+    {
+      "id": "51da61bfc3a5d85e1d0cd629",
+      "module": "binary-search",
+      "path": "08_Binary_Search/27_kthElementOfTwoSortedArray.cpp",
+      "title": "Kth Element Of Two Sorted Array",
+      "bytes": 1067,
+      "lines": 53
+    },
+    {
+      "id": "fec34d20f27a08c9f7e2c2a8",
+      "module": "binary-search",
+      "path": "08_Binary_Search/28_rowWithMaximumNumberOfOnes.cpp",
+      "title": "Row With Maximum Number Of Ones",
+      "bytes": 1487,
+      "lines": 82
+    },
+    {
+      "id": "27cd2334ae5f07b74bec3cbd",
+      "module": "binary-search",
+      "path": "08_Binary_Search/29_searchIn2dMatrix.cpp",
+      "title": "Search In2d Matrix",
+      "bytes": 2686,
+      "lines": 106
+    },
+    {
+      "id": "7a777d214f42c16decf68712",
+      "module": "binary-search",
+      "path": "08_Binary_Search/30_searchIn2dMatrix2.cpp",
+      "title": "Search In2d Matrix2",
+      "bytes": 2086,
+      "lines": 80
+    },
+    {
+      "id": "50dd14d545fa9bbb3f18d78f",
+      "module": "binary-search",
+      "path": "08_Binary_Search/31_peakElementIn2dMatrix.cpp",
+      "title": "Peak Element In2d Matrix",
+      "bytes": 1718,
+      "lines": 71
+    },
+    {
+      "id": "708dbceda766183bee2c4a0f",
+      "module": "strings",
+      "path": "09_Strings/1_removeOutermostParentheses.cpp",
+      "title": "Remove Outermost Parentheses",
+      "bytes": 494,
+      "lines": 31
+    },
+    {
+      "id": "5174103541f7127518d996cd",
+      "module": "strings",
+      "path": "09_Strings/2_reverseWord.cpp",
+      "title": "Reverse Word",
+      "bytes": 1041,
+      "lines": 62
+    },
+    {
+      "id": "47f42eb38f4f0dafa61c3993",
+      "module": "strings",
+      "path": "09_Strings/3_largestOddNum.cpp",
+      "title": "Largest Odd Num",
+      "bytes": 412,
+      "lines": 27
+    },
+    {
+      "id": "ab5ffc5fce434a767c437eef",
+      "module": "strings",
+      "path": "09_Strings/4_longestCommonPrefix.cpp",
+      "title": "Longest Common Prefix",
+      "bytes": 588,
+      "lines": 32
+    },
+    {
+      "id": "f1efd0eb74308337d997d134",
+      "module": "strings",
+      "path": "09_Strings/5_isomorphicString.cpp",
+      "title": "Isomorphic String",
+      "bytes": 526,
+      "lines": 28
+    },
+    {
+      "id": "2263975bcbb2a1d951a15363",
+      "module": "strings",
+      "path": "09_Strings/6_checkRotatedString.cpp",
+      "title": "Check Rotated String",
+      "bytes": 711,
+      "lines": 40
+    },
+    {
+      "id": "5fe2a32ffe3414a3c0e1a8d9",
+      "module": "strings",
+      "path": "09_Strings/7_anagram.cpp",
+      "title": "Anagram",
+      "bytes": 740,
+      "lines": 44
+    },
+    {
+      "id": "a96aa252b07d4fa7f9f85125",
+      "module": "strings",
+      "path": "09_Strings/8_sortCharactersByFrequency.cpp",
+      "title": "Sort Characters By Frequency",
+      "bytes": 807,
+      "lines": 44
+    },
+    {
+      "id": "f17407b1f0e58c44582a3fa9",
+      "module": "strings",
+      "path": "09_Strings/9_depthofParanthesis.cpp",
+      "title": "Depthof Paranthesis",
+      "bytes": 366,
+      "lines": 25
+    },
+    {
+      "id": "f35eda06ae038ee201e56498",
+      "module": "strings",
+      "path": "09_Strings/10_romanToInteger.cpp",
+      "title": "Roman To Integer",
+      "bytes": 620,
+      "lines": 35
+    },
+    {
+      "id": "10f1aec70b40a4fa919eb6ad",
+      "module": "strings",
+      "path": "09_Strings/11_stringToInt.cpp",
+      "title": "String To Int",
+      "bytes": 633,
+      "lines": 39
+    },
+    {
+      "id": "e49f9248475e022fd0a138cd",
+      "module": "strings",
+      "path": "09_Strings/12_countNumberofSubstrings.cpp",
+      "title": "Count Numberof Substrings",
+      "bytes": 675,
+      "lines": 41
+    },
+    {
+      "id": "ca4e3721c82a3658ec7b82dd",
+      "module": "strings",
+      "path": "09_Strings/13_sumofBeautyofAllSubstring.cpp",
+      "title": "Sumof Beautyof All Substring",
+      "bytes": 604,
+      "lines": 35
+    },
+    {
+      "id": "0169730d7028728829f10b83",
+      "module": "strings",
+      "path": "09_Strings/14_longestPalindromicSubstring.cpp",
+      "title": "Longest Palindromic Substring",
+      "bytes": 817,
+      "lines": 45
+    },
+    {
+      "id": "9ea26c1b8d483ceaf2b99f19",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/1_node.cpp",
+      "title": "Node",
+      "bytes": 522,
+      "lines": 29
+    },
+    {
+      "id": "b4053a48d39977339987615c",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/2_convertArrayToList.cpp",
+      "title": "Convert Array To List",
+      "bytes": 927,
+      "lines": 55
+    },
+    {
+      "id": "cc02d7e425849305857107fa",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/3_lengthOfList.cpp",
+      "title": "Length Of List",
+      "bytes": 989,
+      "lines": 61
+    },
+    {
+      "id": "61f417c1a5decbda616840e6",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/4_searchInList.cpp",
+      "title": "Search In List",
+      "bytes": 969,
+      "lines": 60
+    },
+    {
+      "id": "5cb83cc79cbf9ca7cdaf4dc5",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/5_deletion.cpp",
+      "title": "Deletion",
+      "bytes": 2591,
+      "lines": 140
+    },
+    {
+      "id": "91d1684313ee54ee14805a63",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/6_insertion.cpp",
+      "title": "Insertion",
+      "bytes": 2936,
+      "lines": 165
+    },
+    {
+      "id": "2b6ec83e966557f2872cb949",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/7_middleElement.cpp",
+      "title": "Middle Element",
+      "bytes": 2034,
+      "lines": 122
+    },
+    {
+      "id": "d396b63d357e1b696a02d3c9",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/8_reverseLL.cpp",
+      "title": "Reverse LL",
+      "bytes": 1476,
+      "lines": 86
+    },
+    {
+      "id": "f042edbe2fe4fe9d20f747eb",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/9_detectCycle.cpp",
+      "title": "Detect Cycle",
+      "bytes": 1725,
+      "lines": 89
+    },
+    {
+      "id": "103f6662595d7d9cb673595c",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/10_startingPointInLoopLL.cpp",
+      "title": "Starting Point In Loop LL",
+      "bytes": 2132,
+      "lines": 103
+    },
+    {
+      "id": "80aadc2609d63028057acaba",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/11_lengthOfLoopLL.cpp",
+      "title": "Length Of Loop LL",
+      "bytes": 1858,
+      "lines": 97
+    },
+    {
+      "id": "57b4d0acf20cccf1ebc73751",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/12_palindromLL.cpp",
+      "title": "Palindrom LL",
+      "bytes": 2004,
+      "lines": 114
+    },
+    {
+      "id": "8bf584b8ddde9e4e72d1e15a",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/13_evenOddLL.cpp",
+      "title": "Even Odd LL",
+      "bytes": 1918,
+      "lines": 111
+    },
+    {
+      "id": "e4d613bb4d25f80a9051bfb2",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/14_removeNthNodeFromEndLL.cpp",
+      "title": "Remove Nth Node From End LL",
+      "bytes": 2111,
+      "lines": 125
+    },
+    {
+      "id": "2de6bc431dd6d73bd79dd1ca",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/15_deleteMiddleElementLL.cpp",
+      "title": "Delete Middle Element LL",
+      "bytes": 1682,
+      "lines": 95
+    },
+    {
+      "id": "cbadc1da75499502f3e4d1f6",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/16_sortLL.cpp",
+      "title": "Sort LL",
+      "bytes": 2376,
+      "lines": 136
+    },
+    {
+      "id": "61a7a52279157df80edf7866",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/17_sortLL0s1s2s.cpp",
+      "title": "Sort LL0s1s2s",
+      "bytes": 2519,
+      "lines": 138
+    },
+    {
+      "id": "5e4db33908b6e52530de38a5",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/18_intersectionOfTwoLL.cpp",
+      "title": "Intersection Of Two LL",
+      "bytes": 2224,
+      "lines": 119
+    },
+    {
+      "id": "8f5b634144846b1e59991d5e",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/19_addOneToLL.cpp",
+      "title": "Add One To LL",
+      "bytes": 2188,
+      "lines": 132
+    },
+    {
+      "id": "65cc8ff457f6ce9341c91281",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/20_addTwoLL.cpp",
+      "title": "Add Two LL",
+      "bytes": 1901,
+      "lines": 117
+    },
+    {
+      "id": "a6dc46a8fcee6d77a7ef280a",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/21_reverseLLinK_Groups.cpp",
+      "title": "Reverse L Lin K Groups",
+      "bytes": 1672,
+      "lines": 98
+    },
+    {
+      "id": "3af721c267dc54b2c471b964",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/22_rotateLL.cpp",
+      "title": "Rotate LL",
+      "bytes": 1399,
+      "lines": 90
+    },
+    {
+      "id": "a8d3753d934413a62767b6ba",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/23_flattenLL.cpp",
+      "title": "Flatten LL",
+      "bytes": 2899,
+      "lines": 155
+    },
+    {
+      "id": "4fae2c6adfa456fda38830ff",
+      "module": "linked-lists",
+      "path": "10_Linked_List/1_singlyLinkedList/24_cloneLLRandomPointer.cpp",
+      "title": "Clone LL Random Pointer",
+      "bytes": 3012,
+      "lines": 161
+    },
+    {
+      "id": "27a9d1e37642d7c993e2fb46",
+      "module": "linked-lists",
+      "path": "10_Linked_List/2_doublyLinkedList/1_doublyLinkedList.cpp",
+      "title": "Doubly Linked List",
+      "bytes": 429,
+      "lines": 30
+    },
+    {
+      "id": "e74cfd87ef8fc31a0746c754",
+      "module": "linked-lists",
+      "path": "10_Linked_List/2_doublyLinkedList/2_convertArrayToDLL.cpp",
+      "title": "Convert Array To DLL",
+      "bytes": 865,
+      "lines": 53
+    },
+    {
+      "id": "8f8969066ac57af52f97fb71",
+      "module": "linked-lists",
+      "path": "10_Linked_List/2_doublyLinkedList/3_deletion.cpp",
+      "title": "Deletion",
+      "bytes": 3589,
+      "lines": 188
+    },
+    {
+      "id": "a7dbd8e547bdf86737149f63",
+      "module": "linked-lists",
+      "path": "10_Linked_List/2_doublyLinkedList/4_insertion.cpp",
+      "title": "Insertion",
+      "bytes": 2726,
+      "lines": 157
+    },
+    {
+      "id": "e2f21af6c0d0537a71553784",
+      "module": "linked-lists",
+      "path": "10_Linked_List/2_doublyLinkedList/5_reverseDDL.cpp",
+      "title": "Reverse DDL",
+      "bytes": 1793,
+      "lines": 107
+    },
+    {
+      "id": "7a1ff5e8460eab33de9eb434",
+      "module": "linked-lists",
+      "path": "10_Linked_List/2_doublyLinkedList/6_deleteAllOccuaranceDLL.cpp",
+      "title": "Delete All Occuarance DLL",
+      "bytes": 1607,
+      "lines": 90
+    },
+    {
+      "id": "4e088b263cc2a988c537bf40",
+      "module": "linked-lists",
+      "path": "10_Linked_List/2_doublyLinkedList/7_twoSumDLL.cpp",
+      "title": "Two Sum DLL",
+      "bytes": 1712,
+      "lines": 91
+    },
+    {
+      "id": "fb9774e29d1c7c91cef8c407",
+      "module": "linked-lists",
+      "path": "10_Linked_List/2_doublyLinkedList/8_removeDuplicateSortedDLL.cpp",
+      "title": "Remove Duplicate Sorted DLL",
+      "bytes": 1426,
+      "lines": 81
+    },
+    {
+      "id": "d0011b70eb95f92d4fc4d3b1",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/1_stackUsingArrays.cpp",
+      "title": "Stack Using Arrays",
+      "bytes": 1191,
+      "lines": 69
+    },
+    {
+      "id": "187b81f7624c2b3c711b1a65",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/2_queueUsingArrays.cpp",
+      "title": "Queue Using Arrays",
+      "bytes": 1497,
+      "lines": 86
+    },
+    {
+      "id": "2997bc4e087d40193994b948",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/3_queueUsingTwoStacks.cpp",
+      "title": "Queue Using Two Stacks",
+      "bytes": 1225,
+      "lines": 73
+    },
+    {
+      "id": "26b033da2167d79345e08631",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/4_queueUsingTwoStacks.cpp",
+      "title": "Queue Using Two Stacks",
+      "bytes": 1354,
+      "lines": 83
+    },
+    {
+      "id": "37e0539cb244a9d229b62251",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/5_stackUsingQueue.cpp",
+      "title": "Stack Using Queue",
+      "bytes": 935,
+      "lines": 64
+    },
+    {
+      "id": "4243fdd83fe85f9a061d73a5",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/6_stackUsingTwoQueue.cpp",
+      "title": "Stack Using Two Queue",
+      "bytes": 960,
+      "lines": 65
+    },
+    {
+      "id": "3f7485d35f7443fe2af2366c",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/7_stackUsingLL.cpp",
+      "title": "Stack Using LL",
+      "bytes": 1162,
+      "lines": 79
+    },
+    {
+      "id": "e4d0dc979481bb6c196fabd6",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/8_queueUsingLL.cpp",
+      "title": "Queue Using LL",
+      "bytes": 1508,
+      "lines": 98
+    },
+    {
+      "id": "4185c302ffef26b620a35fa3",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/9_balancedParanthesis.cpp",
+      "title": "Balanced Paranthesis",
+      "bytes": 701,
+      "lines": 40
+    },
+    {
+      "id": "d7eb4f38abe98cacfb247338",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/10_minStackUsingPair.cpp",
+      "title": "Min Stack Using Pair",
+      "bytes": 974,
+      "lines": 54
+    },
+    {
+      "id": "debd241df450471b5b0d1021",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/11_minStackUsingFormula.cpp",
+      "title": "Min Stack Using Formula",
+      "bytes": 1223,
+      "lines": 74
+    },
+    {
+      "id": "fedfb376825d57831ca1c042",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/12_infixToPostfix.cpp",
+      "title": "Infix To Postfix",
+      "bytes": 1103,
+      "lines": 49
+    },
+    {
+      "id": "2349c891b4bb08f191d3e37a",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/13_infixToPrefix.cpp",
+      "title": "Infix To Prefix",
+      "bytes": 1369,
+      "lines": 63
+    },
+    {
+      "id": "4dae8b74806537012a994327",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/14_prefixToInfix.cpp",
+      "title": "Prefix To Infix",
+      "bytes": 691,
+      "lines": 39
+    },
+    {
+      "id": "9cda64317bbe23cccab413e3",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/15_postfixToInfix.cpp",
+      "title": "Postfix To Infix",
+      "bytes": 684,
+      "lines": 39
+    },
+    {
+      "id": "daa5a2d4d79550d180e4b0ae",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/16_postfixToprefix.cpp",
+      "title": "Postfix Toprefix",
+      "bytes": 685,
+      "lines": 39
+    },
+    {
+      "id": "71bedc5d5767d7cf67d5d991",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/17_prefixToPostfix.cpp",
+      "title": "Prefix To Postfix",
+      "bytes": 694,
+      "lines": 39
+    },
+    {
+      "id": "15a9d0781636b9c7e64e324e",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/18_nextGreatestElement.cpp",
+      "title": "Next Greatest Element",
+      "bytes": 2317,
+      "lines": 108
+    },
+    {
+      "id": "07a8c31ba007257ca019be2a",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/19_nextGreatestElementCirclular.cpp",
+      "title": "Next Greatest Element Circlular",
+      "bytes": 1124,
+      "lines": 59
+    },
+    {
+      "id": "f960782cfe895aa595c15a5c",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/20_nextSmallerElement.cpp",
+      "title": "Next Smaller Element",
+      "bytes": 1070,
+      "lines": 57
+    },
+    {
+      "id": "5849405c2f565e4743d52405",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/21_noOfNGE.cpp",
+      "title": "No Of NGE",
+      "bytes": 699,
+      "lines": 40
+    },
+    {
+      "id": "1601284cd0e641666aaa99a5",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/22_trappingWater.cpp",
+      "title": "Trapping Water",
+      "bytes": 2018,
+      "lines": 102
+    },
+    {
+      "id": "9c99543924274bbf2b8a925e",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/23_sumofSubarrayMinimums.cpp",
+      "title": "Sumof Subarray Minimums",
+      "bytes": 1437,
+      "lines": 83
+    },
+    {
+      "id": "5a51ca4b87685ed3233f576a",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/24_asteroidCollision.cpp",
+      "title": "Asteroid Collision",
+      "bytes": 774,
+      "lines": 44
+    },
+    {
+      "id": "1321229f189723243216ece7",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/25_sumOfSubarrayRanges.cpp",
+      "title": "Sum Of Subarray Ranges",
+      "bytes": 2195,
+      "lines": 121
+    },
+    {
+      "id": "46f855e978bba76025b8acdf",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/26_removeKdigitToMakeMinimumNum.cpp",
+      "title": "Remove Kdigit To Make Minimum Num",
+      "bytes": 760,
+      "lines": 50
+    },
+    {
+      "id": "8e4bab10faab7ea0535376de",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/27_largestRectangleInHistogram.cpp",
+      "title": "Largest Rectangle In Histogram",
+      "bytes": 1107,
+      "lines": 65
+    },
+    {
+      "id": "2b0e03831f488b04162d3528",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/28_maximumRectangle.cpp",
+      "title": "Maximum Rectangle",
+      "bytes": 1749,
+      "lines": 90
+    },
+    {
+      "id": "e1782fa6cec1bf21802750f0",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/29_slidingWindowMaximum.cpp",
+      "title": "Sliding Window Maximum",
+      "bytes": 1165,
+      "lines": 58
+    },
+    {
+      "id": "d97a36d7e336142ea64b4531",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/30_stockSpanProblem.cpp",
+      "title": "Stock Span Problem",
+      "bytes": 1156,
+      "lines": 65
+    },
+    {
+      "id": "d59657d3f9d6fbaa220ac571",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/31_celebrityProblem.cpp",
+      "title": "Celebrity Problem",
+      "bytes": 1293,
+      "lines": 67
+    },
+    {
+      "id": "3f1f6d8563943d5a0b8cc0d6",
+      "module": "stack-queue",
+      "path": "11_Stack_Queue/32_lruCache.cpp",
+      "title": "Lru Cache",
+      "bytes": 2037,
+      "lines": 102
+    },
+    {
+      "id": "92bc9305e9c0b8bf8a8ca641",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/1_decimalToBinary.cpp",
+      "title": "Decimal To Binary",
+      "bytes": 1393,
+      "lines": 81
+    },
+    {
+      "id": "0105c1d4881d9c587db815d5",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/2_binaryToDecimal.cpp",
+      "title": "Binary To Decimal",
+      "bytes": 628,
+      "lines": 35
+    },
+    {
+      "id": "eba4abcfcdad020dda6fbca9",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/3_complements.cpp",
+      "title": "Complements",
+      "bytes": 249,
+      "lines": 15
+    },
+    {
+      "id": "288249771233e72207009348",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/4_operators.cpp",
+      "title": "Operators",
+      "bytes": 994,
+      "lines": 33
+    },
+    {
+      "id": "d7991d7a0f6ac4279ca28956",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/5_swapTwoNumbers.cpp",
+      "title": "Swap Two Numbers",
+      "bytes": 228,
+      "lines": 15
+    },
+    {
+      "id": "bdad4c9f37aa68c8c71fb5e5",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/6_checkIthBitSet.cpp",
+      "title": "Check Ith Bit Set",
+      "bytes": 696,
+      "lines": 33
+    },
+    {
+      "id": "ddb357577cc929cf0482c35a",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/7_checkEvenOdd.cpp",
+      "title": "Check Even Odd",
+      "bytes": 293,
+      "lines": 17
+    },
+    {
+      "id": "cdc44bbd046371011c970800",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/8_checkNumberIsPow2.cpp",
+      "title": "Check Number Is Pow2",
+      "bytes": 198,
+      "lines": 12
+    },
+    {
+      "id": "18a3c2ef33b5d0298c00710d",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/9_setKthBit.cpp",
+      "title": "Set Kth Bit",
+      "bytes": 208,
+      "lines": 11
+    },
+    {
+      "id": "3071cf40aa7bd7aeecb5eede",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/10_clearKthBit.cpp",
+      "title": "Clear Kth Bit",
+      "bytes": 212,
+      "lines": 11
+    },
+    {
+      "id": "5201059254f0e428a68f481f",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/11_toggleKthBit.cpp",
+      "title": "Toggle Kth Bit",
+      "bytes": 211,
+      "lines": 11
+    },
+    {
+      "id": "ad828fb8e154af609f2ce262",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/12_setRightMostUnset.cpp",
+      "title": "Set Right Most Unset",
+      "bytes": 181,
+      "lines": 11
+    },
+    {
+      "id": "d0bf2e56d9c186ebe7067339",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/13_unsetRIghtMostSet.cpp",
+      "title": "Unset R Ight Most Set",
+      "bytes": 181,
+      "lines": 11
+    },
+    {
+      "id": "ff3d9c0990e00d5b118c850d",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/14_CountTheNumberofSetBits.cpp",
+      "title": "Count The Numberof Set Bits",
+      "bytes": 807,
+      "lines": 53
+    },
+    {
+      "id": "c4099a8973454e77a7df6268",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/15_MinimumBitFlipstoConvertNumber.cpp",
+      "title": "Minimum Bit Flipsto Convert Number",
+      "bytes": 377,
+      "lines": 23
+    },
+    {
+      "id": "14c45df858c44c73209b2147",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/16_singleNumber1.cpp",
+      "title": "Single Number1",
+      "bytes": 1721,
+      "lines": 89
+    },
+    {
+      "id": "4a8e805e77b9549be8d9fbc9",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/17_singleNumber2.cpp",
+      "title": "Single Number2",
+      "bytes": 3721,
+      "lines": 171
+    },
+    {
+      "id": "b924a1be46143c26aee9fac4",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/18_singleNumber3.cpp",
+      "title": "Single Number3",
+      "bytes": 3206,
+      "lines": 150
+    },
+    {
+      "id": "23ee0d942ef3ba2ff8484e33",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/19_subsets.cpp",
+      "title": "Subsets",
+      "bytes": 786,
+      "lines": 47
+    },
+    {
+      "id": "9e1f823e9855310e13d894e1",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/20_power.cpp",
+      "title": "Power",
+      "bytes": 1062,
+      "lines": 60
+    },
+    {
+      "id": "4a38782213dcf0b1ee6aae3c",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/21_xorOfOneToN.cpp",
+      "title": "Xor Of One To N",
+      "bytes": 430,
+      "lines": 28
+    },
+    {
+      "id": "fd1dfd4b9248f9e42dbbc86f",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/22_xorOfRange.cpp",
+      "title": "Xor Of Range",
+      "bytes": 401,
+      "lines": 23
+    },
+    {
+      "id": "aea95fceea5bd35febb3d0ca",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/23_divideTwoInt.cpp",
+      "title": "Divide Two Int",
+      "bytes": 2477,
+      "lines": 122
+    },
+    {
+      "id": "7471f3f366769d8fb380166c",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/24_minOperationToMakeAlternativeBinary.cpp",
+      "title": "Min Operation To Make Alternative Binary",
+      "bytes": 2358,
+      "lines": 115
+    },
+    {
+      "id": "d106c74204120f7595a8d509",
+      "module": "bit-manipulation",
+      "path": "12_bit_Manipulation/25_FindUniqueBinaryString.cpp",
+      "title": "Find Unique Binary String",
+      "bytes": 2709,
+      "lines": 127
+    },
+    {
+      "id": "9b17ca61655cad25787a74ed",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/1_longestWindowOfAtmostSumK.cpp",
+      "title": "Longest Window Of Atmost Sum K",
+      "bytes": 1057,
+      "lines": 71
+    },
+    {
+      "id": "5b4ba4feb9f7596bd95f1da3",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/2_MaximumPointsYouCanObtainfromCards.cpp",
+      "title": "Maximum Points You Can Obtainfrom Cards",
+      "bytes": 820,
+      "lines": 56
+    },
+    {
+      "id": "757dc264e68dcd47581b2516",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/3_LongestSubstringWithoutRepeatingCharacters.cpp",
+      "title": "Longest Substring Without Repeating Characters",
+      "bytes": 959,
+      "lines": 61
+    },
+    {
+      "id": "9803d7e67db236a98b7ead0a",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/4_MaxConsecutiveOnesIII.cpp",
+      "title": "Max Consecutive Ones III",
+      "bytes": 1185,
+      "lines": 73
+    },
+    {
+      "id": "2b48c55157999b18fb8102a6",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/5_FruitsIntoBasket.cpp",
+      "title": "Fruits Into Basket",
+      "bytes": 1627,
+      "lines": 93
+    },
+    {
+      "id": "1d88ba2b615e2b75f7130d7e",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/6_LongestSubstringWithAtMostKDistinctCharacters.cpp",
+      "title": "Longest Substring With At Most K Distinct Characters",
+      "bytes": 1290,
+      "lines": 89
+    },
+    {
+      "id": "e0d655b7158251d12060ea45",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/7_LongestRepeatingCharacterReplacement.cpp",
+      "title": "Longest Repeating Character Replacement",
+      "bytes": 1533,
+      "lines": 97
+    },
+    {
+      "id": "2c513f2cc17763f666c00592",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/8_BinarySubarraysWithSum.cpp",
+      "title": "Binary Subarrays With Sum",
+      "bytes": 1427,
+      "lines": 100
+    },
+    {
+      "id": "d430faab74cfaed89d55a320",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/9_CountNumberofNiceSubarrays.cpp",
+      "title": "Count Numberof Nice Subarrays",
+      "bytes": 1488,
+      "lines": 106
+    },
+    {
+      "id": "8b88dd1f9c0ffa64d8a7a1c1",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/10_NumberofSubstringsContainingAllThreeCharacters.cpp",
+      "title": "Numberof Substrings Containing All Three Characters",
+      "bytes": 1175,
+      "lines": 84
+    },
+    {
+      "id": "68762cd9981238fbf48ba846",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/11_SubarrayswithKDifferentIntegers.cpp",
+      "title": "Subarrayswith K Different Integers",
+      "bytes": 1457,
+      "lines": 104
+    },
+    {
+      "id": "1634060d7692636b82b6b761",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/12_MinimumWindowSubstring.cpp",
+      "title": "Minimum Window Substring",
+      "bytes": 1884,
+      "lines": 129
+    },
+    {
+      "id": "c4ee6fae27ad7ae1efab4b25",
+      "module": "sliding-window",
+      "path": "13_Sliding_Window/13_MinimumWindowSubsequence.cpp",
+      "title": "Minimum Window Subsequence",
+      "bytes": 981,
+      "lines": 70
+    },
+    {
+      "id": "3324daa3230b6e0b340ef23f",
+      "module": "heaps",
+      "path": "14_heaps/01_BinaryHeadClass.cpp",
+      "title": "Binary Head Class",
+      "bytes": 402,
+      "lines": 25
+    },
+    {
+      "id": "eb4e642eb1e4ae8b62882475",
+      "module": "heaps",
+      "path": "14_heaps/02_insert.cpp",
+      "title": "Insert",
+      "bytes": 1261,
+      "lines": 82
+    },
+    {
+      "id": "7e4c964129aec52b8d3cf7b9",
+      "module": "heaps",
+      "path": "14_heaps/03_kthLargetstElement.cpp",
+      "title": "Kth Largetst Element",
+      "bytes": 3891,
+      "lines": 127
+    },
+    {
+      "id": "cd380c5cbc28cdb4f104b1ec",
+      "module": "heaps",
+      "path": "14_heaps/04_kthSmallestElement.cpp",
+      "title": "Kth Smallest Element",
+      "bytes": 3433,
+      "lines": 113
+    },
+    {
+      "id": "3d6e899814fdf5431785c58f",
+      "module": "heaps",
+      "path": "14_heaps/05_NearlySorted.cpp",
+      "title": "Nearly Sorted",
+      "bytes": 3422,
+      "lines": 113
+    },
+    {
+      "id": "875a3fc365af6f5d88034693",
+      "module": "heaps",
+      "path": "14_heaps/06_MergeKSortedLists.cpp",
+      "title": "Merge K Sorted Lists",
+      "bytes": 5536,
+      "lines": 189
+    },
+    {
+      "id": "d9bf9e3843d836627255e386",
+      "module": "heaps",
+      "path": "14_heaps/07_TaskSchedular.cpp",
+      "title": "Task Schedular",
+      "bytes": 3819,
+      "lines": 172
+    },
+    {
+      "id": "2dd9c1faa7761c7d7462b934",
+      "module": "heaps",
+      "path": "14_heaps/08_HandOfStraights.cpp",
+      "title": "Hand Of Straights",
+      "bytes": 5094,
+      "lines": 157
+    },
+    {
+      "id": "3e26a5f6aa8dd7a36a2d48ab",
+      "module": "heaps",
+      "path": "14_heaps/09_MinCostToConnectRopes.cpp",
+      "title": "Min Cost To Connect Ropes",
+      "bytes": 4071,
+      "lines": 145
+    },
+    {
+      "id": "26220bff5999a848c36000a8",
+      "module": "heaps",
+      "path": "14_heaps/10_TopKFrequentElements.cpp",
+      "title": "Top K Frequent Elements",
+      "bytes": 4270,
+      "lines": 150
+    },
+    {
+      "id": "cdfd34c0c0491c4824677233",
+      "module": "heaps",
+      "path": "14_heaps/11_KthLargestElementInStream.cpp",
+      "title": "Kth Largest Element In Stream",
+      "bytes": 4506,
+      "lines": 142
+    },
+    {
+      "id": "d5858449db81ef205ae46e7b",
+      "module": "heaps",
+      "path": "14_heaps/12_FindMedianFromDataStream.cpp",
+      "title": "Find Median From Data Stream",
+      "bytes": 5163,
+      "lines": 163
+    },
+    {
+      "id": "d8a4a189215216bd70d8b467",
+      "module": "greedy",
+      "path": "15_Greedy/1_AssignCookies.cpp",
+      "title": "Assign Cookies",
+      "bytes": 1102,
+      "lines": 69
+    },
+    {
+      "id": "6993c26d87d4c68d273160e6",
+      "module": "greedy",
+      "path": "15_Greedy/2_FractionalKnapsack.cpp",
+      "title": "Fractional Knapsack",
+      "bytes": 1454,
+      "lines": 78
+    },
+    {
+      "id": "62cb1b20b419de3616b40493",
+      "module": "greedy",
+      "path": "15_Greedy/3_LemonadeChange.cpp",
+      "title": "Lemonade Change",
+      "bytes": 1179,
+      "lines": 73
+    },
+    {
+      "id": "dabd7709d6aaab21efe7b9e9",
+      "module": "greedy",
+      "path": "15_Greedy/4_ValidParanthesisChecker.cpp",
+      "title": "Valid Paranthesis Checker",
+      "bytes": 2937,
+      "lines": 159
+    },
+    {
+      "id": "023ec0cfc79bc7873bcec1ca",
+      "module": "greedy",
+      "path": "15_Greedy/5_MaximumMeetingsInOneRoom.cpp",
+      "title": "Maximum Meetings In One Room",
+      "bytes": 1594,
+      "lines": 86
+    },
+    {
+      "id": "7d1f5266e27c18292d6dca53",
+      "module": "greedy",
+      "path": "15_Greedy/6_JumpGame.cpp",
+      "title": "Jump Game",
+      "bytes": 863,
+      "lines": 54
+    },
+    {
+      "id": "afcfe42283f3e1b776622144",
+      "module": "greedy",
+      "path": "15_Greedy/7_JumpGame2.cpp",
+      "title": "Jump Game2",
+      "bytes": 1980,
+      "lines": 116
+    },
+    {
+      "id": "dad7da049c13150def50a361",
+      "module": "greedy",
+      "path": "15_Greedy/8_MinimumPlatforms.cpp",
+      "title": "Minimum Platforms",
+      "bytes": 1592,
+      "lines": 84
+    },
+    {
+      "id": "284d86cb374db35b8fbd24d2",
+      "module": "greedy",
+      "path": "15_Greedy/9_Job_Sequencing.cpp",
+      "title": "Job Sequencing",
+      "bytes": 2070,
+      "lines": 109
+    },
+    {
+      "id": "aab96b5d43b7038779bbf71a",
+      "module": "greedy",
+      "path": "15_Greedy/10_Candy.cpp",
+      "title": "Candy",
+      "bytes": 1553,
+      "lines": 92
+    },
+    {
+      "id": "1ad506079acbe0d4a32abebd",
+      "module": "greedy",
+      "path": "15_Greedy/11_ShortestJobFirst.cpp",
+      "title": "Shortest Job First",
+      "bytes": 926,
+      "lines": 58
+    },
+    {
+      "id": "ddbe1834de2b2742d910227f",
+      "module": "greedy",
+      "path": "15_Greedy/12_PageFaultsInLRU.cpp",
+      "title": "Page Faults In LRU",
+      "bytes": 1377,
+      "lines": 86
+    },
+    {
+      "id": "9d60f215e2a9b505e3d63ce4",
+      "module": "greedy",
+      "path": "15_Greedy/13_InsertIntervals.cpp",
+      "title": "Insert Intervals",
+      "bytes": 2040,
+      "lines": 93
+    },
+    {
+      "id": "006ffe614ced8e0454746432",
+      "module": "greedy",
+      "path": "15_Greedy/14_MergeIntervals.cpp",
+      "title": "Merge Intervals",
+      "bytes": 1226,
+      "lines": 69
+    },
+    {
+      "id": "6021397347f662f40c3b3337",
+      "module": "greedy",
+      "path": "15_Greedy/15_NonoverlappingIntervals.cpp",
+      "title": "Nonoverlapping Intervals",
+      "bytes": 1379,
+      "lines": 76
+    },
+    {
+      "id": "e4f93cecef51bbab7699a560",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/1_Traversal/1_IntroductionOfTrees.cpp",
+      "title": "Introduction Of Trees",
+      "bytes": 623,
+      "lines": 42
+    },
+    {
+      "id": "a9dfb3fcbb27f21fb96c2775",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/1_Traversal/2_OrderTraversal.cpp",
+      "title": "Order Traversal",
+      "bytes": 1753,
+      "lines": 107
+    },
+    {
+      "id": "c6cbb0f2b74b159926aee4f0",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/1_Traversal/3_preInPostTraversal.cpp",
+      "title": "Pre In Post Traversal",
+      "bytes": 2009,
+      "lines": 100
+    },
+    {
+      "id": "ff00a91ddd39077f370a8110",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/1_Traversal/4_levelOrder.cpp",
+      "title": "Level Order",
+      "bytes": 1341,
+      "lines": 76
+    },
+    {
+      "id": "d2e02ffa955a4f5a0c46873c",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/1_Traversal/5_IterativePreOrderTraversal.cpp",
+      "title": "Iterative Pre Order Traversal",
+      "bytes": 1069,
+      "lines": 61
+    },
+    {
+      "id": "46fccf2a6762f77f26fa7eda",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/1_Traversal/6_IterativeInOrderTraversal.cpp",
+      "title": "Iterative In Order Traversal",
+      "bytes": 1106,
+      "lines": 66
+    },
+    {
+      "id": "5b5ca8045184e749b5741c9a",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/1_Traversal/7_IterativePostOrderTraversalTwoStack.cpp",
+      "title": "Iterative Post Order Traversal Two Stack",
+      "bytes": 1289,
+      "lines": 77
+    },
+    {
+      "id": "37799a37eebe8ef3c52afcee",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/1_Traversal/8_IterativePostOrderTraversalOneStack.cpp",
+      "title": "Iterative Post Order Traversal One Stack",
+      "bytes": 1562,
+      "lines": 89
+    },
+    {
+      "id": "51f1260b0a2534c521a4f35a",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/9_MaximumDepthBT.cpp",
+      "title": "Maximum Depth BT",
+      "bytes": 1067,
+      "lines": 58
+    },
+    {
+      "id": "d1f962e96a27213975f6e375",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/10_BalancedBT.cpp",
+      "title": "Balanced BT",
+      "bytes": 1347,
+      "lines": 79
+    },
+    {
+      "id": "2423a72b020616a1be54623a",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/11_DiameterOfBT.cpp",
+      "title": "Diameter Of BT",
+      "bytes": 1496,
+      "lines": 75
+    },
+    {
+      "id": "6a6a79af93f354ed9a10e7b5",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/12_MaximumPathSum.cpp",
+      "title": "Maximum Path Sum",
+      "bytes": 1355,
+      "lines": 76
+    },
+    {
+      "id": "6ba7b53b5973ef95f205f83c",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/13_CheckTwoTreesSame.cpp",
+      "title": "Check Two Trees Same",
+      "bytes": 1059,
+      "lines": 57
+    },
+    {
+      "id": "e8a28bc9a20bbaa95b283cd2",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/14_ZigZagTraversal.cpp",
+      "title": "Zig Zag Traversal",
+      "bytes": 2687,
+      "lines": 157
+    },
+    {
+      "id": "8f5f3b440292ec878627bee0",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/15_BoundaryTraversal.cpp",
+      "title": "Boundary Traversal",
+      "bytes": 2833,
+      "lines": 142
+    },
+    {
+      "id": "ec61469a4cbd8c4d641725d8",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/16_VerticalOrderTraversal.cpp",
+      "title": "Vertical Order Traversal",
+      "bytes": 2374,
+      "lines": 122
+    },
+    {
+      "id": "5427b91d5422e7b2e6d00fd2",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/17_TopVIew.cpp",
+      "title": "Top V Iew",
+      "bytes": 1661,
+      "lines": 99
+    },
+    {
+      "id": "0e3f28898862fa70694c095d",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/18_BottomView.cpp",
+      "title": "Bottom View",
+      "bytes": 1691,
+      "lines": 99
+    },
+    {
+      "id": "a1fd342b75423e79621f9030",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/19_RightView.cpp",
+      "title": "Right View",
+      "bytes": 2549,
+      "lines": 138
+    },
+    {
+      "id": "94baad280fa9154b47ff2142",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/2_MediumProblems/20_SymmetricBT.cpp",
+      "title": "Symmetric BT",
+      "bytes": 1297,
+      "lines": 76
+    },
+    {
+      "id": "97220c7386cbca59d68c0732",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/21_PrintRootToLeafPathBT.cpp",
+      "title": "Print Root To Leaf Path BT",
+      "bytes": 1768,
+      "lines": 104
+    },
+    {
+      "id": "a2a5d2a32ec34deaef74f46a",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/22_LowestCommonAncestor.cpp",
+      "title": "Lowest Common Ancestor",
+      "bytes": 1884,
+      "lines": 89
+    },
+    {
+      "id": "2421913cac8420e2dfd17ccc",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/23_MaximumWidthBT.cpp",
+      "title": "Maximum Width BT",
+      "bytes": 1923,
+      "lines": 104
+    },
+    {
+      "id": "fd86ce3f9eee8c9927d6d94b",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/24_ChildrenSumProperty.cpp",
+      "title": "Children Sum Property",
+      "bytes": 1590,
+      "lines": 87
+    },
+    {
+      "id": "99169a863d19eef4a186e8cb",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/25_ConvertBToChildrenSumProperty.cpp",
+      "title": "Convert B To Children Sum Property",
+      "bytes": 2431,
+      "lines": 129
+    },
+    {
+      "id": "aeb9e50c8348ab829ff9a538",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/26_DistanceK.cpp",
+      "title": "Distance K",
+      "bytes": 3008,
+      "lines": 168
+    },
+    {
+      "id": "2a9a941800a65b19b93e7d62",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/27_BurningTree.cpp",
+      "title": "Burning Tree",
+      "bytes": 3177,
+      "lines": 165
+    },
+    {
+      "id": "7e5467b20def775eee5fe6cf",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/28_TotalNodesInCompleteBT.cpp",
+      "title": "Total Nodes In Complete BT",
+      "bytes": 1546,
+      "lines": 98
+    },
+    {
+      "id": "e39a8e2dbe930e80b4c45957",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/29_BTfromInorderPreorder.cpp",
+      "title": "B Tfrom Inorder Preorder",
+      "bytes": 2637,
+      "lines": 131
+    },
+    {
+      "id": "d2c3f33fa0cc5de414334838",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/30_BTfromInorderPostorder.cpp",
+      "title": "B Tfrom Inorder Postorder",
+      "bytes": 2147,
+      "lines": 104
+    },
+    {
+      "id": "d4b6a96b483c9e9f36bbbd6d",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/31_SerializeandDeserializeBTUsingDFS.cpp",
+      "title": "Serializeand Deserialize BT Using DFS",
+      "bytes": 2204,
+      "lines": 130
+    },
+    {
+      "id": "eed75e97ffbbfa00a75fd433",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/32_SerializeandDeserializeBTUsingBFS.cpp",
+      "title": "Serializeand Deserialize BT Using BFS",
+      "bytes": 3087,
+      "lines": 176
+    },
+    {
+      "id": "690a473093b9ac2d5d461962",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/33_MorrisInorderTraversal.cpp",
+      "title": "Morris Inorder Traversal",
+      "bytes": 1995,
+      "lines": 114
+    },
+    {
+      "id": "1a21452d287990092656f988",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/34_MorrisPreorderTraversal.cpp",
+      "title": "Morris Preorder Traversal",
+      "bytes": 2092,
+      "lines": 119
+    },
+    {
+      "id": "075632f1a5cf2738e9353d5f",
+      "module": "binary-trees",
+      "path": "16_Binary_Trees/3_HardProblems/35_FlattenBTtoLinkedList.cpp",
+      "title": "Flatten B Tto Linked List",
+      "bytes": 3220,
+      "lines": 155
+    },
+    {
+      "id": "a4f61ac90ed641412748f0e9",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/1_SearchInBST.cpp",
+      "title": "Search In BST",
+      "bytes": 1428,
+      "lines": 86
+    },
+    {
+      "id": "7715def6dfc7f6eef2331bc9",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/2_MinMaxInBST.cpp",
+      "title": "Min Max In BST",
+      "bytes": 1428,
+      "lines": 86
+    },
+    {
+      "id": "96cc901a3fa71f6da308938a",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/3_FloorInBST.cpp",
+      "title": "Floor In BST",
+      "bytes": 1424,
+      "lines": 90
+    },
+    {
+      "id": "15ed2f1264a810c261cda898",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/4_CeilInBST.cpp",
+      "title": "Ceil In BST",
+      "bytes": 1407,
+      "lines": 90
+    },
+    {
+      "id": "5107495a8b90325516210409",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/5_InsertInBST.cpp",
+      "title": "Insert In BST",
+      "bytes": 1819,
+      "lines": 114
+    },
+    {
+      "id": "7b35b4f8d947053cf372effa",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/6_deletionInBST.cpp",
+      "title": "Deletion In BST",
+      "bytes": 2388,
+      "lines": 142
+    },
+    {
+      "id": "0ada90d3fc917c718e75a1fd",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/7_KthSmallestElement.cpp",
+      "title": "Kth Smallest Element",
+      "bytes": 2199,
+      "lines": 140
+    },
+    {
+      "id": "8c020a0d4c7e15a040661d30",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/8_KthLargestElement.cpp",
+      "title": "Kth Largest Element",
+      "bytes": 2273,
+      "lines": 138
+    },
+    {
+      "id": "4eb51dde0b17fdcbff8399b1",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/9_CheckBST.cpp",
+      "title": "Check BST",
+      "bytes": 1375,
+      "lines": 81
+    },
+    {
+      "id": "5aed945314f7620621840c66",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/10_LCAofBST.cpp",
+      "title": "LC Aof BST",
+      "bytes": 2156,
+      "lines": 114
+    },
+    {
+      "id": "5e6d39233e475dd227e0afb4",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/11_BSTfromPreorderTraversal.cpp",
+      "title": "BS Tfrom Preorder Traversal",
+      "bytes": 3629,
+      "lines": 183
+    },
+    {
+      "id": "dc90ed3d6793980e2999fce1",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/12_InorderSuccessorPredecessorinBST.cpp",
+      "title": "Inorder Successor Predecessorin BST",
+      "bytes": 1995,
+      "lines": 113
+    },
+    {
+      "id": "bf63a528e36860f08f9008e4",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/13_TwoSum4.cpp",
+      "title": "Two Sum4",
+      "bytes": 1517,
+      "lines": 99
+    },
+    {
+      "id": "0e78f636f706d3d56cd7eb82",
+      "module": "bst",
+      "path": "17_Binary_Search_Trees/14_RecoverBST.cpp",
+      "title": "Recover BST",
+      "bytes": 2243,
+      "lines": 145
+    },
+    {
+      "id": "91416b1cd82af98850fc382b",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/1_AdjacencyMatrix.cpp",
+      "title": "Adjacency Matrix",
+      "bytes": 630,
+      "lines": 33
+    },
+    {
+      "id": "a7b1c7b75ec4d340e2d2b806",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/2_AdjacencyList.cpp",
+      "title": "Adjacency List",
+      "bytes": 481,
+      "lines": 31
+    },
+    {
+      "id": "02b9f4564c5dff9b50a1ebc1",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/3_BfsTraversal.cpp",
+      "title": "Bfs Traversal",
+      "bytes": 1716,
+      "lines": 103
+    },
+    {
+      "id": "5e24e30d77653b64b33d768f",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/4_DfsTraversal.cpp",
+      "title": "Dfs Traversal",
+      "bytes": 1777,
+      "lines": 107
+    },
+    {
+      "id": "7cb6eee968dbecd02ece176f",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/5_ConnectedComponents.cpp",
+      "title": "Connected Components",
+      "bytes": 2128,
+      "lines": 124
+    },
+    {
+      "id": "2b5c070bce08a81eb7c220c5",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/6_NumberOfProvinces.cpp",
+      "title": "Number Of Provinces",
+      "bytes": 1993,
+      "lines": 122
+    },
+    {
+      "id": "3d4129177343ffb2465dd8fd",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/7_NumberOfIslandDFS.cpp",
+      "title": "Number Of Island DFS",
+      "bytes": 2297,
+      "lines": 129
+    },
+    {
+      "id": "e4d953bb63bb460cb415af36",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/8_NumberOfIslandBFS.cpp",
+      "title": "Number Of Island BFS",
+      "bytes": 2536,
+      "lines": 137
+    },
+    {
+      "id": "4af10a5b370c70101fc757b1",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/9_FloodFillAlgorithm.cpp",
+      "title": "Flood Fill Algorithm",
+      "bytes": 2564,
+      "lines": 149
+    },
+    {
+      "id": "bf739cb5c8101cdea3fad304",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/10_RottenOranges.cpp",
+      "title": "Rotten Oranges",
+      "bytes": 2960,
+      "lines": 174
+    },
+    {
+      "id": "397ac38062948016e802ac20",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/11_CycleDetectioninUndirectedGraphBFS.cpp",
+      "title": "Cycle Detectionin Undirected Graph BFS",
+      "bytes": 2359,
+      "lines": 152
+    },
+    {
+      "id": "d50f8588d3be45da3fcd9656",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/12_CycleDetectioninUndirectedGraphDFS.cpp",
+      "title": "Cycle Detectionin Undirected Graph DFS",
+      "bytes": 1886,
+      "lines": 124
+    },
+    {
+      "id": "ced870d675adb1135d370c63",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/13_01Matrix.cpp",
+      "title": "01 Matrix",
+      "bytes": 2819,
+      "lines": 161
+    },
+    {
+      "id": "9de50ddd83ed7afbecbee237",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/14_SurroundedRegions.cpp",
+      "title": "Surrounded Regions",
+      "bytes": 3468,
+      "lines": 198
+    },
+    {
+      "id": "82dd8ca1fcd53845d2dd9a5f",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/15_NumberOfEnclaves.cpp",
+      "title": "Number Of Enclaves",
+      "bytes": 3355,
+      "lines": 192
+    },
+    {
+      "id": "98f208bae17dab538431583c",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/16_NumberOfDistinctIsland.cpp",
+      "title": "Number Of Distinct Island",
+      "bytes": 2432,
+      "lines": 134
+    },
+    {
+      "id": "aa53dd1f6f9a2865be48caef",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/17_BipartiteGraph.cpp",
+      "title": "Bipartite Graph",
+      "bytes": 2278,
+      "lines": 132
+    },
+    {
+      "id": "c2b8a85aa022714ceee1aa51",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/18_CycleDetectionInDIrectedGraphDFS.cpp",
+      "title": "Cycle Detection In D Irected Graph DFS",
+      "bytes": 2505,
+      "lines": 150
+    },
+    {
+      "id": "1600a8508b36c46124b92915",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/19_CourseSchedule.cpp",
+      "title": "Course Schedule",
+      "bytes": 2568,
+      "lines": 164
+    },
+    {
+      "id": "942d63c5c35519b3a712a88e",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/20_SafeStatesDFS.cpp",
+      "title": "Safe States DFS",
+      "bytes": 2863,
+      "lines": 182
+    },
+    {
+      "id": "5e2ee54079488d7041befd34",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/21_WordladderI.cpp",
+      "title": "Wordladder I",
+      "bytes": 2940,
+      "lines": 168
+    },
+    {
+      "id": "dc48fc5badd5e7c265c30eb9",
+      "module": "graphs",
+      "path": "18_Graphs/1_BFS_DFS/22_Wordladder2.cpp",
+      "title": "Wordladder2",
+      "bytes": 3708,
+      "lines": 230
+    },
+    {
+      "id": "3cde0082cef46a8843cbc2ef",
+      "module": "graphs",
+      "path": "18_Graphs/2_Toplogical_sort/21_TopologicalSortDFS.cpp",
+      "title": "Topological Sort DFS",
+      "bytes": 2367,
+      "lines": 150
+    },
+    {
+      "id": "d79894184bfeffb2bb7768de",
+      "module": "graphs",
+      "path": "18_Graphs/2_Toplogical_sort/22_TopologicalSortBSF_Kahns.cpp",
+      "title": "Topological Sort BSF Kahns",
+      "bytes": 2204,
+      "lines": 138
+    },
+    {
+      "id": "d392d51e6c72d22445f7d2de",
+      "module": "graphs",
+      "path": "18_Graphs/2_Toplogical_sort/23_CycleDetectionInDIrectedGraphBFS.cpp",
+      "title": "Cycle Detection In D Irected Graph BFS",
+      "bytes": 2317,
+      "lines": 145
+    },
+    {
+      "id": "1b18e6c193e70b85019b3cec",
+      "module": "graphs",
+      "path": "18_Graphs/2_Toplogical_sort/24_CourseSchedule.cpp",
+      "title": "Course Schedule",
+      "bytes": 4044,
+      "lines": 249
+    },
+    {
+      "id": "c5c6936131e0b0b620fd3428",
+      "module": "graphs",
+      "path": "18_Graphs/2_Toplogical_sort/25_CourseSchedule2.cpp",
+      "title": "Course Schedule2",
+      "bytes": 2715,
+      "lines": 174
+    },
+    {
+      "id": "f15eb0271e7ae83d676f852c",
+      "module": "graphs",
+      "path": "18_Graphs/2_Toplogical_sort/26_SafeStatesToplogical.cpp",
+      "title": "Safe States Toplogical",
+      "bytes": 2741,
+      "lines": 164
+    },
+    {
+      "id": "c1736c44f281a994d493790b",
+      "module": "graphs",
+      "path": "18_Graphs/2_Toplogical_sort/27_AlienDictionary.cpp",
+      "title": "Alien Dictionary",
+      "bytes": 3648,
+      "lines": 237
+    },
+    {
+      "id": "2216ed7c462cc510ed5a451e",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/28_ShortestPathDAGusingTopological.cpp",
+      "title": "Shortest Path DA Gusing Topological",
+      "bytes": 3337,
+      "lines": 194
+    },
+    {
+      "id": "d4d31bd95c10545d5d088df6",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/29_ShortestPathinUndirectedGraph.cpp",
+      "title": "Shortest Pathin Undirected Graph",
+      "bytes": 2499,
+      "lines": 154
+    },
+    {
+      "id": "08ecce185ee1e174839b4a23",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/30_DijkstraAlgorithmPriorityQueue.cpp",
+      "title": "Dijkstra Algorithm Priority Queue",
+      "bytes": 2973,
+      "lines": 177
+    },
+    {
+      "id": "d6ffc60d59d2d2254476d8f9",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/31_DijkstraAlgorithmSet.cpp",
+      "title": "Dijkstra Algorithm Set",
+      "bytes": 3037,
+      "lines": 205
+    },
+    {
+      "id": "00b62e2cc2eba4302452361f",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/32_PrintShortestPath.cpp",
+      "title": "Print Shortest Path",
+      "bytes": 3190,
+      "lines": 208
+    },
+    {
+      "id": "73c9fb08d2e0586019544733",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/33_ShortestDistanceInBinaryMaze.cpp",
+      "title": "Shortest Distance In Binary Maze",
+      "bytes": 3075,
+      "lines": 183
+    },
+    {
+      "id": "19d05840c854421f628a2b78",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/34_PathWithMinEfforts.cpp",
+      "title": "Path With Min Efforts",
+      "bytes": 3292,
+      "lines": 196
+    },
+    {
+      "id": "6759ffbe7b9865804dc43975",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/35_CheapestFlightsWithinKStops.cpp",
+      "title": "Cheapest Flights Within K Stops",
+      "bytes": 3599,
+      "lines": 236
+    },
+    {
+      "id": "d851bf3d6f02a7e291d706ae",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/36_NetworkDelayTime.cpp",
+      "title": "Network Delay Time",
+      "bytes": 3690,
+      "lines": 263
+    },
+    {
+      "id": "beadee702d038041a41192b8",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/37_NumberofWaystoArriveatDestination.cpp",
+      "title": "Numberof Waysto Arriveat Destination",
+      "bytes": 3087,
+      "lines": 211
+    },
+    {
+      "id": "c72c9d0874ec0ae34a8027cb",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/38_MinimumMultiplicationsToReachEnd.cpp",
+      "title": "Minimum Multiplications To Reach End",
+      "bytes": 3042,
+      "lines": 217
+    },
+    {
+      "id": "61c7f36db4e0c5526c6da59d",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/39_BellmanFord.cpp",
+      "title": "Bellman Ford",
+      "bytes": 3466,
+      "lines": 235
+    },
+    {
+      "id": "cb1c9fc3cf41a44437822f7c",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/40_FloydWarshall.cpp",
+      "title": "Floyd Warshall",
+      "bytes": 3471,
+      "lines": 236
+    },
+    {
+      "id": "e5462d4a4bc5acc1ac067aab",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/41_FindCityWithSmallestNumberOfNeighborsAtThreshold.cpp",
+      "title": "Find City With Smallest Number Of Neighbors At Threshold",
+      "bytes": 4193,
+      "lines": 302
+    },
+    {
+      "id": "24e295f500fc2f61876d42ad",
+      "module": "graphs",
+      "path": "18_Graphs/3_Shortest_Path/42_MinimumCostGridTraversalwithParityPenalty.cpp",
+      "title": "Minimum Cost Grid Traversalwith Parity Penalty",
+      "bytes": 5006,
+      "lines": 152
+    },
+    {
+      "id": "069daaddd4539253ba03be72",
+      "module": "graphs",
+      "path": "18_Graphs/4_MST_DSU/42_PrimsAlgorithm.cpp",
+      "title": "Prims Algorithm",
+      "bytes": 4042,
+      "lines": 260
+    },
+    {
+      "id": "41fda9e1bec20d7d70433424",
+      "module": "graphs",
+      "path": "18_Graphs/4_MST_DSU/43_DisjointSetsUnionByRank.cpp",
+      "title": "Disjoint Sets Union By Rank",
+      "bytes": 3806,
+      "lines": 270
+    },
+    {
+      "id": "a092fe5b59598fa04eee775d",
+      "module": "graphs",
+      "path": "18_Graphs/4_MST_DSU/44_DisjointSetsUnionBySize.cpp",
+      "title": "Disjoint Sets Union By Size",
+      "bytes": 3738,
+      "lines": 272
+    },
+    {
+      "id": "3b83b622793eed6b3cbf7d6c",
+      "module": "graphs",
+      "path": "18_Graphs/4_MST_DSU/45_KruskalsAlgorithm.cpp",
+      "title": "Kruskals Algorithm",
+      "bytes": 2559,
+      "lines": 157
+    },
+    {
+      "id": "05cdd8c9389b4cd53fd67828",
+      "module": "graphs",
+      "path": "18_Graphs/4_MST_DSU/46_NumberofProvinces.cpp",
+      "title": "Numberof Provinces",
+      "bytes": 2110,
+      "lines": 137
+    },
+    {
+      "id": "c53605e6745754d59cbc15e6",
+      "module": "graphs",
+      "path": "18_Graphs/4_MST_DSU/47_NumberOfOperationsToMakeNetworkConnected.cpp",
+      "title": "Number Of Operations To Make Network Connected",
+      "bytes": 2578,
+      "lines": 160
+    },
+    {
+      "id": "f9d694325d299b2b4bd2f918",
+      "module": "graphs",
+      "path": "18_Graphs/4_MST_DSU/48_AccountsMerge.cpp",
+      "title": "Accounts Merge",
+      "bytes": 3402,
+      "lines": 188
+    },
+    {
+      "id": "ca87eabd651495c9ca9a071f",
+      "module": "graphs",
+      "path": "18_Graphs/4_MST_DSU/49_NumberOfIslandsII.cpp",
+      "title": "Number Of Islands II",
+      "bytes": 2920,
+      "lines": 178
+    },
+    {
+      "id": "1fd0aff612bcfc2b05fabec9",
+      "module": "graphs",
+      "path": "18_Graphs/4_MST_DSU/50_MakingALargeIsland.cpp",
+      "title": "Making A Large Island",
+      "bytes": 3320,
+      "lines": 184
+    },
+    {
+      "id": "9bc760b76c9ba7467a0fdf11",
+      "module": "graphs",
+      "path": "18_Graphs/4_MST_DSU/51_MostStonesRemoved.cpp",
+      "title": "Most Stones Removed",
+      "bytes": 2535,
+      "lines": 160
+    },
+    {
+      "id": "6cb8a6de1f02920e3e8d45ef",
+      "module": "graphs",
+      "path": "18_Graphs/4_MST_DSU/52_SwimInRisingWater.cpp",
+      "title": "Swim In Rising Water",
+      "bytes": 2762,
+      "lines": 158
+    },
+    {
+      "id": "ea8b5a05280d57d1ed36a192",
+      "module": "graphs",
+      "path": "18_Graphs/5_Other_Algo/53_KosarajusAlgorithm.cpp",
+      "title": "Kosarajus Algorithm",
+      "bytes": 2355,
+      "lines": 161
+    },
+    {
+      "id": "93545a96e752325c52447652",
+      "module": "graphs",
+      "path": "18_Graphs/5_Other_Algo/54_Bridges.cpp",
+      "title": "Bridges",
+      "bytes": 2516,
+      "lines": 165
+    },
+    {
+      "id": "f322fac4a37acb4801f4e3fb",
+      "module": "graphs",
+      "path": "18_Graphs/5_Other_Algo/55_ArticulationPpoint.cpp",
+      "title": "Articulation Ppoint",
+      "bytes": 3284,
+      "lines": 209
+    },
+    {
+      "id": "92ae5000c22d4824c7254131",
+      "module": "dp",
+      "path": "19_DP/1_DP_1D/1_fibonacci.cpp",
+      "title": "Fibonacci",
+      "bytes": 1288,
+      "lines": 82
+    },
+    {
+      "id": "471c77359af58635c33c6a7d",
+      "module": "dp",
+      "path": "19_DP/1_DP_1D/2_ClimbingStairs.cpp",
+      "title": "Climbing Stairs",
+      "bytes": 1405,
+      "lines": 82
+    },
+    {
+      "id": "f8f8c5f2dc796dc0822ff4d7",
+      "module": "dp",
+      "path": "19_DP/1_DP_1D/3_FrogJump.cpp",
+      "title": "Frog Jump",
+      "bytes": 2218,
+      "lines": 114
+    },
+    {
+      "id": "ef254bc5009ee9fa59ee464e",
+      "module": "dp",
+      "path": "19_DP/1_DP_1D/4_FrogJumpWithK.cpp",
+      "title": "Frog Jump With K",
+      "bytes": 1696,
+      "lines": 93
+    },
+    {
+      "id": "a73d900f3807cce6cdb5d63a",
+      "module": "dp",
+      "path": "19_DP/1_DP_1D/5_MaximumSumOfNonAdjacentElements.cpp",
+      "title": "Maximum Sum Of Non Adjacent Elements",
+      "bytes": 1969,
+      "lines": 111
+    },
+    {
+      "id": "c86b07680619a464d138d0df",
+      "module": "dp",
+      "path": "19_DP/1_DP_1D/6_HouseRobber2.cpp",
+      "title": "House Robber2",
+      "bytes": 1235,
+      "lines": 75
+    },
+    {
+      "id": "bb2a3f8a41df9d6088eeaa17",
+      "module": "dp",
+      "path": "19_DP/2_DP_2D_3D_Grids/7_NinjasTraining.cpp",
+      "title": "Ninjas Training",
+      "bytes": 4111,
+      "lines": 196
+    },
+    {
+      "id": "dec7256c5310338be70e54fb",
+      "module": "dp",
+      "path": "19_DP/2_DP_2D_3D_Grids/8_UniquePath.cpp",
+      "title": "Unique Path",
+      "bytes": 3326,
+      "lines": 176
+    },
+    {
+      "id": "7c72dbfdce904f7215b7a6cb",
+      "module": "dp",
+      "path": "19_DP/2_DP_2D_3D_Grids/9_UniquePaths2.cpp",
+      "title": "Unique Paths2",
+      "bytes": 4034,
+      "lines": 218
+    },
+    {
+      "id": "0631285b1e06b68159dc15d2",
+      "module": "dp",
+      "path": "19_DP/2_DP_2D_3D_Grids/10_MinimumPathSum.cpp",
+      "title": "Minimum Path Sum",
+      "bytes": 3693,
+      "lines": 180
+    },
+    {
+      "id": "66b34fc9eedc654915f8aae6",
+      "module": "dp",
+      "path": "19_DP/2_DP_2D_3D_Grids/11_Triangle.cpp",
+      "title": "Triangle",
+      "bytes": 4591,
+      "lines": 217
+    },
+    {
+      "id": "43acb85d417f79422086f392",
+      "module": "dp",
+      "path": "19_DP/2_DP_2D_3D_Grids/12_MinimumFallingPathSum.cpp",
+      "title": "Minimum Falling Path Sum",
+      "bytes": 4839,
+      "lines": 223
+    },
+    {
+      "id": "534fc71ee14bba8a846d3694",
+      "module": "dp",
+      "path": "19_DP/2_DP_2D_3D_Grids/13_CherryPickup2.cpp",
+      "title": "Cherry Pickup2",
+      "bytes": 6774,
+      "lines": 335
+    },
+    {
+      "id": "91767bfbc67318ea88a8a7c4",
+      "module": "dp",
+      "path": "19_DP/3_DP_Subsequences/14_SubsetSumProblem.cpp",
+      "title": "Subset Sum Problem",
+      "bytes": 3872,
+      "lines": 186
+    },
+    {
+      "id": "43c964da865ce493d00b3837",
+      "module": "dp",
+      "path": "19_DP/3_DP_Subsequences/15_PartitionEqualSubsetSum.cpp",
+      "title": "Partition Equal Subset Sum",
+      "bytes": 4414,
+      "lines": 231
+    },
+    {
+      "id": "979f8fd0f11a49e95fb6c84b",
+      "module": "dp",
+      "path": "19_DP/3_DP_Subsequences/16_MinimumSumPartition.cpp",
+      "title": "Minimum Sum Partition",
+      "bytes": 3122,
+      "lines": 156
+    },
+    {
+      "id": "c1a8e526e6209eee6bd193e1",
+      "module": "dp",
+      "path": "19_DP/3_DP_Subsequences/17_CountsSubsetswWthSumK.cpp",
+      "title": "Counts Subsetsw Wth Sum K",
+      "bytes": 4108,
+      "lines": 216
+    },
+    {
+      "id": "241e53efb0e5a312d1d3c45d",
+      "module": "dp",
+      "path": "19_DP/3_DP_Subsequences/18_CountPartitionsWithGivenDifference.cpp",
+      "title": "Count Partitions With Given Difference",
+      "bytes": 4965,
+      "lines": 270
+    },
+    {
+      "id": "71ea216503d63860607e5c38",
+      "module": "dp",
+      "path": "19_DP/3_DP_Subsequences/19_TargetSum.cpp",
+      "title": "Target Sum",
+      "bytes": 1941,
+      "lines": 122
+    },
+    {
+      "id": "3adde5ce9ada79a07b38d75f",
+      "module": "dp",
+      "path": "19_DP/3_DP_Subsequences/20_01Knapsack.cpp",
+      "title": "01 Knapsack",
+      "bytes": 5579,
+      "lines": 295
+    },
+    {
+      "id": "6760f83549ef7c16b21e14e1",
+      "module": "dp",
+      "path": "19_DP/3_DP_Subsequences/21_CoinChange.cpp",
+      "title": "Coin Change",
+      "bytes": 5180,
+      "lines": 272
+    },
+    {
+      "id": "351d902a6fed747936182ed0",
+      "module": "dp",
+      "path": "19_DP/3_DP_Subsequences/22_CoinChange2.cpp",
+      "title": "Coin Change2",
+      "bytes": 4714,
+      "lines": 259
+    },
+    {
+      "id": "9ae57b07c0ec70f383e4331b",
+      "module": "dp",
+      "path": "19_DP/3_DP_Subsequences/23_UnboundedKnapsack.cpp",
+      "title": "Unbounded Knapsack",
+      "bytes": 5504,
+      "lines": 290
+    },
+    {
+      "id": "92b3a64076d4a7d893035c06",
+      "module": "dp",
+      "path": "19_DP/3_DP_Subsequences/24_RodCuttingProblem.cpp",
+      "title": "Rod Cutting Problem",
+      "bytes": 5535,
+      "lines": 318
+    },
+    {
+      "id": "67fce25b7eea1ff2a51776e5",
+      "module": "dp",
+      "path": "19_DP/4_DP_Strings/25_LongestCommonSubsequence.cpp",
+      "title": "Longest Common Subsequence",
+      "bytes": 4615,
+      "lines": 287
+    },
+    {
+      "id": "ee2721e9bf6538b650c20c35",
+      "module": "dp",
+      "path": "19_DP/4_DP_Strings/26_LCSprint.cpp",
+      "title": "LC Sprint",
+      "bytes": 1345,
+      "lines": 81
+    },
+    {
+      "id": "2f9c90f2b99faee39fb10e87",
+      "module": "dp",
+      "path": "19_DP/4_DP_Strings/27_LongestCommonSubstring.cpp",
+      "title": "Longest Common Substring",
+      "bytes": 2681,
+      "lines": 159
+    },
+    {
+      "id": "37eaae60a5c830e076ab903c",
+      "module": "dp",
+      "path": "19_DP/4_DP_Strings/28_LongestPalindromicSubsequence.cpp",
+      "title": "Longest Palindromic Subsequence",
+      "bytes": 4035,
+      "lines": 234
+    },
+    {
+      "id": "806c2636bd461d11db15831c",
+      "module": "dp",
+      "path": "19_DP/4_DP_Strings/29_MinInsertionToMakeStringPalindrome.cpp",
+      "title": "Min Insertion To Make String Palindrome",
+      "bytes": 3217,
+      "lines": 219
+    },
+    {
+      "id": "5a1763f145d2a02c7ff2b4e4",
+      "module": "dp",
+      "path": "19_DP/4_DP_Strings/30_MinDelationToMakeSameString.cpp",
+      "title": "Min Delation To Make Same String",
+      "bytes": 3185,
+      "lines": 210
+    },
+    {
+      "id": "05062e229376b0e49231eb66",
+      "module": "dp",
+      "path": "19_DP/4_DP_Strings/31_ConvertStringAtoB.cpp",
+      "title": "Convert String Ato B",
+      "bytes": 3095,
+      "lines": 207
+    },
+    {
+      "id": "fde7def579fdb7b6d61ffd2e",
+      "module": "dp",
+      "path": "19_DP/4_DP_Strings/32_ShortestCommonSupersequence.cpp",
+      "title": "Shortest Common Supersequence",
+      "bytes": 3955,
+      "lines": 262
+    },
+    {
+      "id": "78c3cfe0eed0770d276fb1a7",
+      "module": "dp",
+      "path": "19_DP/4_DP_Strings/33_Distinctsubsequences.cpp",
+      "title": "Distinctsubsequences",
+      "bytes": 5489,
+      "lines": 340
+    },
+    {
+      "id": "573b112e9d92bc90f9ab51e9",
+      "module": "dp",
+      "path": "19_DP/4_DP_Strings/34_EditDistance.cpp",
+      "title": "Edit Distance",
+      "bytes": 5691,
+      "lines": 358
+    },
+    {
+      "id": "d02cc06c1feb044a6deb2402",
+      "module": "dp",
+      "path": "19_DP/4_DP_Strings/35_WildcardMatching.cpp",
+      "title": "Wildcard Matching",
+      "bytes": 7191,
+      "lines": 477
+    },
+    {
+      "id": "a3d7f04ba908838558b57f11",
+      "module": "dp",
+      "path": "19_DP/5_DP_Stocks/36_BestTimetoBuyandSellStock.cpp",
+      "title": "Best Timeto Buyand Sell Stock",
+      "bytes": 2808,
+      "lines": 226
+    },
+    {
+      "id": "c3655f5a5e48fd4e18273265",
+      "module": "dp",
+      "path": "19_DP/5_DP_Stocks/37_BestTimetoBuyandSellStock2.cpp",
+      "title": "Best Timeto Buyand Sell Stock2",
+      "bytes": 7180,
+      "lines": 516
+    },
+    {
+      "id": "764335eb05749cc5957caa56",
+      "module": "dp",
+      "path": "19_DP/5_DP_Stocks/38_BestTimetoBuyandSellStock3.cpp",
+      "title": "Best Timeto Buyand Sell Stock3",
+      "bytes": 6234,
+      "lines": 181
+    },
+    {
+      "id": "c24e9b6bf00a8da1a5baf24f",
+      "module": "dp",
+      "path": "19_DP/5_DP_Stocks/39_BestTimetoBuyandSellStock3Method2.cpp",
+      "title": "Best Timeto Buyand Sell Stock3 Method2",
+      "bytes": 3848,
+      "lines": 113
+    },
+    {
+      "id": "7f7e3b648ddc007dc5ddf333",
+      "module": "dp",
+      "path": "19_DP/5_DP_Stocks/40_BestTimetoBuyandSellStock4.cpp",
+      "title": "Best Timeto Buyand Sell Stock4",
+      "bytes": 5783,
+      "lines": 164
+    },
+    {
+      "id": "69a48888a9fdfc2d3066884c",
+      "module": "dp",
+      "path": "19_DP/5_DP_Stocks/41_BestTimeToBuyAndSellStockWithCooldown.cpp",
+      "title": "Best Time To Buy And Sell Stock With Cooldown",
+      "bytes": 5666,
+      "lines": 175
+    },
+    {
+      "id": "995b9e22f14c7833b052f629",
+      "module": "dp",
+      "path": "19_DP/5_DP_Stocks/42_BestTimetoBuyAndSellStockWithTransactionFee.cpp",
+      "title": "Best Timeto Buy And Sell Stock With Transaction Fee",
+      "bytes": 5410,
+      "lines": 168
+    },
+    {
+      "id": "6e31b0b8140d294d3fba6884",
+      "module": "dp",
+      "path": "19_DP/6_DP_LIS/43_LongestIncreasingSubsequence.cpp",
+      "title": "Longest Increasing Subsequence",
+      "bytes": 5821,
+      "lines": 189
+    },
+    {
+      "id": "cfe809b46ab6a68106d3411a",
+      "module": "dp",
+      "path": "19_DP/6_DP_LIS/44_LongestIncreasingSubsequenceMethod2.cpp",
+      "title": "Longest Increasing Subsequence Method2",
+      "bytes": 531,
+      "lines": 35
+    },
+    {
+      "id": "ea634e2e44720baac39567d7",
+      "module": "dp",
+      "path": "19_DP/6_DP_LIS/45_LongestIncreasingSubsequenceMethod3.cpp",
+      "title": "Longest Increasing Subsequence Method3",
+      "bytes": 3298,
+      "lines": 126
+    },
+    {
+      "id": "b54b907ec4f07480878264c6",
+      "module": "dp",
+      "path": "19_DP/6_DP_LIS/46_PrintLIS.cpp",
+      "title": "Print LIS",
+      "bytes": 3787,
+      "lines": 140
+    },
+    {
+      "id": "07d72b778fbc53f1a2744b52",
+      "module": "dp",
+      "path": "19_DP/6_DP_LIS/47_LargestDivisibleSubset.cpp",
+      "title": "Largest Divisible Subset",
+      "bytes": 4654,
+      "lines": 158
+    },
+    {
+      "id": "2134778f4b3d4e9fbe5ab5e5",
+      "module": "dp",
+      "path": "19_DP/6_DP_LIS/48_LongestStringChain.cpp",
+      "title": "Longest String Chain",
+      "bytes": 4646,
+      "lines": 152
+    },
+    {
+      "id": "e587a2a47dee54303b89d861",
+      "module": "dp",
+      "path": "19_DP/6_DP_LIS/49_LongestBitonicSubsequence.cpp",
+      "title": "Longest Bitonic Subsequence",
+      "bytes": 4307,
+      "lines": 141
+    },
+    {
+      "id": "6ea1dbaa488e6676ebbdafe5",
+      "module": "dp",
+      "path": "19_DP/6_DP_LIS/50_NumberOfLongestIncreasingSubsequence.cpp",
+      "title": "Number Of Longest Increasing Subsequence",
+      "bytes": 4524,
+      "lines": 158
+    },
+    {
+      "id": "8d52a1ad462e9ea9ecea3cf7",
+      "module": "dp",
+      "path": "19_DP/7_DP_MCM_Partition/51_MatrixChainMultiplication.cpp",
+      "title": "Matrix Chain Multiplication",
+      "bytes": 5481,
+      "lines": 206
+    },
+    {
+      "id": "2cf14e36a0d0be755f3922d8",
+      "module": "dp",
+      "path": "19_DP/7_DP_MCM_Partition/52_MinimumCostToCutStick.cpp",
+      "title": "Minimum Cost To Cut Stick",
+      "bytes": 5842,
+      "lines": 193
+    },
+    {
+      "id": "05c259b4513e9638b6286bd7",
+      "module": "dp",
+      "path": "19_DP/7_DP_MCM_Partition/53_BurstBalloons.cpp",
+      "title": "Burst Balloons",
+      "bytes": 9644,
+      "lines": 264
+    },
+    {
+      "id": "27e8f05c89653ec1d6a33820",
+      "module": "dp",
+      "path": "19_DP/7_DP_MCM_Partition/54_EvaluateBooleanExpressionTrue.cpp",
+      "title": "Evaluate Boolean Expression True",
+      "bytes": 7272,
+      "lines": 239
+    },
+    {
+      "id": "11c8996738906a70f05444d8",
+      "module": "dp",
+      "path": "19_DP/7_DP_MCM_Partition/55_PalindromePartitioningII.cpp",
+      "title": "Palindrome Partitioning II",
+      "bytes": 5527,
+      "lines": 208
+    },
+    {
+      "id": "33282fa825e49145c558770b",
+      "module": "dp",
+      "path": "19_DP/7_DP_MCM_Partition/56_PartitionArrayForMaximumSum.cpp",
+      "title": "Partition Array For Maximum Sum",
+      "bytes": 5113,
+      "lines": 186
+    },
+    {
+      "id": "ad550c0b62c185c6aca3c561",
+      "module": "dp",
+      "path": "19_DP/8_DP_Squares/56_MaximumRectangle.cpp",
+      "title": "Maximum Rectangle",
+      "bytes": 6181,
+      "lines": 202
+    },
+    {
+      "id": "0768733bb4f62c13c76ef754",
+      "module": "dp",
+      "path": "19_DP/8_DP_Squares/57_CountSquareSubmatricesWithAllOnes.cpp",
+      "title": "Count Square Submatrices With All Ones",
+      "bytes": 4134,
+      "lines": 160
+    },
+    {
+      "id": "72262e3302cd122b02a02b24",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/01_MinimumAddToMakeParenthesesValid.cpp",
+      "title": "Minimum Add To Make Parentheses Valid",
+      "bytes": 4794,
+      "lines": 169
+    },
+    {
+      "id": "05b425aade6fa68ee68bda93",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/02_CountAndSay.cpp",
+      "title": "Count And Say",
+      "bytes": 4663,
+      "lines": 172
+    },
+    {
+      "id": "0dfd09ffd97c9b0f8970892e",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/03_stringHash.cpp",
+      "title": "String Hash",
+      "bytes": 5495,
+      "lines": 183
+    },
+    {
+      "id": "b942cf7a54e3635d45c23762",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/04_RabinKarpAlgorithm.cpp",
+      "title": "Rabin Karp Algorithm",
+      "bytes": 5412,
+      "lines": 186
+    },
+    {
+      "id": "2330a93c95ced76670dd1548",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/05_LongestDuplicateSubstring.cpp",
+      "title": "Longest Duplicate Substring",
+      "bytes": 6129,
+      "lines": 206
+    },
+    {
+      "id": "ba6a718411fd03ad719712eb",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/06_RepeatedStringMatch.cpp",
+      "title": "Repeated String Match",
+      "bytes": 6313,
+      "lines": 200
+    },
+    {
+      "id": "0c7a8dfc3e88f3c94948aaf4",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/07_LongestHappyPrefix.cpp",
+      "title": "Longest Happy Prefix",
+      "bytes": 6161,
+      "lines": 205
+    },
+    {
+      "id": "098934072330ccc58b2c22da",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/08_DistinctEchoSubstrings.cpp",
+      "title": "Distinct Echo Substrings",
+      "bytes": 6214,
+      "lines": 183
+    },
+    {
+      "id": "0a8c508539e8cb71c6310e80",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/09_Zfunction.cpp",
+      "title": "Zfunction",
+      "bytes": 4510,
+      "lines": 155
+    },
+    {
+      "id": "ef0fb0e118566e47f44e8c20",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/10_KmpAlgorithm.cpp",
+      "title": "Kmp Algorithm",
+      "bytes": 5212,
+      "lines": 189
+    },
+    {
+      "id": "13f0c19a36ca152f8286a277",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/11_FindTheIndexOfTheFirstOccurrence.cpp",
+      "title": "Find The Index Of The First Occurrence",
+      "bytes": 5367,
+      "lines": 183
+    },
+    {
+      "id": "2df31af5e5239c780a60f162",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/12_RepeatedSubstringPattern.cpp",
+      "title": "Repeated Substring Pattern",
+      "bytes": 4689,
+      "lines": 160
+    },
+    {
+      "id": "57239b6a215f101230b13117",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/13_ShortestPalindrome.cpp",
+      "title": "Shortest Palindrome",
+      "bytes": 4686,
+      "lines": 157
+    },
+    {
+      "id": "78531697d6cfa070b395da9a",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/14_LongestHappyPrefixUsingLPS.cpp",
+      "title": "Longest Happy Prefix Using LPS",
+      "bytes": 4243,
+      "lines": 145
+    },
+    {
+      "id": "fdc48ae4cd342f5819d60876",
+      "module": "advanced-strings",
+      "path": "20_Strings_Hard/15_CountPalindromicSubsequences.cpp",
+      "title": "Count Palindromic Subsequences",
+      "bytes": 4232,
+      "lines": 134
+    }
+  ]
+}

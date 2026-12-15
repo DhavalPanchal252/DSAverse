@@ -1,0 +1,183 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+           String Hashing (Polynomial Rolling Hash)
+============================================================
+String hashing allows us to compare two strings or substrings 
+in O(1) time after O(N) preprocessing.
+
+------------------------------------------------------------
+Mathematical Formula
+The hash of a string S of length N is computed as:
+$$H(S) = \sum_{i=0}^{N-1} (S[i] \times p^i) \pmod M$$
+
+Where:
+- $S[i]$ is the character value (1 to 26).
+- $p$ is a prime number (usually 31 for lowercase English).
+- $M$ is a large prime modulus (like 10^9 + 7) to avoid overflow.
+
+To compare two substrings $S[l_1...r_1]$ and $S[l_2...r_2]$, 
+we extract their hashes. Because they start at different indices, 
+their base powers of $p$ will be different. We balance them by 
+multiplying the hash with the smaller starting index by $p^{|l_1 - l_2|}$.
+============================================================
+*/
+
+const long long MOD = 1e9 + 7;
+const long long p = 31;
+
+
+// ===================== Helper Functions =====================
+
+// Computes the hash of an entire string from scratch
+long long computeHash(const string &str) {
+    long long hash = 0;
+    long long power = 1;
+
+    for (int i = 0; i < str.size(); i++) {
+        int val = str[i] - 'a' + 1;
+        hash = (hash + val * power) % MOD;
+        power = (power * p) % MOD;
+    }
+
+    return hash;
+}
+
+// Precomputes the powers of p modulo MOD
+vector<long long> buildPower(int n) {
+    vector<long long> power(n);
+    power[0] = 1;
+
+    for (int i = 1; i < n; i++) {
+        power[i] = (power[i - 1] * p) % MOD;
+    }
+
+    return power;
+}
+
+// Precomputes the prefix hashes for O(1) substring hash retrieval
+vector<long long> buildPrefixHash(const string &str, const vector<long long> &power) {
+    int n = str.size();
+    vector<long long> prefixHash(n);
+
+    prefixHash[0] = str[0] - 'a' + 1;
+
+    for (int i = 1; i < n; i++) {
+        int val = str[i] - 'a' + 1;
+        prefixHash[i] = (prefixHash[i - 1] + val * power[i]) % MOD;
+    }
+
+    return prefixHash;
+}
+
+// Extracts the un-normalized hash of a substring S[l...r]
+long long getHash(int l, int r, const vector<long long> &prefixHash) {
+    if (l == 0) return prefixHash[r];
+    
+    // Add MOD before modulo to prevent negative results in C++
+    return (prefixHash[r] - prefixHash[l - 1] + MOD) % MOD;
+}
+
+// Checks if substring S[l1...r1] is equal to S[l2...r2] in O(1) time
+bool isEqual(int l1, int r1, int l2, int r2, 
+             const vector<long long> &prefixHash, 
+             const vector<long long> &power) {
+                 
+    // Lengths must be equal
+    if ((r1 - l1 + 1) != (r2 - l2 + 1)) return false;
+
+    long long hash1 = getHash(l1, r1, prefixHash);
+    long long hash2 = getHash(l2, r2, prefixHash);
+
+    // Balance the powers based on starting indices
+    if (l1 < l2) {
+        hash1 = (hash1 * power[l2 - l1]) % MOD;
+    } else {
+        hash2 = (hash2 * power[l1 - l2]) % MOD;
+    }
+
+    return hash1 == hash2;
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    string str = "abccbaabc";
+    int n = str.size();
+
+    cout << "--- String Preprocessing ---" << endl;
+    cout << "String: " << str << endl;
+    cout << "Total String Hash: " << computeHash(str) << endl << endl;
+
+    // 1. Preprocessing (O(N))
+    vector<long long> power = buildPower(n);
+    vector<long long> prefixHash = buildPrefixHash(str, power);
+
+    cout << "Prefix Hashes: ";
+    for (auto &h : prefixHash) {
+        cout << h << " ";
+    }
+    cout << "\n\n";
+
+    // 2. O(1) Queries
+    cout << "--- Substring Comparisons ---" << endl;
+    
+    // Compare "abc" (indices 0 to 2) with "abc" (indices 6 to 8)
+    bool match1 = isEqual(0, 2, 6, 8, prefixHash, power);
+    cout << "Is str[0..2] ('abc') == str[6..8] ('abc')? -> " 
+         << (match1 ? "True" : "False") << endl;
+
+    // Compare "ab" (indices 0 to 1) with "cb" (indices 2 to 3)
+    bool match2 = isEqual(0, 1, 2, 3, prefixHash, power);
+    cout << "Is str[0..1] ('ab') == str[2..3] ('cc')? -> " 
+         << (match2 ? "True" : "False") << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Time Complexity  : 
+  - `buildPower` and `buildPrefixHash`: O(N) where N is length of string.
+  - `getHash` and `isEqual`: O(1) per query.
+Space Complexity : O(N) 
+                   For the `power` and `prefixHash` arrays.
+
+============================================================
+Dry Run
+str = "abc"
+p = 31, MOD = 10^9 + 7
+
+Character values: 
+'a' = 1, 'b' = 2, 'c' = 3
+
+1. power array:
+   power[0] = 1
+   power[1] = 31
+   power[2] = 31^2 = 961
+
+2. prefixHash array:
+   i = 0 ('a'): prefixHash[0] = 1 * 1 = 1
+   i = 1 ('b'): prefixHash[1] = 1 + (2 * 31) = 63
+   i = 2 ('c'): prefixHash[2] = 63 + (3 * 961) = 63 + 2883 = 2946
+
+3. getHash(1, 2) -> Substring "bc"
+   hash = prefixHash[2] - prefixHash[0] 
+        = 2946 - 1 = 2945
+
+   Notice that "bc" directly evaluated would be:
+   ('b' * 31^0) + ('c' * 31^1) = 2 + 3*31 = 95.
+   
+   However, our extracted hash is 2945. Why?
+   Because in the prefix array, "bc" was multiplied by p^1 and p^2.
+   95 * 31 = 2945! 
+   This is exactly why `isEqual` multiplies the hash with the smaller 
+   index by `power[delta]` to align the powers for a fair comparison.
+============================================================
+*/

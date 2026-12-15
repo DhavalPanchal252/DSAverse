@@ -1,0 +1,9 @@
+# DSAverse — workspace design refresh (Milestone 8)
+
+Requires Problem Content (6) and Roadmap (7) installed. Accounts (5) is optional; the installer detects the existing shell and preserves guest-only mode if accounts are absent. No new packages or services.
+
+From the DSAverse root, stop the development server, commit/backup local work, extract the ZIP into the project and run `node scripts/design/install.mjs`. The installer validates the expected App and main file anchors before writing, creates an external timestamped backup, and refuses repeated installs. It modifies only `apps/web/src/App.tsx` and `apps/web/src/main.tsx`, and adds `apps/web/src/workspace.css`. It leaves all existing component stylesheets, routes, state keys, database and compiler untouched. The new shared stylesheet intentionally overrides the old styles, allowing the old appearance to be restored easily.
+
+Run `pnpm build`, `pnpm lint`, and `pnpm dev`. Verify overview, roadmap expanded sections, practice library, problem statement and editorial, arena (typing and execution), visualization, account and dashboard in both themes. Check keyboard navigation, mobile horizontal navigation, and table-local scrolling. For rollback, copy App.tsx and main.tsx from the printed backup folder back to their original locations; remove workspace.css if desired. The patch does not change content availability or cloud synchronization.
+
+Validation: installer applied to reconstructed milestones 1–7, TypeScript syntax transpilation passed, existing nine roadmap/content tests passed, CSS parsed, and an isolated HTML fixture of the new roadmap/shell passed Chromium viewport overflow checks at 320, 390, 768, 1024 and 1440px in both themes. The fixture is not the running React application; full dependency-aware build, interaction testing, visual regression and accessibility checks are still required on the target machine.

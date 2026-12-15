@@ -1,0 +1,82 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class BinaryHeap{
+public:
+
+    int capacity; // max elements
+    int size; // current elements
+
+    int *arr; // array initialization
+
+    BinaryHeap(int capacity1){
+
+        capacity = capacity1;
+
+        size = 0; // intially size = 0
+
+        arr = new int[capacity]; // creating array 
+    }
+
+    // Parent of i index
+
+    int parent(int i){
+        return (i - 1)/2;
+    }
+
+    // Left of i index
+
+    int left(int i){
+        return 2*i + 1;
+    }
+
+    // right of i index
+
+    int right(int i){
+        return 2*i + 2;
+    }
+
+    // insert element in heap
+
+    void insert(int x){
+
+        if(size == capacity){
+            cout << "Overflow" << endl;
+            return;
+        }
+
+        arr[size] = x; // insert at the end of array
+
+        int k = size;
+
+        size++;
+
+        while(k != 0 && arr[parent(k)] > arr[k]){
+
+            swap(arr[parent(k)] , arr[k]);
+
+            k = parent(k);
+        }
+    }
+
+    void printHeap(){
+
+        for(int i=0 ; i<size ; i++){
+            cout << arr[i] << " ";
+        }
+        return;
+    }
+};
+
+int main(){
+    
+    BinaryHeap heap(5);
+
+    heap.insert(1);
+    heap.insert(3);
+    heap.insert(4);
+    heap.insert(2);
+
+    heap.printHeap();
+    return 0;
+}

@@ -1,0 +1,164 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+        Best Time to Buy and Sell Stock IV
+============================================================
+You are given an integer array prices and an integer k.
+Find the maximum profit you can achieve. You may complete 
+at most k transactions.
+Note: You must sell the stock before buying again.
+
+------------------------------------------------------------
+Example
+k = 2, prices = [3,2,6,5,0,3]
+Output: 7
+Explanation: 
+Buy on day 2 (price = 2), Sell on day 3 (price = 6) -> Profit = 4
+Buy on day 5 (price = 0), Sell on day 6 (price = 3) -> Profit = 3
+Total Profit = 4 + 3 = 7
+
+------------------------------------------------------------
+DP State (N x 2k State Machine)
+dp[i][tranNo] = Max profit starting from day i
+tranNo ranges from 0 to 2*k - 1.
+
+Even tranNo (0, 2, 4...) -> We are allowed to BUY.
+Odd tranNo  (1, 3, 5...) -> We own a stock, must SELL.
+
+When tranNo reaches 2*k, we have exhausted all k transactions.
+------------------------------------------------------------
+Recurrence
+Even (BUY) : max(-prices[i] + helper(i+1, tranNo+1), helper(i+1, tranNo))
+Odd (SELL) : max( prices[i] + helper(i+1, tranNo+1), helper(i+1, tranNo))
+
+Answer: helper(0, 0)
+============================================================
+*/
+
+// ===================== Recursion ===========================
+// TC : O(2^n) | SC : O(n) auxiliary stack space
+
+int solve(int i, int tranNo, vector<int>& prices, int n, int k) {
+    if(i == n || tranNo == 2 * k) return 0;
+
+    if(tranNo % 2 == 0) { // BUY state (Even)
+        int buyStock = -prices[i] + solve(i + 1, tranNo + 1, prices, n, k);
+        int skip = solve(i + 1, tranNo, prices, n, k);
+        return max(buyStock, skip);
+    } 
+    
+    // SELL state (Odd)
+    int sellStock = prices[i] + solve(i + 1, tranNo + 1, prices, n, k);
+    int skip = solve(i + 1, tranNo, prices, n, k);
+    return max(sellStock, skip);
+}
+
+int recursion(int k, vector<int>& prices) {
+    return solve(0, 0, prices, prices.size(), k);
+}
+
+// ===================== Memoization =========================
+// TC : O(n * 2k) | SC : O(n * 2k) + O(n) auxiliary stack space
+
+int solveMemo(int i, int tranNo, vector<int>& prices, int n, int k, vector<vector<int>>& dp) {
+    if(i == n || tranNo == 2 * k) return 0;
+    if(dp[i][tranNo] != -1) return dp[i][tranNo];
+
+    if(tranNo % 2 == 0) { // BUY
+        return dp[i][tranNo] = max(-prices[i] + solveMemo(i + 1, tranNo + 1, prices, n, k, dp), 
+                                   solveMemo(i + 1, tranNo, prices, n, k, dp));
+    } 
+    
+    // SELL
+    return dp[i][tranNo] = max(prices[i] + solveMemo(i + 1, tranNo + 1, prices, n, k, dp), 
+                               solveMemo(i + 1, tranNo, prices, n, k, dp));
+}
+
+int memoization(int k, vector<int>& prices) {
+    int n = prices.size();
+    vector<vector<int>> dp(n, vector<int>(2 * k, -1));
+    return solveMemo(0, 0, prices, n, k, dp);
+}
+
+// ===================== Tabulation ==========================
+// TC : O(n * 2k) | SC : O(n * 2k)
+
+int tabulation(int k, vector<int>& prices) {
+    int n = prices.size();
+    // Size n+1 and 2k+1 to safely handle base cases (returning 0)
+    vector<vector<int>> dp(n + 1, vector<int>(2 * k + 1, 0)); 
+
+    for(int i = n - 1; i >= 0; i--) {
+        for(int tranNo = 2 * k - 1; tranNo >= 0; tranNo--) {
+            if(tranNo % 2 == 0) { // BUY
+                dp[i][tranNo] = max(-prices[i] + dp[i + 1][tranNo + 1], dp[i + 1][tranNo]);
+            } else {              // SELL
+                dp[i][tranNo] = max(prices[i] + dp[i + 1][tranNo + 1], dp[i + 1][tranNo]);
+            }
+        }
+    }
+    return dp[0][0];
+}
+
+// ================= Space Optimization ======================
+// TC : O(n * 2k) | SC : O(2k) -> O(k)
+
+int spaceOptimized(int k, vector<int>& prices) {
+    int n = prices.size();
+    vector<int> next(2 * k + 1, 0); 
+    vector<int> curr(2 * k + 1, 0); 
+
+    for(int i = n - 1; i >= 0; i--) {
+        for(int tranNo = 2 * k - 1; tranNo >= 0; tranNo--) {
+            if(tranNo % 2 == 0) { // BUY
+                curr[tranNo] = max(-prices[i] + next[tranNo + 1], next[tranNo]);
+            } else {              // SELL
+                curr[tranNo] = max(prices[i] + next[tranNo + 1], next[tranNo]);
+            }
+        }
+        next = curr;
+    }
+    return next[0];
+}
+
+// ==========================================================
+
+int main() {
+    int k = 2;
+    vector<int> prices = {3, 2, 6, 5, 0, 3};
+
+    cout << "Recursion          : " << recursion(k, prices) << endl;
+    cout << "Memoization        : " << memoization(k, prices) << endl;
+    cout << "Tabulation         : " << tabulation(k, prices) << endl;
+    cout << "Space Optimized    : " << spaceOptimized(k, prices) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Complexities
+-----------------------------------------
+Recursion          -> TC: O(2^n)    | SC: O(n) aux stack
+Memoization        -> TC: O(n * k)  | SC: O(n * k) + O(n) aux stack
+Tabulation         -> TC: O(n * k)  | SC: O(n * k)
+Space Optimization -> TC: O(n * k)  | SC: O(k) linear space wrt k
+
+============================================================
+Dry Run
+k = 2, prices = [3, 2, 6, 5, 0, 3]
+
+Day 5 (Price: 3)
+tranNo = 3 (2nd Sell) -> max(3 + next[4], next[3]) = max(3+0, 0) = 3
+tranNo = 2 (2nd Buy)  -> max(-3 + next[3], next[2]) = max(-3+0, 0) = 0
+tranNo = 1 (1st Sell) -> max(3 + next[2], next[1]) = max(3+0, 0) = 3
+tranNo = 0 (1st Buy)  -> max(-3 + next[1], next[0]) = max(-3+0, 0) = 0
+
+The DP flattens the two decisions (buy/cap) into a single 
+tracker `tranNo` that steps forward 1 unit at every transaction edge.
+
+Final Answer = next[0] = 7
+============================================================
+*/

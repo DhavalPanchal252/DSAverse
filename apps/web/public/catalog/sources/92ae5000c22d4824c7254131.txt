@@ -1,0 +1,82 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+DP : Notes
+
+1) Try to represent the problem in terms of indexs.
+
+2) Do all possible stuffs on that index according to the problem statement.
+
+3) Sum of all stuffs -> count all ways
+   min of all stuffs -> find min
+*/
+
+// Bottom - UP
+// TC : O(n) , O(2n) (stack space (n) + dp array (n))
+int memoization(int n , vector<int> &dp){
+    if(n <= 1){
+        dp[n] = n;
+        return n;
+    }
+
+    if(dp[n] != -1) return dp[n];
+
+    return dp[n] = memoization(n-1,dp )+ memoization(n-2,dp);
+}
+
+int fibo(int n){
+
+    vector<int> dp(n+1,-1);
+
+    return memoization(n,dp);
+}
+
+// Top - down
+// TC : O(n) , O(n) (dp array)
+int tabulation(int n){
+
+    if(n <= 1) return n;
+
+    vector<int> dp(n+1,-1);
+
+    for(int i=2 ; i<=n ; i++){
+        dp[n] = dp[n-1] + dp[n-2];
+    }
+
+    return dp[n];
+}
+
+// Top - down
+// TC : O(n) , O(1)
+int spaceOptimized(int n){
+
+    if(n <= 1) return n;
+
+    int prev0 = 1;
+    int prev1 = 0;
+
+    for(int i=2 ; i<=n ; i++){
+        int curr = prev0 + prev1;
+
+        prev1 = prev0;
+        prev0 = curr;
+    }
+
+    return prev0;
+}
+
+int main(){
+    
+    int n ;
+    cin >> n;
+
+    // bottom - Up
+    // cout << fibo(n); 
+
+    // top - down
+    // cout << tabulation(n); 
+    cout << spaceOptimized(n);
+
+    return 0;
+}

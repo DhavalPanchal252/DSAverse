@@ -1,0 +1,219 @@
+/*
+============================================================
+        Minimum Insertions to Make a String Palindrome
+============================================================
+
+Given a string s, return the minimum number of
+insertions required to make the string a palindrome.
+
+Example 1:
+
+Input:
+zzazz
+
+Output:
+0
+
+Explanation:
+Already a palindrome.
+
+------------------------------------------------------------
+
+Example 2:
+
+Input:
+mbadm
+
+Output:
+2
+
+Explanation:
+One possible palindrome:
+mbdadbm
+
+------------------------------------------------------------
+
+Key Observation
+
+Instead of thinking about insertions directly,
+think about the part of the string that is already
+a palindrome.
+
+That part is the
+
+Longest Palindromic Subsequence (LPS)
+
+The remaining characters must be inserted.
+
+Therefore,
+
+Minimum Insertions
+
+=
+
+Length of String
+
+-
+
+Length of Longest Palindromic Subsequence
+
+------------------------------------------------------------
+
+How to find LPS?
+
+Reverse the string.
+
+Example
+
+s       = mbadm
+
+reverse = mdabm
+
+Now compute
+
+LCS(s, reverse)
+
+Since
+
+LPS = LCS(s, reverse)
+
+Therefore
+
+Minimum Insertions
+
+=
+
+n - LCS(s, reverse)
+
+------------------------------------------------------------
+
+DP State
+
+dp[i][j]
+
+Length of LCS between
+
+s[0...i-1]
+
+and
+
+rev[0...j-1]
+
+------------------------------------------------------------
+
+Transition
+
+if(s[i-1] == rev[j-1])
+
+dp[i][j] = 1 + dp[i-1][j-1]
+
+else
+
+dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+
+------------------------------------------------------------
+
+Answer
+
+Minimum Insertions
+
+=
+
+n - dp[n][n]
+
+------------------------------------------------------------
+
+Time Complexity
+
+Recursion       : O(2^(n+m))
+
+Memoization     : O(n²)
+
+Tabulation      : O(n²)
+
+Space Optimized : O(n)
+
+============================================================
+*/
+
+#include <bits/stdc++.h>
+using namespace std;
+
+//--------------------------------------------------------
+// Tabulation
+//--------------------------------------------------------
+
+int minInsertionsTab(string s){
+
+    string rev=s;
+
+    reverse(rev.begin(),rev.end());
+
+    int n=s.size();
+
+    vector<vector<int>> dp(n+1,vector<int>(n+1,0));
+
+    for(int i=1;i<=n;i++){
+
+        for(int j=1;j<=n;j++){
+
+            if(s[i-1]==rev[j-1]){
+
+                dp[i][j]=1+dp[i-1][j-1];
+            }
+            else{
+
+                dp[i][j]=max(dp[i-1][j],dp[i][j-1]);
+            }
+        }
+    }
+
+    return n-dp[n][n];
+}
+
+//--------------------------------------------------------
+// Space Optimization
+//--------------------------------------------------------
+
+int minInsertionsSpace(string s){
+
+    string rev=s;
+
+    reverse(rev.begin(),rev.end());
+
+    int n=s.size();
+
+    vector<int> prev(n+1,0),curr(n+1,0);
+
+    for(int i=1;i<=n;i++){
+
+        for(int j=1;j<=n;j++){
+
+            if(s[i-1]==rev[j-1]){
+
+                curr[j]=1+prev[j-1];
+            }
+            else{
+
+                curr[j]=max(prev[j],curr[j-1]);
+            }
+        }
+
+        prev=curr;
+    }
+
+    return n-prev[n];
+}
+
+int main(){
+
+    string s="mbadm";
+
+    cout<<"Tabulation       : "
+        <<minInsertionsTab(s)<<endl;
+
+    cout<<"Space Optimized  : "
+        <<minInsertionsSpace(s)<<endl;
+
+    return 0;
+}

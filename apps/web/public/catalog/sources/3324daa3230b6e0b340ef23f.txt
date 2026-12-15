@@ -1,0 +1,25 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class BinaryHeap{
+public:
+
+    int capacity; // max elements
+    int size; // current elements
+
+    int *arr; // array initialization
+
+    BinaryHeap(int capacity1){
+
+        capacity = capacity1;
+
+        size = 0; // intially size = 0
+
+        arr = new int[capacity]; // creating array 
+    }
+};
+int main(){
+    
+    BinaryHeap heap(5);
+    return 0;
+}

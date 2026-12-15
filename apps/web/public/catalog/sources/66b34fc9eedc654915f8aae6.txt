@@ -1,0 +1,217 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+DP Steps:
+1. Represent the problem using state.
+   State:
+   dp[i][j] = Minimum path sum from (i,j) to the bottom.
+
+2. Explore all possible choices.
+   - Down
+   - Down Right (Diagonal)
+
+3. Combine the answers.
+   Minimum Cost = triangle[i][j] + min(Down, Diagonal)
+*/
+
+// ================= Recursion =================
+// TC : O(2^n)
+// SC : O(n)
+
+int solve(vector<vector<int>> &triangle, int row, int col, int n){
+
+    if(row == n - 1)
+        return triangle[row][col];
+
+    int down = triangle[row][col] +
+               solve(triangle, row + 1, col, n);
+
+    int diagonal = triangle[row][col] +
+                   solve(triangle, row + 1, col + 1, n);
+
+    return min(down, diagonal);
+}
+
+int recursion(vector<vector<int>> &triangle){
+
+    int n = triangle.size();
+
+    return solve(triangle, 0, 0, n);
+}
+
+// ==========================================================
+
+// ================= Memoization =================
+// TC : O(n²)
+// SC : O(n²) + O(n)
+
+int solveMemo(vector<vector<int>> &triangle,
+              int row,
+              int col,
+              int n,
+              vector<vector<int>> &dp){
+
+    if(row == n - 1)
+        return dp[row][col] = triangle[row][col];
+
+    if(dp[row][col] != INT_MAX)
+        return dp[row][col];
+
+    int down = triangle[row][col] +
+               solveMemo(triangle, row + 1, col, n, dp);
+
+    int diagonal = triangle[row][col] +
+                   solveMemo(triangle, row + 1, col + 1, n, dp);
+
+    return dp[row][col] = min(down, diagonal);
+}
+
+int memoization(vector<vector<int>> &triangle){
+
+    int n = triangle.size();
+
+    vector<vector<int>> dp(n, vector<int>(n, INT_MAX));
+
+    return solveMemo(triangle, 0, 0, n, dp);
+}
+
+// ==========================================================
+
+// ================= Tabulation =================
+// TC : O(n²)
+// SC : O(n²)
+
+int tabulation(vector<vector<int>> &triangle){
+
+    int n = triangle.size();
+
+    vector<vector<int>> dp(n, vector<int>(n));
+
+    // Base Case
+
+    for(int col = 0; col < n; col++)
+        dp[n - 1][col] = triangle[n - 1][col];
+
+    // Remaining Rows
+
+    for(int row = n - 2; row >= 0; row--){
+
+        for(int col = 0; col <= row; col++){
+
+            int down = triangle[row][col] +
+                       dp[row + 1][col];
+
+            int diagonal = triangle[row][col] +
+                           dp[row + 1][col + 1];
+
+            dp[row][col] = min(down, diagonal);
+        }
+    }
+
+    return dp[0][0];
+}
+// ==========================================================
+
+// ================= Space Optimized =================
+// TC : O(n²)
+// SC : O(2n)
+
+int spaceOptimized1(vector<vector<int>> &triangle){
+
+    int n = triangle.size();
+
+    vector<int> prev(n);
+
+    // Base Case
+
+    for(int col = 0; col < n; col++)
+        prev[col] = triangle[n - 1][col];
+
+    // Remaining Rows
+
+    for(int row = n - 2; row >= 0; row--){
+
+        vector<int> curr(n);
+
+        for(int col = 0; col <= row; col++){
+
+            int down = triangle[row][col] +
+                       prev[col];
+
+            int diagonal = triangle[row][col] +
+                           prev[col + 1];
+
+            curr[col] = min(down, diagonal);
+        }
+
+        prev = curr;
+    }
+
+    return prev[0];
+}
+
+// ==========================================================
+
+// ================= Space Optimized =================
+// TC : O(n²)
+// SC : O(n)
+
+int spaceOptimized2(vector<vector<int>> &triangle){
+
+    int n = triangle.size();
+
+    vector<int> prev(n);
+
+    // Base Case
+
+    for(int col = 0; col < n; col++)
+        prev[col] = triangle[n - 1][col];
+
+    // Remaining Rows
+
+    for(int row = n - 2; row >= 0; row--){
+
+        for(int col = 0; col <= row; col++){
+
+            int down = triangle[row][col] +
+                       prev[col];
+
+            int diagonal = triangle[row][col] +
+                           prev[col + 1];
+
+            prev[col] = min(down, diagonal);
+        }
+    }
+
+    return prev[0];
+}
+
+// ==========================================================
+
+int main(){
+
+    vector<vector<int>> triangle = {
+        {2},
+        {3,4},
+        {6,5,7},
+        {4,1,8,3}
+    };
+
+    cout << "Recursion          : "
+         << recursion(triangle) << "\n";
+
+    cout << "Memoization        : "
+         << memoization(triangle) << "\n";
+
+    cout << "Tabulation         : "
+         << tabulation(triangle) << "\n";
+
+    cout << "Space Optimized1   : "
+         << spaceOptimized1(triangle) << "\n";
+
+    cout << "Space Optimized2   : "
+         << spaceOptimized2(triangle) << "\n";
+
+    return 0;
+}

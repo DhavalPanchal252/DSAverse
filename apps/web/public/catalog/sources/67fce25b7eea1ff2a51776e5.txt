@@ -1,0 +1,287 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+Problem : Longest Common Subsequence
+
+Given two strings,
+
+Find the length of the
+Longest Common Subsequence.
+
+A subsequence can be formed by deleting
+zero or more characters without changing
+their relative order.
+
+------------------------------------------------------------
+
+Why Index Shifting?
+
+Suppose
+
+a = "abc"
+b = "ac"
+
+If we use 0-based indexing,
+
+helper(0,0)
+
+is NOT a base case because
+
+a[0] and b[0]
+
+still need to be compared.
+
+So the natural base case becomes
+
+i < 0 || j < 0
+
+which makes memoization difficult because
+negative indices cannot be stored in dp.
+
+Therefore,
+
+we shift indices by one.
+
+Original String
+
+a[0]....a[n-1]
+
+becomes
+
+dp indices
+
+1......n
+
+Now
+
+i = 0
+
+means
+
+"No characters left."
+
+Hence,
+
+Base Case
+
+if(i == 0 || j == 0)
+    return 0;
+
+This makes both memoization and
+tabulation much cleaner.
+
+------------------------------------------------------------
+
+DP State
+
+dp[i][j]
+
+=
+
+Length of LCS
+
+between
+
+a[0...i-1]
+
+and
+
+b[0...j-1]
+
+------------------------------------------------------------
+
+Recurrence
+
+Match
+
+↓
+
+1 + dp[i-1][j-1]
+
+Non Match
+
+↓
+
+max(dp[i-1][j],
+    dp[i][j-1])
+
+------------------------------------------------------------
+
+Answer
+
+dp[n][m]
+*/
+
+
+// ==========================================================
+// ===================== Recursion ===========================
+// TC : O(2^(n+m))
+// SC : O(n+m)
+// ==========================================================
+
+int solve(int i, int j, string &a, string &b){
+
+    // Base Case
+
+    if(i == 0 || j == 0)
+        return 0;
+
+    // Match
+
+    if(a[i-1] == b[j-1])
+        return 1 + solve(i-1, j-1, a, b);
+
+    // Non Match
+
+    sxreturn max(solve(i-1,j,a,b), solve(i,j-1,a,b));
+}
+
+int recursion(string &a, string &b){
+
+    int n = a.size();
+    int m = b.size();
+
+    return solve(n,m,a,b);
+}
+
+
+
+// ==========================================================
+// ===================== Memoization =========================
+// TC : O(n × m)
+// SC : O(n × m) + O(n+m)
+// ==========================================================
+
+int solveMemo(int i, int j, string &a, string &b, vector<vector<int>> &dp){
+
+    // Base Case
+
+    if(i == 0 || j == 0)
+        return 0;
+
+    if(dp[i][j] != -1)
+        return dp[i][j];
+
+    // Match
+
+    if(a[i-1] == b[j-1])
+        return dp[i][j] =
+               1 + solveMemo(i-1, j-1, a, b, dp);
+
+    // Non Match
+
+    return dp[i][j] = max(solveMemo(i-1,j,a,b,dp), solveMemo(i,j-1,a,b,dp));
+}
+
+int memoization(string &a, string &b){
+
+    int n = a.size();
+    int m = b.size();
+
+    vector<vector<int>> dp(n+1,
+                           vector<int>(m+1,-1));
+
+    return solveMemo(n, m, a, b, dp);
+}
+
+// ==========================================================
+// ===================== Tabulation ==========================
+// TC : O(n × m)
+// SC : O(n × m)
+// ==========================================================
+
+int tabulation(string &a, string &b){
+
+    int n = a.size();
+    int m = b.size();
+
+    vector<vector<int>> dp(n+1, vector<int>(m+1,0));
+
+    // Base Case
+
+    // dp[0][j] = 0
+    // dp[i][0] = 0
+
+    // Remaining States
+
+    for(int i=1 ; i<=n ; i++){
+
+        for(int j=1 ; j<=m ; j++){
+
+            // Match
+
+            if(a[i-1] == b[j-1])
+                dp[i][j] = 1 + dp[i-1][j-1];
+
+            // Non Match
+
+            else
+                dp[i][j] = max(dp[i-1][j], dp[i][j-1]);
+        }
+    }
+
+    return dp[n][m];
+}
+
+
+
+// ==========================================================
+// ================= Space Optimization ======================
+// TC : O(n × m)
+// SC : O(m)
+// ==========================================================
+
+int spaceOptimized(string &a, string &b){
+
+    int n = a.size();
+    int m = b.size();
+
+    vector<int> prev(m+1,0), curr(m+1,0);
+
+    // Remaining States
+
+    for(int i=1 ; i<=n ; i++){
+
+        curr[0] = 0;
+
+        for(int j=1 ; j<=m ; j++){
+
+            // Match
+
+            if(a[i-1] == b[j-1])
+                curr[j] = 1 + prev[j-1];
+
+            // Non Match
+
+            else
+                curr[j] = max(prev[j], curr[j-1]);
+        }
+
+        prev = curr;
+    }
+
+    return prev[m];
+}
+
+// ==========================================================
+
+int main(){
+
+    string a = "abcde";
+    string b = "ace";
+
+    cout << "Recursion          : "
+         << recursion(a,b) << endl;
+
+    cout << "Memoization        : "
+         << memoization(a,b) << endl;
+
+    cout << "Tabulation         : "
+         << tabulation(a,b) << endl;
+
+    cout << "Space Optimized    : "
+         << spaceOptimized(a,b) << endl;
+
+    return 0;
+}

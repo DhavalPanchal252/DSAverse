@@ -1,0 +1,113 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+============================================================
+         Kth Smallest Element in an Array
+============================================================
+Given an array and a number k where k is smaller than the 
+size of the array, we need to find the k'th smallest element 
+in the given array.
+
+------------------------------------------------------------
+Example
+arr = [7, 10, 4, 3, 20, 15]
+k = 3
+Output: 7
+Explanation: 3rd smallest element is 7 (Sorted: 3, 4, 7, 10, 15, 20)
+
+------------------------------------------------------------
+Algorithms Provided:
+1. Min-Heap (Your Approach):
+   Push all N elements into a Min-Heap. The smallest element 
+   will be at the top. Pop the top `k-1` times. The new top 
+   will be the k-th smallest element.
+
+2. Max-Heap (Optimal Approach):
+   Maintain a Max-Heap of size `k`. As we iterate through 
+   the array, push elements. If the heap size exceeds `k`, 
+   pop the largest element. The top of the heap will 
+   eventually hold the k-th smallest element.
+============================================================
+*/
+
+
+// ===================== Method 1: Min-Heap ===================
+// TC : O(N log N + k log N) | SC : O(N)
+
+int kthSmallestMinHeap(vector<int>& arr, int k) {
+    // Min-heap declaration
+    priority_queue<int, vector<int>, greater<int>> pq;
+    
+    // Push all elements into the Min-Heap
+    for (auto &i : arr) {
+        pq.push(i);
+    } 
+    
+    // Pop the first k-1 smallest elements
+    while (--k) {
+        pq.pop();
+    }
+    
+    // The top is now the k-th smallest element
+    return pq.top();
+}
+
+
+// ===================== Method 2: Max-Heap ===================
+// TC : O(N log k) | SC : O(k)
+
+int kthSmallestMaxHeap(vector<int>& arr, int k) {
+    // Max-heap declaration
+    priority_queue<int> pq;
+
+    for (auto &i : arr) {
+        pq.push(i);
+
+        // If heap size exceeds k, remove the largest element
+        if (pq.size() > k) {
+            pq.pop();
+        }
+    }
+
+    // The top of the max-heap is the k-th smallest element
+    return pq.top();
+}
+
+
+// ===================== Main / Driver ========================
+
+int main() {
+    
+    vector<int> arr1 = {7, 10, 4, 3, 20, 15};
+    int k1 = 3;
+
+    cout << "--- Array: [7, 10, 4, 3, 20, 15] | k = 3 ---" << endl;
+    cout << "Min-Heap Method (Yours) : " << kthSmallestMinHeap(arr1, k1) << endl;
+    cout << "Max-Heap Method (Opt)   : " << kthSmallestMaxHeap(arr1, k1) << endl << endl;
+
+    vector<int> arr2 = {7, 10, 4, 20, 15};
+    int k2 = 4;
+
+    cout << "--- Array: [7, 10, 4, 20, 15] | k = 4 ---" << endl;
+    cout << "Min-Heap Method (Yours) : " << kthSmallestMinHeap(arr2, k2) << endl;
+    cout << "Max-Heap Method (Opt)   : " << kthSmallestMaxHeap(arr2, k2) << endl;
+
+    return 0;
+}
+
+/*
+============================================================
+Why is Max-Heap better for "K-th Smallest"?
+-----------------------------------------
+Your Min-Heap approach requires pushing all N elements into 
+the heap, taking O(N) space. If N is 1,000,000 and k is 3, 
+you are storing 1,000,000 elements in memory just to find 
+the 3rd one.
+
+By using a Max-Heap of size k, you only store `k` elements 
+at any given time. If a new number is smaller than the 
+maximum in your heap, it enters the heap and pushes out the 
+large number. This guarantees O(k) space complexity!
+============================================================
+*/

@@ -1,0 +1,318 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*
+Problem : Rod Cutting
+
+Given:
+
+price[i] -> Price of a rod piece
+of length (i+1).
+
+Rod Length = N
+
+A rod can be cut into any number
+of pieces.
+
+Find the maximum obtainable price.
+
+------------------------------------------------------------
+
+DP State
+
+dp[i][rod]
+
+=
+
+Maximum profit obtainable
+
+using rod lengths
+
+from 1...(i+1)
+
+to make rod length = rod.
+
+------------------------------------------------------------
+
+Recurrence
+
+Not Pick
+
+dp[i-1][rod]
+
+Pick
+
+price[i] + dp[i][rod-(i+1)]
+
+(same index because a rod length
+can be used multiple times)
+
+Answer
+
+max(Pick, Non Pick)
+
+------------------------------------------------------------
+
+This is exactly an Unbounded
+Knapsack problem.
+
+Weight
+
+↓
+
+Rod Length
+
+Value
+
+↓
+
+Price
+*/
+
+
+// ==========================================================
+// ===================== Recursion ===========================
+// TC : Exponential
+// SC : O(N)
+// ==========================================================
+
+int solve(int i, int rod, vector<int> &price){
+
+    // Base Case
+
+    if(i == 0){
+
+        return price[0] * rod;
+    }
+
+    // Not Pick
+
+    int nonpick = solve(i-1, rod, price);
+
+    // Pick
+
+    int pick = INT_MIN;
+
+    int rodLen = i + 1;
+
+    if(rodLen <= rod)
+        pick = price[i] +
+               solve(i, rod-rodLen, price);
+
+    return max(pick,nonpick);
+}
+
+int recursion(vector<int> &price){
+
+    int n = price.size();
+
+    return solve(n-1, n, price);
+}
+
+
+
+// ==========================================================
+// ===================== Memoization =========================
+// TC : O(N × N)
+// SC : O(N × N) + O(N)
+// ==========================================================
+
+int solveMemo(int i, int rod, vector<int> &price, vector<vector<int>> &dp){
+
+    // Base Case
+
+    if(i == 0){
+
+        return price[0] * rod;
+    }
+
+    if(dp[i][rod] != -1)
+        return dp[i][rod];
+
+    // Not Pick
+
+    int nonpick = solveMemo(i-1, rod, price, dp);
+
+    // Pick
+
+    int pick = INT_MIN;
+
+    int rodLen = i + 1;
+
+    if(rodLen <= rod)
+        pick = price[i] +
+               solveMemo(i, rod-rodLen, price, dp);
+
+    return dp[i][rod] =
+           max(pick,nonpick);
+}
+
+int memoization(vector<int> &price){
+
+    int n = price.size();
+
+    vector<vector<int>> dp(n,
+                           vector<int>(n+1,-1));
+
+    return solveMemo(n-1, n, price, dp);
+}
+
+// ==========================================================
+// ===================== Tabulation ==========================
+// TC : O(N × N)
+// SC : O(N × N)
+// ==========================================================
+
+int tabulation(vector<int> &price){
+
+    int n = price.size();
+
+    vector<vector<int>> dp(n,
+                           vector<int>(n+1,0));
+
+    // Base Case
+
+    for(int rod=0 ; rod<=n ; rod++){
+
+        dp[0][rod] = price[0] * rod;
+    }
+
+    // Remaining States
+
+    for(int i=1 ; i<n ; i++){
+
+        for(int rod=0 ; rod<=n ; rod++){
+
+            int nonpick = dp[i-1][rod];
+
+            int pick = INT_MIN;
+
+            int rodLen = i + 1;
+
+            if(rodLen <= rod)
+                pick = price[i] +
+                       dp[i][rod-rodLen];
+
+            dp[i][rod] = max(pick,nonpick);
+        }
+    }
+
+    return dp[n-1][n];
+}
+
+
+
+// ==========================================================
+// ================= Space Optimization ======================
+// ==================== (Two Arrays) =========================
+// TC : O(N × N)
+// SC : O(N)
+// ==========================================================
+
+int spaceOptimized(vector<int> &price){
+
+    int n = price.size();
+
+    vector<int> prev(n+1,0);
+
+    // Base Case
+
+    for(int rod=0 ; rod<=n ; rod++){
+
+        prev[rod] = price[0] * rod;
+    }
+
+    // Remaining States
+
+    for(int i=1 ; i<n ; i++){
+
+        vector<int> curr(n+1,0);
+
+        for(int rod=0 ; rod<=n ; rod++){
+
+            int nonpick = prev[rod];
+
+            int pick = INT_MIN;
+
+            int rodLen = i + 1;
+
+            if(rodLen <= rod)
+                pick = price[i] +
+                       curr[rod-rodLen];
+
+            curr[rod] = max(pick,nonpick);
+        }
+
+        prev = curr;
+    }
+
+    return prev[n];
+}
+
+
+
+// ==========================================================
+// ============== Space Optimization (One Array) ============
+// TC : O(N × N)
+// SC : O(N)
+// ==========================================================
+
+int spaceOptimizedOneArray(vector<int> &price){
+
+    int n = price.size();
+
+    vector<int> dp(n+1,0);
+
+    // Base Case
+
+    for(int rod=0 ; rod<=n ; rod++){
+
+        dp[rod] = price[0] * rod;
+    }
+
+    // Remaining States
+
+    for(int i=1 ; i<n ; i++){
+
+        for(int rod=0 ; rod<=n ; rod++){
+
+            int nonpick = dp[rod];
+
+            int pick = INT_MIN;
+
+            int rodLen = i + 1;
+
+            if(rodLen <= rod)
+                pick = price[i] +
+                       dp[rod-rodLen];
+
+            dp[rod] = max(pick,nonpick);
+        }
+    }
+
+    return dp[n];
+}
+
+// ==========================================================
+
+int main(){
+
+    vector<int> price = {2,5,7,8,10};
+
+    cout << "Recursion              : "
+         << recursion(price) << endl;
+
+    cout << "Memoization            : "
+         << memoization(price) << endl;
+
+    cout << "Tabulation             : "
+         << tabulation(price) << endl;
+
+    cout << "Space Optimized        : "
+         << spaceOptimized(price) << endl;
+
+    cout << "Space Optimized (1D)   : "
+         << spaceOptimizedOneArray(price) << endl;
+
+    return 0;
+}
