@@ -1,0 +1,22 @@
+{
+  "files": {
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": "ef3958f12e9856600e54bab973b425f31837da9178b9a3b0e8e587d5535e4db5",
+      "after": "00421f7da3b683b47271acfb5c222ee8a5a8f534a7173f46be99fbe073f7052e"
+    },
+    "apps/web/src/roadmap/lesson-model.ts": {
+      "before": "2edc77c2e0a30bb6e6a15a5d501ddd0b4757e26c88044cc2ebe336eb82bd2df1",
+      "after": "41fca6e8f14f5db0eb1b1365f2e9ccf3d644ec2d5f3d15dbf50891c04fc3855a"
+    },
+    "apps/web/src/roadmap/lesson-page.css": {
+      "before": "4eaae2e91cad472ac8bea034844659a0dccfa308e26de7bbb0b9a38c8d87d4c2",
+      "after": "41fac0658ecaa8506b3c149db5b1c64b105ae33ff058e01996d3818393ea59eb"
+    },
+    "scripts/solution-tab/solution-tab.test.mjs": {
+      "before": "59b91d8649e2a4e4131d33c815008b6de334ee8fb4975593e6116283ecc89205",
+      "after": "90e543b37adf52a1757c40d1fe0a2ebbe0679eeaabc1a7218a8293cf7d938acf"
+    }
+  },
+  "test_sha256": "9a9c0b3a06bd137a30bae18f63238d377ad6a7a2d7b526978c5e8cdfe19097aa",
+  "layout_sha256": "b1c102f9e00478c9a3cf992a213392fc7971dfe170b7af72f4d01dd67ae4f1c0"
+}

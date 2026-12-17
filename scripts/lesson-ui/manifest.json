@@ -1,0 +1,21 @@
+{
+  "files": {
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": null,
+      "after": "d45d61e5f91f04dce13950683fca0a36a07b8dd89d33eb903a4ae7bd69cfddeb"
+    },
+    "apps/web/src/roadmap/RoadmapSheet.tsx": {
+      "before": "d6b6f9c332aa987d5f212a486714da9a20196bb5bb55e0bb4f7f744813a9118b",
+      "after": "bdea5c3d1bc139b325232fed14ffa817dd25b92181e7dd7a24d2662d400bfa55"
+    },
+    "apps/web/src/roadmap/lesson-model.ts": {
+      "before": null,
+      "after": "fdb7ba9b829c4d9d3632c88d2ff20770c5ce5e4f90b2e469ec602e568de18175"
+    },
+    "apps/web/src/roadmap/lesson-page.css": {
+      "before": null,
+      "after": "84600c226452625d08d1829b8efa053ddd680e0cc2a0d92538385a6ae7f2f833"
+    }
+  },
+  "test_sha256": "ce195c5a6d6237adecfcf0da1326dffc2ce08aff82a48e07e5ea896d06c5faa4"
+}

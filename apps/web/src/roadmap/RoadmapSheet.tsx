@@ -3,7 +3,8 @@ import { Link, useParams, useSearchParams } from 'react-router'
 import { useCatalog } from '../catalog'
 import { modules } from '../curriculum'
 import { editorials, problems } from '../arena/problems'
-import { ProblemGuide } from '../arena/ProblemGuide'
+import { LessonPage } from './LessonPage'
+import { parseLessonTab } from './lesson-model'
 import { buildSheet } from './model'
 import { useWorkspace } from '../account/Workspace'
 import { syncLabel } from '../account/progress'
@@ -201,4 +202,12 @@ function Row({row,state,isNext,change,noteOpen,draft,setDraft,openNote,closeNote
    {noteOpen&&<tr className="sheet-note-row"><td colSpan={9}><div className="sheet-note"><label htmlFor="sheet-note-input">Personal notes — {row.title}</label><textarea ref={editorRef} id="sheet-note-input" value={draft} maxLength={4000} rows={4} onChange={e=>setDraft(e.target.value)} placeholder="What did you learn? What should you revise?"/><div className="actions"><button className="btn primary" type="button" onClick={()=>{change({note:draft});closeEditor()}}>Save note</button><button className="btn secondary" type="button" onClick={closeEditor}>Cancel</button><span className="sheet-caption">{draft.length}/4000</span></div></div></td></tr>}
  </Fragment>
 }
-export function RoadmapProblem(){const {id}=useParams();const [params]=useSearchParams();const p=problems.find(x=>x.id===id);const ed=p?editorials[p.id]:undefined;const tab=params.get('tab')==='editorial'?'editorial':params.get('tab')==='hints'?'hints':'statement';if(!p||!ed)return <section className="page"><h1>Lesson not found</h1><Link className="btn secondary" to="/roadmap">Back to roadmap</Link></section>;return <section className="page sheet-problem"><Link className="textlink" to="/roadmap">← DSA mastery roadmap</Link><div className="eyebrow spaced">{modules.find(m=>m.slug===ed.module)?.title??'PRACTICE'} / LEARNING GUIDE</div><h1>{p.title}</h1><div className="actions"><Link className="btn primary" to={`/playground?problem=${p.id}`}>Open Coding Arena ↗</Link><Link className="btn secondary" to={`/learn/${ed.module}`}>Module overview</Link></div><div className="panel contentpanel spaced"><ProblemGuide key={`${p.id}-${tab}`} problem={p} initialTab={tab}/></div></section>}
+export function RoadmapProblem(){
+ const {id}=useParams()
+ const [params,setParams]=useSearchParams()
+ const p=problems.find(x=>x.id===id)
+ const ed=p?editorials[p.id]:undefined
+ const tab=parseLessonTab(params.get('tab'))
+ if(!p||!ed)return <section className="page"><h1>Lesson not found</h1><Link className="btn secondary" to="/roadmap">Back to roadmap</Link></section>
+ return <LessonPage key={p.id} problem={p} editorial={ed} initialTab={tab} initialApproach={params.get('approach')} onTabChange={(next,approach)=>setParams(current=>{const updated=new URLSearchParams(current);if(next==='statement')updated.delete('tab');else updated.set('tab',next);if(approach!==undefined)updated.set('approach',approach);return updated})}/>
+}

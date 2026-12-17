@@ -1,0 +1,117 @@
+{
+  "files": {
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": "00421f7da3b683b47271acfb5c222ee8a5a8f534a7173f46be99fbe073f7052e",
+      "after": "042e3675ca5d4c0ac8c2f7a1b0890baec38a297f3c17dd2e71050767090bf73b"
+    },
+    "apps/web/src/roadmap/RoadmapSheet.tsx": {
+      "before": "bdea5c3d1bc139b325232fed14ffa817dd25b92181e7dd7a24d2662d400bfa55",
+      "after": "cd40cdfe5040131c83fc7677fe9b12cd3ccaa4c750dc00062273e1159722b102"
+    },
+    "apps/web/src/roadmap/lesson-page.css": {
+      "before": "41fac0658ecaa8506b3c149db5b1c64b105ae33ff058e01996d3818393ea59eb",
+      "after": "f6294e0d896cb08aaeb306199e5b3fa8fc199b99c0a9060ecb6777b72e7dc729"
+    },
+    "apps/web/src/roadmap/approach-model.ts": {
+      "before": null,
+      "after": "996a3328217af48a142a3c0942f86ec05781f13afa2292f314c8b4f293177aef"
+    },
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": null,
+      "after": "dc821acaf67eba7d7e536430060b57e29c6848e9c61077436b44823e9a594372"
+    },
+    "scripts/lesson-ui/lesson-ui.test.mjs": {
+      "before": "405a16722786ac02fbcb7218e2b359c14d7231fa4b369292b9bd971212d18549",
+      "after": "4e1353dee85cadb93b7bd2564ce6d24dcb7871afe7df610cdfe4cb445bf8b5ca"
+    },
+    "scripts/solution-tab/solution-tab.test.mjs": {
+      "before": "90e543b37adf52a1757c40d1fe0a2ebbe0679eeaabc1a7218a8293cf7d938acf",
+      "after": "a173e446645b59ae30665d15a8fa9de75da7866bfbd0740878c98972478b1348"
+    },
+    "scripts/lesson-final/lesson-final.test.mjs": {
+      "before": "9a9c0b3a06bd137a30bae18f63238d377ad6a7a2d7b526978c5e8cdfe19097aa",
+      "after": "6396d09f7c548f1fc7c63a57bac57cf9d50871c557a324b5e05aba215771282d"
+    },
+    "apps/web/public/approach-sources/advanced-strings.json": {
+      "before": null,
+      "after": "cb2ab9af4d6cc21d1ab44b8d1604c4869599a4a9867237033e69392fa1817cb3"
+    },
+    "apps/web/public/approach-sources/arrays.json": {
+      "before": null,
+      "after": "2aaef17dc32284c9a04809e77f5cc86e27a9ba480fb2ab6b9326ebabf346f2a0"
+    },
+    "apps/web/public/approach-sources/basics.json": {
+      "before": null,
+      "after": "80864c76dd738a572ad210da8d23431c7405330cb2646bfb070b187cbe2dec1a"
+    },
+    "apps/web/public/approach-sources/binary-search.json": {
+      "before": null,
+      "after": "22d77aefa73e15071ddacfe2c15485f2bc3dc9d758a96a1149cde6cbc8a57861"
+    },
+    "apps/web/public/approach-sources/binary-trees.json": {
+      "before": null,
+      "after": "72362f3a4f58c376444f04f54bea8aa791f4e10d7c80be6df53e73184e481512"
+    },
+    "apps/web/public/approach-sources/bit-manipulation.json": {
+      "before": null,
+      "after": "e8f57f349e85425c40030405ffe77bb8fbcb7bb15ecd028a0e73946ea761eb12"
+    },
+    "apps/web/public/approach-sources/bst.json": {
+      "before": null,
+      "after": "4f62ced92b871d90980b4903dc1ee50eed377cd19e04fb1e3a4229eae8afc524"
+    },
+    "apps/web/public/approach-sources/dp.json": {
+      "before": null,
+      "after": "5e95d9caedc16990062c8913d2089ef101b40b2d1cb1dba5d92101ce6dbf6570"
+    },
+    "apps/web/public/approach-sources/graphs.json": {
+      "before": null,
+      "after": "cfeaac23984b6489277fa848bd100b353e4f3c806c2bd80cfa0872910f3935b8"
+    },
+    "apps/web/public/approach-sources/greedy.json": {
+      "before": null,
+      "after": "a0206b0e6bcd29a10b32bba919763a5bc6128f6a7dd403878bd90a9938e4009b"
+    },
+    "apps/web/public/approach-sources/hashing.json": {
+      "before": null,
+      "after": "d38ae1987d8ef0af0373e606fbc8e2293e1a727ad5779ef9b57f6f80c2e55076"
+    },
+    "apps/web/public/approach-sources/heaps.json": {
+      "before": null,
+      "after": "be170c547bb0da496679b30c68eca816aa3b10a70c6df48ffd54a269c71407a0"
+    },
+    "apps/web/public/approach-sources/linked-lists.json": {
+      "before": null,
+      "after": "91ec9f5af6e3052267fa32c6310991eef73a37227f52bd7146ccb7ab457d7824"
+    },
+    "apps/web/public/approach-sources/maths.json": {
+      "before": null,
+      "after": "2d5ada2ccab192991d10974481c2c32d3360a6029ba1e7cf9d95559b9245fd0d"
+    },
+    "apps/web/public/approach-sources/recursion.json": {
+      "before": null,
+      "after": "da8a7ddfe034c37daad8ebcb30a9ed96372c3de5651ba751c5534b7192a74fed"
+    },
+    "apps/web/public/approach-sources/sliding-window.json": {
+      "before": null,
+      "after": "604f46a2ff0b6cdeca2ec07204b5f056116c42946638fbfa09d8326bf80cd968"
+    },
+    "apps/web/public/approach-sources/sorting.json": {
+      "before": null,
+      "after": "40b05706c8b6b4c96a9e0ecd374e6cf25c66b270b5c0e4d8162f64de577f23e1"
+    },
+    "apps/web/public/approach-sources/stack-queue.json": {
+      "before": null,
+      "after": "112a5f34086cb3d44a329e379c82882db931493e63bac3ec346954843374dc7e"
+    },
+    "apps/web/public/approach-sources/stl.json": {
+      "before": null,
+      "after": "916c71b62ba4b0818f5af44b2d21b70f3715889a9a5d63d24dfd5bfb25505cf7"
+    },
+    "apps/web/public/approach-sources/strings.json": {
+      "before": null,
+      "after": "6afaa6468ac0f615fd04a37c42385d7ba7484aae6dcc6a92fcbb6cbd356a84ed"
+    }
+  },
+  "test_sha256": "ebe3501af17b8cb11dc414d48f97aa423d92b90518ab9d079e78e577ea06226c"
+}

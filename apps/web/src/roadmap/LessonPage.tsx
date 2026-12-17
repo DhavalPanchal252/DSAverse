@@ -1,0 +1,323 @@
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
+import { Link, useLocation } from 'react-router'
+import { useLearning } from '../learning-state'
+import { useWorkspace } from '../account/Workspace'
+import { modules } from '../curriculum'
+import type { Problem, Editorial } from '../arena/problems'
+import { getResourceLinks } from './resource-links'
+import { adjacentLessonTab, lessonNavigation, lessonTabs, tokenizeCpp } from './lesson-model'
+import type { LessonTab } from './lesson-model'
+import type { SheetRow } from './model'
+import { formatSolution, solutionLines } from './solution-model'
+import { lessonApproaches, selectedApproach, parseOriginal, sourceLines, sourceUrl } from './approach-model'
+import type { ApproachOption, OriginalSource, SourceRange } from './approach-model'
+import './lesson-page.css'
+
+const tabLabels:Record<LessonTab,string>={statement:'Statement',hints:'Hints',editorial:'Editorial',solution:'Solution'}
+function LessonIcon({name}:{name:'arrow'|'back'|'external'|'bookmark'|'copy'|'check'|'chevron'|'play'|'code'}){
+ const paths={
+   arrow:'M5 12h14M13 6l6 6-6 6',back:'M19 12H5M11 6l-6 6 6 6',
+   external:'M13 3h8v8 M21 3l-10 10 M10 3H3v18h18v-7',
+   bookmark:'M6 4h12v17l-6-4-6 4z',copy:'M8 8h12v12H8z M16 4H4v12',
+   check:'M4 12l5 5L20 6',chevron:'M9 6l6 6-6 6',
+   play:'M6 4l14 8-14 8z',code:'M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16',
+ }
+ return <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>
+}
+
+function CodeBlock({label,text,cpp=false,copyName=label}:{label:string;text:string;cpp?:boolean;copyName?:string}){
+ const [status,setStatus]=useState<'idle'|'copied'|'error'>('idle')
+ const tokens=useMemo(()=>cpp?tokenizeCpp(text):null,[cpp,text])
+ async function copy(){
+   try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(text);setStatus('copied')}
+   catch{setStatus('error')}
+ }
+ return <div className="lesson-code-block">
+   <div className="lesson-code-header"><span>{label}</span><button className="lesson-copy" type="button" aria-label={`Copy ${copyName}`} onClick={()=>void copy()}><LessonIcon name={status==='copied'?'check':'copy'}/><span>{status==='copied'?'Copied':'Copy'}</span></button></div>
+   <pre className="lesson-code" tabIndex={0} aria-label={copyName}><code>{tokens?tokens.map((token,i)=>token.kind==='plain'?token.text:<span className={`lesson-token-${token.kind}`} key={i}>{token.text}</span>):text}</code></pre>
+   <span className="sr-only" role="status">{status==='copied'?`${copyName} copied`:''}</span>
+   {status==='error'&&<p className="lesson-copy-error" role="status">Copy unavailable. Select the text and copy it manually.</p>}
+ </div>
+}
+
+function Section({id,title,children}:{id:string;title:string;children:ReactNode}){
+ return <section className="lesson-section" aria-labelledby={id}><h2 id={id} tabIndex={id==='lesson-approach-selector'?-1:undefined}>{title}</h2>{children}</section>
+}
+
+function Statement({editorial}:{editorial:Editorial}){
+ return <>
+   <Section id="lesson-statement" title="Problem statement"><p className="lesson-prose">{editorial.statement}</p></Section>
+   <Section id="lesson-prerequisites" title="Prerequisites"><ul className="lesson-prerequisites">{editorial.prerequisites.map((item,i)=><li key={i}>{item}</li>)}</ul></Section>
+   <div className="lesson-format-grid">
+     <Section id="lesson-input" title="Input format"><p className="lesson-prose">{editorial.input}</p></Section>
+     <Section id="lesson-output" title="Output format"><p className="lesson-prose">{editorial.output}</p></Section>
+   </div>
+   <Section id="lesson-constraints" title="Constraints"><div className="lesson-constraints"><p className="lesson-prose">{editorial.constraints}</p></div></Section>
+   <Section id="lesson-examples" title="Examples">
+     <div className="lesson-examples">
+       {editorial.examples.map((example,i)=><article className="lesson-example" key={i}>
+         <h3>Example {i+1}</h3>
+         <div className="lesson-example-grid"><CodeBlock label="Input" copyName={`Example ${i+1} input`} text={example.input}/><CodeBlock label="Output" copyName={`Example ${i+1} output`} text={example.expected}/></div>
+         <p className="lesson-prose">{example.explanation}</p>
+       </article>)}
+     </div>
+   </Section>
+   <p className="lesson-footnote">Sample tests are public practice, not official grading.</p>
+ </>
+}
+
+function Hints({editorial}:{editorial:Editorial}){
+ return <Section id="lesson-hints" title="Progressive hints">
+   <p className="lesson-note-text">Reveal only as much help as you need before reading the editorial.</p>
+   <div className="lesson-hints">{editorial.hints.map((hint,i)=><details className="lesson-disclosure" key={i}><summary><span>Hint {i+1}</span><LessonIcon name="chevron"/></summary><div className="lesson-disclosure-body"><p className="lesson-prose">{hint}</p></div></details>)}</div>
+ </Section>
+}
+
+function ApproachAnalysis({approach}:{approach:ApproachOption}){
+ return <>
+   <p className="lesson-prose">{approach.idea}</p>
+   {!!approach.steps.length&&<ol className="lesson-step-list">{approach.steps.map((step,j)=><li key={j}>{step}</li>)}</ol>}
+   <dl className="lesson-complexity">
+     <div><dt>Time complexity</dt><dd>{approach.time}</dd>{approach.source&&<p>{approach.source.timeWhy}</p>}</div>
+     <div><dt>Auxiliary space</dt><dd>{approach.space}</dd>{approach.source&&<p>{approach.source.spaceWhy}</p>}</div>
+   </dl>
+   {approach.source?.note&&<p className="lesson-approach-caution"><strong>Source note:</strong> {approach.source.note}</p>}
+ </>
+}
+
+function EditorialContent({editorial,options,onSolution}:{editorial:Editorial;options:ApproachOption[];onSolution:(id?:string)=>void}){
+ return <>
+   <Section id="lesson-approaches" title="Approaches">
+     <div className="lesson-approaches">{options.map(approach=><article className="lesson-approach" key={approach.id}>
+       <div className="lesson-approach-heading"><h3>{approach.name}</h3><small>{approach.source?'GitHub implementation':'Editorial method'}</small></div>
+       <ApproachAnalysis approach={approach}/>
+       <button className="lesson-approach-link" type="button" onClick={()=>onSolution(approach.id)}>View {approach.source?'implementation':'solution options'} <LessonIcon name="arrow"/></button>
+     </article>)}</div>
+     <p className="lesson-note-text">Auxiliary space excludes input storage unless stated otherwise. GitHub implementation notes describe the original code, not the Arena contract.</p>
+   </Section>
+   <Section id="lesson-dry-run" title="Dry run"><ol className="lesson-step-list lesson-dry-run">{editorial.dryRun.map((step,i)=><li key={i}>{step.includes('\n')?<><span>{step.slice(0,step.indexOf('\n'))}</span><pre tabIndex={0} className="lesson-dry-code">{step.slice(step.indexOf('\n')+1)}</pre></>:step}</li>)}</ol></Section>
+   <Section id="lesson-mistakes" title="Common mistakes"><ul className="lesson-mistakes">{editorial.mistakes.map((mistake,i)=><li key={i}>{mistake}</li>)}</ul></Section>
+   {editorial.sourceCaution&&<Section id="lesson-source-notes" title="Original source notes"><div className="lesson-source-note"><p className="lesson-prose">{editorial.sourceCaution}</p></div></Section>}
+   <div className="lesson-editorial-end"><button className="btn secondary" type="button" onClick={()=>onSolution()}>View C++ solution <LessonIcon name="arrow"/></button></div>
+ </>
+}
+
+function SolutionCodeViewer({code,firstLine=1,initialView='original'}:{code:string;firstLine?:number;initialView?:'original'|'formatted'}){
+ const [view,setView]=useState<'formatted'|'original'>(initialView)
+ const [wrap,setWrap]=useState(false)
+ const [status,setStatus]=useState<'idle'|'copied'|'error'>('idle')
+ const copyRequest=useRef(0)
+ const formatted=useMemo(()=>formatSolution(code),[code])
+ const text=view==='original'?code:formatted
+ const lines=useMemo(()=>solutionLines(text),[text])
+ function changeView(next:'formatted'|'original'){
+   if(next!==view){copyRequest.current++;setView(next);setStatus('idle')}
+ }
+ async function copy(){
+   const request=++copyRequest.current
+   try{
+     if(!navigator.clipboard)throw Error('Clipboard unavailable')
+     await navigator.clipboard.writeText(text)
+     if(request===copyRequest.current)setStatus('copied')
+   }catch{if(request===copyRequest.current)setStatus('error')}
+ }
+ return <>
+   <div className="lesson-solution-frame">
+     <div className="lesson-solution-toolbar">
+       <div className="lesson-solution-language"><LessonIcon name="code"/><span>C++</span></div>
+       {formatted!==code&&<div className="lesson-solution-view" role="group" aria-label="Code formatting">
+         <button type="button" aria-pressed={view==='formatted'} onClick={()=>changeView('formatted')}>Formatted</button>
+         <button type="button" aria-pressed={view==='original'} onClick={()=>changeView('original')}>Original</button>
+       </div>}
+       <div className="lesson-solution-actions">
+         <button type="button" className="lesson-solution-tool" aria-pressed={wrap} onClick={()=>setWrap(v=>!v)}>Wrap lines</button>
+         <button type="button" className="lesson-solution-tool lesson-solution-copy" onClick={()=>void copy()} aria-label={`Copy ${view} C++ solution`}><LessonIcon name={status==='copied'?'check':'copy'}/>{status==='copied'?'Copied':'Copy code'}</button>
+       </div>
+     </div>
+     <pre className={`lesson-code lesson-numbered-code${wrap?' is-wrapped':''}`} tabIndex={0} aria-label="C++ solution source"><code>{lines.map((line,i)=><span className="lesson-solution-line" key={i}><span aria-hidden="true" className="lesson-line-number">{i+(view==='original'?firstLine:1)}</span><span className="lesson-line-text">{line.map((token,j)=>token.kind==='plain'?token.text:<span className={`lesson-token-${token.kind}`} key={j}>{token.text}</span>)}{i<lines.length-1?'\n':''}</span></span>)}</code></pre>
+     <span className="sr-only" role="status">{status==='copied'?'C++ solution copied':''}</span>
+     {status==='error'&&<p className="lesson-copy-error" role="status">Copy unavailable. Select the code and copy it manually.</p>}
+   </div>
+   {formatted!==code&&<p className="lesson-note-text">Formatted changes whitespace only. Original preserves the selected C++ exactly.</p>}
+ </>
+}
+
+type SourceState={kind:'loading'|'error'|'missing'}|{kind:'ready';source:OriginalSource}
+function SolutionContent({problemId,editorial,options,approach,onApproach}:{problemId:string;editorial:Editorial;options:ApproachOption[];approach:ApproachOption|undefined;onApproach:(id:string)=>void}){
+ const [source,setSource]=useState<SourceState>({kind:editorial.sourcePath?'loading':'missing'})
+ const [retry,setRetry]=useState(0)
+ useEffect(()=>{
+   if(!editorial.sourcePath)return
+   const controller=new AbortController()
+   const path=editorial.sourcePath
+   setSource({kind:'loading'})
+   void (async()=>{
+     try{
+       const response=await fetch(`${import.meta.env.BASE_URL}approach-sources/${encodeURIComponent(editorial.module)}.json`,{signal:controller.signal})
+       if(!response.ok)throw Error('Source unavailable')
+       const record=parseOriginal(await response.json(),problemId,path)
+       if(!controller.signal.aborted)setSource({kind:'ready',source:record})
+     }catch{if(!controller.signal.aborted)setSource({kind:'error'})}
+   })()
+   return()=>controller.abort()
+ },[editorial.module,editorial.sourcePath,problemId,retry])
+ return <>
+   {approach&&<Section id="lesson-approach-selector" title="Solution approaches">
+     {options.length>1&&<div className="lesson-approach-selector" role="group" aria-label="Select an approach">
+       {options.map(option=><button key={option.id} type="button" aria-pressed={option.id===approach.id} onClick={()=>onApproach(option.id)}>{option.name}</button>)}
+     </div>}
+     <article className="lesson-approach lesson-selected-approach">
+       <div className="lesson-approach-heading"><h3>{approach.name}</h3><small>{approach.source?'Source-specific analysis':'Editorial method'}</small></div>
+       <ApproachAnalysis approach={approach}/>
+     </article>
+   </Section>}
+   <Section id="lesson-solution" title="C++ solution">
+     <SourceCodePanel key={approach?.id??'reference'} source={source} approach={approach} editorial={editorial} onRetry={()=>setRetry(n=>n+1)}/>
+   </Section>
+   {options.length>1&&<Section id="lesson-approach-comparison" title="Compare approaches">
+     <div className="lesson-comparison-scroll" tabIndex={0} aria-label="Approach complexity comparison">
+       <table className="lesson-comparison"><thead><tr><th scope="col">Approach</th><th scope="col">Time</th><th scope="col">Auxiliary space</th></tr></thead><tbody>
+         {options.map(option=><tr key={option.id} className={option.id===approach?.id?'is-current':undefined}><th scope="row"><button type="button" className="lesson-approach-link" onClick={()=>{onApproach(option.id);document.getElementById('lesson-approach-selector')?.scrollIntoView({block:'start',behavior:'auto'});document.getElementById('lesson-approach-selector')?.focus({preventScroll:true})}}>{option.name}</button><small>{option.source?'GitHub implementation':'Editorial method'}</small></th><td>{option.time}</td><td>{option.space}</td></tr>)}
+       </tbody></table>
+     </div>
+     <p className="lesson-note-text">Compare assumptions, input copies and correctness notes before choosing a method.</p>
+   </Section>}
+ </>
+}
+
+function SourceCodePanel({source,approach,editorial,onRetry}:{source:SourceState;approach:ApproachOption|undefined;editorial:Editorial;onRetry:()=>void}){
+ const [mode,setMode]=useState<'source'|'reference'>(editorial.sourcePath?'source':'reference')
+ const [selection,setSelection]=useState(approach?.source?'matched':'full')
+ const original=source.kind==='ready'?source.source:undefined
+ const mapped=approach?.source
+ const range:SourceRange|undefined=selection==='matched'&&mapped?{name:mapped.sourceName,start:mapped.start,end:mapped.end}:selection.startsWith('function-')?original?.functions[Number(selection.slice(9))]:undefined
+ const rangeValid=range&&original&&range.start>=1&&range.end>=range.start&&range.end<=original.code.split('\n').length
+ const linked=!!(mapped&&range&&rangeValid&&range.start===mapped.start&&range.end===mapped.end)
+ return <>
+   {editorial.sourcePath&&<div className="lesson-code-modes" role="group" aria-label="Code source">
+     <button type="button" aria-pressed={mode==='source'} onClick={()=>setMode('source')}>GitHub source</button>
+     <button type="button" aria-pressed={mode==='reference'} onClick={()=>setMode('reference')}>Practice reference</button>
+   </div>}
+   {mode==='reference'?<>
+     <p className="lesson-note-text">Runnable reference for the Arena input/output contract. It is not a separate implementation of every approach.</p>
+     <SolutionCodeViewer key="practice-reference" code={editorial.solution} initialView="formatted"/>
+   </>:source.kind==='loading'?<p className="lesson-note-text" role="status">Loading pinned GitHub source…</p>:source.kind==='error'?<div className="lesson-source-note" role="status"><p>Original source could not be loaded. The practice reference is still available.</p><button className="btn secondary" onClick={onRetry} type="button">Retry</button></div>:!original?<p className="lesson-note-text">No GitHub source for this lesson.</p>:<>
+     <div className="lesson-source-meta">
+       <span title={original.path}>{original.path}</span><a href={sourceUrl(original.path,rangeValid?range:undefined)} target="_blank" rel="noopener noreferrer">Open on GitHub <LessonIcon name="external"/></a>
+     </div>
+     <label className="lesson-source-picker">Source selection
+       <select value={selection} onChange={e=>setSelection(e.target.value)}>
+         {mapped&&<option value="matched">{mapped.sourceName} (reviewed mapping)</option>}
+         <option value="full">Full original file</option>
+         {!!original.functions.length&&<optgroup label="Detected functions and helpers">{original.functions.map((fn,i)=>mapped&&fn.start===mapped.start&&fn.end===mapped.end?null:<option key={i} value={`function-${i}`}>{fn.name} · lines {fn.start}–{fn.end}</option>)}</optgroup>}
+       </select>
+     </label>
+     {linked?<p className="lesson-note-text">Exact original excerpt, lines {range!.start}–{range!.end}. Excerpts may require helpers from the full source; they are not automatically Arena-ready.</p>:<p className="lesson-note-text">Original repository code. The selected editorial complexity is not mapped to this code selection. Detected function names alone do not establish correctness or complexity.</p>}
+     {range&&!rangeValid?<p role="alert">This source range is unavailable. Select the full original file.</p>:original.code.length===0?<p className="lesson-source-note">The original GitHub file is empty. Use the practice reference.</p>:<SolutionCodeViewer key={selection} code={rangeValid?sourceLines(original.code,range!.start,range!.end):original.code} firstLine={rangeValid?range!.start:1}/>}
+   </>}
+ </>
+}
+
+function LessonContents({tab,editorial}:{tab:LessonTab;editorial:Editorial}){
+ const links=tab==='statement'?
+   [['lesson-statement','Problem statement'],['lesson-prerequisites','Prerequisites'],['lesson-input','Input format'],['lesson-output','Output format'],['lesson-constraints','Constraints'],['lesson-examples','Examples']]:
+   tab==='hints'?[['lesson-hints','Progressive hints']]:
+   [['lesson-approaches','Approaches'],['lesson-dry-run','Dry run'],['lesson-mistakes','Common mistakes'],...(editorial.sourceCaution?[['lesson-source-notes','Original source notes']]:[])]
+ return <nav className="lesson-contents" aria-label="On this page"><h2>On this page</h2>{links.map(([id,title])=><a key={id} href={`#${id}`}>{title}</a>)}</nav>
+}
+
+function LessonNeighbor({row,direction}:{row:SheetRow|undefined;direction:'previous'|'next'}){
+ if(!row?.problemId)return null
+ const isNext=direction==='next'
+ return <Link to={`/problem/${row.problemId}`} state={{focusLesson:true}} className={`lesson-neighbor lesson-neighbor-${direction}`}>
+   <span className="lesson-neighbor-icon"><LessonIcon name={isNext?'arrow':'back'}/></span>
+   <span className="lesson-neighbor-copy"><small>{isNext?'Next lesson':'Previous lesson'}</small><strong>{row.title}</strong></span>
+ </Link>
+}
+
+export function LessonPage({problem,editorial,initialTab:tab,initialApproach,onTabChange}:{problem:Problem;editorial:Editorial;initialTab:LessonTab;initialApproach:string|null;onTabChange:(tab:LessonTab,approach?:string)=>void}){
+ const options=useMemo(()=>lessonApproaches(problem.id,editorial),[problem.id,editorial])
+ const approach=selectedApproach(options,initialApproach)
+ const {sheet,state,loading,storageError}=useLearning()
+ const location=useLocation()
+ const {store}=useWorkspace()
+ const navigation=useMemo(()=>lessonNavigation(sheet,problem.id),[sheet,problem.id])
+ const row=navigation.row
+ const saved=row?state[row.key]:undefined
+ const module=modules.find(m=>m.slug===editorial.module)
+ const resources=getResourceLinks(problem.id)
+ const hasResources=!!(resources.youtube||resources.practice||row?.source)
+ const labelId=useId()
+ const headingRef=useRef<HTMLHeadingElement>(null)
+ const readerRef=useRef<HTMLDivElement>(null)
+ const tabListRef=useRef<HTMLDivElement>(null)
+ const tabRefs=useRef<Partial<Record<LessonTab,HTMLButtonElement|null>>>({})
+ const lastTab=useRef(tab)
+ useEffect(()=>{
+   const oldTitle=document.title
+   document.title=`${problem.title} | DSAverse`
+   return()=>{document.title=oldTitle}
+ },[problem.title])
+ const focusLesson=location.state?.focusLesson===true
+ useEffect(()=>{
+   if(focusLesson)headingRef.current?.focus({preventScroll:true})
+ },[focusLesson,problem.id])
+ useEffect(()=>{
+   if(lastTab.current!==tab){lastTab.current=tab;readerRef.current?.scrollIntoView({block:'start',behavior:'auto'})}
+   // A keyboard-selected tab must also be visible in the horizontal mobile strip.
+   const strip=tabListRef.current,active=tabRefs.current[tab]
+   if(strip&&active&&strip.scrollWidth>strip.clientWidth){
+     const outer=strip.getBoundingClientRect(),inner=active.getBoundingClientRect()
+     if(inner.left<outer.left)strip.scrollLeft+=inner.left-outer.left
+     else if(inner.right>outer.right)strip.scrollLeft+=inner.right-outer.right
+   }
+ },[tab])
+ function activate(next:LessonTab,selected?:string){if(next!==tab||selected!==undefined)onTabChange(next,selected)}
+ function activateAndFocus(next:LessonTab,selected?:string){
+   activate(next,selected)
+   tabRefs.current[next]?.focus({preventScroll:true})
+ }
+ function onTabKey(event:KeyboardEvent<HTMLButtonElement>,current:LessonTab){
+   const next=adjacentLessonTab(current,event.key)
+   if(!next)return
+   event.preventDefault()
+   activateAndFocus(next)
+ }
+ return <section className="page lesson-page">
+   <nav className="lesson-breadcrumb" aria-label="Lesson location"><Link to="/roadmap"><LessonIcon name="back"/> Roadmap</Link>{module&&<><span aria-hidden="true">/</span><Link to={`/learn/${module.slug}`}>{module.title}</Link></>}</nav>
+   <header className="lesson-heading">
+     <div className="lesson-heading-copy">
+       <h1 ref={headingRef} tabIndex={-1}>{problem.title}</h1>
+       <div className="lesson-meta"><span className={`lesson-level ${problem.level.toLowerCase()}`}>{problem.level}</span>{!loading&&navigation.position>0&&<span className="lesson-position">Lesson {navigation.position} of {navigation.total}</span>}</div>
+     </div>
+     <Link to={`/playground?problem=${problem.id}`} className="btn primary lesson-arena"><LessonIcon name="code"/> Open in Arena <LessonIcon name="arrow"/></Link>
+   </header>
+   <div className="lesson-checklist"><label className="lesson-completion"><input type="checkbox" checked={!!saved?.done} disabled={!row} onChange={e=>{if(row)store.change(row.key,{done:e.target.checked})}}/><span>{saved?.done?'Marked complete':'Mark complete'}</span></label><span className="lesson-checklist-caption">Self-reported completion</span><button type="button" className={`btn secondary lesson-bookmark${saved?.bookmark?' is-saved':''}`} disabled={!row} aria-pressed={!!saved?.bookmark} onClick={()=>{if(row)store.change(row.key,{bookmark:!saved?.bookmark})}}><LessonIcon name="bookmark"/>{saved?.bookmark?'Saved':'Save lesson'}</button></div>
+   {storageError&&<p className="lesson-storage-error" role="alert">Browser storage is unavailable. Unsynced changes may be lost on refresh.</p>}
+   <div className={`lesson-layout-grid${tab==='solution'&&!hasResources?' lesson-no-rail':''}`}>
+     <div className="lesson-main">
+       <div className="panel lesson-reader" ref={readerRef}>
+         <div className="lesson-tabs" ref={tabListRef} role="tablist" aria-label="Lesson sections">
+           {lessonTabs.map(t=><button type="button" key={t} role="tab" ref={node=>{tabRefs.current[t]=node}} id={`${labelId}-tab-${t}`} aria-controls={`${labelId}-panel-${t}`} aria-selected={tab===t} tabIndex={tab===t?0:-1} onClick={()=>activate(t)} onKeyDown={event=>onTabKey(event,t)}>{tabLabels[t]}{t==='hints'&&<span className="lesson-tab-count">{editorial.hints.length}</span>}</button>)}
+         </div>
+         {lessonTabs.map(t=><div key={t} id={`${labelId}-panel-${t}`} role="tabpanel" aria-labelledby={`${labelId}-tab-${t}`} hidden={tab!==t} tabIndex={tab===t?0:undefined} className="lesson-tab-panel">
+           {tab===t&&(t==='statement'?<Statement editorial={editorial}/>:t==='hints'?<Hints editorial={editorial}/>:t==='editorial'?<EditorialContent editorial={editorial} options={options} onSolution={id=>activateAndFocus('solution',id)}/>:<SolutionContent problemId={problem.id} editorial={editorial} options={options} approach={approach} onApproach={id=>activate('solution',id)}/>)}
+         </div>)}
+       </div>
+       {(navigation.previous?.problemId||navigation.next?.problemId)&&<nav className="lesson-neighbors" aria-label="Adjacent lessons">
+         <LessonNeighbor row={navigation.previous} direction="previous"/>
+         <LessonNeighbor row={navigation.next} direction="next"/>
+       </nav>}
+     </div>
+     {(tab!=='solution'||hasResources)&&<aside className="lesson-rail">
+       {tab!=='solution'&&<LessonContents tab={tab} editorial={editorial}/>}
+       {hasResources&&<div className="lesson-resources"><h2>Study resources</h2>
+         {resources.youtube&&<a href={resources.youtube} target="_blank" rel="noopener noreferrer" aria-label="Watch explanation on YouTube (opens in a new tab)"><LessonIcon name="play"/><span>YouTube explanation</span><LessonIcon name="external"/></a>}
+         {resources.practice&&<a href={resources.practice.url} target="_blank" rel="noopener noreferrer" aria-label={`Practice on ${resources.practice.platform==='leetcode'?'LeetCode':'GeeksforGeeks'}${resources.practice.premium?' (Premium may be required)':''} (opens in a new tab)`}><LessonIcon name="code"/><span>{resources.practice.platform==='leetcode'?'LeetCode':'GeeksforGeeks'}{resources.practice.premium&&<small>Premium may be required</small>}</span><LessonIcon name="external"/></a>}
+         {row?.source&&<Link to={`/source/${row.source.id}`}><LessonIcon name="code"/><span>Original C++ source</span><LessonIcon name="arrow"/></Link>}
+       </div>}
+     </aside>}
+   </div>
+ </section>
+}
