@@ -1,0 +1,62 @@
+[
+  {
+    "path": "20_Strings_Hard/01_MinimumAddToMakeParenthesesValid.cpp",
+    "sha": "8bc60ca9723de76ac4ea7757fd5de5fdb8509a53"
+  },
+  {
+    "path": "20_Strings_Hard/02_CountAndSay.cpp",
+    "sha": "6aa5aefe5d2f6df7a660293ce7ddbae59d6ebc1c"
+  },
+  {
+    "path": "20_Strings_Hard/03_stringHash.cpp",
+    "sha": "bc8ca5390198cee0fed65c038a23d164707a4264"
+  },
+  {
+    "path": "20_Strings_Hard/04_RabinKarpAlgorithm.cpp",
+    "sha": "70e92ff45633d7c549731af75130a0cd1d70205f"
+  },
+  {
+    "path": "20_Strings_Hard/05_LongestDuplicateSubstring.cpp",
+    "sha": "e8629d4d2899febff5c19b4fdbe804ca517272bc"
+  },
+  {
+    "path": "20_Strings_Hard/06_RepeatedStringMatch.cpp",
+    "sha": "898610556d3064bd5665af1805204cb555618faa"
+  },
+  {
+    "path": "20_Strings_Hard/07_LongestHappyPrefix.cpp",
+    "sha": "c9ae90ba2edfe2476ee52038f0fd63d6abc7dc0c"
+  },
+  {
+    "path": "20_Strings_Hard/08_DistinctEchoSubstrings.cpp",
+    "sha": "c9de8b7b976eea23894f4165b39368085732fcc5"
+  },
+  {
+    "path": "20_Strings_Hard/09_Zfunction.cpp",
+    "sha": "ac2763d88e3019adeb3c8a104aece7f0ec301b30"
+  },
+  {
+    "path": "20_Strings_Hard/10_KmpAlgorithm.cpp",
+    "sha": "a7ca23bec026dbaf061e249df5c6041a573c5edf"
+  },
+  {
+    "path": "20_Strings_Hard/11_FindTheIndexOfTheFirstOccurrence.cpp",
+    "sha": "d42a077985cfbee4935e6bc9b5565df6231cd8af"
+  },
+  {
+    "path": "20_Strings_Hard/12_RepeatedSubstringPattern.cpp",
+    "sha": "5e5027259d2e0eb52d18b664470fb3c5f7696756"
+  },
+  {
+    "path": "20_Strings_Hard/13_ShortestPalindrome.cpp",
+    "sha": "913e3c423dde16cff0fc93b6c00250505230f42b"
+  },
+  {
+    "path": "20_Strings_Hard/14_LongestHappyPrefixUsingLPS.cpp",
+    "sha": "3dbb879eadbc444ba4075c62631be081c670dc74"
+  },
+  {
+    "path": "20_Strings_Hard/15_CountPalindromicSubsequences.cpp",
+    "sha": "7da147baa3c2ae7ebeea0ba29f2e3e28c476082f"
+  }
+]

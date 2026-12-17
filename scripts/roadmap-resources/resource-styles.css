@@ -1,0 +1,9 @@
+/* DSAverse: Roadmap resources v1 */
+.sheet-table .sheet-resource-heading,.sheet-table .sheet-resource-cell{text-align:center}
+.sheet-resource-link{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:32px;padding:4px;border:1px solid transparent;border-radius:6px;text-decoration:none;vertical-align:middle}
+.sheet-resource-link:hover{background:var(--panel);border-color:var(--line);text-decoration:none}
+.sheet-resource-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sheet-resource-link.sheet-youtube{color:#e53935}
+.sheet-resource-link.sheet-leetcode{color:#d98713}
+.sheet-resource-link.sheet-gfg{color:#2e9e65}
+.sheet-gfg-icon{font-size:10px;font-weight:800;letter-spacing:-.06em;border:1.5px solid currentColor;border-radius:4px;padding:2px 3px;line-height:1.1}

@@ -1,0 +1,134 @@
+import { parseState, storageKey } from '../roadmap/model'
+import type { RowState, SheetState } from '../roadmap/model'
+
+export type Mutation = { id:string; key:string; patch:RowState; mode:'edit'|'import'; created:number }
+export type SyncStatus = 'guest'|'loading'|'syncing'|'synced'|'offline'|'session-changed'
+export type ProgressSnapshot = {state:SheetState;status:SyncStatus;pending:number;storageError:boolean}
+export const outboxPrefix=(uid:string)=>`dsaverse:outbox:v1:${uid}:`
+const cacheKey=(uid:string)=>`dsaverse:cloud-cache:v1:${uid}`
+const rowKey=(s:string)=>s.startsWith('source:')||s.startsWith('problem:')
+const changed=(p:RowState)=>p.done===true||p.bookmark===true||!!p.note?.trim()
+export function guestRows(state:SheetState,known:ReadonlySet<string>){
+ return Object.entries(state).filter(([key,p])=>known.has(key)&&changed(p))
+}
+export function applyPending(base:SheetState,mutations:Mutation[]):SheetState{
+ const state={...base}
+ for(const m of mutations){if(m.mode==='import'&&Object.hasOwn(state,m.key))continue;state[m.key]={...state[m.key],...m.patch}}
+ return state
+}
+function validMutation(value:unknown):value is Mutation{
+ if(!value||typeof value!=='object')return false
+ const m=value as Mutation
+ return typeof m.id==='string'&&/^[\da-f-]{36}$/i.test(m.id)&&typeof m.key==='string'&&rowKey(m.key)&&!!m.patch&&typeof m.patch==='object'&&!Array.isArray(m.patch)&&Object.entries(m.patch).length>0&&Object.entries(m.patch).every(([k,v])=>k==='note'?typeof v==='string'&&v.length<=4000:(k==='done'||k==='bookmark')&&typeof v==='boolean')&&['edit','import'].includes(m.mode)&&Number.isFinite(m.created)
+}
+export class ProgressStore{
+ private listeners=new Set<()=>void>()
+ private base:SheetState={}
+ private memory=new Map<string,Mutation>()
+ private snapshot:ProgressSnapshot
+ private busy=false
+ private stopped=false
+ private failedStorage=false
+ private lastCreated=0
+ private timer:ReturnType<typeof setTimeout>|undefined
+ private controller:AbortController|undefined
+ readonly uid:string|null
+ readonly storage:Storage
+ readonly send:typeof fetch
+ readonly onSessionChanged:()=>void
+ constructor(uid:string|null,storage:Storage,send:typeof fetch,onSessionChanged:()=>void){
+   this.uid=uid;this.storage=storage;this.send=send;this.onSessionChanged=onSessionChanged
+   this.base=this.read(uid?cacheKey(uid):storageKey(null))
+   this.snapshot={state:this.base,status:uid?'loading':'guest',pending:0,storageError:this.failedStorage}
+   this.publish(this.snapshot.status)
+ }
+ private read(key:string){try{return parseState(this.storage.getItem(key))}catch{this.failedStorage=true;return {}}}
+ private write(key:string,value:unknown){try{this.storage.setItem(key,JSON.stringify(value));return true}catch{this.failedStorage=true;return false}}
+ private pending(){
+   const items=new Map(this.memory)
+   if(this.uid)try{
+     const prefix=outboxPrefix(this.uid)
+     for(let i=0;i<this.storage.length;i++){
+       const key=this.storage.key(i);if(!key?.startsWith(prefix))continue
+       try{const raw:unknown=JSON.parse(this.storage.getItem(key)??'null');if(validMutation(raw)&&key===prefix+raw.id)items.set(raw.id,raw)}catch{this.failedStorage=true}
+     }
+   }catch{this.failedStorage=true}
+   return [...items.values()].sort((a,b)=>a.created-b.created||a.id.localeCompare(b.id))
+ }
+ private publish(status:SyncStatus=this.snapshot.status){
+   const pending=this.pending()
+   this.snapshot={state:applyPending(this.base,pending),status,pending:pending.length,storageError:this.failedStorage}
+   for(const notify of this.listeners)notify()
+ }
+ getSnapshot=()=>this.snapshot
+ subscribe=(notify:()=>void)=>{this.listeners.add(notify);return()=>{this.listeners.delete(notify)}}
+ private enqueue(key:string,patch:RowState,mode:Mutation['mode']){
+   if(!this.uid)return
+   const m={id:crypto.randomUUID(),key,patch,mode,created:this.lastCreated=Math.max(Date.now(),this.lastCreated+1)}
+   // Each operation has its own storage key; tabs never overwrite each other's queues.
+   if(!this.write(outboxPrefix(this.uid)+m.id,m))this.memory.set(m.id,m)
+ }
+ change=(key:string,patch:RowState)=>{
+   if(!rowKey(key))return
+   if(!this.uid){
+     const latest=this.read(storageKey(null));const previous=this.failedStorage?this.base:latest
+     this.base={...previous,[key]:{...previous[key],...patch}}
+     this.write(storageKey(null),this.base);this.publish('guest');return
+   }
+   this.enqueue(key,patch,'edit');this.publish();this.schedule()
+ }
+ importGuest=(known:ReadonlySet<string>)=>{
+   if(!this.uid)return 0
+   const rows=guestRows(this.read(storageKey(null)),known)
+   for(const [key,p] of rows)this.enqueue(key,p,'import')
+   this.publish();this.schedule();return rows.length
+ }
+ private schedule(){clearTimeout(this.timer);this.timer=setTimeout(()=>void this.sync(),180)}
+ refreshFromStorage=()=>{
+   if(this.uid){this.base=this.read(cacheKey(this.uid));this.publish();if(this.snapshot.pending)this.schedule()}
+   else{this.base=this.read(storageKey(null));this.publish('guest')}
+ }
+ start(){this.stopped=false;if(this.uid)this.schedule()}
+ stop(){this.stopped=true;clearTimeout(this.timer);this.controller?.abort()}
+ sync=async()=>{
+   if(!this.uid||this.busy||this.stopped)return
+   this.busy=true;this.publish('syncing')
+   const ctrl=new AbortController();this.controller=ctrl
+   const timeout=setTimeout(()=>ctrl.abort(),15000)
+   const headers={'X-DSAverse-User':this.uid,'Content-Type':'application/json'}
+   const request=async(method:string,body?:unknown)=>{
+     const res=await this.send('/api/progress',{method,headers,body:body?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store',signal:ctrl.signal})
+     if(res.status===401||res.status===409){this.publish('session-changed');this.onSessionChanged();throw new Error('session-changed')}
+     if(!res.ok)throw new Error('Sync failed')
+     return res.json()
+   }
+   try{
+     // Send at most 20 per request. A receipt makes a retry after lost acknowledgement safe.
+     // Capture only the operations already queued; new changes are sent by the next sync.
+     const queue=this.pending()
+     for(let i=0;i<queue.length;i+=20){
+       if(this.stopped)return
+       const batch=queue.slice(i,i+20)
+       const r=await request('PATCH',{changes:batch.map(({id,key,patch,mode})=>({id,key,patch,mode}))})
+       if(!Array.isArray(r.accepted)||batch.some(m=>!r.accepted.includes(m.id)))throw new Error('Incomplete acknowledgement')
+       if(this.stopped)return
+       this.base=applyPending(this.base,batch);this.write(cacheKey(this.uid),this.base)
+       for(const m of batch){
+         this.memory.delete(m.id)
+         try{this.storage.removeItem(outboxPrefix(this.uid)+m.id)}catch{this.failedStorage=true}
+       }
+       this.publish('syncing')
+     }
+     const r=await request('GET')
+     if(this.stopped)return
+     if(!r.state||typeof r.state!=='object'||Array.isArray(r.state))throw new Error('Invalid progress response')
+     this.base=parseState(JSON.stringify(r.state));this.write(cacheKey(this.uid),this.base);this.publish('synced')
+   }catch(e){
+     if(!this.stopped&&!(e instanceof Error&&e.message==='session-changed'))this.publish('offline')
+   }finally{
+     clearTimeout(timeout);this.busy=false
+     if(!this.stopped&&this.snapshot.status==='synced'&&this.pending().length)this.schedule()
+   }
+ }
+}
+export const syncLabel=(s:ProgressSnapshot)=>s.status==='guest'?'Guest · this browser':s.status==='synced'?(s.pending?'Changes queued':'Synced to cloud'):s.status==='syncing'||s.status==='loading'?'Syncing…':s.status==='session-changed'?'Session changed · sign in again':s.pending?'Offline · changes queued':'Offline · last saved progress'

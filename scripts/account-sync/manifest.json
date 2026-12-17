@@ -1,0 +1,69 @@
+{
+  "files": {
+    "apps/api/.dev.vars.example": {
+      "before": null,
+      "after": "146c59597589db4610bdf6facd6313f5f258075fa4ee5047d2c35b804e315bfc"
+    },
+    "apps/api/migrations/0001_accounts_progress.sql": {
+      "before": null,
+      "after": "eb04fc487b95261d5ae9637e491bb3862554316577c7aac114ec094899e872a2"
+    },
+    "apps/api/src/account.ts": {
+      "before": null,
+      "after": "32c6886bb2025aef7daa3bacd18852c87273c9f45bc2c14480ec28e9be05c48d"
+    },
+    "apps/api/src/allowed-rows.ts": {
+      "before": null,
+      "after": "f189da20428ba65755db1c8025a106642dd69d427c214088ac364bd33291ca27"
+    },
+    "apps/api/src/index.ts": {
+      "before": "05bba5cdde26de3dca9fdb5020e3678b0c43b1c57b6493bb6c134010e02fa94f",
+      "after": "d1a8ec7d68adb24580167925a81f2d2ab6ed906b98fc02025f3792e3b61d04a4"
+    },
+    "apps/api/wrangler.jsonc": {
+      "before": "0245a8c22f7c3f118481c176ac95ab6a1b60778721a79eae1c7503e72b3c35ee",
+      "after": "85ac1e590f47548d950d72968a1a77a14194d041db12ac9b30fb961c86c8e77f"
+    },
+    "apps/web/src/App.tsx": {
+      "before": "ad04d4c01a38ab9a399cfbf9bb969562addb4bdde3ede6a67041c53c7e2afb85",
+      "after": "0230fb149d94017c6e82096467736124a319eae7148211063685744cfdd70b25"
+    },
+    "apps/web/src/LearningWorkspace.tsx": {
+      "before": "67c6db2ac6e6e96c8d4d1f3a33ca8391bb8a076732319686c1bda932158cd7c6",
+      "after": "6d03d312372d43145672f4a474943d57dde09d902316b6b8257bbc019532850c"
+    },
+    "apps/web/src/account/AccountPage.tsx": {
+      "before": null,
+      "after": "6c8ce26df12a2c5bc0cab24001f49557e0f9ed362feba764728c26b1c5e85967"
+    },
+    "apps/web/src/account/Workspace.tsx": {
+      "before": null,
+      "after": "c8aa53e76fef93bdfb78315a7b1208289e68cb639825b3132e94001aadee606f"
+    },
+    "apps/web/src/account/account.css": {
+      "before": null,
+      "after": "aaa52301a6e9fb499b47720053d6aea04ff211934cd936a5ae97dc711989abfd"
+    },
+    "apps/web/src/account/progress.ts": {
+      "before": null,
+      "after": "78a8da10cec149e15ccb2f1317194b59ad797fe93eb7bb9c4916c13ec9de7ee7"
+    },
+    "apps/web/src/learning-state.ts": {
+      "before": "f94210b93b3c4b4b31ec2528d7d9261cb366f02d583d449248722e64fbc29437",
+      "after": "555aedbc5d532cc21670408f0de2e5ef7ab28d140edfc4decaa0e5cd49271519"
+    },
+    "apps/web/src/roadmap/RoadmapSheet.tsx": {
+      "before": "7268fedd17c1cd14ae0f429b1971494ee2a65fcdbd4a3e460d356b393b7c4ed0",
+      "after": "448d61ac4957d66815ec844bdc1738ca66e0965831f294624bb1691305c9d6e4"
+    },
+    "scripts/roadmap-resources/manifest.json": {
+      "before": "07130401916ea69cc4bc74b50fe211e45ebf7d03877f90928c4e6f89b7d0e5d8",
+      "after": "14f07ad7dfc50630829a97f3394c47ee1c85e34efed38ea24263908324b2dea8"
+    },
+    "scripts/roadmap-resources/resources.test.mjs": {
+      "before": "d30d8df3bb404b207e980a12a87f4ce5e05b71a9c19c788684ff13d0d7566a83",
+      "after": "db987f0914472e791cdd01e5096e3c6585eaec9236a29be81cc61ab540ea185c"
+    }
+  },
+  "test_sha256": "b10903c6d63440e3cee710372298119c1e61500a3ba0939d964025ec2b4dbb2f"
+}

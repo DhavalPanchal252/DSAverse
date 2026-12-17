@@ -1,0 +1,1555 @@
+{
+  "problems": [
+    {
+      "id": "astr-min-parentheses-add",
+      "title": "Minimum additions for valid parentheses",
+      "level": "Intermediate",
+      "description": "Find the fewest insertions of either parenthesis required to make the sequence balanced without changing existing character order.",
+      "contract": "Read one string token; - represents the empty string. Print the minimum count. 0 ≤ n ≤ 100,000; only ( and ).",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "())\n",
+          "expected": "1"
+        },
+        {
+          "input": "()))((\n",
+          "expected": "4"
+        },
+        {
+          "input": "-\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "astr-count-and-say",
+      "title": "Count and say",
+      "level": "Intermediate",
+      "description": "Start with term 1 equal to 1. In every subsequent term replace each maximal run of identical digits with its decimal count followed by its digit. Return term n.",
+      "contract": "Read n. Print nth digit string. 1 ≤ n ≤ 30.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    int n;cin >> n;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "1\n",
+          "expected": "1"
+        },
+        {
+          "input": "4\n",
+          "expected": "1211"
+        },
+        {
+          "input": "5\n",
+          "expected": "111221"
+        }
+      ]
+    },
+    {
+      "id": "astr-substring-hash",
+      "title": "Polynomial hashing — substring equality",
+      "level": "Advanced",
+      "description": "Determine whether two inclusive zero-based substring intervals have exactly equal contents. Unequal lengths are unequal.",
+      "contract": "Read nonempty lowercase s, q, then q quadruples l1 r1 l2 r2. Print YES or NO for queries in order, separated by spaces; EMPTY for q=0. 1 ≤ n ≤ 100,000; 0 ≤ q ≤ 100,000; valid indices; sum of first-interval lengths ≤ 10,000,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    int q;cin >> q;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abccbaabc\n3\n0 2 6 8\n0 1 2 3\n1 1 4 4\n",
+          "expected": "YES NO YES"
+        },
+        {
+          "input": "aaa\n2\n0 0 0 1\n0 1 1 2\n",
+          "expected": "NO YES"
+        },
+        {
+          "input": "a\n0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "astr-rabin-karp",
+      "title": "Rabin–Karp pattern search",
+      "level": "Advanced",
+      "description": "Find all occurrences of pattern in text, including overlapping occurrences.",
+      "contract": "Read two lowercase tokens, text then pattern; - represents empty. Print zero-based match positions, increasing and space-separated; EMPTY if absent. Empty pattern matches only at 0. 0 ≤ n,m ≤ 100,000; n·min(n,m) ≤ 20,000,000; lowercase English.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string t,p;cin >> t >> p;if(t==\"-\")t.clear();if(p==\"-\")p.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "ababc\nab\n",
+          "expected": "0 2"
+        },
+        {
+          "input": "aaaa\naa\n",
+          "expected": "0 1 2"
+        },
+        {
+          "input": "abc\nabcd\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "astr-longest-duplicate-substring",
+      "title": "Longest duplicate substring",
+      "level": "Advanced",
+      "description": "Find a longest contiguous substring occurring at least twice at different starts; overlap is allowed. Among equal maximum lengths choose the lexicographically smallest string.",
+      "contract": "Read one string token; - represents the empty string. Print the result string or EMPTY if it is empty. 0 ≤ n ≤ 100,000; lowercase English letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "banana\n",
+          "expected": "ana"
+        },
+        {
+          "input": "abcd\n",
+          "expected": "EMPTY"
+        },
+        {
+          "input": "ababcdcd\n",
+          "expected": "ab"
+        }
+      ]
+    },
+    {
+      "id": "astr-repeated-string-match",
+      "title": "Repeated string match",
+      "level": "Intermediate",
+      "description": "Find the minimum copies of a needed so b is a substring. If impossible return -1. Empty b needs zero copies.",
+      "contract": "Read lowercase a then b; - denotes empty. Print minimum copies, or -1. 0 ≤ text and pattern length ≤ 100,000 each; lowercase English letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string t,p;cin >> t >> p;if(t==\"-\")t.clear();if(p==\"-\")p.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abcd\ncdabcdab\n",
+          "expected": "3"
+        },
+        {
+          "input": "abc\ncabca\n",
+          "expected": "3"
+        },
+        {
+          "input": "abc\nd\n",
+          "expected": "-1"
+        }
+      ]
+    },
+    {
+      "id": "astr-happy-prefix-hash",
+      "title": "Longest happy prefix — hashing",
+      "level": "Advanced",
+      "description": "Return the longest nonempty proper prefix which is also a suffix. Overlap is allowed; the entire string is excluded.",
+      "contract": "Read one string token; - represents the empty string. Print the result string or EMPTY if it is empty. 0 ≤ n ≤ 10,000; lowercase English.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "level\n",
+          "expected": "l"
+        },
+        {
+          "input": "ababab\n",
+          "expected": "abab"
+        },
+        {
+          "input": "abcd\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "astr-distinct-echo-substrings",
+      "title": "Distinct echo substrings",
+      "level": "Advanced",
+      "description": "Count distinct nonempty contiguous substring values of the form XX, where X is a nonempty string. Repeated positions of the same value count once.",
+      "contract": "Read one string token; - represents the empty string. Print the number of distinct echoes. 0 ≤ n ≤ 2,000; lowercase English.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abcabcabc\n",
+          "expected": "3"
+        },
+        {
+          "input": "aaaaa\n",
+          "expected": "2"
+        },
+        {
+          "input": "abc\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "astr-z-function",
+      "title": "Z-function",
+      "level": "Advanced",
+      "description": "For each index i return the length of the longest prefix matching the substring starting at i. Define Z[0]=0.",
+      "contract": "Read one string token; - represents the empty string. Print Z values in order, separated by spaces; EMPTY if empty. 0 ≤ n ≤ 100,000; lowercase English letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "aaaaa\n",
+          "expected": "0 4 3 2 1"
+        },
+        {
+          "input": "ababa\n",
+          "expected": "0 0 3 0 1"
+        },
+        {
+          "input": "-\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "astr-kmp",
+      "title": "KMP pattern search",
+      "level": "Advanced",
+      "description": "Find every zero-based pattern occurrence in text, including overlaps.",
+      "contract": "Read two lowercase tokens, text then pattern; - represents empty. Print zero-based match positions, increasing and space-separated; EMPTY if absent. Empty pattern matches only at 0. 0 ≤ text and pattern length ≤ 100,000 each; lowercase English letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string t,p;cin >> t >> p;if(t==\"-\")t.clear();if(p==\"-\")p.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "ababaca\naba\n",
+          "expected": "0 2"
+        },
+        {
+          "input": "aaaa\naa\n",
+          "expected": "0 1 2"
+        },
+        {
+          "input": "abc\n-\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "astr-first-occurrence",
+      "title": "First occurrence of a pattern",
+      "level": "Intermediate",
+      "description": "Find the smallest zero-based start of pattern in text, or -1 if absent. Empty pattern has index 0.",
+      "contract": "Read two lowercase tokens, text then pattern; - represents empty. Print the first start or -1. 0 ≤ text and pattern length ≤ 100,000 each; lowercase English letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string t,p;cin >> t >> p;if(t==\"-\")t.clear();if(p==\"-\")p.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "sadbutsad\nsad\n",
+          "expected": "0"
+        },
+        {
+          "input": "leetcode\nleeto\n",
+          "expected": "-1"
+        },
+        {
+          "input": "mississippi\nissip\n",
+          "expected": "4"
+        }
+      ]
+    },
+    {
+      "id": "astr-repeated-substring-pattern",
+      "title": "Repeated substring pattern",
+      "level": "Intermediate",
+      "description": "Determine if a nonempty string consists of two or more copies of a shorter nonempty block. Empty input is false.",
+      "contract": "Read one string token; - represents the empty string. Print YES or NO. 0 ≤ n ≤ 100,000; lowercase English letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abab\n",
+          "expected": "YES"
+        },
+        {
+          "input": "aba\n",
+          "expected": "NO"
+        },
+        {
+          "input": "abcabcabcabc\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "astr-shortest-palindrome",
+      "title": "Shortest palindrome by prepending",
+      "level": "Advanced",
+      "description": "Add characters only before the given string to create the shortest possible palindrome. Print that palindrome.",
+      "contract": "Read one string token; - represents the empty string. Print the result string or EMPTY if it is empty. 0 ≤ n ≤ 100,000; lowercase English letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "aacecaaa\n",
+          "expected": "aaacecaaa"
+        },
+        {
+          "input": "abcd\n",
+          "expected": "dcbabcd"
+        },
+        {
+          "input": "-\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "astr-happy-prefix-lps",
+      "title": "Longest happy prefix — LPS",
+      "level": "Advanced",
+      "description": "Return the longest nonempty proper prefix which is also a suffix. Overlap is allowed; the entire string is excluded.",
+      "contract": "Read one string token; - represents the empty string. Print the result string or EMPTY if it is empty. 0 ≤ n ≤ 100,000; lowercase English letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "level\n",
+          "expected": "l"
+        },
+        {
+          "input": "ababab\n",
+          "expected": "abab"
+        },
+        {
+          "input": "abcd\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "astr-count-palindromic-subsequences-5",
+      "title": "Count palindromic subsequences of length five",
+      "level": "Advanced",
+      "description": "Count index choices i1<i2<i3<i4<i5 whose selected digits read the same forward and backward. Count index-distinct choices, not unique digit strings.",
+      "contract": "Read a digit string token; - represents empty. Print the count modulo 1,000,000,007. 0 ≤ n ≤ 10,000; digits 0–9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "103301\n",
+          "expected": "2"
+        },
+        {
+          "input": "0000000\n",
+          "expected": "21"
+        },
+        {
+          "input": "1234\n",
+          "expected": "0"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "astr-min-parentheses-add": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/01_MinimumAddToMakeParenthesesValid.cpp",
+      "statement": "Find the fewest insertions of either parenthesis required to make the sequence balanced without changing existing character order.",
+      "input": "Read one string token; - represents the empty string.",
+      "output": "Print the minimum count.",
+      "constraints": "0 ≤ n ≤ 100,000; only ( and ).",
+      "examples": [
+        {
+          "input": "())\n",
+          "expected": "1",
+          "explanation": "One missing open."
+        },
+        {
+          "input": "()))((\n",
+          "expected": "4",
+          "explanation": "Two unmatched closes and two unmatched opens."
+        },
+        {
+          "input": "-\n",
+          "expected": "0",
+          "explanation": "Already balanced."
+        }
+      ],
+      "hints": [
+        "An unmatched close cannot be paired with a later open.",
+        "Track unmatched opens and missing opens separately."
+      ],
+      "approaches": [
+        {
+          "name": "Repeated cancellation",
+          "idea": "Remove adjacent matching pairs.",
+          "steps": [
+            "Find an adjacent ().",
+            "Delete that pair and continue until none remain.",
+            "Count remaining characters."
+          ],
+          "time": "O(n²)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Stack",
+          "idea": "Match a close with the latest unmatched open.",
+          "steps": [
+            "Scan each character.",
+            "Pop an open when a close can pair; otherwise push.",
+            "Return stack size."
+          ],
+          "time": "O(n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Two counters",
+          "idea": "Only counts of unmatched characters matter.",
+          "steps": [
+            "Increment open for (.",
+            "For ), decrement open if positive or increment missing.",
+            "Return open+missing."
+          ],
+          "time": "O(n)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "Scan () and open becomes zero.",
+        "The next two closes increase missing to two.",
+        "Two final opens remain; total four."
+      ],
+      "mistakes": [
+        "Do not just take absolute final balance.",
+        "Never match a close to a later open."
+      ],
+      "prerequisites": [
+        "Stacks",
+        "Greedy scanning"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\n\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    int open=0,missing=0;\n    for(char c:s){if(c=='(')++open;else if(open)--open;else ++missing;}\n    cout << open+missing;\n    return 0;\n}\n",
+      "sourceCaution": "Explicit empty input support."
+    },
+    "astr-count-and-say": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/02_CountAndSay.cpp",
+      "statement": "Start with term 1 equal to 1. In every subsequent term replace each maximal run of identical digits with its decimal count followed by its digit. Return term n.",
+      "input": "Read n.",
+      "output": "Print nth digit string.",
+      "constraints": "1 ≤ n ≤ 30.",
+      "examples": [
+        {
+          "input": "1\n",
+          "expected": "1",
+          "explanation": "Defined base term."
+        },
+        {
+          "input": "4\n",
+          "expected": "1211",
+          "explanation": "1 → 11 → 21 → 1211."
+        },
+        {
+          "input": "5\n",
+          "expected": "111221",
+          "explanation": "One 1, one 2, two 1s."
+        }
+      ],
+      "hints": [
+        "Count adjacent equal digits only.",
+        "Append the count before the digit."
+      ],
+      "approaches": [
+        {
+          "name": "Recursion",
+          "idea": "Encode the preceding term recursively.",
+          "steps": [
+            "Return 1 for n=1.",
+            "Obtain previous term.",
+            "Scan runs and return encoded string."
+          ],
+          "time": "O(sum of term lengths)",
+          "space": "O(n) stack plus peak term length"
+        },
+        {
+          "name": "Full term table",
+          "idea": "Store intermediate strings.",
+          "steps": [
+            "Store first term.",
+            "Build each next term from its predecessor.",
+            "Return table entry n."
+          ],
+          "time": "O(sum of term lengths)",
+          "space": "O(sum of term lengths)"
+        },
+        {
+          "name": "Rolling strings",
+          "idea": "Keep only current and next term.",
+          "steps": [
+            "Initialize current=1.",
+            "Find each maximal run and append count then digit.",
+            "Swap next into current and repeat."
+          ],
+          "time": "O(sum of term lengths)",
+          "space": "O(peak term length)"
+        }
+      ],
+      "dryRun": [
+        "1 becomes 11.",
+        "11 becomes 21.",
+        "21 becomes 1211 because runs are one 2 and one 1."
+      ],
+      "mistakes": [
+        "Do not count nonadjacent digits.",
+        "Do not forget the last run."
+      ],
+      "prerequisites": [
+        "Run-length encoding",
+        "Loops"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\n\nint main(){\n    int n;cin >> n;\n    string s=\"1\";\n    for(int k=1;k<n;++k){\n        string next;\n        for(size_t i=0;i<s.size();){size_t j=i+1;while(j<s.size()&&s[j]==s[i])++j;next+=to_string(j-i);next+=s[i];i=j;}\n        s.swap(next);\n    }\n    cout << s;\n    return 0;\n}\n",
+      "sourceCaution": "Complexity measured using actual term lengths."
+    },
+    "astr-substring-hash": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/03_stringHash.cpp",
+      "statement": "Determine whether two inclusive zero-based substring intervals have exactly equal contents. Unequal lengths are unequal.",
+      "input": "Read nonempty lowercase s, q, then q quadruples l1 r1 l2 r2.",
+      "output": "Print YES or NO for queries in order, separated by spaces; EMPTY for q=0.",
+      "constraints": "1 ≤ n ≤ 100,000; 0 ≤ q ≤ 100,000; valid indices; sum of first-interval lengths ≤ 10,000,000.",
+      "examples": [
+        {
+          "input": "abccbaabc\n3\n0 2 6 8\n0 1 2 3\n1 1 4 4\n",
+          "expected": "YES NO YES",
+          "explanation": "abc=abc, ab≠cc, b=b."
+        },
+        {
+          "input": "aaa\n2\n0 0 0 1\n0 1 1 2\n",
+          "expected": "NO YES",
+          "explanation": "Different lengths fail; overlapping aa agrees."
+        },
+        {
+          "input": "a\n0\n",
+          "expected": "EMPTY",
+          "explanation": "No queries."
+        }
+      ],
+      "hints": [
+        "Align powers to the same start exponent.",
+        "Hash equality is only a candidate; confirm actual equality."
+      ],
+      "approaches": [
+        {
+          "name": "Literal comparison",
+          "idea": "Compare query text directly.",
+          "steps": [
+            "Reject different lengths.",
+            "Compare corresponding characters.",
+            "Return YES exactly when all match."
+          ],
+          "time": "O(total compared lengths)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Fresh polynomial hash",
+          "idea": "Compute a normalized hash from scratch for both substrings.",
+          "steps": [
+            "Start exponent at zero.",
+            "Accumulate both weighted hashes modulo M.",
+            "Reject unequal hashes; verify exact matches."
+          ],
+          "time": "O(total compared lengths)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Padded prefix hashes",
+          "idea": "Reuse prefix sums to filter queries rapidly.",
+          "steps": [
+            "Build powers and weighted prefix sums.",
+            "Subtract range boundaries and multiply the earlier hash by the offset power.",
+            "Verify equal hashes by literal comparison."
+          ],
+          "time": "O(n+q+verified lengths)",
+          "space": "O(n)"
+        }
+      ],
+      "dryRun": [
+        "Build H and powers for abccbaabc.",
+        "Range [0,2] and [6,8] differ by six powers; align with 31^6.",
+        "Both hashes and actual text agree, so YES."
+      ],
+      "mistakes": [
+        "Convert inclusive end to exclusive end.",
+        "Normalize negative modular differences.",
+        "Do not assume collisions impossible."
+      ],
+      "prerequisites": [
+        "Prefix sums",
+        "Modular arithmetic"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nconst ll MOD=1000000007,BASE=31;\nstruct Hash{\n    vector<ll> h,p;\n    explicit Hash(const string& s):h(s.size()+1,0),p(s.size()+1,1){\n        for(size_t i=0;i<s.size();++i){\n            h[i+1]=(h[i]+(s[i]-'a'+1)*p[i])%MOD;p[i+1]=p[i]*BASE%MOD;\n        }\n    }\n    ll range(int l,int r)const{return (h[r]-h[l]+MOD)%MOD;}\n};\n\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    int q;cin >> q;\n    Hash h(s);if(!q)cout << \"EMPTY\";\n    for(int i=0;i<q;++i){\n        int l,r,u,v;cin >> l >> r >> u >> v;bool same=false;\n        if(r-l==v-u){\n            ll x=h.range(l,r+1),y=h.range(u,v+1);\n            if(l<u)x=x*h.p[u-l]%MOD;else y=y*h.p[l-u]%MOD;\n            same=x==y&&s.compare(l,r-l+1,s,u,v-u+1)==0;\n        }\n        cout << (i?\" \":\"\") << (same?\"YES\":\"NO\");\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Literal verification removes hash collision errors; bound total compared lengths."
+    },
+    "astr-rabin-karp": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/04_RabinKarpAlgorithm.cpp",
+      "statement": "Find all occurrences of pattern in text, including overlapping occurrences.",
+      "input": "Read two lowercase tokens, text then pattern; - represents empty.",
+      "output": "Print zero-based match positions, increasing and space-separated; EMPTY if absent. Empty pattern matches only at 0.",
+      "constraints": "0 ≤ n,m ≤ 100,000; n·min(n,m) ≤ 20,000,000; lowercase English.",
+      "examples": [
+        {
+          "input": "ababc\nab\n",
+          "expected": "0 2",
+          "explanation": "ab occurs twice."
+        },
+        {
+          "input": "aaaa\naa\n",
+          "expected": "0 1 2",
+          "explanation": "Overlaps count."
+        },
+        {
+          "input": "abc\nabcd\n",
+          "expected": "EMPTY",
+          "explanation": "Pattern too long."
+        }
+      ],
+      "hints": [
+        "Extract weighted text windows.",
+        "Align pattern hash and verify equal candidates."
+      ],
+      "approaches": [
+        {
+          "name": "Direct matching",
+          "idea": "Check every legal start independently.",
+          "steps": [
+            "Choose a start index.",
+            "Compare characters in order until mismatch or full match.",
+            "Record each full match; increment start by one."
+          ],
+          "time": "O(nm)",
+          "space": "O(1) extra excluding output"
+        },
+        {
+          "name": "KMP failure links",
+          "idea": "Avoid rescanning matched text.",
+          "steps": [
+            "Build prefix function for the pattern.",
+            "On mismatch follow earlier borders without moving the text pointer backward.",
+            "On a full match record i−m+1, then reset j to pi[m−1] to retain overlaps."
+          ],
+          "time": "O(n+m)",
+          "space": "O(m) auxiliary excluding output"
+        },
+        {
+          "name": "Verified Rabin–Karp",
+          "idea": "Use polynomial hashes as a fast filter.",
+          "steps": [
+            "Build prefix hashes and powers.",
+            "Align the pattern hash with each window.",
+            "Verify candidate equality literally before accepting."
+          ],
+          "time": "O(n+m) hash work; O(nm) worst with verification",
+          "space": "O(n+m) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Pattern ab has hash 63.",
+        "Start 0 window agrees literally and in hash.",
+        "Start 2 agrees after power alignment; output 0 2."
+      ],
+      "mistakes": [
+        "No hash-only matches.",
+        "Include overlaps and handle empty pattern."
+      ],
+      "prerequisites": [
+        "Modular arithmetic",
+        "Sliding window"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nconst ll MOD=1000000007,BASE=31;\nstruct Hash{\n    vector<ll> h,p;\n    explicit Hash(const string& s):h(s.size()+1,0),p(s.size()+1,1){\n        for(size_t i=0;i<s.size();++i){\n            h[i+1]=(h[i]+(s[i]-'a'+1)*p[i])%MOD;p[i+1]=p[i]*BASE%MOD;\n        }\n    }\n    ll range(int l,int r)const{return (h[r]-h[l]+MOD)%MOD;}\n};\n\nint main(){\n    string t,p;cin >> t >> p;if(t==\"-\")t.clear();if(p==\"-\")p.clear();\n    vector<int> ans;int n=static_cast<int>(t.size()),m=static_cast<int>(p.size());\n    if(!m)ans.push_back(0);else if(m<=n){\n        Hash h(t),pat(p);\n        for(int i=0;i+m<=n;++i)if(h.range(i,i+m)==pat.h[m]*h.p[i]%MOD&&t.compare(i,m,p)==0)ans.push_back(i);\n    }\n    if(ans.empty())cout << \"EMPTY\";else for(size_t i=0;i<ans.size();++i)cout << (i?\" \":\"\") << ans[i];\n    return 0;\n}\n",
+      "sourceCaution": "Verified Rabin–Karp bounds worst-case comparisons; explicitly handles empty pattern."
+    },
+    "astr-longest-duplicate-substring": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/05_LongestDuplicateSubstring.cpp",
+      "statement": "Find a longest contiguous substring occurring at least twice at different starts; overlap is allowed. Among equal maximum lengths choose the lexicographically smallest string.",
+      "input": "Read one string token; - represents the empty string.",
+      "output": "Print the result string or EMPTY if it is empty.",
+      "constraints": "0 ≤ n ≤ 100,000; lowercase English letters.",
+      "examples": [
+        {
+          "input": "banana\n",
+          "expected": "ana",
+          "explanation": "Occurs at starts 1 and 3."
+        },
+        {
+          "input": "abcd\n",
+          "expected": "EMPTY",
+          "explanation": "Every character is unique."
+        },
+        {
+          "input": "ababcdcd\n",
+          "expected": "ab",
+          "explanation": "ab and cd both repeat, ab is lexicographically smaller."
+        }
+      ],
+      "hints": [
+        "Adjacent lexicographically sorted suffixes capture longest common prefixes.",
+        "Rank suffixes by doubling and use Kasai LCP."
+      ],
+      "approaches": [
+        {
+          "name": "Start-pair enumeration",
+          "idea": "Compare each pair of suffixes.",
+          "steps": [
+            "Choose two distinct starts.",
+            "Extend until mismatch or end.",
+            "Keep longest common prefix, tie by lexicographic order."
+          ],
+          "time": "O(n³)",
+          "space": "O(n) result"
+        },
+        {
+          "name": "Binary search with verified hashes",
+          "idea": "Duplicate existence is monotone in length.",
+          "steps": [
+            "Hash windows at guessed length.",
+            "Group equal hashes and verify literal equality.",
+            "Binary search longest length and pick lexicographically smallest verified duplicate."
+          ],
+          "time": "Expected O(n log n) hash work; verification can be superlinear",
+          "space": "O(n)"
+        },
+        {
+          "name": "Suffix array with LCP",
+          "idea": "Sort all suffixes using integer ranks, then compute adjacent LCPs.",
+          "steps": [
+            "Double rank block lengths until suffixes sort uniquely.",
+            "Compute adjacent LCP in linear time with a carried length.",
+            "Choose largest LCP, first in suffix order on ties."
+          ],
+          "time": "O(n log² n)",
+          "space": "O(n)"
+        }
+      ],
+      "dryRun": [
+        "banana suffixes sort a, ana, anana, banana, na, nana.",
+        "ana and anana have LCP 3.",
+        "No adjacent pair has a longer LCP, so ana."
+      ],
+      "mistakes": [
+        "Overlap is allowed.",
+        "Hash collisions require verification.",
+        "Do not omit the canonical tie rule."
+      ],
+      "prerequisites": [
+        "Suffix arrays",
+        "Lexicographic ordering",
+        "Rolling hashes"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nvector<int> suffixArray(const string& s){\n    int n=static_cast<int>(s.size());vector<int> sa(n),rank(n),next(n);iota(sa.begin(),sa.end(),0);\n    for(int i=0;i<n;++i)rank[i]=s[i]-'a';\n    for(int k=1;k<n;k*=2){\n        auto key=[&](int i){return make_pair(rank[i],i+k<n?rank[i+k]:-1);};\n        sort(sa.begin(),sa.end(),[&](int a,int b){return key(a)<key(b);});\n        next[sa[0]]=0;for(int i=1;i<n;++i)next[sa[i]]=next[sa[i-1]]+(key(sa[i-1])!=key(sa[i]));\n        rank.swap(next);if(rank[sa.back()]==n-1)break;\n    }\n    return sa;\n}\n\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    int n=static_cast<int>(s.size());string ans;\n    if(n>1){\n        auto sa=suffixArray(s);vector<int> order(n),lcp(n,0);\n        for(int i=0;i<n;++i)order[sa[i]]=i;\n        int h=0;\n        for(int i=0;i<n;++i){\n            int pos=order[i];if(pos==0){h=0;continue;}int j=sa[pos-1];\n            while(i+h<n&&j+h<n&&s[i+h]==s[j+h])++h;\n            lcp[pos]=h;if(h)--h;\n        }\n        int best=0,start=0;for(int i=1;i<n;++i)if(lcp[i]>best){best=lcp[i];start=sa[i];}\n        ans=s.substr(start,best);\n    }\n    cout << (ans.empty()?\"EMPTY\":ans);\n    return 0;\n}\n",
+      "sourceCaution": "Deterministic suffix array reference and explicit tie rule; original verified rolling-hash method also explained."
+    },
+    "astr-repeated-string-match": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/06_RepeatedStringMatch.cpp",
+      "statement": "Find the minimum copies of a needed so b is a substring. If impossible return -1. Empty b needs zero copies.",
+      "input": "Read lowercase a then b; - denotes empty.",
+      "output": "Print minimum copies, or -1.",
+      "constraints": "0 ≤ text and pattern length ≤ 100,000 each; lowercase English letters.",
+      "examples": [
+        {
+          "input": "abcd\ncdabcdab\n",
+          "expected": "3",
+          "explanation": "The occurrence crosses the third copy."
+        },
+        {
+          "input": "abc\ncabca\n",
+          "expected": "3",
+          "explanation": "Starts at offset 2, ends in copy 3."
+        },
+        {
+          "input": "abc\nd\n",
+          "expected": "-1",
+          "explanation": "No d in periodic text."
+        }
+      ],
+      "hints": [
+        "A match in the infinite periodic text can start within the first copy.",
+        "Only ",
+        "a",
+        "+",
+        "b",
+        "−1 virtual characters need scanning."
+      ],
+      "approaches": [
+        {
+          "name": "Try periodic offsets",
+          "idea": "Test each start in one copy.",
+          "steps": [
+            "Compare b against a cyclically at each offset.",
+            "For successful match compute ceil((offset+",
+            "b",
+            ")/",
+            "a",
+            ").",
+            "Return smallest result or -1."
+          ],
+          "time": "O(|a|·|b|)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Verified hash search",
+          "idea": "Test at most two candidate repeat counts.",
+          "steps": [
+            "Build ceil(",
+            "b",
+            "/",
+            "a",
+            ") copies.",
+            "Run verified Rabin–Karp.",
+            "If absent append one copy and check again."
+          ],
+          "time": "O(|a|+|b|) hash work, possible quadratic verification",
+          "space": "O(|a|+|b|)"
+        },
+        {
+          "name": "Virtual KMP",
+          "idea": "Scan the infinite periodic text up to a finite sufficient limit.",
+          "steps": [
+            "Build LPS of b.",
+            "Read a[i mod ",
+            "a",
+            "] up to ",
+            "a",
+            "+",
+            "b",
+            "−1 positions.",
+            "Return copy containing the earliest match end."
+          ],
+          "time": "O(|a|+|b|)",
+          "space": "O(|b|)"
+        }
+      ],
+      "dryRun": [
+        "abcd, cdabcdab requires at least 2 copies.",
+        "First match starts at 2 and ends at 9.",
+        "Earliest end is in copy 3."
+      ],
+      "mistakes": [
+        "Handle empty a before modulo.",
+        "Do not repeatedly append without a finite bound."
+      ],
+      "prerequisites": [
+        "Periodic strings",
+        "KMP"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nvector<int> prefix(const string& s){\n    vector<int> pi(s.size(),0);\n    for(int i=1;i<static_cast<int>(s.size());++i){\n        int j=pi[i-1];while(j&&s[i]!=s[j])j=pi[j-1];\n        if(s[i]==s[j])++j;\n        pi[i]=j;\n    }\n    return pi;\n}\n\nint main(){\n    string t,p;cin >> t >> p;if(t==\"-\")t.clear();if(p==\"-\")p.clear();\n    if(p.empty()){cout << 0;return 0;}if(t.empty()){cout << -1;return 0;}\n    int n=static_cast<int>(t.size()),m=static_cast<int>(p.size()),j=0,ans=-1;auto pi=prefix(p);\n    for(int i=0;i<n+m-1;++i){\n        char c=t[i%n];while(j&&c!=p[j])j=pi[j-1];if(c==p[j])++j;\n        if(j==m){ans=i/n+1;break;}\n    }\n    cout << ans;\n    return 0;\n}\n",
+      "sourceCaution": "Virtual KMP avoids hash collisions and guarantees linear time."
+    },
+    "astr-happy-prefix-hash": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/07_LongestHappyPrefix.cpp",
+      "statement": "Return the longest nonempty proper prefix which is also a suffix. Overlap is allowed; the entire string is excluded.",
+      "input": "Read one string token; - represents the empty string.",
+      "output": "Print the result string or EMPTY if it is empty.",
+      "constraints": "0 ≤ n ≤ 10,000; lowercase English.",
+      "examples": [
+        {
+          "input": "level\n",
+          "expected": "l",
+          "explanation": "l is the longest nonempty border."
+        },
+        {
+          "input": "ababab\n",
+          "expected": "abab",
+          "explanation": "Overlapping border has length four."
+        },
+        {
+          "input": "abcd\n",
+          "expected": "EMPTY",
+          "explanation": "No nonempty proper border."
+        }
+      ],
+      "hints": [
+        "Compare same-length prefix and suffix.",
+        "Align prefix hash to suffix exponent before comparing."
+      ],
+      "approaches": [
+        {
+          "name": "Direct border scan",
+          "idea": "Try proper prefix lengths from largest to smallest.",
+          "steps": [
+            "Exclude the full string.",
+            "Compare prefix and suffix for each length.",
+            "Return the first exact match or empty."
+          ],
+          "time": "O(n²)",
+          "space": "O(1) auxiliary excluding output"
+        },
+        {
+          "name": "Prefix function",
+          "idea": "The final LPS value is the longest proper border.",
+          "steps": [
+            "Build prefix lengths from left to right.",
+            "On mismatch follow the previous valid border until extension or zero.",
+            "Return prefix of final length; handle empty separately."
+          ],
+          "time": "O(n)",
+          "space": "O(n) auxiliary"
+        },
+        {
+          "name": "Verified polynomial hashes",
+          "idea": "Filter equal-length borders by hashes.",
+          "steps": [
+            "Build powers and padded prefix hashes.",
+            "Align the prefix hash to suffix offset.",
+            "Verify equality character by character before accepting."
+          ],
+          "time": "O(n) hash work; O(n²) worst with verification",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For ababab length five gives ababa versus babab.",
+        "Length four gives abab on both ends.",
+        "Return abab."
+      ],
+      "mistakes": [
+        "Exclude full string.",
+        "Verify hash matches literally.",
+        "Check empty input."
+      ],
+      "prerequisites": [
+        "Rolling hash",
+        "String borders"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nconst ll MOD=1000000007,BASE=31;\nstruct Hash{\n    vector<ll> h,p;\n    explicit Hash(const string& s):h(s.size()+1,0),p(s.size()+1,1){\n        for(size_t i=0;i<s.size();++i){\n            h[i+1]=(h[i]+(s[i]-'a'+1)*p[i])%MOD;p[i+1]=p[i]*BASE%MOD;\n        }\n    }\n    ll range(int l,int r)const{return (h[r]-h[l]+MOD)%MOD;}\n};\n\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    int n=static_cast<int>(s.size());Hash h(s);string ans;\n    for(int k=n-1;k>0;--k)if(h.range(0,k)*h.p[n-k]%MOD==h.range(n-k,n)&&s.compare(0,k,s,n-k,k)==0){ans=s.substr(0,k);break;}\n    cout << (ans.empty()?\"EMPTY\":ans);\n    return 0;\n}\n",
+      "sourceCaution": "Verified hash; length cap bounds worst-case verification."
+    },
+    "astr-distinct-echo-substrings": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/08_DistinctEchoSubstrings.cpp",
+      "statement": "Count distinct nonempty contiguous substring values of the form XX, where X is a nonempty string. Repeated positions of the same value count once.",
+      "input": "Read one string token; - represents the empty string.",
+      "output": "Print the number of distinct echoes.",
+      "constraints": "0 ≤ n ≤ 2,000; lowercase English.",
+      "examples": [
+        {
+          "input": "abcabcabc\n",
+          "expected": "3",
+          "explanation": "abcabc, bcabca, cabcab."
+        },
+        {
+          "input": "aaaaa\n",
+          "expected": "2",
+          "explanation": "aa and aaaa."
+        },
+        {
+          "input": "abc\n",
+          "expected": "0",
+          "explanation": "No equal halves."
+        }
+      ],
+      "hints": [
+        "Only even lengths qualify.",
+        "Use exact ranks of two overlapping power-of-two blocks to compare equal-length strings.",
+        "Deduplicate exact signatures separately by length."
+      ],
+      "approaches": [
+        {
+          "name": "Literal enumeration",
+          "idea": "Enumerate even windows and insert exact strings.",
+          "steps": [
+            "Try each half length and start.",
+            "Compare equal-size halves literally.",
+            "Insert valid whole strings into a set."
+          ],
+          "time": "O(n³) character work plus set operations",
+          "space": "Up to O(n³) stored characters"
+        },
+        {
+          "name": "Verified hash buckets",
+          "idea": "Filter equal halves and group candidate echoes by hash and length.",
+          "steps": [
+            "Precompute powers and hashes.",
+            "Verify half equality on hash matches.",
+            "For deduplication compare actual whole strings within each bucket."
+          ],
+          "time": "O(n²) hash work; verification can be superlinear",
+          "space": "O(n²) positions worst case"
+        },
+        {
+          "name": "Exact doubling ranks",
+          "idea": "Use exact integer rank pairs for substring equality.",
+          "steps": [
+            "Build equivalence ranks for blocks of lengths 1,2,4,… via sorting.",
+            "For each half length compare two rank-pair signatures.",
+            "Insert each whole-window signature into a set for its length and sum sizes."
+          ],
+          "time": "O(n² log n+n log² n)",
+          "space": "O(n log n)"
+        }
+      ],
+      "dryRun": [
+        "Length 2 and 4 produce no echoes in abcabcabc.",
+        "Length 6 windows at starts 0,1,2,3 yield three different words.",
+        "Deduplication gives 3."
+      ],
+      "mistakes": [
+        "Do not count positions instead of content.",
+        "Do not rely on a single modular hash for deduplication."
+      ],
+      "prerequisites": [
+        "Substring hashing",
+        "Equivalence ranks",
+        "Sets"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\n\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    int n=static_cast<int>(s.size());if(n<2){cout << 0;return 0;}\n    vector<vector<int>> ranks(1,vector<int>(n));for(int i=0;i<n;++i)ranks[0][i]=s[i]-'a';\n    for(int len=2;len<=n;len*=2){\n        int half=len/2;const auto& prev=ranks.back();vector<pair<pair<int,int>,int>> keys;\n        for(int i=0;i+len<=n;++i)keys.push_back({{prev[i],prev[i+half]},i});\n        sort(keys.begin(),keys.end());vector<int> cur(n-len+1);int r=0;\n        for(size_t j=0;j<keys.size();++j){if(j&&keys[j].first!=keys[j-1].first)++r;cur[keys[j].second]=r;}\n        ranks.push_back(move(cur));\n    }\n    vector<int> lg(n+1,0);for(int i=2;i<=n;++i)lg[i]=lg[i/2]+1;\n    auto key=[&](int i,int len){int k=lg[len],part=1<<k;return make_pair(ranks[k][i],ranks[k][i+len-part]);};\n    int ans=0;\n    for(int h=1;2*h<=n;++h){\n        set<pair<int,int>> seen;for(int i=0;i+2*h<=n;++i)if(key(i,h)==key(i+h,h))seen.insert(key(i,2*h));\n        ans+=static_cast<int>(seen.size());\n    }\n    cout << ans;\n    return 0;\n}\n",
+      "sourceCaution": "Exact ranks eliminate false matches and false deduplication in the original single-hash set."
+    },
+    "astr-z-function": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/09_Zfunction.cpp",
+      "statement": "For each index i return the length of the longest prefix matching the substring starting at i. Define Z[0]=0.",
+      "input": "Read one string token; - represents the empty string.",
+      "output": "Print Z values in order, separated by spaces; EMPTY if empty.",
+      "constraints": "0 ≤ n ≤ 100,000; lowercase English letters.",
+      "examples": [
+        {
+          "input": "aaaaa\n",
+          "expected": "0 4 3 2 1",
+          "explanation": "Identical letters match until end."
+        },
+        {
+          "input": "ababa\n",
+          "expected": "0 0 3 0 1",
+          "explanation": "At index 2 aba matches."
+        },
+        {
+          "input": "-\n",
+          "expected": "EMPTY",
+          "explanation": "No indices."
+        }
+      ],
+      "hints": [
+        "Keep a half-open rightmost prefix-matching window [l,r).",
+        "Reuse Z[i−l] capped by r−i."
+      ],
+      "approaches": [
+        {
+          "name": "Direct extension",
+          "idea": "Compare prefix and every suffix independently.",
+          "steps": [
+            "Set Z[0]=0.",
+            "At each i>0 extend until mismatch.",
+            "Record number of matches."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) output"
+        },
+        {
+          "name": "Exact rank binary search",
+          "idea": "Use substring signatures to find LCPs.",
+          "steps": [
+            "Build exact ranks of power-of-two blocks.",
+            "For every i binary search the greatest equal prefix length.",
+            "Record the result."
+          ],
+          "time": "O(n log² n)",
+          "space": "O(n log n)"
+        },
+        {
+          "name": "Z-box algorithm",
+          "idea": "Reuse matches inside the rightmost known box.",
+          "steps": [
+            "Initialize l=r=0.",
+            "If inside box start with min(r−i,Z[i−l]).",
+            "Extend beyond known match and update box if necessary."
+          ],
+          "time": "O(n)",
+          "space": "O(n) output, O(1) extra"
+        }
+      ],
+      "dryRun": [
+        "ababa: i=1 fails, Z=0.",
+        "At i=2 aba matches, box [2,5).",
+        "At i=4 reuse one matched character, giving [0,0,3,0,1]."
+      ],
+      "mistakes": [
+        "Use consistent exclusive right boundary.",
+        "Do not read beyond n.",
+        "Do not set Z[0]=n."
+      ],
+      "prerequisites": [
+        "Prefix comparisons",
+        "Window invariants"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nvector<int> zValues(const string& s){\n    int n=static_cast<int>(s.size());vector<int> z(n,0);int l=0,r=0;\n    for(int i=1;i<n;++i){\n        if(i<r)z[i]=min(r-i,z[i-l]);\n        while(i+z[i]<n&&s[z[i]]==s[i+z[i]])++z[i];\n        if(i+z[i]>r){l=i;r=i+z[i];}\n    }\n    return z;\n}\n\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    auto ans=zValues(s);\n    if(ans.empty())cout << \"EMPTY\";else for(size_t i=0;i<ans.size();++i)cout << (i?\" \":\"\") << ans[i];\n    return 0;\n}\n",
+      "sourceCaution": "Half-open Z-box and explicit empty output."
+    },
+    "astr-kmp": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/10_KmpAlgorithm.cpp",
+      "statement": "Find every zero-based pattern occurrence in text, including overlaps.",
+      "input": "Read two lowercase tokens, text then pattern; - represents empty.",
+      "output": "Print zero-based match positions, increasing and space-separated; EMPTY if absent. Empty pattern matches only at 0.",
+      "constraints": "0 ≤ text and pattern length ≤ 100,000 each; lowercase English letters.",
+      "examples": [
+        {
+          "input": "ababaca\naba\n",
+          "expected": "0 2",
+          "explanation": "Two overlapping matches."
+        },
+        {
+          "input": "aaaa\naa\n",
+          "expected": "0 1 2",
+          "explanation": "All three starts."
+        },
+        {
+          "input": "abc\n-\n",
+          "expected": "0",
+          "explanation": "Empty pattern has the stated special match."
+        }
+      ],
+      "hints": [
+        "Build longest proper prefix/suffix lengths for pattern.",
+        "After a match, fall back to pi[m−1] rather than zero."
+      ],
+      "approaches": [
+        {
+          "name": "Direct matching",
+          "idea": "Check every legal start independently.",
+          "steps": [
+            "Choose a start index.",
+            "Compare characters in order until mismatch or full match.",
+            "Record each full match; increment start by one."
+          ],
+          "time": "O(nm)",
+          "space": "O(1) extra excluding output"
+        },
+        {
+          "name": "Z-function matching",
+          "idea": "Find prefix matches in pattern + separator + text.",
+          "steps": [
+            "Use a separator outside the alphabet.",
+            "Build Z values for the combined string.",
+            "Translate text positions with Z≥m into match starts."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n+m) auxiliary"
+        },
+        {
+          "name": "KMP failure links",
+          "idea": "Avoid rescanning matched text.",
+          "steps": [
+            "Build prefix function for the pattern.",
+            "On mismatch follow earlier borders without moving the text pointer backward.",
+            "On a full match record i−m+1, then reset j to pi[m−1] to retain overlaps."
+          ],
+          "time": "O(n+m)",
+          "space": "O(m) auxiliary excluding output"
+        }
+      ],
+      "dryRun": [
+        "Pattern aba has pi=[0,0,1].",
+        "Matching text indices 0..2 records 0, then j falls to 1.",
+        "Characters 3..4 extend the retained a, recording 2."
+      ],
+      "mistakes": [
+        "Do not move text pointer backward.",
+        "Do not reset j to zero after every match.",
+        "Handle empty pattern before indexing."
+      ],
+      "prerequisites": [
+        "Prefix function",
+        "Pattern matching"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nvector<int> prefix(const string& s){\n    vector<int> pi(s.size(),0);\n    for(int i=1;i<static_cast<int>(s.size());++i){\n        int j=pi[i-1];while(j&&s[i]!=s[j])j=pi[j-1];\n        if(s[i]==s[j])++j;\n        pi[i]=j;\n    }\n    return pi;\n}\n\nint main(){\n    string t,p;cin >> t >> p;if(t==\"-\")t.clear();if(p==\"-\")p.clear();\n    int m=static_cast<int>(p.size()),j=0;vector<int> ans;\n    if(!m)ans.push_back(0);else{\n        auto pi=prefix(p);\n        for(int i=0;i<static_cast<int>(t.size());++i){\n            while(j&&t[i]!=p[j]){j=pi[j-1];}\n            if(t[i]==p[j])++j;\n            if(j==m){ans.push_back(i-m+1);j=pi[j-1];}\n        }\n    }\n    if(ans.empty())cout << \"EMPTY\";else for(size_t i=0;i<ans.size();++i)cout << (i?\" \":\"\") << ans[i];\n    return 0;\n}\n",
+      "sourceCaution": "Explicitly uses original empty-pattern-at-zero convention."
+    },
+    "astr-first-occurrence": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/11_FindTheIndexOfTheFirstOccurrence.cpp",
+      "statement": "Find the smallest zero-based start of pattern in text, or -1 if absent. Empty pattern has index 0.",
+      "input": "Read two lowercase tokens, text then pattern; - represents empty.",
+      "output": "Print the first start or -1.",
+      "constraints": "0 ≤ text and pattern length ≤ 100,000 each; lowercase English letters.",
+      "examples": [
+        {
+          "input": "sadbutsad\nsad\n",
+          "expected": "0",
+          "explanation": "sad first occurs at index 0."
+        },
+        {
+          "input": "leetcode\nleeto\n",
+          "expected": "-1",
+          "explanation": "No exact occurrence."
+        },
+        {
+          "input": "mississippi\nissip\n",
+          "expected": "4",
+          "explanation": "First full match starts at 4."
+        }
+      ],
+      "hints": [
+        "KMP can stop as soon as a full pattern matches.",
+        "On mismatch reuse the longest proper border."
+      ],
+      "approaches": [
+        {
+          "name": "Direct search",
+          "idea": "Scan starts in increasing order.",
+          "steps": [
+            "Check if pattern empty and return 0.",
+            "Compare the pattern at each legal start.",
+            "Return first match or -1."
+          ],
+          "time": "O(nm)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Verified Rabin–Karp",
+          "idea": "Use polynomial hashes as a fast filter.",
+          "steps": [
+            "Build prefix hashes and powers.",
+            "Align the pattern hash with each window.",
+            "Verify candidate equality literally before accepting."
+          ],
+          "time": "O(n+m) hash work; O(nm) worst with verification",
+          "space": "O(n+m) auxiliary"
+        },
+        {
+          "name": "KMP early exit",
+          "idea": "Scan text once with failure links.",
+          "steps": [
+            "Build pattern prefix function.",
+            "Update matched length for each character using failure links.",
+            "When j=m return i−m+1 immediately; if no match return -1."
+          ],
+          "time": "O(n+m)",
+          "space": "O(m)"
+        }
+      ],
+      "dryRun": [
+        "For sadbutsad, needle sad has pi=[0,0,0].",
+        "The first three text characters match.",
+        "Return 2−3+1=0 without scanning the remaining text."
+      ],
+      "mistakes": [
+        "Do not return last occurrence.",
+        "Use zero-based indexing.",
+        "Handle empty pattern."
+      ],
+      "prerequisites": [
+        "KMP",
+        "Prefix function"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nvector<int> prefix(const string& s){\n    vector<int> pi(s.size(),0);\n    for(int i=1;i<static_cast<int>(s.size());++i){\n        int j=pi[i-1];while(j&&s[i]!=s[j])j=pi[j-1];\n        if(s[i]==s[j])++j;\n        pi[i]=j;\n    }\n    return pi;\n}\n\nint main(){\n    string t,p;cin >> t >> p;if(t==\"-\")t.clear();if(p==\"-\")p.clear();\n    int m=static_cast<int>(p.size()),j=0,ans=-1;\n    if(!m){cout << 0;return 0;}\n    auto pi=prefix(p);\n    for(int i=0;i<static_cast<int>(t.size());++i){\n        while(j&&t[i]!=p[j]){j=pi[j-1];}\n            if(t[i]==p[j])++j;\n        if(j==m){ans=i-m+1;break;}\n    }\n    cout << ans;\n    return 0;\n}\n",
+      "sourceCaution": "Early exit and empty-needle convention."
+    },
+    "astr-repeated-substring-pattern": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/12_RepeatedSubstringPattern.cpp",
+      "statement": "Determine if a nonempty string consists of two or more copies of a shorter nonempty block. Empty input is false.",
+      "input": "Read one string token; - represents the empty string.",
+      "output": "Print YES or NO.",
+      "constraints": "0 ≤ n ≤ 100,000; lowercase English letters.",
+      "examples": [
+        {
+          "input": "abab\n",
+          "expected": "YES",
+          "explanation": "ab repeated twice."
+        },
+        {
+          "input": "aba\n",
+          "expected": "NO",
+          "explanation": "No exact tiling."
+        },
+        {
+          "input": "abcabcabcabc\n",
+          "expected": "YES",
+          "explanation": "abc repeated four times."
+        }
+      ],
+      "hints": [
+        "Longest proper border length b implies candidate period n−b.",
+        "The candidate must divide n exactly."
+      ],
+      "approaches": [
+        {
+          "name": "Try all divisors",
+          "idea": "Only block lengths dividing n are possible.",
+          "steps": [
+            "Try each proper divisor of n.",
+            "Check s[i]=s[i mod length] for every i.",
+            "Accept the first complete tiling."
+          ],
+          "time": "O(n²) upper bound",
+          "space": "O(1)"
+        },
+        {
+          "name": "Doubled string search",
+          "idea": "A repetition permits a nontrivial rotation equal to the original.",
+          "steps": [
+            "Reject length<2.",
+            "Form s+s and remove its first and last character.",
+            "Search for s in the remainder with exact matching."
+          ],
+          "time": "O(n) with KMP",
+          "space": "O(n)"
+        },
+        {
+          "name": "LPS divisibility",
+          "idea": "Use final prefix length to obtain minimal period.",
+          "steps": [
+            "Build pi of s.",
+            "Let period=n−pi[n−1].",
+            "Accept only if pi[n−1]>0 and n is divisible by period."
+          ],
+          "time": "O(n)",
+          "space": "O(n)"
+        }
+      ],
+      "dryRun": [
+        "abcabcabcabc has length 12.",
+        "The longest border is abcabcabc of length 9.",
+        "Period 3 divides 12 and is shorter than 12, so YES."
+      ],
+      "mistakes": [
+        "A nonempty border alone does not prove repetition.",
+        "Exclude the entire string.",
+        "Handle n=0 before accessing pi.back()."
+      ],
+      "prerequisites": [
+        "Borders",
+        "Periodicity",
+        "Divisibility"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nvector<int> prefix(const string& s){\n    vector<int> pi(s.size(),0);\n    for(int i=1;i<static_cast<int>(s.size());++i){\n        int j=pi[i-1];while(j&&s[i]!=s[j])j=pi[j-1];\n        if(s[i]==s[j])++j;\n        pi[i]=j;\n    }\n    return pi;\n}\n\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    int n=static_cast<int>(s.size());bool ok=false;\n    if(n){auto pi=prefix(s);int b=pi.back();ok=b>0&&n%(n-b)==0;}\n    cout << (ok?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "Defines empty input as false."
+    },
+    "astr-shortest-palindrome": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/13_ShortestPalindrome.cpp",
+      "statement": "Add characters only before the given string to create the shortest possible palindrome. Print that palindrome.",
+      "input": "Read one string token; - represents the empty string.",
+      "output": "Print the result string or EMPTY if it is empty.",
+      "constraints": "0 ≤ n ≤ 100,000; lowercase English letters.",
+      "examples": [
+        {
+          "input": "aacecaaa\n",
+          "expected": "aaacecaaa",
+          "explanation": "Prepend a to the longest palindromic prefix aacecaa."
+        },
+        {
+          "input": "abcd\n",
+          "expected": "dcbabcd",
+          "explanation": "Only a is a palindromic prefix; prepend dcb."
+        },
+        {
+          "input": "-\n",
+          "expected": "EMPTY",
+          "explanation": "Already an empty palindrome."
+        }
+      ],
+      "hints": [
+        "Find longest palindromic prefix.",
+        "A prefix of s equal to a suffix of reverse(s) identifies a palindromic prefix."
+      ],
+      "approaches": [
+        {
+          "name": "Descending prefix test",
+          "idea": "Test every candidate prefix directly.",
+          "steps": [
+            "Try prefix lengths n down to zero.",
+            "Verify its palindrome property.",
+            "Reverse remaining suffix and prepend."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) output"
+        },
+        {
+          "name": "Verified rolling hashes",
+          "idea": "Compare prefix and reversed-prefix hashes.",
+          "steps": [
+            "Precompute forward and reversed hashes.",
+            "Try lengths from longest to shortest with exact verification.",
+            "Reverse the unmatched suffix and prepend."
+          ],
+          "time": "O(n) hash work; O(n²) worst verification",
+          "space": "O(n)"
+        },
+        {
+          "name": "KMP on joined strings",
+          "idea": "A unique separator prevents matching across the boundary.",
+          "steps": [
+            "Build s + # + reverse(s).",
+            "Compute prefix function and take its last value.",
+            "Reverse suffix beyond this length and prepend to original."
+          ],
+          "time": "O(n)",
+          "space": "O(n)"
+        }
+      ],
+      "dryRun": [
+        "abcd reversed is dcba.",
+        "Combined abcd#dcba has final pi=1 (a).",
+        "Remaining bcd reversed is dcb, output dcbabcd."
+      ],
+      "mistakes": [
+        "Only prepend, never append.",
+        "Use a separator absent from alphabet.",
+        "Do not find a palindrome in the middle instead of a prefix."
+      ],
+      "prerequisites": [
+        "Prefix function",
+        "Palindrome properties"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nvector<int> prefix(const string& s){\n    vector<int> pi(s.size(),0);\n    for(int i=1;i<static_cast<int>(s.size());++i){\n        int j=pi[i-1];while(j&&s[i]!=s[j])j=pi[j-1];\n        if(s[i]==s[j])++j;\n        pi[i]=j;\n    }\n    return pi;\n}\n\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    string rev=s;reverse(rev.begin(),rev.end());\n    string joined=s+\"#\"+rev;auto pi=prefix(joined);\n    string add=s.substr(pi.back());reverse(add.begin(),add.end());string ans=add+s;\n    cout << (ans.empty()?\"EMPTY\":ans);\n    return 0;\n}\n",
+      "sourceCaution": "Separator is safe because input is lowercase letters."
+    },
+    "astr-happy-prefix-lps": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/14_LongestHappyPrefixUsingLPS.cpp",
+      "statement": "Return the longest nonempty proper prefix which is also a suffix. Overlap is allowed; the entire string is excluded.",
+      "input": "Read one string token; - represents the empty string.",
+      "output": "Print the result string or EMPTY if it is empty.",
+      "constraints": "0 ≤ n ≤ 100,000; lowercase English letters.",
+      "examples": [
+        {
+          "input": "level\n",
+          "expected": "l",
+          "explanation": "l is the longest nonempty border."
+        },
+        {
+          "input": "ababab\n",
+          "expected": "abab",
+          "explanation": "Overlapping border has length four."
+        },
+        {
+          "input": "abcd\n",
+          "expected": "EMPTY",
+          "explanation": "No nonempty proper border."
+        }
+      ],
+      "hints": [
+        "The final prefix-function value is exactly the answer length.",
+        "Follow failure links rather than restarting at zero."
+      ],
+      "approaches": [
+        {
+          "name": "Direct border scan",
+          "idea": "Try proper prefix lengths from largest to smallest.",
+          "steps": [
+            "Exclude the full string.",
+            "Compare prefix and suffix for each length.",
+            "Return the first exact match or empty."
+          ],
+          "time": "O(n²)",
+          "space": "O(1) auxiliary excluding output"
+        },
+        {
+          "name": "Z border scan",
+          "idea": "A matching suffix reaches the end of the string.",
+          "steps": [
+            "Build Z.",
+            "Scan suffix starts from 1 upward.",
+            "Return s[0..Z[i]) when i+Z[i]=n, or empty."
+          ],
+          "time": "O(n)",
+          "space": "O(n) auxiliary"
+        },
+        {
+          "name": "Prefix function",
+          "idea": "The final LPS value is the longest proper border.",
+          "steps": [
+            "Build prefix lengths from left to right.",
+            "On mismatch follow the previous valid border until extension or zero.",
+            "Return prefix of final length; handle empty separately."
+          ],
+          "time": "O(n)",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "ababab: pi[0]=0 and pi[1]=0.",
+        "Next pi entries are 1,2,3,4.",
+        "Return the first 4 characters abab."
+      ],
+      "mistakes": [
+        "Exclude the entire string.",
+        "Read pi.back() only for nonempty s.",
+        "Prefix and suffix can overlap."
+      ],
+      "prerequisites": [
+        "KMP",
+        "Proper borders"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\nvector<int> prefix(const string& s){\n    vector<int> pi(s.size(),0);\n    for(int i=1;i<static_cast<int>(s.size());++i){\n        int j=pi[i-1];while(j&&s[i]!=s[j])j=pi[j-1];\n        if(s[i]==s[j])++j;\n        pi[i]=j;\n    }\n    return pi;\n}\n\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    auto pi=prefix(s);string ans=s.empty()?\"\":s.substr(0,pi.back());\n    cout << (ans.empty()?\"EMPTY\":ans);\n    return 0;\n}\n",
+      "sourceCaution": "Separate LPS lesson for the separate source path; deterministic linear method."
+    },
+    "astr-count-palindromic-subsequences-5": {
+      "module": "advanced-strings",
+      "sourcePath": "20_Strings_Hard/15_CountPalindromicSubsequences.cpp",
+      "statement": "Count index choices i1<i2<i3<i4<i5 whose selected digits read the same forward and backward. Count index-distinct choices, not unique digit strings.",
+      "input": "Read a digit string token; - represents empty.",
+      "output": "Print the count modulo 1,000,000,007.",
+      "constraints": "0 ≤ n ≤ 10,000; digits 0–9.",
+      "examples": [
+        {
+          "input": "103301\n",
+          "expected": "2",
+          "explanation": "The two choices of middle 3 form 10301."
+        },
+        {
+          "input": "0000000\n",
+          "expected": "21",
+          "explanation": "Every 5-index combination is valid; C(7,5)=21."
+        },
+        {
+          "input": "1234\n",
+          "expected": "0",
+          "explanation": "Fewer than five digits."
+        }
+      ],
+      "hints": [
+        "Fix the middle index. A valid selection has digit pattern a,b,c,b,a.",
+        "Count ordered pairs on the left and reversed pairs on the right.",
+        "Remove the center from right counts before evaluating it."
+      ],
+      "approaches": [
+        {
+          "name": "Enumerate index quintuplets",
+          "idea": "Test every 5-index subset.",
+          "steps": [
+            "Choose five strictly increasing indices.",
+            "Check the first equals fifth and second equals fourth digit.",
+            "Add one per valid choice modulo M."
+          ],
+          "time": "O(n⁵)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Pick/skip memoization",
+          "idea": "Remember the first two selected digits.",
+          "steps": [
+            "State is scan index, number selected, first and second digits.",
+            "Skip or take if the palindrome constraints permit.",
+            "When five picked add one; cache states modulo M."
+          ],
+          "time": "O(n·6·11²)",
+          "space": "O(n·6·11²) plus stack"
+        },
+        {
+          "name": "Rolling left/right pair counters",
+          "idea": "Count palindromes around each possible center.",
+          "steps": [
+            "Build right singles and ordered right pairs; initialize left counts empty.",
+            "Remove the current center from right singles and pairs that begin there.",
+            "Sum left[a][b]×right[b][a], then append center to left counts."
+          ],
+          "time": "O(100n)",
+          "space": "O(100) fixed-size auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 103301, center may be index 2 or 3.",
+        "Each center has left ordered pair (1,0) and right (0,1).",
+        "Each contributes one, total 2."
+      ],
+      "mistakes": [
+        "Count index selections not distinct strings.",
+        "Respect strict order on both sides.",
+        "Use 64-bit products before modulo."
+      ],
+      "prerequisites": [
+        "Subsequence counting",
+        "Modular arithmetic",
+        "DP"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <numeric>\n#include <utility>\nusing namespace std;\nusing ll=long long;\n\nint main(){\n    string s;cin >> s;if(s==\"-\")s.clear();\n    const ll M=1000000007;\n    ll left[10]={},right[10]={},lp[10][10]={},rp[10][10]={},ans=0;\n    for(char c:s){int x=c-'0';for(int a=0;a<10;++a)rp[a][x]=(rp[a][x]+right[a])%M;++right[x];}\n    for(char c:s){\n        int x=c-'0';--right[x];\n        for(int b=0;b<10;++b)rp[x][b]=(rp[x][b]-right[b]+M)%M;\n        for(int a=0;a<10;++a)for(int b=0;b<10;++b)ans=(ans+lp[a][b]*rp[b][a])%M;\n        for(int a=0;a<10;++a)lp[a][x]=(lp[a][x]+left[a])%M;\n        ++left[x];\n    }\n    cout << ans;\n    return 0;\n}\n",
+      "sourceCaution": "Original four-dimensional recursive memoization has large memory and depth. Center-based pair counting uses fixed 100-entry tables and 64-bit modular arithmetic."
+    }
+  }
+}

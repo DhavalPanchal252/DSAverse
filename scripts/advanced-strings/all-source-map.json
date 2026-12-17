@@ -1,0 +1,2034 @@
+[
+  {
+    "path": "01_BASICS/10_pattern.cpp",
+    "sha": "881a6d6ad0316ffa5814aec51d0f6276801719d3"
+  },
+  {
+    "path": "01_BASICS/11_pattern.cpp",
+    "sha": "fd91ddebfef95f95893a25e9a62b14eb6abcba92"
+  },
+  {
+    "path": "01_BASICS/12_pattern.cpp",
+    "sha": "de60b764929671cfd1ecf26924d8aadf719bb456"
+  },
+  {
+    "path": "01_BASICS/13_pattern.cpp",
+    "sha": "9f0806e4b61a8dc87012bef311452467694a1b96"
+  },
+  {
+    "path": "01_BASICS/14_pattern.cpp",
+    "sha": "b9958d0315e02c841de6b696fa76de9d1e062162"
+  },
+  {
+    "path": "01_BASICS/15_pattern.cpp",
+    "sha": "6200a39171a503e5d8e905d926a12e2ce396d5f8"
+  },
+  {
+    "path": "01_BASICS/16_pattern .cpp",
+    "sha": "2b5d4378b99e55bffafa162e5901ba8051da93dc"
+  },
+  {
+    "path": "01_BASICS/17_pattern.cpp",
+    "sha": "5865124164a1a6eae5d37efc9bc27aab623c9abd"
+  },
+  {
+    "path": "01_BASICS/18_patterns.cpp",
+    "sha": "88d903f5556ef2fb068cffad9f44c68a40b2e8bd"
+  },
+  {
+    "path": "01_BASICS/19_pattern.cpp",
+    "sha": "2dfa8f988314049b7204fa4573955094e5540315"
+  },
+  {
+    "path": "01_BASICS/1_hello.cpp",
+    "sha": "596e7a01f73a4cf6be7a8b74bb701b5af9653241"
+  },
+  {
+    "path": "01_BASICS/20_pattern.cpp",
+    "sha": "ab2f72c71e3eab41b952a16fe6fd0866cb5b8315"
+  },
+  {
+    "path": "01_BASICS/21_pattern.cpp",
+    "sha": "1d24ab22a7f28f6e908761316e2fc6909f3e83f0"
+  },
+  {
+    "path": "01_BASICS/22_pattern.cpp",
+    "sha": "ac478ed50e08dd6046bf2b8606d7e1d7d629f085"
+  },
+  {
+    "path": "01_BASICS/23_pattern.cpp",
+    "sha": "c33ef39826f3a1ff03a17ccf6b42e40f77983a69"
+  },
+  {
+    "path": "01_BASICS/24_pattern.cpp",
+    "sha": "f999c13fc42f82d265eccfeaa61c1c375caed148"
+  },
+  {
+    "path": "01_BASICS/25_pattern.cpp",
+    "sha": "189c84831e140479a4648530c60dc0b2b38e2870"
+  },
+  {
+    "path": "01_BASICS/26_pattern.cpp",
+    "sha": "06c56586547abf2d290d716944237a728333af13"
+  },
+  {
+    "path": "01_BASICS/27_pattern.cpp",
+    "sha": "719916396dfaa92907f4618286ebcca189408dbc"
+  },
+  {
+    "path": "01_BASICS/28_pattern.cpp",
+    "sha": "5a36d40dd8c02f822d99621a0d2239e7a2e4d36e"
+  },
+  {
+    "path": "01_BASICS/29_patterns.cpp",
+    "sha": "4b38fa219fe9f5f8f101ac0f12782c784bba7179"
+  },
+  {
+    "path": "01_BASICS/2_datatypes.cpp",
+    "sha": "5a78a2497f6ab2e6202997203edf6a37aa33ba32"
+  },
+  {
+    "path": "01_BASICS/30_pattern.cpp",
+    "sha": "3fff8b5bc161ca497b6e693de067353c79cbfcdb"
+  },
+  {
+    "path": "01_BASICS/31_pattern.cpp",
+    "sha": "01b6d9b92ae995ff752b1b2f3adfc3a0fac68c91"
+  },
+  {
+    "path": "01_BASICS/3_string_getline.cpp",
+    "sha": "389ed4606a6eaad3b5486dd8893241531a42a272"
+  },
+  {
+    "path": "01_BASICS/4_ifElse.cpp",
+    "sha": "677b3f356c78d258191afa169e5b9ee1374f77eb"
+  },
+  {
+    "path": "01_BASICS/5_array.cpp",
+    "sha": "014f939fcb428c7b73e05ede53040f884aeda2e8"
+  },
+  {
+    "path": "01_BASICS/6_string.cpp",
+    "sha": "67a728c61faf09a210d8566fb4cc90101b3a2958"
+  },
+  {
+    "path": "01_BASICS/7_Loops.cpp",
+    "sha": "ec106226782413c883cc26875e412a1778ba0fec"
+  },
+  {
+    "path": "01_BASICS/8_functions.cpp",
+    "sha": "bc4923f31b83cb5cdbfad3ffa09954c7a0aa290b"
+  },
+  {
+    "path": "01_BASICS/9_pattern.cpp",
+    "sha": "dfb1f0d98e5751d5d2303c2c46e4177ab47b609f"
+  },
+  {
+    "path": "02_STL/deque.cpp",
+    "sha": "984231ea4806a865ed787005d4156bc2ab582205"
+  },
+  {
+    "path": "02_STL/iterator_begin.cpp",
+    "sha": "3d571302522701a72b97f8ac1f67c44de54ca376"
+  },
+  {
+    "path": "02_STL/iterator_end.cpp",
+    "sha": "f039f942bdee67906051b855ec1e8fbf22b37d3e"
+  },
+  {
+    "path": "02_STL/iterator_loop.cpp",
+    "sha": "1486b453526e7967cc5352c836ea73060ddd2001"
+  },
+  {
+    "path": "02_STL/lists.cpp",
+    "sha": "b307d62ece1c192dcbf4e287b915de508e7b72ff"
+  },
+  {
+    "path": "02_STL/lower_bound.cpp",
+    "sha": "136ad23ca4813a09af6598ca540b0fa135cf073a"
+  },
+  {
+    "path": "02_STL/map.cpp",
+    "sha": "ea8b16fb3b8bf58440acc6b69127701d0ae13758"
+  },
+  {
+    "path": "02_STL/maxElement.cpp",
+    "sha": "15b66457c5c75f973e0af9daa7fdc4ef5da002e0"
+  },
+  {
+    "path": "02_STL/multisets.cpp",
+    "sha": "b5bef491c2b3efa44f2ccaae22daa24ecd3c6413"
+  },
+  {
+    "path": "02_STL/pairs.cpp",
+    "sha": "4f6095bb6737f3af01127fbfd804d0cd8cadd80b"
+  },
+  {
+    "path": "02_STL/permutation.cpp",
+    "sha": "9edf06958847657d6fa58edf656638e36d55b89d"
+  },
+  {
+    "path": "02_STL/popcount.cpp",
+    "sha": "355778e8b61dbf43187cf10aae4d9dd204621296"
+  },
+  {
+    "path": "02_STL/priorityQueue.cpp",
+    "sha": "48b1a32db901b60f314610728a87e296f1ca795e"
+  },
+  {
+    "path": "02_STL/queue.cpp",
+    "sha": "9c8f57f792b8286109fbab08c6a73d64b05be700"
+  },
+  {
+    "path": "02_STL/sets.cpp",
+    "sha": "c99295f28a2a400a87315ee1791e5cd9374eb8d3"
+  },
+  {
+    "path": "02_STL/sort.cpp",
+    "sha": "713a04dbdda9164dd3c8c908c678cabe1a9740d4"
+  },
+  {
+    "path": "02_STL/sort_2.cpp",
+    "sha": "4d2b630bc8a813a60402d13e9525b3a866ee657c"
+  },
+  {
+    "path": "02_STL/stack.cpp",
+    "sha": "deaede19aefb987007ed1aa163470f1b38dd6ef1"
+  },
+  {
+    "path": "02_STL/unorderSet.cpp",
+    "sha": "fbbeef472141e25f37d2fceea59aaf19d842189e"
+  },
+  {
+    "path": "02_STL/vector.cpp",
+    "sha": "3bfd9fd7711f08e48de66dabd04f6c720207567a"
+  },
+  {
+    "path": "02_STL/vector.insert.cpp",
+    "sha": "043d179859e1a539c822191159c0f4f41b9e8658"
+  },
+  {
+    "path": "02_STL/vector_erase.cpp",
+    "sha": "d1ebfd774affd5514a840bae75b089079f48c8c4"
+  },
+  {
+    "path": "03_MATHS/24_SieveofEratosthenes.cpp",
+    "sha": "8e8123be06407210f8f000163a85acae3bef66f4"
+  },
+  {
+    "path": "03_MATHS/armstrong.cpp",
+    "sha": "a6c6d1d0b57433a774113af3e41ec04b2d8f9313"
+  },
+  {
+    "path": "03_MATHS/count_digits.cpp",
+    "sha": "afceb229720c0f536b9f6780eba094aed5291994"
+  },
+  {
+    "path": "03_MATHS/divisors.cpp",
+    "sha": "44d42fb0b2084f2f1253c4d07c65b606d2abe1e7"
+  },
+  {
+    "path": "03_MATHS/gcd.cpp",
+    "sha": "2954c019abe1183d165302d7978777ba293f1126"
+  },
+  {
+    "path": "03_MATHS/palindrom.cpp",
+    "sha": "aec4287b4080fdc2486daa80543960f6bd028598"
+  },
+  {
+    "path": "03_MATHS/prime.cpp",
+    "sha": "094d0fb80d2ecce5759fc15818146c59b857ec49"
+  },
+  {
+    "path": "03_MATHS/prime_factorization.cpp",
+    "sha": "7f3a8919c63237ddcfa5b4e58e5f8761cdf880f1"
+  },
+  {
+    "path": "03_MATHS/reverse_number.cpp",
+    "sha": "b616539044113c021e08a6de510be362cbcb4035"
+  },
+  {
+    "path": "04_Recursion/1_Basic/fact.cpp",
+    "sha": "5d913a82fc0b9e8f5d9e482a3310e85c4ce729d7"
+  },
+  {
+    "path": "04_Recursion/1_Basic/fibonacci.cpp",
+    "sha": "f565083a6587bfee2f355160ae60ea1dd973a3fc"
+  },
+  {
+    "path": "04_Recursion/1_Basic/palindrom.cpp",
+    "sha": "6c78fde5622200384562788ef65478024d6199fb"
+  },
+  {
+    "path": "04_Recursion/1_Basic/palindrom_NIceQ.cpp",
+    "sha": "cd12d425c49bdb2d4a60729703f7ab0581ee7da9"
+  },
+  {
+    "path": "04_Recursion/1_Basic/print.cpp",
+    "sha": "0fa2fe9ad38d08a74e5bdfac10bbe768ede77054"
+  },
+  {
+    "path": "04_Recursion/1_Basic/printName.cpp",
+    "sha": "bee7bd2ea62dc861f2eda9d7eaad8f3ad536d4e2"
+  },
+  {
+    "path": "04_Recursion/1_Basic/printNum.cpp",
+    "sha": "c7793debaa495bb56d83c37b4859dee813f687d8"
+  },
+  {
+    "path": "04_Recursion/1_Basic/reverseArray.cpp",
+    "sha": "c7346a43b8713de78aee54c1fec1949b859866e3"
+  },
+  {
+    "path": "04_Recursion/1_Basic/sumN.cpp",
+    "sha": "c1eed48b5e8fe3b4505ecbdeecf8e443f4ccea8e"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/10_GenerateSubsequenceWithsumK.cpp",
+    "sha": "d6dbde72769f2e1a095f3f37d705fd23e82d8d28"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/11_GenerateOnlyOneSubsequenceWithsumK.cpp",
+    "sha": "83b5d03191db57a47f27d0055057b64e7709607a"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/12_CombinationSum.cpp",
+    "sha": "2081ff553bb8d9e53b73c0099ed8f618a4c5889b"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/13_CombinationSum2.cpp",
+    "sha": "bd1d9ac71af77d5bb90c488da190a15bf0c704b6"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/14_SubsetSum.cpp",
+    "sha": "68e8ff3e12f6b1517ace1ef55467d51659a9a978"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/15_Subset2.cpp",
+    "sha": "749f8753e591f9e6da82a1de7d9a9cf1cd902328"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/16_permutation.cpp",
+    "sha": "c7a348194518da9de81ccf2ad0f5045a09df8838"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/17_combinationSum3.cpp",
+    "sha": "f34b87de5f00128dbd4c9871c18bb174b37a23c6"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/18_LetterCombinationsOfPhoneNumber.cpp",
+    "sha": "95b39ef22f5c8e4d2e18a32e5b157700c4ffd5a7"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/19_GenerateParentheses.cpp",
+    "sha": "e2c6fb11575e046071813ceff5e183451be42f2b"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/1_stoi.cpp",
+    "sha": "5b0f46b59d395d1d3346cc350e68af308f9d16ce"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/20_PalindromePartitioning.cpp",
+    "sha": "31837624b8f88fcf7c3397cfba1ef77451214168"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/21_N_queen.cpp",
+    "sha": "a8a650a8f475662babd0fd07aa19d818592155c2"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/22_RatInMaze.cpp",
+    "sha": "94dcd23f412aaf81bfa9ec81a35a0ff84e74675e"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/23_McoloringProblem.cpp",
+    "sha": "2c3f1145b925a8e462b4db6f7575100fb7426d6c"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/24_sudoku.cpp",
+    "sha": "566ac84c144b65cdc7cf80116ac06c410c7e558e"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/25_WordSearch.cpp",
+    "sha": "efe26142c80a6251d9f9fd9cdcc3ea5fe36b3dda"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/26_WordBreak.cpp",
+    "sha": "8d9d78a888c9fc43f82760a94e88cc5a08fe2109"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/27_ExpressionAddOperators.cpp",
+    "sha": "16ca20e6fbafe2b5c669f87cfc5ac32dd508597a"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/2_power.cpp",
+    "sha": "720f176083b8bb3996e6ad6b2ec76cb7461ad3c1"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/3_CountGoodNumbers.cpp",
+    "sha": "5179675eae57812ca728920f8acd4c8257c660da"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/4_sortStack.cpp",
+    "sha": "14411164bdda6091e73f4372751880d9b399c5ec"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/5_reverseStack.cpp",
+    "sha": "5bd94d82400195d8dd6fd8394edd80dc33e9c599"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/6_StringsWithoutAdjacentZeros.cpp",
+    "sha": "62b732cda487ca1e5284adae27b9c0e8fe40a46e"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/7_PowerSet.cpp",
+    "sha": "7778f2f5d7d9422dd13171c7bd367869e2bb4983"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/8_SubsequenceWithsumK.cpp",
+    "sha": "46420fa9a402a91c31f37b960d4f8d5a7e166ac4"
+  },
+  {
+    "path": "04_Recursion/2_Advanced/9_CountSubsequenceWithsumK.cpp",
+    "sha": "546637995fb0d5979c4bdfc5042b7ecab6df6be4"
+  },
+  {
+    "path": "05_Hashing/1_brute_force.cpp",
+    "sha": "7c9e61fd2ab0b4bdf73a42c7db10eb22a333d9c4"
+  },
+  {
+    "path": "05_Hashing/2_optimized_approach.cpp",
+    "sha": "bf5defbc8c1b7715cd645b58bf5ab7f29c2e02e6"
+  },
+  {
+    "path": "05_Hashing/3_char_hashing.cpp",
+    "sha": "840d1c6be52da697a83b916ebfa6ef795563c4db"
+  },
+  {
+    "path": "05_Hashing/4_optimized_approach.cpp",
+    "sha": "f68896a0a82e301d23cd7b74590118eb3a1d6ced"
+  },
+  {
+    "path": "05_Hashing/5_using_map.cpp",
+    "sha": "aaf623df69297362a4f0f437366d7d8d8f06e17c"
+  },
+  {
+    "path": "05_Hashing/6_highestFreq.cpp",
+    "sha": "06c6245ffee4cdb8448f4c02aeced53f9a76bca2"
+  },
+  {
+    "path": "06_Sorting/1_selection.cpp",
+    "sha": "f0fbbc14f3d2e84bda7893304213f71ad47b3efd"
+  },
+  {
+    "path": "06_Sorting/2_bubble.cpp",
+    "sha": "79111ba0733da7f96ced65d881ea729d8339fb12"
+  },
+  {
+    "path": "06_Sorting/3_insertion.cpp",
+    "sha": "6e536895cd4695308eecadd8a9aa155c41e8ebaa"
+  },
+  {
+    "path": "06_Sorting/4_merge.cpp",
+    "sha": "e8a0496797ad8a0271a59b4a350dc552951423ed"
+  },
+  {
+    "path": "06_Sorting/5_quick.cpp",
+    "sha": "fce04ccca6b6d5e45cde7f74de730022499134e1"
+  },
+  {
+    "path": "06_Sorting/6_bubble_recursion.cpp",
+    "sha": "47a0401fa2afc193ec711aa02b12fd80e3a068c1"
+  },
+  {
+    "path": "06_Sorting/7_insertion_recursion.cpp",
+    "sha": "d16a40a3fb6f7d4b9a48e00e3014e9faa7ba3412"
+  },
+  {
+    "path": "06_Sorting/8_selection_recursion.cpp",
+    "sha": "9e43546f5ace6cb67d549c4c596a6786a9b0f103"
+  },
+  {
+    "path": "07_Arrays/10_findIntersectionOfTwoSortedArray.cpp",
+    "sha": "18ea79a259cf0a5850ba6adf9d4fee140e09518d"
+  },
+  {
+    "path": "07_Arrays/11_findMissingNumber.cpp",
+    "sha": "9ca99db426cb4041ce68e5f7a7a78646936a9759"
+  },
+  {
+    "path": "07_Arrays/12_maximumConsecutiveOnes.cpp",
+    "sha": "0bc0ccde8dc57ac83fbb63d9929ffcf74799a7b4"
+  },
+  {
+    "path": "07_Arrays/13_numberThatAppearsOnes.cpp",
+    "sha": "438a7ebdd55ccafd47926470e1c7f5be04785376"
+  },
+  {
+    "path": "07_Arrays/14_longestSubarrayWithsum.cpp",
+    "sha": "8b595c1434b586b04084465e037aab3d0bb8ae3d"
+  },
+  {
+    "path": "07_Arrays/15_twoSum.cpp",
+    "sha": "59aa14a7c2e5d769e93dbe0ab18cf7067e0250d3"
+  },
+  {
+    "path": "07_Arrays/16_sortArrayOf_0s_1s_2s.cpp",
+    "sha": "e341793b745d217366817b6bfeb0231bd90b7a9b"
+  },
+  {
+    "path": "07_Arrays/17_majorityElementHalf.cpp",
+    "sha": "d217e6ff461d9ebe91dd8222d03f3aa8790565f2"
+  },
+  {
+    "path": "07_Arrays/18_maximumSubarraySum.cpp",
+    "sha": "6bd779b57af294cf70f6c4c896ea635426434d6e"
+  },
+  {
+    "path": "07_Arrays/19_profitMaximizeStockProce.cpp",
+    "sha": "4cfa97ed18e7d46a5a36f1676833a1934fe246ec"
+  },
+  {
+    "path": "07_Arrays/1_largestElement.cpp",
+    "sha": "77db73479b3b20e065eb23e65f370888c3a4f42d"
+  },
+  {
+    "path": "07_Arrays/20_alternativePosNeg.cpp",
+    "sha": "7ffc98875a930badc362a9207d73ddfb7474b5bb"
+  },
+  {
+    "path": "07_Arrays/21_alternativePosNeg2.cpp",
+    "sha": "3383d670006381bb7bcc31ad94078dd75778cef3"
+  },
+  {
+    "path": "07_Arrays/22_next_permutation.cpp",
+    "sha": "adcb50af44c82b8d4213decd02b6854cf8195f7e"
+  },
+  {
+    "path": "07_Arrays/23_leaders.cpp",
+    "sha": "ec5d006ab7ec5a73ebd546da30a227c121c57756"
+  },
+  {
+    "path": "07_Arrays/24_longestConsecutiveSequence.cpp",
+    "sha": "fb129e6b59346bed0e3b846112b8623b864b6cb1"
+  },
+  {
+    "path": "07_Arrays/25_setMatrixZeros.cpp",
+    "sha": "ffefa5e47a8c8a7a395301a639a027ebf192b360"
+  },
+  {
+    "path": "07_Arrays/26_rotateImageBy90degree.cpp",
+    "sha": "9aed8d6146f3d7440052c56097b83fc92021d5b2"
+  },
+  {
+    "path": "07_Arrays/27_matrixInSpiralManner.cpp",
+    "sha": "3a78e3b4bf9e1c617a321a82226c48f9bbe6eb3a"
+  },
+  {
+    "path": "07_Arrays/28_countSubarraysWthGivenSum.cpp",
+    "sha": "9ae3c46940e2a2485fd0f60eeea053df6d117446"
+  },
+  {
+    "path": "07_Arrays/29_pascalsTriangle.cpp",
+    "sha": "811b30e795a3ac32a8aa97df619d66a01060c924"
+  },
+  {
+    "path": "07_Arrays/2_secondLargestSmallestEle.cpp",
+    "sha": "660cccedb14b2e7a5faf1903354105a492644d72"
+  },
+  {
+    "path": "07_Arrays/30_majorityElementThird.cpp",
+    "sha": "8b75a060d3215eddb5ecdfc81d3f294e5c86be00"
+  },
+  {
+    "path": "07_Arrays/31_threeSum.cpp",
+    "sha": "46d61d4ea271a4bedf9a9c9282b6abca4b588add"
+  },
+  {
+    "path": "07_Arrays/32_fourSum.cpp",
+    "sha": "a3b8b571d5f8a0f893b69cc0eabc6a7e3a53ef7c"
+  },
+  {
+    "path": "07_Arrays/33_longestSubarrayWthZeroSum.cpp",
+    "sha": "531ab39468601eea0eccfe2ecfa644230ca2f143"
+  },
+  {
+    "path": "07_Arrays/34_SubarraysWithXorK.cpp",
+    "sha": "df41d3f1f883c8be72119d1c4ebe9c42f2d4a149"
+  },
+  {
+    "path": "07_Arrays/35_mergeOverlappingSubIntervals.cpp",
+    "sha": "c87c808447a25a6fdeb65bd1b03b7bb289f54771"
+  },
+  {
+    "path": "07_Arrays/36_mergeTwoSortedArraysWithoutExtraSpace.cpp",
+    "sha": "d9c589eddf17e104515b02ed7a523d07f096101f"
+  },
+  {
+    "path": "07_Arrays/37_repeatingAndMissingNumbers.cpp",
+    "sha": "d6e17e743d01e382ce5e66b9b2f97b3ec43561dc"
+  },
+  {
+    "path": "07_Arrays/38_countInversions.cpp",
+    "sha": "afd73704be93efb1de0bc17ae00a26b4fd76d3a2"
+  },
+  {
+    "path": "07_Arrays/39_reversePair.cpp",
+    "sha": "cb66e8312c430612aa9bf38c69352b64a18db809"
+  },
+  {
+    "path": "07_Arrays/3_sortedArray.cpp",
+    "sha": "9adc1b4c4705b5f4ff11a988d1592b9bb6905017"
+  },
+  {
+    "path": "07_Arrays/40_maximumProductSubarray.cpp",
+    "sha": "e497d32395475c46a62d64bb8de09bf18af07fe8"
+  },
+  {
+    "path": "07_Arrays/4_removeDup.cpp",
+    "sha": "497098d242be80c10e00b5b3fca44d4ec33ca5ac"
+  },
+  {
+    "path": "07_Arrays/5_leftRotatebyOne.cpp",
+    "sha": "93830e4960ec88ba21417d5f993427230891b3d0"
+  },
+  {
+    "path": "07_Arrays/6_bubble_recursion.cpp",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "path": "07_Arrays/6_leftRotatebyD.cpp",
+    "sha": "3f36f34ac354c55d2267a33bf32ab68ad9a4fe66"
+  },
+  {
+    "path": "07_Arrays/7_movesZeroesToEnd.cpp",
+    "sha": "5a49768b531caff32fdb2cd76bbd4268ba584676"
+  },
+  {
+    "path": "07_Arrays/8_linearSearch.cpp",
+    "sha": "806f243232ab1d2acc03e5a10027889dbc22440f"
+  },
+  {
+    "path": "07_Arrays/9_findUnionOfTwoSortedArray.cpp",
+    "sha": "f6162f1b838791e83a38407997cb9869adfba38b"
+  },
+  {
+    "path": "08_Binary_Search/10_searchInRotatedSortedDuplicateArray.cpp",
+    "sha": "435188df47581698ecf60516008a8b1c7f646ce7"
+  },
+  {
+    "path": "08_Binary_Search/11_minimumInRoatetedArray.cpp",
+    "sha": "ce9e406cc881c46b37732ac8a3719661fddaf50a"
+  },
+  {
+    "path": "08_Binary_Search/12_noOfTimesRotated.cpp",
+    "sha": "e586bb2e21680f129fbd1c0389b26165104e5683"
+  },
+  {
+    "path": "08_Binary_Search/13_singleElementInSortedArray.cpp",
+    "sha": "ac89f8ecc1923b844090a371c7b9a9d4ebadf686"
+  },
+  {
+    "path": "08_Binary_Search/14_peakElement.cpp",
+    "sha": "81258683fab97a64898457103e62d35c5507d0f8"
+  },
+  {
+    "path": "08_Binary_Search/15_sqrtOfNumber.cpp",
+    "sha": "8ccf2c2112132594670c2a5ce4406eb7e2c3b647"
+  },
+  {
+    "path": "08_Binary_Search/16_nthRootOfNumber.cpp",
+    "sha": "c712feed8a28c8972d6017ecfb57a77f40aae555"
+  },
+  {
+    "path": "08_Binary_Search/17_kokoEatingBananas.cpp",
+    "sha": "82bfa21eab4599b19d1a70022fccd69a1d369bf8"
+  },
+  {
+    "path": "08_Binary_Search/18_minimumDaysToMakeBouquets.cpp",
+    "sha": "d3415877a1872f822b813f110590ef5200bf2c25"
+  },
+  {
+    "path": "08_Binary_Search/19_smallestDivisorGivenThreshold.cpp",
+    "sha": "ae9307244c43bbd63feee193b86d1eac8c1238df"
+  },
+  {
+    "path": "08_Binary_Search/1_binarySearch.cpp",
+    "sha": "b0f761ce97878d9d0c4f533b86c9cc0324f3e2f8"
+  },
+  {
+    "path": "08_Binary_Search/20_capacityToShipPackagesWithinDays.cpp",
+    "sha": "d0c3bfa45844763116ea6d73662de85fcd266c0a"
+  },
+  {
+    "path": "08_Binary_Search/21_KthMissingPositiveNumber.cpp",
+    "sha": "162b41320cc4f74f60e1859795d83ac63814d28f"
+  },
+  {
+    "path": "08_Binary_Search/22_aggressiveCows.cpp",
+    "sha": "ad2b4d27fcd46afa7d09294a3a65a07303a12a0c"
+  },
+  {
+    "path": "08_Binary_Search/23_bookAllocationProblem.cpp",
+    "sha": "460f978554aa04959b565236fe1db167a6b1c3f1"
+  },
+  {
+    "path": "08_Binary_Search/24_splitArrayLargestSum.cpp",
+    "sha": "ff53f0277efa47a632de62c2a850c29f809ed09b"
+  },
+  {
+    "path": "08_Binary_Search/25_minimizeMaxDistancetoGasStation.cpp",
+    "sha": "cd2caf2ff36e99c78751ddeb3c1c140dd2f99b69"
+  },
+  {
+    "path": "08_Binary_Search/25_paintersPartitionProblem.cpp",
+    "sha": "1d6d7ec2ba98715672b41aac36e63fd9e2f7628e"
+  },
+  {
+    "path": "08_Binary_Search/26_medianOfTwoSortedArrays.cpp",
+    "sha": "b66837ebab29e868f6462291ae8526e8cf5c7039"
+  },
+  {
+    "path": "08_Binary_Search/27_kthElementOfTwoSortedArray.cpp",
+    "sha": "b10def61b2d2ef895f77a85895439e865f77c018"
+  },
+  {
+    "path": "08_Binary_Search/28_rowWithMaximumNumberOfOnes.cpp",
+    "sha": "6bdcc4c23929e2a7f3cab73f9921de00cbdcf246"
+  },
+  {
+    "path": "08_Binary_Search/29_searchIn2dMatrix.cpp",
+    "sha": "0486b6f2f9cbdc3616a70e62fb4ef623c1ee09fa"
+  },
+  {
+    "path": "08_Binary_Search/2_lowerBound.cpp",
+    "sha": "3c5a0fe04075653517c49fbaeb08d204c7827cc4"
+  },
+  {
+    "path": "08_Binary_Search/30_searchIn2dMatrix2.cpp",
+    "sha": "f1f871c22cc9d1bb9058716af4d86507c203b41b"
+  },
+  {
+    "path": "08_Binary_Search/31_peakElementIn2dMatrix.cpp",
+    "sha": "b7b1d98562506a0383f2c0953cf9e38d3e795763"
+  },
+  {
+    "path": "08_Binary_Search/3_upperBound.cpp",
+    "sha": "d78c830ec7a828947fde3f4f2e4635889dbac61d"
+  },
+  {
+    "path": "08_Binary_Search/4_searchInsertPosition.cpp",
+    "sha": "40383455ccc992dc29c5eb4d4ca7f8682fde9fc6"
+  },
+  {
+    "path": "08_Binary_Search/5_floor.cpp",
+    "sha": "6bcf9ee31d37257c958a735d283da63343f7e4b5"
+  },
+  {
+    "path": "08_Binary_Search/6_ceil.cpp",
+    "sha": "d4ed7b682f7c062ef421c820c5fbdb0f6ca3b566"
+  },
+  {
+    "path": "08_Binary_Search/7_firstLastOccurance.cpp",
+    "sha": "1e41e47a1084f5b9eb78ca237d38ec50cc8493d8"
+  },
+  {
+    "path": "08_Binary_Search/8_countNumberWithDuplicates.cpp",
+    "sha": "7189c37b5fa11335ef7ac6128f085cd36bb15e5a"
+  },
+  {
+    "path": "08_Binary_Search/9_searchInRotatedSortedArray.cpp",
+    "sha": "bcd6f995a902bf02ff2b687136f6a21f55e3123a"
+  },
+  {
+    "path": "09_Strings/10_romanToInteger.cpp",
+    "sha": "8ec16fdff8cb3c5310519251bd3c6d836f1502ae"
+  },
+  {
+    "path": "09_Strings/11_stringToInt.cpp",
+    "sha": "29d8a8abd168b90781abf9d1497d6b8095ffeadf"
+  },
+  {
+    "path": "09_Strings/12_countNumberofSubstrings.cpp",
+    "sha": "bdc68f46bdac3d1a9b4957e02bd97200a50334e4"
+  },
+  {
+    "path": "09_Strings/13_sumofBeautyofAllSubstring.cpp",
+    "sha": "4516010d591301d5231b3471ebeb043621d5b875"
+  },
+  {
+    "path": "09_Strings/14_longestPalindromicSubstring.cpp",
+    "sha": "8c9e64b6fd11a5e5d940e0df55d7582d9617e523"
+  },
+  {
+    "path": "09_Strings/1_removeOutermostParentheses.cpp",
+    "sha": "57c35340673f9e71f13363881cda0f6552d19aae"
+  },
+  {
+    "path": "09_Strings/2_reverseWord.cpp",
+    "sha": "fb217a4e604bd8c2a00cf1e8b37d2452b097716f"
+  },
+  {
+    "path": "09_Strings/3_largestOddNum.cpp",
+    "sha": "41b7383d64ab4427f6521f14e172d68ecb2106aa"
+  },
+  {
+    "path": "09_Strings/4_longestCommonPrefix.cpp",
+    "sha": "fcd1121dcf5493a7ecdf448b18adad98c16c0dbf"
+  },
+  {
+    "path": "09_Strings/5_isomorphicString.cpp",
+    "sha": "bd7b1c14aed921f853b77696c867e9b6af8b3d0b"
+  },
+  {
+    "path": "09_Strings/6_checkRotatedString.cpp",
+    "sha": "28eae9df9b8fea7863d96a3f694924f6ad092ba6"
+  },
+  {
+    "path": "09_Strings/7_anagram.cpp",
+    "sha": "296cf0f639f2efe9b4d4124518f07a2705dce78a"
+  },
+  {
+    "path": "09_Strings/8_sortCharactersByFrequency.cpp",
+    "sha": "a440167367c3e90b9572681f56107329516361cd"
+  },
+  {
+    "path": "09_Strings/9_depthofParanthesis.cpp",
+    "sha": "2efb670d5e57cd049a00abc22f5cffda6bd9fffb"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/10_startingPointInLoopLL.cpp",
+    "sha": "ac5b56fc49d27afd6f055608fee7dd9240b372ea"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/11_lengthOfLoopLL.cpp",
+    "sha": "140026d2dcd45a3ac0b21ac09b8da0bfd487a436"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/12_palindromLL.cpp",
+    "sha": "68d3ed93b4e4c27039b876bbccf50e201c0ba3c6"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/13_evenOddLL.cpp",
+    "sha": "971e7eb39e6262eb46042413c92b66f6a33cf228"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/14_removeNthNodeFromEndLL.cpp",
+    "sha": "52e0ac99f0ee478346dfc28092991ce178309443"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/15_deleteMiddleElementLL.cpp",
+    "sha": "607543c502100028a33549ed75258c4efa250c8f"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/16_sortLL.cpp",
+    "sha": "2df4d3296e80f794ab8cfd325fc1f3c81d77f4b3"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/17_sortLL0s1s2s.cpp",
+    "sha": "6ba0d55b3522d30c5d6419c15ed7df1e23f77522"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/18_intersectionOfTwoLL.cpp",
+    "sha": "0cdedfda8555f91dfbf9aec77edaa9e1974d68bd"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/19_addOneToLL.cpp",
+    "sha": "9cd369396c26a3d7d3fbe50e67e23428674b6665"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/1_node.cpp",
+    "sha": "23997865d93ab1f4f21b872c0abeab79016e03c1"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/20_addTwoLL.cpp",
+    "sha": "ce0204b584c52e09c48ab3534a228910870fa0f6"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/21_reverseLLinK_Groups.cpp",
+    "sha": "11e34eb1e114cdc34f9677519046692af561eaeb"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/22_rotateLL.cpp",
+    "sha": "c7f390fa749a93cf3e822a808357c006a22cee89"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/23_flattenLL.cpp",
+    "sha": "4864be008c1474b0c655b77165508a9bc8184580"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/24_cloneLLRandomPointer.cpp",
+    "sha": "2567edd199be6142cef94f1c2564c4151e57b12a"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/2_convertArrayToList.cpp",
+    "sha": "4ac19729cc764cea44b43a942ea11aeb8c683b57"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/3_lengthOfList.cpp",
+    "sha": "c6882859d5a8da80e007a4b9642b845ff5c6adf5"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/4_searchInList.cpp",
+    "sha": "1d4687b1f98cb4458f313cb8035c49a2949abec4"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/5_deletion.cpp",
+    "sha": "a18aa99d732fe91e699df80f7035f412fc90a759"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/6_insertion.cpp",
+    "sha": "49854e70ac9e7743b8be8fc28d9a734d0c0ec376"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/7_middleElement.cpp",
+    "sha": "caed351b9d544875ee6e8e23c9fbb344fbfd2872"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/8_reverseLL.cpp",
+    "sha": "fee66411e8d2d92dbc930ef7a739d77c228ad79b"
+  },
+  {
+    "path": "10_Linked_List/1_singlyLinkedList/9_detectCycle.cpp",
+    "sha": "f06fd57ced46a8ad532ef8e26fa1820eee35ea16"
+  },
+  {
+    "path": "10_Linked_List/2_doublyLinkedList/1_doublyLinkedList.cpp",
+    "sha": "63c631ee280c4a1ac34f9f419bf0a2fdb4dafb09"
+  },
+  {
+    "path": "10_Linked_List/2_doublyLinkedList/2_convertArrayToDLL.cpp",
+    "sha": "58f9817920a930bbbdee9b90e8b0323a380e75fd"
+  },
+  {
+    "path": "10_Linked_List/2_doublyLinkedList/3_deletion.cpp",
+    "sha": "1170aa9b6bd4e189f097f5af9e412807e5c742cd"
+  },
+  {
+    "path": "10_Linked_List/2_doublyLinkedList/4_insertion.cpp",
+    "sha": "2ddab7098d7b1673f85e92525a0d5d1d564606a5"
+  },
+  {
+    "path": "10_Linked_List/2_doublyLinkedList/5_reverseDDL.cpp",
+    "sha": "8e4d1dc0350a17993cd611c01a6e3807f0eb68fe"
+  },
+  {
+    "path": "10_Linked_List/2_doublyLinkedList/6_deleteAllOccuaranceDLL.cpp",
+    "sha": "3278ab051d92f0b527c19f106b78614e3d69dc4f"
+  },
+  {
+    "path": "10_Linked_List/2_doublyLinkedList/7_twoSumDLL.cpp",
+    "sha": "502f465177ed2a8acedf0a9759a87a94d394d053"
+  },
+  {
+    "path": "10_Linked_List/2_doublyLinkedList/8_removeDuplicateSortedDLL.cpp",
+    "sha": "9de1aacf76c649074f22fcf7da1b7b25c471fb6c"
+  },
+  {
+    "path": "11_Stack_Queue/10_minStackUsingPair.cpp",
+    "sha": "75147cc110bf5062df2348ec47edf340de9abc6d"
+  },
+  {
+    "path": "11_Stack_Queue/11_minStackUsingFormula.cpp",
+    "sha": "d7fed64e042e4056368c3ef5dea854839ab501a3"
+  },
+  {
+    "path": "11_Stack_Queue/12_infixToPostfix.cpp",
+    "sha": "d135f537b2d434d0e484e492f71d0f6e56673c2a"
+  },
+  {
+    "path": "11_Stack_Queue/13_infixToPrefix.cpp",
+    "sha": "e5062fc9a33bc2e5dde3adc7e43071b8b2f3989e"
+  },
+  {
+    "path": "11_Stack_Queue/14_prefixToInfix.cpp",
+    "sha": "4857ce3d8f0314350201cf0d73319f682ab3fef9"
+  },
+  {
+    "path": "11_Stack_Queue/15_postfixToInfix.cpp",
+    "sha": "d15a5eb29474717ce623b5dec800ce5b0415e69a"
+  },
+  {
+    "path": "11_Stack_Queue/16_postfixToprefix.cpp",
+    "sha": "25851256c72122be31ace201d1ebd387985efde6"
+  },
+  {
+    "path": "11_Stack_Queue/17_prefixToPostfix.cpp",
+    "sha": "ce2144a62d8015e88f49c15e9df46d8207ede102"
+  },
+  {
+    "path": "11_Stack_Queue/18_nextGreatestElement.cpp",
+    "sha": "99b574941df1868451554a73f5e98b01aec3adb3"
+  },
+  {
+    "path": "11_Stack_Queue/19_nextGreatestElementCirclular.cpp",
+    "sha": "162fce4829b129fa9ca1dfe91144380b74fd25ed"
+  },
+  {
+    "path": "11_Stack_Queue/1_stackUsingArrays.cpp",
+    "sha": "d150cf37cae5820e414a0a27c1320b9ca1e47bfd"
+  },
+  {
+    "path": "11_Stack_Queue/20_nextSmallerElement.cpp",
+    "sha": "1bf5db21e0cfed5f65463b33f0ae11c1cfe8d3c3"
+  },
+  {
+    "path": "11_Stack_Queue/21_noOfNGE.cpp",
+    "sha": "7b527f149e657d7904afed73d5b5cb815d798034"
+  },
+  {
+    "path": "11_Stack_Queue/22_trappingWater.cpp",
+    "sha": "0d23a581fc7e9ca349570c5ae87039a59795446d"
+  },
+  {
+    "path": "11_Stack_Queue/23_sumofSubarrayMinimums.cpp",
+    "sha": "88c74a51b8714e18b78b7fcf28721d309f0cc210"
+  },
+  {
+    "path": "11_Stack_Queue/24_asteroidCollision.cpp",
+    "sha": "633941a03d40ece488c2971b77c99c165ce67665"
+  },
+  {
+    "path": "11_Stack_Queue/25_sumOfSubarrayRanges.cpp",
+    "sha": "d5aa263d9effe2527f78634a67a641700632e3e7"
+  },
+  {
+    "path": "11_Stack_Queue/26_removeKdigitToMakeMinimumNum.cpp",
+    "sha": "c3691d295afa40f9125f2fead5e48fd41599e5ac"
+  },
+  {
+    "path": "11_Stack_Queue/27_largestRectangleInHistogram.cpp",
+    "sha": "0b1312e9835f78708d19f9bec4e2ce5709c4bb0a"
+  },
+  {
+    "path": "11_Stack_Queue/28_maximumRectangle.cpp",
+    "sha": "92c9d1c84366ab2d078e64dbb8fda0f18abcea43"
+  },
+  {
+    "path": "11_Stack_Queue/29_slidingWindowMaximum.cpp",
+    "sha": "f3b577c3f722f1a318c87575dcfcd995f6abb0d5"
+  },
+  {
+    "path": "11_Stack_Queue/2_queueUsingArrays.cpp",
+    "sha": "34c04c8e7356bea7674ad361fe6be1ca985ca4b7"
+  },
+  {
+    "path": "11_Stack_Queue/30_stockSpanProblem.cpp",
+    "sha": "adeb5a6f98800e9f1257ffd021f51ee461f1b529"
+  },
+  {
+    "path": "11_Stack_Queue/31_celebrityProblem.cpp",
+    "sha": "bf96c31e68a9f0b4911ee8043b59d30ad62564b4"
+  },
+  {
+    "path": "11_Stack_Queue/32_lruCache.cpp",
+    "sha": "034a65abd9c4c870e8976008c4e81aa28db54b40"
+  },
+  {
+    "path": "11_Stack_Queue/3_queueUsingTwoStacks.cpp",
+    "sha": "064d125308b7aec2f0aad0b929563b6df98cc26b"
+  },
+  {
+    "path": "11_Stack_Queue/4_queueUsingTwoStacks.cpp",
+    "sha": "18687d9faa60ee25c1319dfed48d7987c0447e2d"
+  },
+  {
+    "path": "11_Stack_Queue/5_stackUsingQueue.cpp",
+    "sha": "2f60f871a3a7b82e08132edb9fdd5748d7acc2e2"
+  },
+  {
+    "path": "11_Stack_Queue/6_stackUsingTwoQueue.cpp",
+    "sha": "c95cb6f3e37228176f48e9bcbf93c3274effe57a"
+  },
+  {
+    "path": "11_Stack_Queue/7_stackUsingLL.cpp",
+    "sha": "ede5298dd4206920787595a6e891c12de9a4fe32"
+  },
+  {
+    "path": "11_Stack_Queue/8_queueUsingLL.cpp",
+    "sha": "b3143db0256cb739116d6f503be8c7ad4f108ccd"
+  },
+  {
+    "path": "11_Stack_Queue/9_balancedParanthesis.cpp",
+    "sha": "e0871055f1432fdc7a87e0be03bd130ce36a2feb"
+  },
+  {
+    "path": "12_bit_Manipulation/10_clearKthBit.cpp",
+    "sha": "427c66f6fa718177dc36c4effc42c6acc66c8bcb"
+  },
+  {
+    "path": "12_bit_Manipulation/11_toggleKthBit.cpp",
+    "sha": "a0a28a6051ce0c83daac89c4ac5cd2f727c504bf"
+  },
+  {
+    "path": "12_bit_Manipulation/12_setRightMostUnset.cpp",
+    "sha": "db869a0fc37172a5eb27adaab9af0684d8374f7e"
+  },
+  {
+    "path": "12_bit_Manipulation/13_unsetRIghtMostSet.cpp",
+    "sha": "39bd4a3002dc60410d014b4ea5fd102ff395e46a"
+  },
+  {
+    "path": "12_bit_Manipulation/14_CountTheNumberofSetBits.cpp",
+    "sha": "9145e75124d49372c6e38f57e8a535286b73bed1"
+  },
+  {
+    "path": "12_bit_Manipulation/15_MinimumBitFlipstoConvertNumber.cpp",
+    "sha": "86bce89688e66bd84bd17e85616b2a77ddcbf9aa"
+  },
+  {
+    "path": "12_bit_Manipulation/16_singleNumber1.cpp",
+    "sha": "fbce48c9457fb0d248df5d75ed9552289291140f"
+  },
+  {
+    "path": "12_bit_Manipulation/17_singleNumber2.cpp",
+    "sha": "779a5766f9d74bebe205563931c49ab2bde496cf"
+  },
+  {
+    "path": "12_bit_Manipulation/18_singleNumber3.cpp",
+    "sha": "e16da22ea2fa0ac9e1a71946db8f3a306df26cd4"
+  },
+  {
+    "path": "12_bit_Manipulation/19_subsets.cpp",
+    "sha": "007cc0f7604bbf06da69fb7dd2cb04b7d0f22429"
+  },
+  {
+    "path": "12_bit_Manipulation/1_decimalToBinary.cpp",
+    "sha": "a6451a1dbffcf0f34b29408c50d64ca8010ff58c"
+  },
+  {
+    "path": "12_bit_Manipulation/20_power.cpp",
+    "sha": "6e452147f8c7602570b8b8337152a6dcedbf7152"
+  },
+  {
+    "path": "12_bit_Manipulation/21_xorOfOneToN.cpp",
+    "sha": "3448c12c6d8d65174545f49839d15b8dece8e12c"
+  },
+  {
+    "path": "12_bit_Manipulation/22_xorOfRange.cpp",
+    "sha": "3257da94a0ad4318045773003b0035cb197219ed"
+  },
+  {
+    "path": "12_bit_Manipulation/23_divideTwoInt.cpp",
+    "sha": "b4aced10ebe93d20a1204e847427ffbcd2a8e3ae"
+  },
+  {
+    "path": "12_bit_Manipulation/24_minOperationToMakeAlternativeBinary.cpp",
+    "sha": "a441f8b72d3a1b88f2835948af9740a3bbbf1057"
+  },
+  {
+    "path": "12_bit_Manipulation/25_FindUniqueBinaryString.cpp",
+    "sha": "fdde2cea00df07694efca8d358c9ed4219c8cffe"
+  },
+  {
+    "path": "12_bit_Manipulation/2_binaryToDecimal.cpp",
+    "sha": "9ae598ceba8f857b93f4f600777ce93d5154112b"
+  },
+  {
+    "path": "12_bit_Manipulation/3_complements.cpp",
+    "sha": "97eff7a864bb0ee6c2ca87872fef956df6ddd073"
+  },
+  {
+    "path": "12_bit_Manipulation/4_operators.cpp",
+    "sha": "0e5bb7f70030c77f510ecce63f1bef7fb4fbd4b4"
+  },
+  {
+    "path": "12_bit_Manipulation/5_swapTwoNumbers.cpp",
+    "sha": "8d67cf4c05d19b816ec18f2f3b0629b3f65df968"
+  },
+  {
+    "path": "12_bit_Manipulation/6_checkIthBitSet.cpp",
+    "sha": "66eef0880ef496353a5de1da6d44c137a6604ab6"
+  },
+  {
+    "path": "12_bit_Manipulation/7_checkEvenOdd.cpp",
+    "sha": "2e70e0b6352e152710aabaf02c08b2862562fd90"
+  },
+  {
+    "path": "12_bit_Manipulation/8_checkNumberIsPow2.cpp",
+    "sha": "199bc08edaa36dd19b4105a0ef2375580c72ea8a"
+  },
+  {
+    "path": "12_bit_Manipulation/9_setKthBit.cpp",
+    "sha": "8ddf965f79f0086e297cd2d72f5634ac8648503b"
+  },
+  {
+    "path": "13_Sliding_Window/10_NumberofSubstringsContainingAllThreeCharacters.cpp",
+    "sha": "8a48ac265e3b89701d72c45903149569dc3dd560"
+  },
+  {
+    "path": "13_Sliding_Window/11_SubarrayswithKDifferentIntegers.cpp",
+    "sha": "50126e2693ee3ae75c6761a08f645a7aed8626a5"
+  },
+  {
+    "path": "13_Sliding_Window/12_MinimumWindowSubstring.cpp",
+    "sha": "28c56282f68250f8019c291e1d1fa7e0e3826fd5"
+  },
+  {
+    "path": "13_Sliding_Window/13_MinimumWindowSubsequence.cpp",
+    "sha": "6e1f075f36d172279f0e82c981bd5eaf819f81c7"
+  },
+  {
+    "path": "13_Sliding_Window/1_longestWindowOfAtmostSumK.cpp",
+    "sha": "3ca9c0485aca33fbcc5d7b0cc583168eaac8d599"
+  },
+  {
+    "path": "13_Sliding_Window/2_MaximumPointsYouCanObtainfromCards.cpp",
+    "sha": "cc3676ba50ba36ab694bbeeb640c0e8853a634a9"
+  },
+  {
+    "path": "13_Sliding_Window/3_LongestSubstringWithoutRepeatingCharacters.cpp",
+    "sha": "afa4222a45f89cc8bfc63fcd0f730d9f61e01808"
+  },
+  {
+    "path": "13_Sliding_Window/4_MaxConsecutiveOnesIII.cpp",
+    "sha": "e1434d82a02ff2629b79fa5646c3f1c1b0fca7a0"
+  },
+  {
+    "path": "13_Sliding_Window/5_FruitsIntoBasket.cpp",
+    "sha": "5a0fb9f838af581dc33c3fb4ff5c0577abe20af0"
+  },
+  {
+    "path": "13_Sliding_Window/6_LongestSubstringWithAtMostKDistinctCharacters.cpp",
+    "sha": "42441213a754b88417807317cd7ab59c5f5605a0"
+  },
+  {
+    "path": "13_Sliding_Window/7_LongestRepeatingCharacterReplacement.cpp",
+    "sha": "041c40c8a9906aa05a462f9a508f8ac91fa35b60"
+  },
+  {
+    "path": "13_Sliding_Window/8_BinarySubarraysWithSum.cpp",
+    "sha": "26a82ffd0c3e2ca457b1ba4c1f652d90848d03d4"
+  },
+  {
+    "path": "13_Sliding_Window/9_CountNumberofNiceSubarrays.cpp",
+    "sha": "866c763669d34f92be0204ba770f0d0cb94101f0"
+  },
+  {
+    "path": "14_heaps/01_BinaryHeadClass.cpp",
+    "sha": "60ed4faa0e72a98d7a27419c977482bf73b516fc"
+  },
+  {
+    "path": "14_heaps/02_insert.cpp",
+    "sha": "37383baa172eba2e4e1d7f1729f50f9406d8c5d5"
+  },
+  {
+    "path": "14_heaps/03_kthLargetstElement.cpp",
+    "sha": "3dd37d8888cc10bf096a5a1b1c70a117452dbf0f"
+  },
+  {
+    "path": "14_heaps/04_kthSmallestElement.cpp",
+    "sha": "a6e0894f0ad08464da38cdcf6c816fddf7820483"
+  },
+  {
+    "path": "14_heaps/05_NearlySorted.cpp",
+    "sha": "339a00525689335687deadfb2f6910e8a18f10ef"
+  },
+  {
+    "path": "14_heaps/06_MergeKSortedLists.cpp",
+    "sha": "4fbd0964e0a3a5b9f67c5102dde94656b88dbc61"
+  },
+  {
+    "path": "14_heaps/07_TaskSchedular.cpp",
+    "sha": "94b620f67277a2d49a0d1639b45ca5ca88ef4739"
+  },
+  {
+    "path": "14_heaps/08_HandOfStraights.cpp",
+    "sha": "035202d59fbf919223c09bf01cf2be1cd7ec86e8"
+  },
+  {
+    "path": "14_heaps/09_MinCostToConnectRopes.cpp",
+    "sha": "8960f785835accb1282a36e57783f5483d89f7d8"
+  },
+  {
+    "path": "14_heaps/10_TopKFrequentElements.cpp",
+    "sha": "4ccb04c2e5b79e133432ea57540c1acf0585bc03"
+  },
+  {
+    "path": "14_heaps/11_KthLargestElementInStream.cpp",
+    "sha": "d3f2e273ee7326c48e8d87cd73f864c7bf577ed6"
+  },
+  {
+    "path": "14_heaps/12_FindMedianFromDataStream.cpp",
+    "sha": "813950a7ae2525102ac914793bc44598414ec763"
+  },
+  {
+    "path": "15_Greedy/10_Candy.cpp",
+    "sha": "60ac193df47cf6e94cba7a96a0b6e8bd6573d4ef"
+  },
+  {
+    "path": "15_Greedy/11_ShortestJobFirst.cpp",
+    "sha": "9cfe05502fbd60c94284d485d805bfd2143acab0"
+  },
+  {
+    "path": "15_Greedy/12_PageFaultsInLRU.cpp",
+    "sha": "f25b1167b0789fe83857d2196d80b61028eeea64"
+  },
+  {
+    "path": "15_Greedy/13_InsertIntervals.cpp",
+    "sha": "d862e9bbf18dbd481db9c73d9912804d5b2e4f29"
+  },
+  {
+    "path": "15_Greedy/14_MergeIntervals.cpp",
+    "sha": "e0efd2729c4d388fee84101c55721f84c4a41b7e"
+  },
+  {
+    "path": "15_Greedy/15_NonoverlappingIntervals.cpp",
+    "sha": "f7e6ec929333949eaec3dc4aa9bf53797b3753bd"
+  },
+  {
+    "path": "15_Greedy/1_AssignCookies.cpp",
+    "sha": "264f0b777739e691b3ce90693f2694e1a297458e"
+  },
+  {
+    "path": "15_Greedy/2_FractionalKnapsack.cpp",
+    "sha": "2caa6fd9bd0184692b4d8a8e8708836fc89e30b9"
+  },
+  {
+    "path": "15_Greedy/3_LemonadeChange.cpp",
+    "sha": "5c500de1a04c3e2f87d53def233f2684042d06af"
+  },
+  {
+    "path": "15_Greedy/4_ValidParanthesisChecker.cpp",
+    "sha": "634118cfc9d45e6c3f6b3aff8adf40b8e552b2f1"
+  },
+  {
+    "path": "15_Greedy/5_MaximumMeetingsInOneRoom.cpp",
+    "sha": "598b8037de2a8646b28c64bd48a1e942a913aa1a"
+  },
+  {
+    "path": "15_Greedy/6_JumpGame.cpp",
+    "sha": "aa339cbd247fa154eeaf6540204f9f2b574d3124"
+  },
+  {
+    "path": "15_Greedy/7_JumpGame2.cpp",
+    "sha": "414e73a796b568cebea1ef907c79ea498861e8a7"
+  },
+  {
+    "path": "15_Greedy/8_MinimumPlatforms.cpp",
+    "sha": "e6eafbc31a4f3fe81c2f6544a711f0fd80183213"
+  },
+  {
+    "path": "15_Greedy/9_Job_Sequencing.cpp",
+    "sha": "7266bae1bf6c51eacb3204f37bc0c729553543d8"
+  },
+  {
+    "path": "16_Binary_Trees/1_Traversal/1_IntroductionOfTrees.cpp",
+    "sha": "1d4bf8e750eb8e643dae33768a05108e06a2faee"
+  },
+  {
+    "path": "16_Binary_Trees/1_Traversal/2_OrderTraversal.cpp",
+    "sha": "7c459432f09e79ae94e62212167eaf64f1bf9aaf"
+  },
+  {
+    "path": "16_Binary_Trees/1_Traversal/3_preInPostTraversal.cpp",
+    "sha": "26e39b4a062b6922e48f968f2b02fa61d9427de0"
+  },
+  {
+    "path": "16_Binary_Trees/1_Traversal/4_levelOrder.cpp",
+    "sha": "92976df22d5f9a26c7e3fd3f56a483b247c109b4"
+  },
+  {
+    "path": "16_Binary_Trees/1_Traversal/5_IterativePreOrderTraversal.cpp",
+    "sha": "f6c1fe5fdd9e1b83d99164b6d61ddc939f0beedc"
+  },
+  {
+    "path": "16_Binary_Trees/1_Traversal/6_IterativeInOrderTraversal.cpp",
+    "sha": "5b496a86ecca089fd2a95d405390f49e0091b2ac"
+  },
+  {
+    "path": "16_Binary_Trees/1_Traversal/7_IterativePostOrderTraversalTwoStack.cpp",
+    "sha": "54dc2c15b0dcc91ed1e4e79a846e917297710dfd"
+  },
+  {
+    "path": "16_Binary_Trees/1_Traversal/8_IterativePostOrderTraversalOneStack.cpp",
+    "sha": "73d1aa4b525828d10301e5071b18f1fdb38e4938"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/10_BalancedBT.cpp",
+    "sha": "a58741f90286a2cad0283760e4a25ce86800f279"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/11_DiameterOfBT.cpp",
+    "sha": "8a898ef67ccfe9f5605404a969a62bb2606490d7"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/12_MaximumPathSum.cpp",
+    "sha": "7abf4bbdc3d6f3c9d37f6ac64fb3c0de25cdf5ab"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/13_CheckTwoTreesSame.cpp",
+    "sha": "68c62d6e0eda26c842264fc09ab1d84a2239f64e"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/14_ZigZagTraversal.cpp",
+    "sha": "6fa1e8d24ad220fb89fd5b0e54841fdfb1a906a1"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/15_BoundaryTraversal.cpp",
+    "sha": "6bfa6e56af526c08da2f5ff6ab4567e18544812d"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/16_VerticalOrderTraversal.cpp",
+    "sha": "277c7d563b13f5454c3dd520e75454c8d798458e"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/17_TopVIew.cpp",
+    "sha": "61671d7665c5867e107665abafe97ffa426d3e47"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/18_BottomView.cpp",
+    "sha": "0f5ba9bed9c30e77b1b81f850a1675e3224a0f3b"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/19_RightView.cpp",
+    "sha": "c14701502cfe10f4b25a1e6666ed4e6f5fe63972"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/20_SymmetricBT.cpp",
+    "sha": "e19dac275a441cf1a3cc0adac7ecf20f8c3db44f"
+  },
+  {
+    "path": "16_Binary_Trees/2_MediumProblems/9_MaximumDepthBT.cpp",
+    "sha": "a6c3005d7ed3ba6ab252d56217e201ae64995b3c"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/21_PrintRootToLeafPathBT.cpp",
+    "sha": "03fe89d002c36ad425ae34af4317cd549ca1e8cd"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/22_LowestCommonAncestor.cpp",
+    "sha": "84a3924009126c3fb63827e9add0f40ed6210d75"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/23_MaximumWidthBT.cpp",
+    "sha": "ed21d136ec629a91c059ce7b991eeace3fcb3273"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/24_ChildrenSumProperty.cpp",
+    "sha": "4eee5aaddab6c380b323093410ad45eb808961e6"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/25_ConvertBToChildrenSumProperty.cpp",
+    "sha": "5832e23a77521772959cb45e0dfabf7fe99b0a1c"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/26_DistanceK.cpp",
+    "sha": "803551a834067946700444f7948f933dd31a03d1"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/27_BurningTree.cpp",
+    "sha": "090c4a277678526d968bda729fd01e1e34a1cf2c"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/28_TotalNodesInCompleteBT.cpp",
+    "sha": "a68602e200fff83e3fe8ec8f9359b7e4b2aa5616"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/29_BTfromInorderPreorder.cpp",
+    "sha": "e450ff86637a6e130ed426189a822232780f4a6a"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/30_BTfromInorderPostorder.cpp",
+    "sha": "6ca98d1c8b3ca628d4fcab072d67515395de190e"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/31_SerializeandDeserializeBTUsingDFS.cpp",
+    "sha": "146f31bf8ff16c5b14c86db7880c573359bf861b"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/32_SerializeandDeserializeBTUsingBFS.cpp",
+    "sha": "49d5a75a6748eea693b14b633f81e91e6e3ff084"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/33_MorrisInorderTraversal.cpp",
+    "sha": "22756c722f2366b29857177af6641f36255ea55b"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/34_MorrisPreorderTraversal.cpp",
+    "sha": "9eea8f629b60d2f0be5b2b2f4749d033715bed0e"
+  },
+  {
+    "path": "16_Binary_Trees/3_HardProblems/35_FlattenBTtoLinkedList.cpp",
+    "sha": "064984e0eea7b9a0999e8b8d96b7da8702d1e7c9"
+  },
+  {
+    "path": "17_Binary_Search_Trees/10_LCAofBST.cpp",
+    "sha": "32a3969b00d4fd992d4ed5eaeef4e318515a8d1e"
+  },
+  {
+    "path": "17_Binary_Search_Trees/11_BSTfromPreorderTraversal.cpp",
+    "sha": "f859cafd70c9d855854a56b32c2154baf4b1f971"
+  },
+  {
+    "path": "17_Binary_Search_Trees/12_InorderSuccessorPredecessorinBST.cpp",
+    "sha": "687e31bcd3d4b146917e703a1f34dd1a58d696af"
+  },
+  {
+    "path": "17_Binary_Search_Trees/13_TwoSum4.cpp",
+    "sha": "cc79886072b60aa95842426a7c0fc4a3e5f38544"
+  },
+  {
+    "path": "17_Binary_Search_Trees/14_RecoverBST.cpp",
+    "sha": "7e4464e5c94a2332be323d881702e01a9c6651e3"
+  },
+  {
+    "path": "17_Binary_Search_Trees/1_SearchInBST.cpp",
+    "sha": "ea12a2b18610ec07ad1b594a9571ee15836c85e6"
+  },
+  {
+    "path": "17_Binary_Search_Trees/2_MinMaxInBST.cpp",
+    "sha": "ea12a2b18610ec07ad1b594a9571ee15836c85e6"
+  },
+  {
+    "path": "17_Binary_Search_Trees/3_FloorInBST.cpp",
+    "sha": "2dfac81e1d06d78a6c1e71bd44381c7a5b467608"
+  },
+  {
+    "path": "17_Binary_Search_Trees/4_CeilInBST.cpp",
+    "sha": "b49a0159db19b4a3bdb822546d48f4a7a1b03738"
+  },
+  {
+    "path": "17_Binary_Search_Trees/5_InsertInBST.cpp",
+    "sha": "8ec01205276602e82284e7b1afb6c20af1ed477e"
+  },
+  {
+    "path": "17_Binary_Search_Trees/6_deletionInBST.cpp",
+    "sha": "fc2611a75a5702e829864c124333d69604f14528"
+  },
+  {
+    "path": "17_Binary_Search_Trees/7_KthSmallestElement.cpp",
+    "sha": "65b4da12641b7476dcd3bf9f923375c2a48fc85a"
+  },
+  {
+    "path": "17_Binary_Search_Trees/8_KthLargestElement.cpp",
+    "sha": "4751f8230b2f6c69b4a08f09dfb8a94763042c70"
+  },
+  {
+    "path": "17_Binary_Search_Trees/9_CheckBST.cpp",
+    "sha": "c169cb1fe0463d8f99b835d260f8ca03b7a22589"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/10_RottenOranges.cpp",
+    "sha": "85caa649bc5e5f978bd813814aad5339361a3c9e"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/11_CycleDetectioninUndirectedGraphBFS.cpp",
+    "sha": "babcfdcf4f8ea7b7d971862f979aa178f5a4c2f0"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/12_CycleDetectioninUndirectedGraphDFS.cpp",
+    "sha": "1fe413660d638ec9e861d7712f39075c9c8316c7"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/13_01Matrix.cpp",
+    "sha": "0afd4580f013d933d767986a5031fb6a54c535fb"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/14_SurroundedRegions.cpp",
+    "sha": "46b8bbd74bac21cb20f176d5f1bceb7785287183"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/15_NumberOfEnclaves.cpp",
+    "sha": "f95043fe6702e0f42a3349deb9af97c423e1b11e"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/16_NumberOfDistinctIsland.cpp",
+    "sha": "a954fe13c1e4a3c7540ba9a9abbc325f3da9af97"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/17_BipartiteGraph.cpp",
+    "sha": "4fdb4d1250f2b17915cf09733b240c51c4216d28"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/18_CycleDetectionInDIrectedGraphDFS.cpp",
+    "sha": "00ca4a8d17f97b0db5c31cf1adbef638e2369402"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/19_CourseSchedule.cpp",
+    "sha": "c9cef3b837525ab1e41530e45638d224cc589af2"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/1_AdjacencyMatrix.cpp",
+    "sha": "f81189bc662fe2c46e2ad612190eeac671f18d4a"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/20_SafeStatesDFS.cpp",
+    "sha": "7686e46a8ec86c19bb001c78f8a45ae12efb228e"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/21_WordladderI.cpp",
+    "sha": "2d7949a1c7a1cd53644b61bc01036ce338f8b874"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/22_Wordladder2.cpp",
+    "sha": "46f8f74f932acc40bdf7032d50a5bdb81f87cc52"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/2_AdjacencyList.cpp",
+    "sha": "aae5b286bafd8e0d2dab512fb282dcf184396bb9"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/3_BfsTraversal.cpp",
+    "sha": "36410acf9a760765a8258f2723425cfa35c19d11"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/4_DfsTraversal.cpp",
+    "sha": "c8c55d8cccd449b4f4added0299fc7cf6e831187"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/5_ConnectedComponents.cpp",
+    "sha": "398a3be80154581baac74573b70374678fb8e4f6"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/6_NumberOfProvinces.cpp",
+    "sha": "3d0615ec111f4ffc4b350e4fc5d961edfbfe4dca"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/7_NumberOfIslandDFS.cpp",
+    "sha": "f8d3ee5d3a844d37f273c4964408cb94d23ea06f"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/8_NumberOfIslandBFS.cpp",
+    "sha": "4c5d5459c0d699168068ddc324e138f71410ce01"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/9_FloodFillAlgorithm.cpp",
+    "sha": "685594086cc3c8d5ad1bf913ec9f2a17b0a66730"
+  },
+  {
+    "path": "18_Graphs/2_Toplogical_sort/21_TopologicalSortDFS.cpp",
+    "sha": "4d71a73f2df81c4d77f11f7966134034c3297d52"
+  },
+  {
+    "path": "18_Graphs/2_Toplogical_sort/22_TopologicalSortBSF_Kahns.cpp",
+    "sha": "f62c1884f3a1acb95b1cb74c32f130ade57721fe"
+  },
+  {
+    "path": "18_Graphs/2_Toplogical_sort/23_CycleDetectionInDIrectedGraphBFS.cpp",
+    "sha": "8142f0cb29e39e5d99f9af081c7234fa287e9f12"
+  },
+  {
+    "path": "18_Graphs/2_Toplogical_sort/24_CourseSchedule.cpp",
+    "sha": "c01da04f8026d28054924fc515f94aad3c59d01d"
+  },
+  {
+    "path": "18_Graphs/2_Toplogical_sort/25_CourseSchedule2.cpp",
+    "sha": "ffff3d19d957fa4dbb7fa036119af3644e1d37ed"
+  },
+  {
+    "path": "18_Graphs/2_Toplogical_sort/26_SafeStatesToplogical.cpp",
+    "sha": "09f7b968cd582a2f7aedf574ae6308715974006b"
+  },
+  {
+    "path": "18_Graphs/2_Toplogical_sort/27_AlienDictionary.cpp",
+    "sha": "ccee4d1f9a47a1f26bf163205d86c23bee587f82"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/28_ShortestPathDAGusingTopological.cpp",
+    "sha": "150c69fcb9ec265cf9fd76bddf32d67d0230234f"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/29_ShortestPathinUndirectedGraph.cpp",
+    "sha": "f0bee49437e88ebc26f99db41de7c19dfb0675d3"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/30_DijkstraAlgorithmPriorityQueue.cpp",
+    "sha": "d3f7e04974a0dc6af405972343604a1c3a62c311"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/31_DijkstraAlgorithmSet.cpp",
+    "sha": "fb4d8d070d452f5028205245b1a3351bb6903108"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/32_PrintShortestPath.cpp",
+    "sha": "dcf7e1bbb3995bc06aad88e7b24d34f038f2daa6"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/33_ShortestDistanceInBinaryMaze.cpp",
+    "sha": "4c9e7bc653ff561675afbd5a3aa06821215427ba"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/34_PathWithMinEfforts.cpp",
+    "sha": "644a3d3db8f96746d59d53c18372ac307b38f332"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/35_CheapestFlightsWithinKStops.cpp",
+    "sha": "891cf8df5cdcc07e5f1ba832e882a0397e0ac866"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/36_NetworkDelayTime.cpp",
+    "sha": "20c07f75766f60db8bd41141d772fe9f58787d61"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/37_NumberofWaystoArriveatDestination.cpp",
+    "sha": "423800925173808d9a9600df6d6332be756ce17f"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/38_MinimumMultiplicationsToReachEnd.cpp",
+    "sha": "bcd657be79df27fd81a879fff60f7cb1ade05d97"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/39_BellmanFord.cpp",
+    "sha": "895ef312bfc094248d27163008d742e2c8fa8a7e"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/40_FloydWarshall.cpp",
+    "sha": "62cf3fd81fbdeae25f3fb5d209f697e3bcd258d3"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/41_FindCityWithSmallestNumberOfNeighborsAtThreshold.cpp",
+    "sha": "4bb264be4ef504975c7c058baa4ff8bb75119de9"
+  },
+  {
+    "path": "18_Graphs/3_Shortest_Path/42_MinimumCostGridTraversalwithParityPenalty.cpp",
+    "sha": "600e9307887b95035ef8d114ddcce25ed18fc700"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/42_PrimsAlgorithm.cpp",
+    "sha": "04480db51e7ab7bb4c98c62a424746f8ff8fd8a7"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/43_DisjointSetsUnionByRank.cpp",
+    "sha": "a64c2020521c1fdc57383895475c60db16057efc"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/44_DisjointSetsUnionBySize.cpp",
+    "sha": "e8613a4533ad80e9f6a5e75969f52f657f03dc7d"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/45_KruskalsAlgorithm.cpp",
+    "sha": "25f13b47afbda63c54d4b251fc5c4905c98e8ead"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/46_NumberofProvinces.cpp",
+    "sha": "98dae3421b1be311d30efa1b9ece5cc8c6fa3975"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/47_NumberOfOperationsToMakeNetworkConnected.cpp",
+    "sha": "447ca6be0bd2ca1f0fd8ca8aefaf34920f4a8e24"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/48_AccountsMerge.cpp",
+    "sha": "3aeacefc436049700b4f695b5ef0a31e9f8841c8"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/49_NumberOfIslandsII.cpp",
+    "sha": "caf02f8067277d23d6610d4b66e00de1b63530e7"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/50_MakingALargeIsland.cpp",
+    "sha": "43fb98167b8e2a445b33d8d25887f3a0505e99d2"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/51_MostStonesRemoved.cpp",
+    "sha": "55f9cb1686f091941a742fb7effdad77315dc002"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/52_SwimInRisingWater.cpp",
+    "sha": "07aad683b84923f2e37f6daa31aa2fd03d470ac2"
+  },
+  {
+    "path": "18_Graphs/5_Other_Algo/53_KosarajusAlgorithm.cpp",
+    "sha": "a189b0f18d5799c4a04438e31bc4862fe75bb7ee"
+  },
+  {
+    "path": "18_Graphs/5_Other_Algo/54_Bridges.cpp",
+    "sha": "a09f54b3db2c91584b10f86d0d49442d63e47ffa"
+  },
+  {
+    "path": "18_Graphs/5_Other_Algo/55_ArticulationPpoint.cpp",
+    "sha": "791250d67fc7b2518b07c2b558efb2d5ec5f7cd0"
+  },
+  {
+    "path": "19_DP/1_DP_1D/1_fibonacci.cpp",
+    "sha": "6e40465b96a19b54a6ed7e3b0edd491a6eee5f9f"
+  },
+  {
+    "path": "19_DP/1_DP_1D/2_ClimbingStairs.cpp",
+    "sha": "f4c1c10782038a3d7358f5c0e39ff401666547d0"
+  },
+  {
+    "path": "19_DP/1_DP_1D/3_FrogJump.cpp",
+    "sha": "92c685be9df9c1eb5e19bda39bf68f7772718bd4"
+  },
+  {
+    "path": "19_DP/1_DP_1D/4_FrogJumpWithK.cpp",
+    "sha": "6132b71e3bd2503f884effd79c7fe8d5425ac4cb"
+  },
+  {
+    "path": "19_DP/1_DP_1D/5_MaximumSumOfNonAdjacentElements.cpp",
+    "sha": "7d33526c203fef36d6665764da12051a87835dea"
+  },
+  {
+    "path": "19_DP/1_DP_1D/6_HouseRobber2.cpp",
+    "sha": "79da2859aa23f8322b19117aa40f789e9c9e9f3f"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/10_MinimumPathSum.cpp",
+    "sha": "13fe7c7276b63dbe33732826d8e3fd49940e0b35"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/11_Triangle.cpp",
+    "sha": "03e9633e3bddc48373833f7d267ebfb20374fcfd"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/12_MinimumFallingPathSum.cpp",
+    "sha": "01fc0aedcdb72efd9614418e0492e038c621daea"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/13_CherryPickup2.cpp",
+    "sha": "a8b4535308ccdb1c5c6b38cd41a61b4e8322c418"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/7_NinjasTraining.cpp",
+    "sha": "66647a0fffa8ec3b9a435b3a79e27161edb2c3ec"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/8_UniquePath.cpp",
+    "sha": "348eb3c8c7406347ec0dba8f241f3e735b75f669"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/9_UniquePaths2.cpp",
+    "sha": "72cb7db7bef62f643aa4244ffb3d30ecd99a7a81"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/14_SubsetSumProblem.cpp",
+    "sha": "c98696f886f4d2e36f37ab26a0d522cc18863011"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/15_PartitionEqualSubsetSum.cpp",
+    "sha": "e999ddf7d543a029bc9fcce27e76557721c46204"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/16_MinimumSumPartition.cpp",
+    "sha": "4d083f23b1d70197e1c3fdf9cec11acabbcb59d9"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/17_CountsSubsetswWthSumK.cpp",
+    "sha": "528cd9f89577ae5f33bbec827d302b6d0c01a775"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/18_CountPartitionsWithGivenDifference.cpp",
+    "sha": "8f483f0d08ebf6061efbc5e7573bc69ade590e24"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/19_TargetSum.cpp",
+    "sha": "f9c18a67285481a90b8650f12d46471eb4011956"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/20_01Knapsack.cpp",
+    "sha": "de108406a63046c38e05356b704d3c7a77ee2f91"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/21_CoinChange.cpp",
+    "sha": "06435d87e071a8405fd56769602edf243b3a2442"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/22_CoinChange2.cpp",
+    "sha": "62d6b6ac5dcd3bded5777bdb14acabe4c02f120e"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/23_UnboundedKnapsack.cpp",
+    "sha": "0833b27d80e0ac0d8ef273b92b30611da69e921e"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/24_RodCuttingProblem.cpp",
+    "sha": "f12d579281c527557125ee24a278069e6aa09427"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/25_LongestCommonSubsequence.cpp",
+    "sha": "d42b0744009fe28769422f2f8664c12e6f85c09f"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/26_LCSprint.cpp",
+    "sha": "b2da2d66147eace7fb6a18b3f793c60db574f3ff"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/27_LongestCommonSubstring.cpp",
+    "sha": "aee3d6e017a36a0b1fed2706587f26c091cf1e14"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/28_LongestPalindromicSubsequence.cpp",
+    "sha": "c30c668c26983353dc9767da821aea2dae7213a7"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/29_MinInsertionToMakeStringPalindrome.cpp",
+    "sha": "ed9c083645f05d0645acd5f1627b985bbda578c6"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/30_MinDelationToMakeSameString.cpp",
+    "sha": "7d92e93c67b9d384364b4d6e862c4a815add97f7"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/31_ConvertStringAtoB.cpp",
+    "sha": "0d80bd4251069ec5932903c492a871f667141356"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/32_ShortestCommonSupersequence.cpp",
+    "sha": "3be4da8c4130112ebbfafcba1f08b9b74b6e4fa8"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/33_Distinctsubsequences.cpp",
+    "sha": "418e62811a33f0c22614d13f323e2904273effd9"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/34_EditDistance.cpp",
+    "sha": "80f7c067095fcca382ec5ee074fa13884402dbab"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/35_WildcardMatching.cpp",
+    "sha": "17764a640925ba902af1123f698f18f25bd28ce3"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/36_BestTimetoBuyandSellStock.cpp",
+    "sha": "f320fde45f94d5aad0bdb0b7851cb4c01d4bd390"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/37_BestTimetoBuyandSellStock2.cpp",
+    "sha": "77926ae7d815ed6c1902173afa5eedf90f07f96c"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/38_BestTimetoBuyandSellStock3.cpp",
+    "sha": "83ffed2536bc168a4cc5681616d61730c0c23876"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/39_BestTimetoBuyandSellStock3Method2.cpp",
+    "sha": "6d81ea757cb6d29d8caec07898264b6f3a99c441"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/40_BestTimetoBuyandSellStock4.cpp",
+    "sha": "1629a76bb105276a5d8a3baea777b5e503aca74a"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/41_BestTimeToBuyAndSellStockWithCooldown.cpp",
+    "sha": "a3965e98d40e8177642bbf87a1cab077bc543116"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/42_BestTimetoBuyAndSellStockWithTransactionFee.cpp",
+    "sha": "a441303000cc4fe718c0ee82088e37400db778ca"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/43_LongestIncreasingSubsequence.cpp",
+    "sha": "e99cc660ef53a613f9afb538dbd06e52de77b8a7"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/44_LongestIncreasingSubsequenceMethod2.cpp",
+    "sha": "776bd63a27986b521a3fa1ef2857e88837026eb7"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/45_LongestIncreasingSubsequenceMethod3.cpp",
+    "sha": "832a471b6d3ac7dbc55b21d22494dc61f2de9ddf"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/46_PrintLIS.cpp",
+    "sha": "b93f32945384cc54792d1b02eed30d3c0baeb876"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/47_LargestDivisibleSubset.cpp",
+    "sha": "ed47cbff02297ed2720444224ef041b47fdf93f8"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/48_LongestStringChain.cpp",
+    "sha": "5549e6ef5bcad3f6247e369d9655042d31071597"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/49_LongestBitonicSubsequence.cpp",
+    "sha": "22d40e466c0d23c8104fcb1f35ed8ba97930acd8"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/50_NumberOfLongestIncreasingSubsequence.cpp",
+    "sha": "9f1d51648c944415d977e141620ce49f1521fe6e"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/51_MatrixChainMultiplication.cpp",
+    "sha": "2d08fb6c9f07d49d52edbcdf43092bf8c460cb14"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/52_MinimumCostToCutStick.cpp",
+    "sha": "9b9b68131c0f85a97eab519ece622f1feb63af28"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/53_BurstBalloons.cpp",
+    "sha": "abc640064de66bc52277bf63e375d3944e8dfa10"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/54_EvaluateBooleanExpressionTrue.cpp",
+    "sha": "563d7bd03ba98d0088bf60ef2358649a12e249d6"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/55_PalindromePartitioningII.cpp",
+    "sha": "42e4992ae58e8bcf6c556861238688616406022f"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/56_PartitionArrayForMaximumSum.cpp",
+    "sha": "ad3a6a88a26efd76e0fe9dc11718d018e0d35a2b"
+  },
+  {
+    "path": "19_DP/8_DP_Squares/56_MaximumRectangle.cpp",
+    "sha": "b010756dbf105cefa94fe942348b3b9b5bad1afe"
+  },
+  {
+    "path": "19_DP/8_DP_Squares/57_CountSquareSubmatricesWithAllOnes.cpp",
+    "sha": "1c0024b27c8eeab99dc02cb5cddb9c9d43982bad"
+  },
+  {
+    "path": "20_Strings_Hard/01_MinimumAddToMakeParenthesesValid.cpp",
+    "sha": "8bc60ca9723de76ac4ea7757fd5de5fdb8509a53"
+  },
+  {
+    "path": "20_Strings_Hard/02_CountAndSay.cpp",
+    "sha": "6aa5aefe5d2f6df7a660293ce7ddbae59d6ebc1c"
+  },
+  {
+    "path": "20_Strings_Hard/03_stringHash.cpp",
+    "sha": "bc8ca5390198cee0fed65c038a23d164707a4264"
+  },
+  {
+    "path": "20_Strings_Hard/04_RabinKarpAlgorithm.cpp",
+    "sha": "70e92ff45633d7c549731af75130a0cd1d70205f"
+  },
+  {
+    "path": "20_Strings_Hard/05_LongestDuplicateSubstring.cpp",
+    "sha": "e8629d4d2899febff5c19b4fdbe804ca517272bc"
+  },
+  {
+    "path": "20_Strings_Hard/06_RepeatedStringMatch.cpp",
+    "sha": "898610556d3064bd5665af1805204cb555618faa"
+  },
+  {
+    "path": "20_Strings_Hard/07_LongestHappyPrefix.cpp",
+    "sha": "c9ae90ba2edfe2476ee52038f0fd63d6abc7dc0c"
+  },
+  {
+    "path": "20_Strings_Hard/08_DistinctEchoSubstrings.cpp",
+    "sha": "c9de8b7b976eea23894f4165b39368085732fcc5"
+  },
+  {
+    "path": "20_Strings_Hard/09_Zfunction.cpp",
+    "sha": "ac2763d88e3019adeb3c8a104aece7f0ec301b30"
+  },
+  {
+    "path": "20_Strings_Hard/10_KmpAlgorithm.cpp",
+    "sha": "a7ca23bec026dbaf061e249df5c6041a573c5edf"
+  },
+  {
+    "path": "20_Strings_Hard/11_FindTheIndexOfTheFirstOccurrence.cpp",
+    "sha": "d42a077985cfbee4935e6bc9b5565df6231cd8af"
+  },
+  {
+    "path": "20_Strings_Hard/12_RepeatedSubstringPattern.cpp",
+    "sha": "5e5027259d2e0eb52d18b664470fb3c5f7696756"
+  },
+  {
+    "path": "20_Strings_Hard/13_ShortestPalindrome.cpp",
+    "sha": "913e3c423dde16cff0fc93b6c00250505230f42b"
+  },
+  {
+    "path": "20_Strings_Hard/14_LongestHappyPrefixUsingLPS.cpp",
+    "sha": "3dbb879eadbc444ba4075c62631be081c670dc74"
+  },
+  {
+    "path": "20_Strings_Hard/15_CountPalindromicSubsequences.cpp",
+    "sha": "7da147baa3c2ae7ebeea0ba29f2e3e28c476082f"
+  }
+]
