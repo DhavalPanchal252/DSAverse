@@ -10,3 +10,211 @@
 .sheet-resource-link.sheet-leetcode{color:#d98713}
 .sheet-resource-link.sheet-gfg{color:#2e9e65}
 .sheet-gfg-icon{font-size:10px;font-weight:800;letter-spacing:-.06em;border:1.5px solid currentColor;border-radius:4px;padding:2px 3px;line-height:1.1}
+
+/* Milestone 53.2.1 — alignment and control polish. Scoped to this page; lesson/editorial
+   layout remains untouched. Tokens are inherited from the refined UI. */
+#root .sheet-page {padding-top:28px;padding-bottom:8px}
+#root .sheet-page .sheet-page-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+#root .sheet-page .sheet-page-heading h1 {font-family:var(--font-display);font-weight:400;font-size:clamp(30px,2.7vw,38px);line-height:1.08;letter-spacing:-.05em;margin:0 0 7px}
+#root .sheet-page .sheet-page-context {font:400 11.5px/1.5 var(--font-mono);color:var(--muted)}
+#root .sheet-page .sheet-page-context span {color:var(--accent);margin-inline:4px}
+#root .sheet-page .sheet-resume {min-height:36px;gap:9px;white-space:nowrap}
+#root .sheet-page .sheet-caption {font-size:11.5px;color:var(--muted)}
+#root .sheet-page .sheet-progress-strip {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(92px,.58fr) minmax(64px,.42fr) minmax(110px,auto);align-items:center;gap:16px;padding:14px 17px;margin-bottom:20px;box-shadow:var(--surface-shadow)}
+#root .sheet-page .sheet-progress-main {min-width:0;display:grid;gap:8px}
+#root .sheet-page .sheet-progress-label {display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:400 11.5px var(--font-mono);color:var(--muted)}
+#root .sheet-page .sheet-progress-label strong {font-size:23px;font-weight:500;color:var(--text)}
+#root .sheet-page .sheet-percent {font-size:12px;color:var(--accent);white-space:nowrap}
+#root .sheet-page progress {display:block;width:100%;height:6px;background:var(--ring-track);border:0;border-radius:8px;overflow:hidden;appearance:none;-webkit-appearance:none}
+#root .sheet-page progress::-webkit-progress-bar {background:var(--ring-track);border-radius:8px}
+#root .sheet-page progress::-webkit-progress-value {background:var(--accent);border-radius:8px}
+#root .sheet-page progress::-moz-progress-bar {background:var(--accent);border-radius:8px}
+#root .sheet-page .sheet-progress-stat {display:grid;gap:4px;border-left:1px solid var(--line);padding-left:15px;min-width:0}
+#root .sheet-page .sheet-progress-stat>span {font-size:11px;color:var(--muted)}
+#root .sheet-page .sheet-progress-stat strong {font:500 18px/1.15 var(--font-mono);color:var(--text)}
+#root .sheet-page .sheet-progress-stat small {font-size:11px;color:var(--muted);font-weight:400}
+#root .sheet-page .sheet-sync {display:flex;align-items:center;justify-content:flex-end;gap:8px;border-left:1px solid var(--line);padding-left:15px;min-width:0}
+#root .sheet-page .sheet-sync .sheet-caption {max-width:210px;overflow-wrap:anywhere}
+#root .sheet-page .sheet-sync .sheet-small {border:1px solid var(--line);font-size:11px;padding:4px 8px;min-height:29px;color:var(--accent)}
+/* Native controls, a sticky toolbar with a readable fallback, and live counts. */
+#root .sheet-page .sheet-toolbar {position:sticky;top:var(--topbar-height);z-index:4;display:grid;gap:10px;margin:0 0 12px;padding:11px;border:1px solid var(--glass-line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--surface-shadow)}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))) {
+  #root .sheet-page .sheet-toolbar {background:var(--glass);backdrop-filter:blur(16px) saturate(125%);-webkit-backdrop-filter:blur(16px) saturate(125%)}
+}
+#root .sheet-page .sheet-filters {grid-template-columns:minmax(190px,1.7fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center}
+#root .sheet-page .sheet-search {display:flex;align-items:center;gap:8px;min-width:0;box-sizing:border-box;height:36px;min-height:36px;padding:0 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--muted);transition:border-color .16s,box-shadow .16s}
+#root .sheet-page .sheet-search:hover {border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+#root .sheet-page .sheet-search:focus-within {border-color:var(--focus);box-shadow:0 0 0 2px color-mix(in srgb,var(--focus) 12%,transparent)}
+#root .sheet-page .sheet-search>svg {flex:none}
+/* The workspace-wide input rule has several :not() selectors. Scope the
+   actual search input more strongly; this wrapper owns its only border. */
+#root .sheet-page .sheet-toolbar .sheet-search > .sheet-search-input[type=search] {appearance:none;-webkit-appearance:none;box-sizing:border-box;flex:1 1 0;width:0;min-width:0;height:34px;min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--text);font-size:12px;line-height:1.4;box-shadow:none;outline:none}
+#root .sheet-page .sheet-toolbar .sheet-search > .sheet-search-input[type=search]:focus-visible {outline:none;box-shadow:none}
+#root .sheet-page .sheet-search-input::placeholder {color:var(--muted);opacity:1}
+#root .sheet-page .sheet-search-input::-webkit-search-decoration {-webkit-appearance:none;appearance:none}
+#root .sheet-page .sheet-search input::-webkit-search-cancel-button {-webkit-appearance:none;appearance:none}
+#root .sheet-page .sheet-clear-search {display:grid;place-items:center;flex:none;width:24px;height:24px;border:0;border-radius:4px;background:transparent;color:var(--muted);padding:0}
+#root .sheet-page .sheet-clear-search:hover {color:var(--text);background:var(--hover)}
+#root .sheet-page .sheet-filters select {box-sizing:border-box;height:36px;min-height:36px;padding:7px 9px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font-size:12px;color:var(--text);min-width:0;width:100%;transition:border-color .16s}
+#root .sheet-page .sheet-filters select:hover {border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+#root .sheet-page .sheet-toolbar-bottom {gap:8px}
+#root .sheet-page .sheet-result-count {font:400 11px/1.5 var(--font-mono)}
+#root .sheet-page .sheet-toolbar-bottom .actions {justify-content:flex-end;gap:5px}
+#root .sheet-page .sheet-toolbar .btn {min-height:32px;padding:6px 8px;font-size:11px;gap:5px;font-weight:530;border-radius:6px}
+#root .sheet-page .sheet-toolbar .btn svg {width:14px;height:14px;flex:none}
+#root .sheet-page .sheet-current-button,#root .sheet-page .sheet-clear-filters {color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
+/* Accordion navigation: a current marker, efficient collapsed contents, small
+   open transitions, and separate module/subgroup progress. */
+#root .sheet-page .sheet-list {gap:6px}
+#root .sheet-page .sheet-module {border-radius:var(--radius);overflow:hidden;min-width:0;scroll-margin-top:calc(var(--topbar-height) + 120px)}
+#root .sheet-page .sheet-module-toggle {min-height:49px;padding:9px 13px;grid-template-columns:16px 24px minmax(0,1fr) minmax(80px,180px);gap:9px;border-radius:0;scroll-margin-top:calc(var(--topbar-height) + 120px);transition:background .16s}
+#root .sheet-page .sheet-module-toggle:hover,#root .sheet-page .sheet-group-toggle:hover {background:var(--hover)}
+#root .sheet-page .sheet-module-toggle:focus-visible,#root .sheet-page .sheet-group-toggle:focus-visible {outline-offset:-3px}
+#root .sheet-page .sheet-chevron {height:16px;width:16px;display:flex;align-items:center;justify-content:center;transform:rotate(0);transition:transform .17s var(--ease-out);color:var(--muted)}
+#root .sheet-page .sheet-chevron.open {transform:rotate(90deg)}
+#root .sheet-page .sheet-index {font:400 11px var(--font-mono);color:var(--muted)}
+#root .sheet-page .sheet-module-name {gap:3px}
+#root .sheet-page .sheet-module-name strong {font-size:13.5px;font-weight:590;line-height:1.35;overflow-wrap:anywhere}
+#root .sheet-page .sheet-module-name small {font-size:10.5px;line-height:1.35;color:var(--muted)}
+#root .sheet-page .sheet-module.sheet-current {border-color:color-mix(in srgb,var(--accent) 28%,var(--line))}
+#root .sheet-page .sheet-current>.sheet-module-toggle {background:color-mix(in srgb,var(--accent-subtle) 55%,var(--panel));box-shadow:inset 2px 0 var(--accent)}
+#root .sheet-page .sheet-current>.sheet-module-toggle:hover {background:var(--accent-subtle)}
+#root .sheet-page .sheet-current>.sheet-module-toggle .sheet-index,#root .sheet-page .sheet-current-label {color:var(--accent)}
+#root .sheet-page .sheet-meter {grid-template-columns:minmax(18px,1fr) 7ch;gap:8px;font:400 10.5px/1.5 var(--font-mono)}
+#root .sheet-page .sheet-meter span {font:400 10.5px/1.5 var(--font-mono);min-width:0;text-align:right}
+#root .sheet-page .sheet-meter progress {height:4px}
+#root .sheet-page .sheet-module-content {padding:10px 11px 11px;border-top:1px solid var(--line)}
+#root .sheet-page .sheet-module-content:not([hidden]) {animation:sheet-reveal .17s var(--ease-out) both}
+#root .sheet-page .sheet-module-meta {padding:2px 3px 10px;gap:8px}
+#root .sheet-page .sheet-module-meta .textlink {display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;white-space:nowrap}
+#root .sheet-page .sheet-module-meta .textlink svg {width:14px;height:14px}
+#root .sheet-page .sheet-group {border-radius:7px;margin-bottom:8px;overflow:hidden}
+#root .sheet-page .sheet-group:last-child {margin-bottom:0}
+#root .sheet-page .sheet-group-toggle {min-height:39px;padding:8px 11px;grid-template-columns:16px minmax(0,1fr) minmax(70px,150px);gap:8px;background:var(--panel2);transition:background .16s}
+#root .sheet-page .sheet-group-name {min-width:0;overflow-wrap:anywhere}
+#root .sheet-page .sheet-group-name strong {font-size:12px;font-weight:600}
+#root .sheet-page .sheet-group-name small {color:var(--muted);font-size:10.5px}
+#root .sheet-page [hidden] {display:none!important}
+@keyframes sheet-reveal {from {opacity:.55;transform:translateY(-2px)} to {opacity:1;transform:translateY(0)}}
+/* Table: fixed action columns, fluid title, and a sticky glass header within
+   each scroll region. Don't stick note rows or truncate problem names. */
+/* Every table gets the same usable inline width, even when its content is
+   short. A forced vertical gutter is the fallback for older browsers. */
+#root .sheet-page .sheet-table-wrap {width:100%;max-width:100%;min-width:0;max-height:min(58vh,575px);overflow-x:auto;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 70%,var(--panel)) var(--panel);overscroll-behavior-x:contain;background:var(--panel)}
+@supports (scrollbar-gutter:stable) {
+  #root .sheet-page .sheet-table-wrap {overflow-y:auto;scrollbar-gutter:stable}
+}
+#root .sheet-page .sheet-table-wrap:not([hidden]) {animation:sheet-reveal .14s var(--ease-out) both}
+#root .sheet-page .sheet-table-wrap:focus-visible {outline:2px solid var(--focus);outline-offset:-2px}
+#root .sheet-page .sheet-table {box-sizing:border-box;table-layout:fixed;width:100%;min-width:776px;border-collapse:separate;border-spacing:0;font-size:12px;isolation:isolate}
+#root .sheet-page .sheet-col-check {width:46px}
+#root .sheet-page .sheet-col-level {width:104px}
+#root .sheet-page .sheet-col-video {width:62px}
+#root .sheet-page .sheet-col-external {width:99px}
+#root .sheet-page .sheet-col-practice {width:69px}
+#root .sheet-page .sheet-col-source {width:56px}
+#root .sheet-page .sheet-col-notes {width:56px}
+#root .sheet-page .sheet-col-save {width:49px}
+#root .sheet-page .sheet-table th,#root .sheet-page .sheet-table td {box-sizing:border-box;border-top:0;border-bottom:1px solid var(--line);padding:5px 7px;vertical-align:middle}
+#root .sheet-page .sheet-table th[scope=row] {width:auto;min-width:0;white-space:normal;font-weight:500;overflow-wrap:anywhere}
+#root .sheet-page .sheet-table tr>td:first-child,#root .sheet-page .sheet-table thead th:first-child {padding-left:7px;text-align:center}
+#root .sheet-page .sheet-table th:nth-child(n+3),#root .sheet-page .sheet-table td:nth-child(n+3) {text-align:center}
+#root .sheet-page .sheet-table th[scope=col] {padding-block:9px;font:500 10px/1.35 var(--font-mono);white-space:normal;color:var(--muted);position:sticky;top:0;z-index:3;background:var(--panel2);border-bottom:1px solid var(--line)}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))) {
+  #root .sheet-page .sheet-table th[scope=col] {background:var(--glass);backdrop-filter:blur(12px) saturate(125%);-webkit-backdrop-filter:blur(12px) saturate(125%)}
+}
+#root .sheet-page .sheet-table tr:last-child>td,#root .sheet-page .sheet-table tr:last-child>th[scope=row] {border-bottom:0}
+#root .sheet-page .sheet-table .sheet-problem-row>td,#root .sheet-page .sheet-table .sheet-problem-row>th {background:var(--panel);transition:background .13s}
+#root .sheet-page .sheet-table .sheet-problem-row:hover>td,#root .sheet-page .sheet-table .sheet-problem-row:hover>th {background:var(--hover)}
+#root .sheet-page .sheet-table .sheet-problem-row:focus-within>td,#root .sheet-page .sheet-table .sheet-problem-row:focus-within>th {background:var(--hover)}
+#root .sheet-page .sheet-table .sheet-problem-row.sheet-next>td,#root .sheet-page .sheet-table .sheet-problem-row.sheet-next>th {background:color-mix(in srgb,var(--accent-subtle) 32%,var(--panel))}
+#root .sheet-page .sheet-table .sheet-problem-row.sheet-next:hover>td,#root .sheet-page .sheet-table .sheet-problem-row.sheet-next:hover>th {background:color-mix(in srgb,var(--accent-subtle) 55%,var(--panel))}
+#root .sheet-page .sheet-table .sheet-problem-row>td:first-child {position:sticky;left:0;z-index:2;border-right:1px solid var(--line);background-clip:padding-box}
+#root .sheet-page .sheet-table thead th:first-child {left:0;z-index:4;border-right:1px solid var(--line)}
+#root .sheet-page .sheet-row-title {font-size:12.5px;font-weight:520;line-height:1.45}
+#root .sheet-page .sheet-row-title a {overflow-wrap:anywhere}
+#root .sheet-page .sheet-row-title a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+#root .sheet-page .sheet-done .sheet-row-title {color:var(--muted)}
+#root .sheet-page .sheet-next-label,#root .sheet-page .sheet-pending {display:block;font-size:10px;line-height:1.3;font-weight:500;margin-top:2px;color:var(--muted)}
+#root .sheet-page .sheet-next-label {color:var(--accent)}
+#root .sheet-page .sheet-table input[type=checkbox] {width:17px;height:17px;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+#root .sheet-page .sheet-level {display:inline-block;padding:0;border:0;background:transparent;border-radius:0;font-size:11px;font-weight:550;white-space:nowrap;line-height:1.4;text-align:center}
+#root .sheet-page .sheet-level.foundation {color:var(--success)}
+#root .sheet-page .sheet-level.intermediate {color:var(--warning)}
+#root .sheet-page .sheet-level.advanced {color:var(--danger)}
+#root .sheet-page .sheet-resource-link,#root .sheet-page .sheet-action,#root .sheet-page .sheet-small {box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:32px;padding:5px 6px;border:1px solid transparent;border-radius:5px;background:transparent;font-size:11px;font-weight:500;line-height:1.2;vertical-align:middle;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .1s}
+#root .sheet-page .sheet-table .sheet-resource-link,#root .sheet-page .sheet-table .sheet-small[aria-pressed] {width:32px;height:32px;padding:4px}
+#root .sheet-page .sheet-table .sheet-action,#root .sheet-page .sheet-table .sheet-small:not([aria-pressed]) {height:32px}
+#root .sheet-page .sheet-table .sheet-small:not([aria-pressed]) {min-width:34px}
+#root .sheet-page .sheet-resource-link:hover,#root .sheet-page .sheet-action:hover,#root .sheet-page .sheet-small:hover {background:var(--panel);border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
+#root .sheet-page .sheet-resource-link:active,#root .sheet-page .sheet-action:active,#root .sheet-page .sheet-small:active {transform:translateY(1px)}
+#root .sheet-page .sheet-resource-link.sheet-youtube {color:#d94242}
+#root .sheet-page .sheet-resource-link.sheet-leetcode {color:var(--accent)}
+#root .sheet-page .sheet-resource-link.sheet-gfg {color:var(--success)}
+:root[data-theme=light] #root .sheet-page .sheet-resource-link.sheet-youtube {color:#b52a32}
+#root .sheet-page .sheet-resource-link svg {max-width:19px;max-height:16px}
+#root .sheet-page .sheet-gfg-icon {font:550 9px var(--font-mono);border-radius:3px;letter-spacing:-.04em}
+#root .sheet-page .sheet-action {color:var(--accent)}
+#root .sheet-page .sheet-source-action {font-family:var(--font-mono)}
+#root .sheet-page .sheet-small {color:var(--muted)}
+#root .sheet-page .sheet-small.saved,#root .sheet-page .sheet-small.sheet-has-note {color:var(--accent)}
+#root .sheet-page .sheet-small.saved {background:var(--accent-subtle)}
+#root .sheet-page .sheet-unavailable {display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:32px;vertical-align:middle;font-size:11px;color:var(--muted);opacity:.75}
+#root .sheet-page .sheet-note-row>td {padding:0;background:var(--panel2);text-align:left}
+#root .sheet-page .sheet-note {max-width:680px;gap:10px;padding:14px;text-align:left;white-space:normal}
+#root .sheet-page .sheet-note label {font-size:12px;font-weight:600}
+#root .sheet-page .sheet-note textarea {background:var(--panel);border:1px solid var(--line);border-radius:7px;font-size:12px;line-height:1.5;padding:10px;resize:vertical}
+#root .sheet-page .sheet-note .actions {gap:8px}
+#root .sheet-page .sheet-note .btn {min-height:32px;font-size:12px}
+#root .sheet-page .sheet-empty {display:grid;justify-items:start;gap:8px;padding:20px}
+#root .sheet-page .sheet-empty h2 {font-size:17px;font-weight:550}
+#root .sheet-page .sheet-footnote {margin:16px 0 0;font-size:11px;line-height:1.6}
+@media(max-width:1150px) and (min-width:901px) {
+  #root .sheet-page .sheet-progress-strip {grid-template-columns:minmax(0,1.35fr) minmax(75px,.58fr) minmax(50px,.4fr) minmax(100px,auto);gap:10px;padding:12px}
+  #root .sheet-page .sheet-progress-stat,#root .sheet-page .sheet-sync {padding-left:10px}
+  #root .sheet-page .sheet-filters {grid-template-columns:minmax(140px,1.5fr) repeat(3,minmax(0,1fr));gap:6px}
+}
+@media(max-width:900px) {
+  #root .sheet-page {padding-top:23px}
+  #root .sheet-page .sheet-toolbar {position:static;z-index:auto}
+  #root .sheet-page .sheet-module-toggle,#root .sheet-page .sheet-module {scroll-margin-top:64px}
+  #root .sheet-page .sheet-filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #root .sheet-page .sheet-search {grid-column:1/-1}
+  #root .sheet-page .sheet-filters select:last-child {grid-column:1/-1}
+  #root .sheet-page .sheet-toolbar-bottom {align-items:flex-start}
+  #root .sheet-page .sheet-progress-strip {grid-template-columns:minmax(0,1fr) minmax(70px,.42fr) minmax(55px,.32fr);gap:11px;padding:12px}
+  #root .sheet-page .sheet-sync {grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:8px 0 0;justify-content:space-between}
+  #root .sheet-page .sheet-table-wrap {max-height:min(66vh,575px)}
+}
+@media(max-width:640px) {
+  #root .sheet-page .sheet-page-heading {gap:7px;margin-bottom:15px}
+  #root .sheet-page .sheet-page-heading h1 {font-size:31px}
+  #root .sheet-page .sheet-page-context {font-size:10px}
+  #root .sheet-page .sheet-resume {font-size:11px;padding:7px;gap:4px}
+  #root .sheet-page .sheet-progress-strip {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:12px;margin-bottom:13px}
+  #root .sheet-page .sheet-progress-main {grid-column:1/-1}
+  #root .sheet-page .sheet-progress-stat {padding:8px 0 0;border-top:1px solid var(--line);border-left:0}
+  #root .sheet-page .sheet-progress-stat+.sheet-progress-stat {padding-left:10px;border-left:1px solid var(--line)}
+  #root .sheet-page .sheet-toolbar {padding:9px;gap:9px}
+  #root .sheet-page .sheet-toolbar-bottom {display:grid;gap:7px}
+  #root .sheet-page .sheet-toolbar-bottom .actions {justify-content:flex-start}
+  #root .sheet-page .sheet-toolbar .btn {min-height:34px;padding:6px 7px}
+  #root .sheet-page .sheet-module-toggle {grid-template-columns:14px 18px minmax(0,1fr) 59px;gap:6px;min-height:51px;padding:9px}
+  #root .sheet-page .sheet-module-name strong {font-size:12px}
+  #root .sheet-page .sheet-module-name small {font-size:10px}
+  #root .sheet-page .sheet-meter {grid-template-columns:minmax(0,1fr);gap:3px}
+  #root .sheet-page .sheet-meter span {min-width:0}
+  #root .sheet-page .sheet-module-content {padding:7px}
+  #root .sheet-page .sheet-group-toggle {grid-template-columns:14px minmax(0,1fr) 57px;gap:6px;padding:9px 8px;min-height:42px}
+  #root .sheet-page .sheet-group-name strong {font-size:11.5px}
+  #root .sheet-page .sheet-table-wrap {max-height:min(62vh,480px)}
+  #root .sheet-page .sheet-col-topic {width:auto}
+  #root .sheet-page .sheet-table {min-width:776px}
+  #root .sheet-page .sheet-note {width:min(650px,calc(100vw - 64px));max-width:100%;padding:12px}
+  #root .sheet-page .sheet-table .sheet-resource-link,#root .sheet-page .sheet-table .sheet-small[aria-pressed] {width:36px;height:36px;min-height:36px}
+  #root .sheet-page .sheet-table .sheet-action,#root .sheet-page .sheet-table .sheet-small:not([aria-pressed]) {height:36px;min-height:36px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #root .sheet-page .sheet-module-content,#root .sheet-page .sheet-table-wrap {animation:none!important}
+  #root .sheet-page .sheet-chevron {transition:none!important}
+}
