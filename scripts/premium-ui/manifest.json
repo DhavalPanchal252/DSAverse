@@ -1,0 +1,25 @@
+{
+  "files": {
+    "apps/web/src/App.tsx": {
+      "before": "0230fb149d94017c6e82096467736124a319eae7148211063685744cfdd70b25",
+      "after": "0835b9dc4eff964db9b8d76d1feafcb2234e839b894dda102ea56e8e1dab200c"
+    },
+    "apps/web/src/main.tsx": {
+      "before": "fe05fe86ccb961e49520eae50fb8b06fca5bc6d52d935ec4482de2c783a6b42f",
+      "after": "64d79c10f78217b5376ea9d787ed4787d095510a6348711dc69a0c7d3a20b0f4"
+    },
+    "apps/web/src/overview/Overview.tsx": {
+      "before": null,
+      "after": "f7120e367d20bfcfbe9c8aa6929d667c460f2ba5a614b3689516822860fe1873"
+    },
+    "apps/web/src/overview/model.ts": {
+      "before": null,
+      "after": "b2891fe297d7a35d036010f7da76f20fc089976d68a09c93043f86900fc4f367"
+    },
+    "apps/web/src/premium.css": {
+      "before": null,
+      "after": "77abf849c5de44fdff78d3ced19f5676ad3228ba8e81a3571f8c8204d082a3b5"
+    }
+  },
+  "test_sha256": "1cf9e80919f8d320c7034eb817014faf62618f5f5f8b51f87cf6e77ab4b37bc0"
+}
