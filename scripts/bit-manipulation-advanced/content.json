@@ -1,0 +1,796 @@
+{
+  "problems": [
+    {
+      "id": "bit2-single-number-i",
+      "title": "Single Number I — every other value appears twice",
+      "level": "Foundation",
+      "description": "Find the unique signed integer that appears once when every other distinct value occurs exactly twice.",
+      "contract": "Read n, followed by n signed 32-bit integers. Print the unique signed integer. 1 ≤ n ≤ 999; exactly one value has frequency 1 and every other distinct value has frequency 2. -2147483648 ≤ each array value ≤ 2147483647.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint main(){\n    int n;cin>>n;\n    vector<int32_t> a(n);\n    for(int32_t& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n4 1 2 1 2\n",
+          "expected": "4"
+        },
+        {
+          "input": "3\n-7 0 0\n",
+          "expected": "-7"
+        },
+        {
+          "input": "1\n-2147483648\n",
+          "expected": "-2147483648"
+        }
+      ]
+    },
+    {
+      "id": "bit2-single-number-ii",
+      "title": "Single Number II — every other value appears three times",
+      "level": "Intermediate",
+      "description": "Find the one signed integer appearing once when every other distinct value appears exactly three times.",
+      "contract": "Read n, followed by n signed 32-bit integers. Print the unique signed integer. 1 ≤ n ≤ 1000; exactly one value appears once and every other distinct value appears three times. -2147483648 ≤ each array value ≤ 2147483647.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint main(){\n    int n;cin>>n;\n    vector<int32_t> a(n);\n    for(int32_t& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n5 1 8 5 8 8 5\n",
+          "expected": "1"
+        },
+        {
+          "input": "4\n-2 -2 -2 -9\n",
+          "expected": "-9"
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bit2-single-number-iii",
+      "title": "Single Number III — two unique values",
+      "level": "Intermediate",
+      "description": "Find two distinct signed integers appearing once when every other value appears twice.",
+      "contract": "Read n, followed by n signed 32-bit integers. Print the two unique signed integers in ascending numerical order. 2 ≤ n ≤ 1000; exactly two distinct values occur once and every other distinct value occurs twice. -2147483648 ≤ each array value ≤ 2147483647.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint main(){\n    int n;cin>>n;\n    vector<int32_t> a(n);\n    for(int32_t& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n1 2 1 3 2 5\n",
+          "expected": "3 5"
+        },
+        {
+          "input": "4\n-2147483648 0 7 7\n",
+          "expected": "-2147483648 0"
+        },
+        {
+          "input": "2\n4 -4\n",
+          "expected": "-4 4"
+        }
+      ]
+    },
+    {
+      "id": "bit2-subsets",
+      "title": "Generate all subsets using bit masks",
+      "level": "Intermediate",
+      "description": "Enumerate all subsets of an array of distinct integers in increasing binary-mask order, preserving input index order inside each subset.",
+      "contract": "Read n, then n distinct integer values. Print subsets in increasing mask order, separated by a literal | token. Within each subset separate values by spaces; print EMPTY for the empty subset. 0 ≤ n ≤ 8; distinct values in [-1000,1000].",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint main(){\n    int n;cin>>n;\n    vector<int32_t> a(n);\n    for(int32_t& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "EMPTY | 1 | 2 | 1 2 | 3 | 1 3 | 2 3 | 1 2 3"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "EMPTY"
+        },
+        {
+          "input": "2\n7 -2\n",
+          "expected": "EMPTY | 7 | -2 | 7 -2"
+        }
+      ]
+    },
+    {
+      "id": "bit2-binary-power",
+      "title": "Compute power using binary exponentiation",
+      "level": "Intermediate",
+      "description": "Compute x raised to integer exponent n. Negative exponents use the reciprocal; define x^0=1, including 0^0 for this exercise.",
+      "contract": "Read a decimal base x and signed integer exponent n. Print the result in fixed decimal notation with exactly six digits after the decimal point. Normalize rounded zero to 0.000000. -10 ≤ x ≤ 10, at most two fractional digits; -2147483648 ≤ n ≤ 2147483647; if x=0 then n≥0. Exact result magnitude ≤ 1000000 and at least 0.0000001 away from any six-decimal rounding midpoint.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint main(){\n    long double x;int32_t n;cin>>x>>n;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 -3\n",
+          "expected": "0.125000"
+        },
+        {
+          "input": "-2 5\n",
+          "expected": "-32.000000"
+        },
+        {
+          "input": "1 -2147483648\n",
+          "expected": "1.000000"
+        }
+      ]
+    },
+    {
+      "id": "bit2-xor-one-to-n",
+      "title": "XOR of integers from 1 to n",
+      "level": "Foundation",
+      "description": "Compute XOR of every integer from 1 through n inclusive, using the repeating modulo-four pattern. Empty range n=0 gives 0.",
+      "contract": "Read n. Print the unsigned 32-bit XOR as a decimal integer. 0 ≤ n ≤ 4294967295.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint main(){\n    uint32_t n;cin>>n;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n",
+          "expected": "0"
+        },
+        {
+          "input": "10\n",
+          "expected": "11"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bit2-xor-range",
+      "title": "XOR of integers in an inclusive range",
+      "level": "Intermediate",
+      "description": "Compute XOR of every integer from L through R.",
+      "contract": "Read L and R. Print the unsigned 32-bit XOR as a decimal integer. 0 ≤ L ≤ R ≤ 4294967295.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint main(){\n    uint32_t l,r;cin>>l>>r;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 7\n",
+          "expected": "0"
+        },
+        {
+          "input": "0 3\n",
+          "expected": "0"
+        },
+        {
+          "input": "4294967295 4294967295\n",
+          "expected": "4294967295"
+        }
+      ]
+    },
+    {
+      "id": "bit2-divide-integers",
+      "title": "Divide two integers without multiplication, division or modulo",
+      "level": "Advanced",
+      "description": "Compute integer quotient truncated toward zero using bit shifts and subtraction, without multiplication, division, or modulo in the solution algorithm. Clamp overflow to the signed 32-bit range.",
+      "contract": "Read dividend a and nonzero divisor b. Print the clamped signed quotient. -2147483648 ≤ a,b ≤ 2147483647; b≠0.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint main(){\n    int32_t a,b;cin>>a>>b;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "40 3\n",
+          "expected": "13"
+        },
+        {
+          "input": "7 -3\n",
+          "expected": "-2"
+        },
+        {
+          "input": "-2147483648 -1\n",
+          "expected": "2147483647"
+        }
+      ]
+    },
+    {
+      "id": "bit2-alternating-binary",
+      "title": "Minimum flips to make a binary string alternating",
+      "level": "Foundation",
+      "description": "Find minimum single-character flips to make adjacent bits differ everywhere. There are only two alternating target patterns for a fixed length.",
+      "contract": "Read one whole line s, possibly empty. Print minimum number of flips. 0 ≤ length(s) ≤ 1000; characters are 0 or 1.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint main(){\n    string s;getline(cin,s);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "1111\n",
+          "expected": "2"
+        },
+        {
+          "input": "01010\n",
+          "expected": "0"
+        },
+        {
+          "input": "\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bit2-unique-binary",
+      "title": "Find a missing binary string by diagonal construction",
+      "level": "Intermediate",
+      "description": "Given n binary strings each of length n, construct the specific missing string obtained by flipping the ith bit of the ith input string. It is guaranteed to differ from every supplied row.",
+      "contract": "Read n followed by n binary tokens of length n. Print the n-bit diagonal-complement string. For deterministic grading, use this construction rather than an arbitrary missing string. 1 ≤ n ≤ 100; each row has exactly n binary digits; duplicates are allowed.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint main(){\n    int n;cin>>n;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2\n01\n10\n",
+          "expected": "11"
+        },
+        {
+          "input": "3\n111\n111\n000\n",
+          "expected": "001"
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "1"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "bit2-single-number-i": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/16_singleNumber1.cpp",
+      "statement": "Find the unique signed integer that appears once when every other distinct value occurs exactly twice.",
+      "input": "Read n, followed by n signed 32-bit integers.",
+      "output": "Print the unique signed integer.",
+      "constraints": "1 ≤ n ≤ 999; exactly one value has frequency 1 and every other distinct value has frequency 2. -2147483648 ≤ each array value ≤ 2147483647.",
+      "prerequisites": [
+        "Binary representation and XOR",
+        "Fixed-width integer arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "5\n4 1 2 1 2\n",
+          "expected": "4",
+          "explanation": "XOR cancels both pairs, leaving 4."
+        },
+        {
+          "input": "3\n-7 0 0\n",
+          "expected": "-7",
+          "explanation": "The unique value may be negative."
+        },
+        {
+          "input": "1\n-2147483648\n",
+          "expected": "-2147483648",
+          "explanation": "Even a one-element array with the signed minimum is valid."
+        }
+      ],
+      "hints": [
+        "Equal values XOR to zero.",
+        "Use an unsigned accumulator for fixed-width bit operations, then interpret the result as signed."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "The XOR of all values cancels equal pairs regardless of order.",
+          "steps": [
+            "Initialize an unsigned 32-bit accumulator to zero.",
+            "XOR each value’s unsigned 32-bit pattern into the accumulator.",
+            "Convert the resulting word back to signed decimal."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "4 XOR 1 XOR 2 XOR 1 XOR 2.",
+        "Rearrange by associativity: (1 XOR 1) and (2 XOR 2) cancel.",
+        "Only 4 remains."
+      ],
+      "mistakes": [
+        "Do not use summation or OR to cancel duplicates.",
+        "Do not print the unsigned encoding of a negative unique value."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint64_t signedWord(uint32_t x) {\n    return x<=uint32_t{2147483647} ? static_cast<int64_t>(x)\n         : static_cast<int64_t>(x)-int64_t{4294967296};\n}\n\nint main(){\n    int n;cin>>n;\n    vector<int32_t> a(n);\n    for(int32_t& x:a)cin>>x;\n    uint32_t result=0;\n    for(int32_t x:a)result^=static_cast<uint32_t>(x);\n    cout<<signedWord(result);\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit stdin, deterministic output and safe fixed-width arithmetic."
+    },
+    "bit2-single-number-ii": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/17_singleNumber2.cpp",
+      "statement": "Find the one signed integer appearing once when every other distinct value appears exactly three times.",
+      "input": "Read n, followed by n signed 32-bit integers.",
+      "output": "Print the unique signed integer.",
+      "constraints": "1 ≤ n ≤ 1000; exactly one value appears once and every other distinct value appears three times. -2147483648 ≤ each array value ≤ 2147483647.",
+      "prerequisites": [
+        "Binary representation and XOR",
+        "Fixed-width integer arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "7\n5 1 8 5 8 8 5\n",
+          "expected": "1",
+          "explanation": "Repeated triples cancel in bit counts modulo 3."
+        },
+        {
+          "input": "4\n-2 -2 -2 -9\n",
+          "expected": "-9",
+          "explanation": "Negative unique values require examination of the sign bit."
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "0",
+          "explanation": "The single zero remains."
+        }
+      ],
+      "hints": [
+        "For each bit, its contribution from repeated triples is divisible by three.",
+        "Maintain two masks for counts equal to 1 and 2 modulo three."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Track all 32 bit counts modulo three simultaneously via two disjoint masks.",
+          "steps": [
+            "Initialize ones=twos=0.",
+            "For each word x, update ones=(ones XOR x) AND NOT twos, then twos=(twos XOR x) AND NOT updated ones.",
+            "The remaining ones mask encodes the unique number; convert it to signed decimal."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Track a bit seen in three copies: first occurrence enters ones.",
+        "Second occurrence moves it into twos.",
+        "Third occurrence clears both; only the once-occurring value survives."
+      ],
+      "mistakes": [
+        "Ordinary XOR alone cannot cancel three equal copies.",
+        "The twos update must use the newly updated ones mask."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint64_t signedWord(uint32_t x) {\n    return x<=uint32_t{2147483647} ? static_cast<int64_t>(x)\n         : static_cast<int64_t>(x)-int64_t{4294967296};\n}\n\nint main(){\n    int n;cin>>n;\n    vector<int32_t> a(n);\n    for(int32_t& x:a)cin>>x;\n    uint32_t ones=0,twos=0;\n    for(int32_t v:a){\n        uint32_t x=static_cast<uint32_t>(v);\n        ones=(ones^x)&~twos;\n        twos=(twos^x)&~ones;\n    }\n    cout<<signedWord(ones);\n    return 0;\n}\n",
+      "sourceCaution": "Uses the source modulo-three bucket algorithm; handles sign bit with unsigned masks."
+    },
+    "bit2-single-number-iii": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/18_singleNumber3.cpp",
+      "statement": "Find two distinct signed integers appearing once when every other value appears twice.",
+      "input": "Read n, followed by n signed 32-bit integers.",
+      "output": "Print the two unique signed integers in ascending numerical order.",
+      "constraints": "2 ≤ n ≤ 1000; exactly two distinct values occur once and every other distinct value occurs twice. -2147483648 ≤ each array value ≤ 2147483647.",
+      "prerequisites": [
+        "Binary representation and XOR",
+        "Fixed-width integer arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "6\n1 2 1 3 2 5\n",
+          "expected": "3 5",
+          "explanation": "Repeated pairs cancel; 3 and 5 remain."
+        },
+        {
+          "input": "4\n-2147483648 0 7 7\n",
+          "expected": "-2147483648 0",
+          "explanation": "The distinguishing bit is bit 31 and must be isolated safely."
+        },
+        {
+          "input": "2\n4 -4\n",
+          "expected": "-4 4",
+          "explanation": "Sort the two signed results before printing."
+        }
+      ],
+      "hints": [
+        "XOR all values to get x XOR y.",
+        "Isolate a set bit in the combined XOR; the two unique values differ at that position."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Split all words into groups using the rightmost bit where the two unique values differ, then XOR each group.",
+          "steps": [
+            "XOR every value to compute combined, which is nonzero.",
+            "Compute mask=combined AND (0-combined) using unsigned subtraction.",
+            "Partition by that mask, XOR both groups, decode as signed and sort the pair."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 1,2,1,3,2,5, combined=3 XOR 5=6.",
+        "Lowest set bit of 6 is 2, separating 3 and 5.",
+        "Each group’s repeated pairs cancel; output 3 5."
+      ],
+      "mistakes": [
+        "Do not negate INT_MIN in signed arithmetic.",
+        "Sort signed values, not unsigned patterns."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nint64_t signedWord(uint32_t x) {\n    return x<=uint32_t{2147483647} ? static_cast<int64_t>(x)\n         : static_cast<int64_t>(x)-int64_t{4294967296};\n}\n\nint main(){\n    int n;cin>>n;\n    vector<int32_t> a(n);\n    for(int32_t& x:a)cin>>x;\n    uint32_t combined=0;\n    for(int32_t x:a)combined^=static_cast<uint32_t>(x);\n    uint32_t mask=combined&(uint32_t{0}-combined);\n    uint32_t first=0,second=0;\n    for(int32_t v:a){\n        uint32_t x=static_cast<uint32_t>(v);\n        if(x&mask)first^=x;else second^=x;\n    }\n    int64_t x=signedWord(first),y=signedWord(second);\n    if(x>y)swap(x,y);\n    cout<<x<<' '<<y;\n    return 0;\n}\n",
+      "sourceCaution": "Uses safe unsigned mask extraction; sorted signed order makes deterministic grading independent of bucket order."
+    },
+    "bit2-subsets": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/19_subsets.cpp",
+      "statement": "Enumerate all subsets of an array of distinct integers in increasing binary-mask order, preserving input index order inside each subset.",
+      "input": "Read n, then n distinct integer values.",
+      "output": "Print subsets in increasing mask order, separated by a literal | token. Within each subset separate values by spaces; print EMPTY for the empty subset.",
+      "constraints": "0 ≤ n ≤ 8; distinct values in [-1000,1000].",
+      "prerequisites": [
+        "Binary representation and XOR",
+        "Fixed-width integer arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "EMPTY | 1 | 2 | 1 2 | 3 | 1 3 | 2 3 | 1 2 3",
+          "explanation": "Masks 000 through 111 select elements by index."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "EMPTY",
+          "explanation": "There is exactly one subset of the empty set."
+        },
+        {
+          "input": "2\n7 -2\n",
+          "expected": "EMPTY | 7 | -2 | 7 -2",
+          "explanation": "Input order is retained even when values are not sorted."
+        }
+      ],
+      "hints": [
+        "There are 2^n masks, from zero through (1<<n)-1.",
+        "Bit i in a mask indicates whether input index i is included."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Enumerate each mask and stream a subset directly rather than storing the entire power set.",
+          "steps": [
+            "Loop masks from 0 to (1<<n)-1.",
+            "For each mask, scan input indices and output selected elements in input order.",
+            "Print EMPTY for zero mask and a | separator between subsets."
+          ],
+          "time": "O(n*2^n+1)",
+          "space": "O(1) auxiliary excluding input/output"
+        }
+      ],
+      "dryRun": [
+        "For [7,-2], masks 00,01,10,11.",
+        "00 produces EMPTY; 01 selects 7; 10 selects -2.",
+        "11 selects 7 then -2."
+      ],
+      "mistakes": [
+        "Do not sort input or subsets; canonical order is by mask.",
+        "Do not represent empty subset using only whitespace, since checker normalizes whitespace."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int32_t> a(n);\n    for(int32_t& x:a)cin>>x;\n    uint32_t count=uint32_t{1}<<n;\n    for(uint32_t mask=0;mask<count;++mask){\n        if(mask)cout<<\" | \";\n        if(mask==0){cout<<\"EMPTY\";continue;}\n        bool first=true;\n        for(int i=0;i<n;++i)if(mask&(uint32_t{1}<<i)){\n            if(!first)cout<<' ';\n            cout<<a[i];first=false;\n        }\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit EMPTY and | tokens for deterministic subset boundaries and caps n at 8 to bound exponential browser output."
+    },
+    "bit2-binary-power": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/20_power.cpp",
+      "statement": "Compute x raised to integer exponent n. Negative exponents use the reciprocal; define x^0=1, including 0^0 for this exercise.",
+      "input": "Read a decimal base x and signed integer exponent n.",
+      "output": "Print the result in fixed decimal notation with exactly six digits after the decimal point. Normalize rounded zero to 0.000000.",
+      "constraints": "-10 ≤ x ≤ 10, at most two fractional digits; -2147483648 ≤ n ≤ 2147483647; if x=0 then n≥0. Exact result magnitude ≤ 1000000 and at least 0.0000001 away from any six-decimal rounding midpoint.",
+      "prerequisites": [
+        "Binary representation and XOR",
+        "Fixed-width integer arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "2 -3\n",
+          "expected": "0.125000",
+          "explanation": "2^-3 = 1/8."
+        },
+        {
+          "input": "-2 5\n",
+          "expected": "-32.000000",
+          "explanation": "Odd positive exponent preserves negative sign."
+        },
+        {
+          "input": "1 -2147483648\n",
+          "expected": "1.000000",
+          "explanation": "Widen exponent before negation to avoid INT_MIN overflow."
+        }
+      ],
+      "hints": [
+        "Process exponent bits: multiply result when the current bit is 1.",
+        "Square base and halve exponent; for negative exponent use reciprocal first."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Repeated squaring uses O(log |n|) multiplications while preserving the product invariant.",
+          "steps": [
+            "Read x and n; widen n to int64_t before taking its magnitude.",
+            "If exponent is negative, invert x and negate exponent.",
+            "Multiply result for set bits, square base and shift exponent; normalize rounded zero and print six decimals."
+          ],
+          "time": "O(log(|n|+1)+1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "For 2^-3, replace base 2 with 0.5 and exponent 3.",
+        "Odd 3 gives result 0.5; square base to 0.25, shift exponent to 1.",
+        "Multiply 0.5*0.25=0.125, print 0.125000."
+      ],
+      "mistakes": [
+        "Do not negate the signed 32-bit minimum exponent before widening.",
+        "Do not rely on default floating-point formatting or emit negative zero."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\n\nint main(){\n    long double x;int32_t n;cin>>x>>n;\n    int64_t e=n;\n    if(e<0){x=1.0L/x;e=-e;}\n    long double result=1.0L;\n    while(e){\n        if(e&1)result*=x;\n        e>>=1;\n        if(e)x*=x;\n    }\n    if(fabs(result)<0.0000005L)result=0.0L;\n    cout<<fixed<<setprecision(6)<<result;\n    return 0;\n}\n",
+      "sourceCaution": "Exact-output arena has no numerical tolerance; six-decimal formatting, bounded magnitude and inputs away from rounding midpoints minimize platform differences. Supports INT_MIN exponent."
+    },
+    "bit2-xor-one-to-n": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/21_xorOfOneToN.cpp",
+      "statement": "Compute XOR of every integer from 1 through n inclusive, using the repeating modulo-four pattern. Empty range n=0 gives 0.",
+      "input": "Read n.",
+      "output": "Print the unsigned 32-bit XOR as a decimal integer.",
+      "constraints": "0 ≤ n ≤ 4294967295.",
+      "prerequisites": [
+        "Binary representation and XOR",
+        "Fixed-width integer arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "7\n",
+          "expected": "0",
+          "explanation": "A full aligned cycle ends with XOR zero."
+        },
+        {
+          "input": "10\n",
+          "expected": "11",
+          "explanation": "n mod 4=2 gives n+1."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "No values to XOR."
+        }
+      ],
+      "hints": [
+        "XOR from 1 to n repeats behavior every four n values.",
+        "Use n modulo 4 to choose the result."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "The four cases n mod 4 equal 0,1,2,3 map to n,1,n+1,0.",
+          "steps": [
+            "Compute n%4.",
+            "Select n, 1, n+1 or 0 according to the residue.",
+            "Print the selected unsigned value."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "For n=10, n%4=2.",
+        "The prefix XOR at 9 is 1.",
+        "1 XOR 10 equals 11."
+      ],
+      "mistakes": [
+        "Do not loop from 1 to a billion-scale n.",
+        "n=0 is valid and returns zero."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nuint32_t prefixXor(uint32_t n){\n    switch(n%uint32_t{4}){\n        case 0:return n;\n        case 1:return 1;\n        case 2:return n+uint32_t{1};\n        default:return 0;\n    }\n}\n\nint main(){\n    uint32_t n;cin>>n;\n    cout<<prefixXor(n);\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit stdin, deterministic output and safe fixed-width arithmetic."
+    },
+    "bit2-xor-range": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/22_xorOfRange.cpp",
+      "statement": "Compute XOR of every integer from L through R.",
+      "input": "Read L and R.",
+      "output": "Print the unsigned 32-bit XOR as a decimal integer.",
+      "constraints": "0 ≤ L ≤ R ≤ 4294967295.",
+      "prerequisites": [
+        "Binary representation and XOR",
+        "Fixed-width integer arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "4 7\n",
+          "expected": "0",
+          "explanation": "4 XOR 5 XOR 6 XOR 7 = 0."
+        },
+        {
+          "input": "0 3\n",
+          "expected": "0",
+          "explanation": "Including zero is harmless."
+        },
+        {
+          "input": "4294967295 4294967295\n",
+          "expected": "4294967295",
+          "explanation": "A singleton range equals its only element."
+        }
+      ],
+      "hints": [
+        "Let F(n) be XOR from 1 through n.",
+        "F(R) XOR F(L-1) cancels the unwanted prefix; handle L=0 separately."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Combine two constant-time prefix XOR results.",
+          "steps": [
+            "Evaluate prefix XOR of R using the four-case pattern.",
+            "For L>0 evaluate prefix XOR of L-1; otherwise use zero.",
+            "XOR both prefix results to cancel earlier values."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "L=4, R=7.",
+        "F(7)=0 and F(3)=0.",
+        "XOR gives 0, the desired range XOR."
+      ],
+      "mistakes": [
+        "Do not let L-1 wrap when L=0.",
+        "The range endpoints are inclusive."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\nuint32_t prefixXor(uint32_t n){\n    switch(n%uint32_t{4}){\n        case 0:return n;\n        case 1:return 1;\n        case 2:return n+uint32_t{1};\n        default:return 0;\n    }\n}\n\nint main(){\n    uint32_t l,r;cin>>l>>r;\n    uint32_t before=l?prefixXor(l-uint32_t{1}):uint32_t{0};\n    cout<<(prefixXor(r)^before);\n    return 0;\n}\n",
+      "sourceCaution": "Extends source to L=0 without unsigned underflow."
+    },
+    "bit2-divide-integers": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/23_divideTwoInt.cpp",
+      "statement": "Compute integer quotient truncated toward zero using bit shifts and subtraction, without multiplication, division, or modulo in the solution algorithm. Clamp overflow to the signed 32-bit range.",
+      "input": "Read dividend a and nonzero divisor b.",
+      "output": "Print the clamped signed quotient.",
+      "constraints": "-2147483648 ≤ a,b ≤ 2147483647; b≠0.",
+      "prerequisites": [
+        "Binary representation and XOR",
+        "Fixed-width integer arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "40 3\n",
+          "expected": "13",
+          "explanation": "40 / 3 truncates to 13."
+        },
+        {
+          "input": "7 -3\n",
+          "expected": "-2",
+          "explanation": "Truncation is toward zero, not floor."
+        },
+        {
+          "input": "-2147483648 -1\n",
+          "expected": "2147483647",
+          "explanation": "Positive overflow clamps to INT_MAX."
+        }
+      ],
+      "hints": [
+        "Widen operands before computing magnitudes.",
+        "Try quotient bits from 31 down to 0, subtracting a shifted divisor when it fits."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Greedily build the magnitude of quotient in binary, then restore sign and clamp.",
+          "steps": [
+            "Convert to 64-bit magnitudes and determine quotient sign.",
+            "For bit=31…0, if divisor shifted by bit fits remaining magnitude, subtract and set that quotient bit.",
+            "Apply sign in signed 64-bit and clamp to the int32 range."
+          ],
+          "time": "O(32), O(log(max magnitude+1)) for variable bit width",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "40/3: 3<<3=24 fits, remaining 16, quotient=8.",
+        "3<<2=12 fits, remaining 4, quotient=12.",
+        "3<<0=3 fits, remaining 1, quotient=13."
+      ],
+      "mistakes": [
+        "Do not use signed absolute value on INT_MIN.",
+        "Do not use multiplication in the final subtraction; subtract the shifted divisor."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\n\nint main(){\n    int32_t a,b;cin>>a>>b;\n    int64_t aa=a,bb=b;\n    bool negative=(aa<0)!=(bb<0);\n    uint64_t remaining=static_cast<uint64_t>(aa<0?-aa:aa);\n    uint64_t divisor=static_cast<uint64_t>(bb<0?-bb:bb);\n    uint64_t q=0;\n    for(int bit=31;bit>=0;--bit){\n        uint64_t shifted=divisor<<bit;\n        if(shifted<=remaining){remaining-=shifted;q|=uint64_t{1}<<bit;}\n    }\n    int64_t result=static_cast<int64_t>(q);\n    if(negative)result=-result;\n    result=max<int64_t>(numeric_limits<int32_t>::min(),min<int64_t>(numeric_limits<int32_t>::max(),result));\n    cout<<result;\n    return 0;\n}\n",
+      "sourceCaution": "Uses a single descending pass over 32 quotient bits, and avoids the multiplication still present in the source subtraction. Divisor zero is outside contract."
+    },
+    "bit2-alternating-binary": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/24_minOperationToMakeAlternativeBinary.cpp",
+      "statement": "Find minimum single-character flips to make adjacent bits differ everywhere. There are only two alternating target patterns for a fixed length.",
+      "input": "Read one whole line s, possibly empty.",
+      "output": "Print minimum number of flips.",
+      "constraints": "0 ≤ length(s) ≤ 1000; characters are 0 or 1.",
+      "prerequisites": [
+        "Binary representation and XOR",
+        "Fixed-width integer arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "1111\n",
+          "expected": "2",
+          "explanation": "Either 0101 or 1010 requires two changes."
+        },
+        {
+          "input": "01010\n",
+          "expected": "0",
+          "explanation": "Already alternating."
+        },
+        {
+          "input": "\n",
+          "expected": "0",
+          "explanation": "An empty string satisfies the condition."
+        }
+      ],
+      "hints": [
+        "Count mismatches against 0101…; the complement pattern has remaining mismatches.",
+        "No integer conversion is needed, even for a long string."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Use index parity to compare to one pattern, then choose the smaller mismatch count.",
+          "steps": [
+            "Initialize diff=0.",
+            "For each character compare its bit with index%2 and add the XOR.",
+            "Print min(diff, length-diff)."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "1111 compared to 0101 mismatches at indices 0 and 2.",
+        "The other pattern mismatches at indices 1 and 3.",
+        "Minimum is 2."
+      ],
+      "mistakes": [
+        "Do not convert a 1000-character string to a fixed-width number.",
+        "Do not assume the pattern must begin with 0."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\n\nint main(){\n    string s;getline(cin,s);\n    int diff=0,n=static_cast<int>(s.size());\n    for(int i=0;i<n;++i)diff+=(s[i]-'0')^(i&1);\n    cout<<min(diff,n-diff);\n    return 0;\n}\n",
+      "sourceCaution": "Supports long and empty binary strings without whole-number conversion."
+    },
+    "bit2-unique-binary": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/25_FindUniqueBinaryString.cpp",
+      "statement": "Given n binary strings each of length n, construct the specific missing string obtained by flipping the ith bit of the ith input string. It is guaranteed to differ from every supplied row.",
+      "input": "Read n followed by n binary tokens of length n.",
+      "output": "Print the n-bit diagonal-complement string. For deterministic grading, use this construction rather than an arbitrary missing string.",
+      "constraints": "1 ≤ n ≤ 100; each row has exactly n binary digits; duplicates are allowed.",
+      "prerequisites": [
+        "Binary representation and XOR",
+        "Fixed-width integer arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "2\n01\n10\n",
+          "expected": "11",
+          "explanation": "Diagonal bits 0 and 0 are flipped to 1 and 1."
+        },
+        {
+          "input": "3\n111\n111\n000\n",
+          "expected": "001",
+          "explanation": "The diagonal 1,1,0 becomes 0,0,1, differing from every row."
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "1",
+          "explanation": "The complement of the only row is missing."
+        }
+      ],
+      "hints": [
+        "Answer bit i must differ from row i at position i.",
+        "Process rows as they arrive and append the flipped diagonal bit."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Cantor diagonalization constructs a string that differs from each input row at one guaranteed position.",
+          "steps": [
+            "Read n and an empty output string.",
+            "For each row i, append 1 if row[i]=0, otherwise 0.",
+            "Print the constructed string; it cannot equal any row."
+          ],
+          "time": "O(n) diagonal operations after O(n²) input read",
+          "space": "O(n) output and one input-row buffer"
+        }
+      ],
+      "dryRun": [
+        "Rows 01 and 10: first row bit 0 is 0, append 1.",
+        "Second row bit 1 is 0, append 1.",
+        "11 differs from row 0 at position 0 and row 1 at position 1."
+      ],
+      "mistakes": [
+        "Do not enumerate 2^n possibilities.",
+        "Do not assume any missing string is accepted by an exact-output checker."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <cstdint>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\n#include <limits>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    string ans;\n    ans.reserve(n);\n    for(int i=0;i<n;++i){string row;cin>>row;ans+=row[i]=='0'?'1':'0';}\n    cout<<ans;\n    return 0;\n}\n",
+      "sourceCaution": "Requires the canonical diagonal answer because the existing checker uses exact output; time distinguishes diagonal construction from reading n² input characters."
+    }
+  }
+}

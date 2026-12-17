@@ -1,0 +1,1436 @@
+{
+  "problems": [
+    {
+      "id": "backtracking-all-target-subsequences",
+      "title": "All subsequences with target sum",
+      "level": "Intermediate",
+      "description": "List every index-distinct subsequence with sum k, visiting the include branch before the exclude branch. Equal value sequences at different indices are distinct. The empty subsequence is allowed.",
+      "contract": "Read n, n integers, then k. Print each selected sequence as [ values ] (empty: [ ]); print NONE if no solution. Preserve include-first DFS order. 0 ≤ n ≤ 14; |a[i]| ≤ 1000; |k| ≤ 14000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 1 2 1 2\n",
+          "expected": "[ 1 1 ]\n[ 2 ]"
+        },
+        {
+          "input": "2 2 4 3\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "2 0 0 0\n",
+          "expected": "[ 0 0 ]\n[ 0 ]\n[ 0 ]\n[  ]"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-first-target-subsequence",
+      "title": "First subsequence with target sum",
+      "level": "Intermediate",
+      "description": "Find the first index-distinct subsequence with sum k, visiting the include branch before the exclude branch. Equal value sequences at different indices are distinct. The empty subsequence is allowed.",
+      "contract": "Read n, n integers, then k. Print each selected sequence as [ values ] (empty: [ ]); print NONE if no solution. Print only the first match. 0 ≤ n ≤ 14; |a[i]| ≤ 1000; |k| ≤ 14000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 1 2 1 2\n",
+          "expected": "[ 1 1 ]"
+        },
+        {
+          "input": "2 2 4 3\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "2 0 0 0\n",
+          "expected": "[ 0 0 ]"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-combination-sum",
+      "title": "Combination Sum I",
+      "level": "Intermediate",
+      "description": "Find unique nondecreasing combinations of positive candidates summing to target. Each distinct candidate may be used repeatedly.",
+      "contract": "Read n, n candidate integers, then k. Print lexicographically sorted combinations as [ values ], or NONE. For k=0 print [ ]. 1 ≤ n ≤ 7; 1 ≤ a[i] ≤ 30; 0 ≤ k ≤ 18; candidates distinct.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 2 3 6 7 7\n",
+          "expected": "[ 2 2 3 ]\n[ 7 ]"
+        },
+        {
+          "input": "2 4 6 3\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "2 2 3 0\n",
+          "expected": "[  ]"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-combination-sum-ii",
+      "title": "Combination Sum II",
+      "level": "Intermediate",
+      "description": "Find unique nondecreasing combinations of positive candidates summing to target. Each input position may be used at most once, and duplicate value combinations must be removed.",
+      "contract": "Read n, n candidate integers, then k. Print lexicographically sorted combinations as [ values ], or NONE. For k=0 print [ ]. 1 ≤ n ≤ 14; 1 ≤ a[i] ≤ 30; 0 ≤ k ≤ 100.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 1 1 2 3\n",
+          "expected": "[ 1 2 ]"
+        },
+        {
+          "input": "2 4 6 3\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "2 2 2 0\n",
+          "expected": "[  ]"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-subset-sums",
+      "title": "All subset sums",
+      "level": "Intermediate",
+      "description": "Find the sums of every subset of indices, including the empty subset. Keep repeated sums and sort numerically.",
+      "contract": "Read n followed by n integers. Print 2^n sums in ascending order. 0 ≤ n ≤ 14; |a[i]| ≤ 100000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 2 3\n",
+          "expected": "0 2 3 5"
+        },
+        {
+          "input": "2 0 0\n",
+          "expected": "0 0 0 0"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-unique-subsets",
+      "title": "Unique subsets with duplicates",
+      "level": "Intermediate",
+      "description": "Enumerate every distinct multiset subset, including empty. Each result is nondecreasing.",
+      "contract": "Read n followed by n integers. Print lexicographically sorted subsets as [ values ]; empty is [ ]. 0 ≤ n ≤ 12; |a[i]| ≤ 1000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 1 2 2\n",
+          "expected": "[  ]\n[ 1 ]\n[ 1 2 ]\n[ 1 2 2 ]\n[ 2 ]\n[ 2 2 ]"
+        },
+        {
+          "input": "0\n",
+          "expected": "[  ]"
+        },
+        {
+          "input": "3 4 4 4\n",
+          "expected": "[  ]\n[ 4 ]\n[ 4 4 ]\n[ 4 4 4 ]"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-permutations",
+      "title": "Permutations of distinct integers",
+      "level": "Intermediate",
+      "description": "Generate all permutations of distinct integers in lexicographic order.",
+      "contract": "Read n and n distinct integers. Print each permutation as [ values ]. 1 ≤ n ≤ 7; |a[i]| ≤ 1000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 3 1 2\n",
+          "expected": "[ 1 2 3 ]\n[ 1 3 2 ]\n[ 2 1 3 ]\n[ 2 3 1 ]\n[ 3 1 2 ]\n[ 3 2 1 ]"
+        },
+        {
+          "input": "1 7\n",
+          "expected": "[ 7 ]"
+        },
+        {
+          "input": "2 -1 0\n",
+          "expected": "[ -1 0 ]\n[ 0 -1 ]"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-combination-sum-iii",
+      "title": "Combination Sum III",
+      "level": "Intermediate",
+      "description": "Choose exactly k distinct numbers from 1 to 9 that sum to target n.",
+      "contract": "Read k and n. Print lexicographically sorted combinations as [ values ], or NONE. 1 ≤ k ≤ 9; 0 ≤ n ≤ 45.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 7\n",
+          "expected": "[ 1 2 4 ]"
+        },
+        {
+          "input": "3 9\n",
+          "expected": "[ 1 2 6 ]\n[ 1 3 5 ]\n[ 2 3 4 ]"
+        },
+        {
+          "input": "4 1\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-phone-letters",
+      "title": "Phone keypad letter combinations",
+      "level": "Intermediate",
+      "description": "Generate all letter strings corresponding to digits 2–9 on a standard phone keypad.",
+      "contract": "Read a digit string. Print combinations in lexicographic order, one per line. 1 ≤ length ≤ 5; digits 2–9 only.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "23\n",
+          "expected": "ad\nae\naf\nbd\nbe\nbf\ncd\nce\ncf"
+        },
+        {
+          "input": "7\n",
+          "expected": "p\nq\nr\ns"
+        },
+        {
+          "input": "9\n",
+          "expected": "w\nx\ny\nz"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-parentheses",
+      "title": "Generate balanced parentheses",
+      "level": "Intermediate",
+      "description": "Generate every balanced sequence of n pairs of parentheses in lexicographic order.",
+      "contract": "Read n. Print each balanced string on a separate line. 1 ≤ n ≤ 7.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2\n",
+          "expected": "(())\n()()"
+        },
+        {
+          "input": "1\n",
+          "expected": "()"
+        },
+        {
+          "input": "3\n",
+          "expected": "((()))\n(()())\n(())()\n()(())\n()()()"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-palindrome-partitions",
+      "title": "Palindrome partitioning",
+      "level": "Intermediate",
+      "description": "Split a lowercase word into contiguous nonempty palindromes. List every valid partition, trying shorter next pieces before longer ones.",
+      "contract": "Read a lowercase word s. Print each partition as [ pieces ], in lexicographic sequence order. 1 ≤ |s| ≤ 12.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "aab\n",
+          "expected": "[ a a b ]\n[ aa b ]"
+        },
+        {
+          "input": "a\n",
+          "expected": "[ a ]"
+        },
+        {
+          "input": "aba\n",
+          "expected": "[ a b a ]\n[ aba ]"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-n-queens",
+      "title": "N-Queens arrangements",
+      "level": "Advanced",
+      "description": "Place n queens on an n×n chessboard so no two share a row, column or diagonal. Represent an arrangement by the 1-based column of the queen in each row.",
+      "contract": "Read n. Print arrangements as [ columns ] in lexicographic order, or NONE. 1 ≤ n ≤ 9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n",
+          "expected": "[ 2 4 1 3 ]\n[ 3 1 4 2 ]"
+        },
+        {
+          "input": "2\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "1\n",
+          "expected": "[ 1 ]"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-rat-maze",
+      "title": "Rat in a maze",
+      "level": "Advanced",
+      "description": "List all simple four-direction paths from the top-left to bottom-right of a square binary grid. A 1 is open and a 0 is blocked. No cell may be revisited within a path.",
+      "contract": "Read n followed by n² binary integers in row order. Print path strings in lexicographic D,L,R,U order; NONE if no path, EMPTY for a valid zero-move path. 1 ≤ n ≤ 4.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 1 1 1 1\n",
+          "expected": "DR\nRD"
+        },
+        {
+          "input": "2 1 0 0 1\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "1 1\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-graph-coloring",
+      "title": "M-coloring problem",
+      "level": "Advanced",
+      "description": "Decide whether an undirected simple graph can be colored with at most m colors, such that endpoints of each edge have different colors.",
+      "contract": "Read n and e, then e pairs of zero-based vertices, then m. Print YES or NO. 1 ≤ n ≤ 9; 0 ≤ e ≤ n(n−1)/2; 1 ≤ m ≤ 4; no loops or duplicate edges.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 3 0 1 1 2 2 0 2\n",
+          "expected": "NO"
+        },
+        {
+          "input": "3 3 0 1 1 2 2 0 3\n",
+          "expected": "YES"
+        },
+        {
+          "input": "3 0 1\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-sudoku",
+      "title": "Sudoku solver",
+      "level": "Advanced",
+      "description": "Complete a 9×9 Sudoku grid. Each row, column and 3×3 box must contain digits 1–9 once. Given clues must be preserved. Inputs have a unique solution or are inconsistent/unsolvable.",
+      "contract": "Read nine strings of nine characters: digits 1–9 or . for blank. Print nine completed digit strings, or NONE if no solution. Fixed 9×9 grid; valid puzzles have a unique solution, at most 55 blanks.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "53..7.... 6..195... .98....6. 8...6...3 4..8.3..1 7...2...6 .6....28. ...419..5 ....8..79\n",
+          "expected": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179"
+        },
+        {
+          "input": "534678912 672195348 198342567 859761423 426853791 713924856 961537284 287419635 345286179\n",
+          "expected": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179"
+        },
+        {
+          "input": ".34678912 672195348 198342567 859761423 426853791 713924856 961537284 287419635 345286179\n",
+          "expected": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-word-search",
+      "title": "Word search in a grid",
+      "level": "Advanced",
+      "description": "Determine whether a word can be spelled by adjacent cells in a rectangular grid using up/down/left/right moves. No cell may be reused in a single match.",
+      "contract": "Read r c, then r strings of c uppercase letters, then a nonempty uppercase word. Print YES or NO. 1 ≤ r,c ≤ 5; 1 ≤ |word| ≤ 12.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 2 AB CD ABD\n",
+          "expected": "YES"
+        },
+        {
+          "input": "2 2 AB CD ABA\n",
+          "expected": "NO"
+        },
+        {
+          "input": "1 1 X X\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-word-break",
+      "title": "Word break with memoization",
+      "level": "Advanced",
+      "description": "Decide whether a word can be split into a sequence of dictionary words, reusing dictionary entries as needed.",
+      "contract": "Read s, n, then n nonempty lowercase dictionary words. Print YES or NO. 1 ≤ |s| ≤ 100; 0 ≤ n ≤ 100; word length ≤ 30.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "applepenapple 2 apple pen\n",
+          "expected": "YES"
+        },
+        {
+          "input": "catsandog 5 cats dog sand and cat\n",
+          "expected": "NO"
+        },
+        {
+          "input": "a 0\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "backtracking-expression-operators",
+      "title": "Expression add operators",
+      "level": "Advanced",
+      "description": "Insert binary +, - or * between digits of a decimal string, or concatenate adjacent digits into one operand, so the expression equals target. No leading zeros in multi-digit operands. Standard multiplication precedence applies.",
+      "contract": "Read digit string and signed target. Print matching expressions in ASCII lexicographic order, one per line; NONE if no expression. 1 ≤ |digits| ≤ 9; |target| ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nint main() {\n    // TODO: implement the input contract and recursive search.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "123 6\n",
+          "expected": "1*2*3\n1+2+3"
+        },
+        {
+          "input": "105 5\n",
+          "expected": "1*0+5\n10-5"
+        },
+        {
+          "input": "00 0\n",
+          "expected": "0*0\n0+0\n0-0"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "backtracking-all-target-subsequences": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/10_GenerateSubsequenceWithsumK.cpp",
+      "statement": "List every index-distinct subsequence with sum k, visiting the include branch before the exclude branch. Equal value sequences at different indices are distinct. The empty subsequence is allowed.",
+      "input": "Read n, n integers, then k.",
+      "output": "Print each selected sequence as [ values ] (empty: [ ]); print NONE if no solution. Preserve include-first DFS order.",
+      "constraints": "0 ≤ n ≤ 14; |a[i]| ≤ 1000; |k| ≤ 14000.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "3 1 2 1 2\n",
+          "expected": "[ 1 1 ]\n[ 2 ]",
+          "explanation": "[1,1] is reached before [2]."
+        },
+        {
+          "input": "2 2 4 3\n",
+          "expected": "NONE",
+          "explanation": "No combination of 2 and 4 gives 3."
+        },
+        {
+          "input": "2 0 0 0\n",
+          "expected": "[ 0 0 ]\n[ 0 ]\n[ 0 ]\n[  ]",
+          "explanation": "Zeros create multiple distinct index selections."
+        }
+      ],
+      "hints": [
+        "Keep an index, remainder and current sequence.",
+        "Try including the next element; undo it before skipping."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "The remainder is the target minus the chosen values. At a leaf it must be zero.",
+          "steps": [
+            "Keep an index, remainder and current sequence.",
+            "Try including the next element; undo it before skipping.",
+            "At a leaf print if remainder is zero. Continue to enumerate every leaf."
+          ],
+          "time": "O(n × 2^n) including output",
+          "space": "O(n) stack and current sequence"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,1], k=2, take first 1 and skip 2.",
+        "Take last 1: [1,1] succeeds.",
+        "The skip-first branch can choose [2]. Print [2] as the second match."
+      ],
+      "mistakes": [
+        "Do not prune negative remainders: values may be negative.",
+        "Do not remove duplicates from index-distinct results.",
+        "Restore the current sequence after each branch."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid row(const vector<int>& v) {\n    cout << \"[ \";\n    for(int x:v) cout << x << \" \";\n    cout << \"]\\n\";\n}\nvoid go(const vector<int>&a,size_t i,int rem,vector<int>&cur,bool& found) {\n    if(i==a.size()) {\n        if(rem==0) {\n            row(cur);\n            found=true;\n        }\n        return;\n    }\n    cur.push_back(a[i]);\n    go(a,i+1,rem-a[i],cur,found);\n    cur.pop_back();\n    go(a,i+1,rem,cur,found);\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<int>a(n);\n    for(int& x:a)cin>>x;\n    int k;\n    cin>>k;\n    vector<int>cur;\n    bool found=false;\n    go(a,0,k,cur,found);\n    if(!found)cout<<\"NONE\";\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-first-target-subsequence": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/11_GenerateOnlyOneSubsequenceWithsumK.cpp",
+      "statement": "Find the first index-distinct subsequence with sum k, visiting the include branch before the exclude branch. Equal value sequences at different indices are distinct. The empty subsequence is allowed.",
+      "input": "Read n, n integers, then k.",
+      "output": "Print each selected sequence as [ values ] (empty: [ ]); print NONE if no solution. Print only the first match.",
+      "constraints": "0 ≤ n ≤ 14; |a[i]| ≤ 1000; |k| ≤ 14000.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "3 1 2 1 2\n",
+          "expected": "[ 1 1 ]",
+          "explanation": "[1,1] is reached before [2]."
+        },
+        {
+          "input": "2 2 4 3\n",
+          "expected": "NONE",
+          "explanation": "No combination of 2 and 4 gives 3."
+        },
+        {
+          "input": "2 0 0 0\n",
+          "expected": "[ 0 0 ]",
+          "explanation": "Zeros create multiple distinct index selections."
+        }
+      ],
+      "hints": [
+        "Keep an index, remainder and current sequence.",
+        "Try including the next element; undo it before skipping."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "The remainder is the target minus the chosen values. At a leaf it must be zero.",
+          "steps": [
+            "Keep an index, remainder and current sequence.",
+            "Try including the next element; undo it before skipping.",
+            "At a leaf print if remainder is zero. Propagate true to stop searching."
+          ],
+          "time": "O(2^n + n) worst case",
+          "space": "O(n) stack and current sequence"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,1], k=2, take first 1 and skip 2.",
+        "Take last 1: [1,1] succeeds.",
+        "The skip-first branch can choose [2]. Stop after [1,1]."
+      ],
+      "mistakes": [
+        "Do not prune negative remainders: values may be negative.",
+        "Do not remove duplicates from index-distinct results.",
+        "Restore the current sequence after each branch."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid row(const vector<int>& v) {\n    cout << \"[ \";\n    for(int x:v) cout << x << \" \";\n    cout << \"]\\n\";\n}\nbool go(const vector<int>&a,size_t i,int rem,vector<int>&cur,bool& found) {\n    if(i==a.size()) {\n        if(rem==0) {\n            row(cur);\n            found=true;\n            return true;\n        }\n        return false;\n    }\n    cur.push_back(a[i]);\n    bool ok=go(a,i+1,rem-a[i],cur,found);\n    cur.pop_back();\n    if(ok)return true;\n    return go(a,i+1,rem,cur,found);\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<int>a(n);\n    for(int& x:a)cin>>x;\n    int k;\n    cin>>k;\n    vector<int>cur;\n    bool found=false;\n    go(a,0,k,cur,found);\n    if(!found)cout<<\"NONE\";\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-combination-sum": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/12_CombinationSum.cpp",
+      "statement": "Find unique nondecreasing combinations of positive candidates summing to target. Each distinct candidate may be used repeatedly.",
+      "input": "Read n, n candidate integers, then k.",
+      "output": "Print lexicographically sorted combinations as [ values ], or NONE. For k=0 print [ ].",
+      "constraints": "1 ≤ n ≤ 7; 1 ≤ a[i] ≤ 30; 0 ≤ k ≤ 18; candidates distinct.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "4 2 3 6 7 7\n",
+          "expected": "[ 2 2 3 ]\n[ 7 ]",
+          "explanation": "All valid combinations are emitted exactly once."
+        },
+        {
+          "input": "2 4 6 3\n",
+          "expected": "NONE",
+          "explanation": "All candidates exceed or cannot form the target."
+        },
+        {
+          "input": "2 2 3 0\n",
+          "expected": "[  ]",
+          "explanation": "The empty combination sums to zero."
+        }
+      ],
+      "hints": [
+        "Sort the candidates and carry the remaining target.",
+        "Loop from start; skip equal siblings and break when a value exceeds the remainder."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "Sorting enables duplicate suppression and pruning. The start index determines which candidates remain available.",
+          "steps": [
+            "Sort the candidates and carry the remaining target.",
+            "Loop from start; skip equal siblings and break when a value exceeds the remainder.",
+            "Append, recurse at the same index, then pop. Emit immediately when remainder is zero."
+          ],
+          "time": "O(n × (n+1)^k) loose bound including output",
+          "space": "O(n+k) stack and path"
+        }
+      ],
+      "dryRun": [
+        "Candidates [2,3,6,7], target 7.",
+        "Choose 2 twice, then 3 to reach 7.",
+        "Undo the branch; choosing 7 alone also succeeds."
+      ],
+      "mistakes": [
+        "Do not move to the wrong next index.",
+        "Only positive candidates permit remainder pruning.",
+        "Skip duplicates at the same depth, not across all depths."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid row(const vector<int>& v) {\n    cout << \"[ \";\n    for(int x:v) cout << x << \" \";\n    cout << \"]\\n\";\n}\nvoid go(const vector<int>& a,size_t start,int rem,vector<int>&cur,bool&found) {\n    if(rem==0) {\n        row(cur);\n        found=true;\n        return;\n    }\n    for(size_t i=start;i<a.size();++i) {\n        if(i>start && a[i]==a[i-1])continue;\n        if(a[i]>rem)break;\n        cur.push_back(a[i]);\n        go(a,i,rem-a[i],cur,found);\n        cur.pop_back();\n    }\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<int>a(n);\n    for(int& x:a)cin>>x;\n    int k;\n    cin>>k;\n    sort(a.begin(),a.end());\n    vector<int>cur;\n    bool found=false;\n    go(a,0,k,cur,found);\n    if(!found)cout<<\"NONE\";\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-combination-sum-ii": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/13_CombinationSum2.cpp",
+      "statement": "Find unique nondecreasing combinations of positive candidates summing to target. Each input position may be used at most once, and duplicate value combinations must be removed.",
+      "input": "Read n, n candidate integers, then k.",
+      "output": "Print lexicographically sorted combinations as [ values ], or NONE. For k=0 print [ ].",
+      "constraints": "1 ≤ n ≤ 14; 1 ≤ a[i] ≤ 30; 0 ≤ k ≤ 100.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "3 1 1 2 3\n",
+          "expected": "[ 1 2 ]",
+          "explanation": "All valid combinations are emitted exactly once."
+        },
+        {
+          "input": "2 4 6 3\n",
+          "expected": "NONE",
+          "explanation": "All candidates exceed or cannot form the target."
+        },
+        {
+          "input": "2 2 2 0\n",
+          "expected": "[  ]",
+          "explanation": "The empty combination sums to zero."
+        }
+      ],
+      "hints": [
+        "Sort the candidates and carry the remaining target.",
+        "Loop from start; skip equal siblings and break when a value exceeds the remainder."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "Sorting enables duplicate suppression and pruning. The start index determines which candidates remain available.",
+          "steps": [
+            "Sort the candidates and carry the remaining target.",
+            "Loop from start; skip equal siblings and break when a value exceeds the remainder.",
+            "Append, recurse at the next index, then pop. Emit immediately when remainder is zero."
+          ],
+          "time": "O(n × 2^n) including output",
+          "space": "O(n) stack and path"
+        }
+      ],
+      "dryRun": [
+        "Candidates [1,1,2], target 3.",
+        "Choose first 1, then 2 to reach 3.",
+        "Skip the second 1 at the root to avoid another [1,2]."
+      ],
+      "mistakes": [
+        "Do not move to the wrong next index.",
+        "Only positive candidates permit remainder pruning.",
+        "Skip duplicates at the same depth, not across all depths."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid row(const vector<int>& v) {\n    cout << \"[ \";\n    for(int x:v) cout << x << \" \";\n    cout << \"]\\n\";\n}\nvoid go(const vector<int>& a,size_t start,int rem,vector<int>&cur,bool&found) {\n    if(rem==0) {\n        row(cur);\n        found=true;\n        return;\n    }\n    for(size_t i=start;i<a.size();++i) {\n        if(i>start && a[i]==a[i-1])continue;\n        if(a[i]>rem)break;\n        cur.push_back(a[i]);\n        go(a,i+1,rem-a[i],cur,found);\n        cur.pop_back();\n    }\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<int>a(n);\n    for(int& x:a)cin>>x;\n    int k;\n    cin>>k;\n    sort(a.begin(),a.end());\n    vector<int>cur;\n    bool found=false;\n    go(a,0,k,cur,found);\n    if(!found)cout<<\"NONE\";\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-subset-sums": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/14_SubsetSum.cpp",
+      "statement": "Find the sums of every subset of indices, including the empty subset. Keep repeated sums and sort numerically.",
+      "input": "Read n followed by n integers.",
+      "output": "Print 2^n sums in ascending order.",
+      "constraints": "0 ≤ n ≤ 14; |a[i]| ≤ 100000.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "2 2 3\n",
+          "expected": "0 2 3 5",
+          "explanation": "The four choices have sums 0,2,3,5."
+        },
+        {
+          "input": "2 0 0\n",
+          "expected": "0 0 0 0",
+          "explanation": "All four subsets have sum zero."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "The empty subset has sum zero."
+        }
+      ],
+      "hints": [
+        "Carry the accumulated sum and index.",
+        "At each index recurse with and without the value."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "The include/exclude tree gives one sum for each subset.",
+          "steps": [
+            "Carry the accumulated sum and index.",
+            "At each index recurse with and without the value.",
+            "Collect the sum at every leaf; sort and print."
+          ],
+          "time": "O(n × 2^n) including sorting",
+          "space": "O(2^n) result storage + O(n) stack"
+        }
+      ],
+      "dryRun": [
+        "For [2,3], take both: sum 5.",
+        "Take just 2 or just 3: sums 2,3.",
+        "Skip both: 0. Sort to 0,2,3,5."
+      ],
+      "mistakes": [
+        "Do not discard duplicates.",
+        "Include the empty subset."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid go(const vector<int>&a,size_t i,int sum,vector<int>&v) {\n    if(i==a.size()) {\n        v.push_back(sum);\n        return;\n    }\n    go(a,i+1,sum+a[i],v);\n    go(a,i+1,sum,v);\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<int>a(n);\n    for(int& x:a)cin>>x;\n    vector<int>v;\n    go(a,0,0,v);\n    sort(v.begin(),v.end());\n    for(int x:v)cout<<x<<\" \";\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-unique-subsets": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/15_Subset2.cpp",
+      "statement": "Enumerate every distinct multiset subset, including empty. Each result is nondecreasing.",
+      "input": "Read n followed by n integers.",
+      "output": "Print lexicographically sorted subsets as [ values ]; empty is [ ].",
+      "constraints": "0 ≤ n ≤ 12; |a[i]| ≤ 1000.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "3 1 2 2\n",
+          "expected": "[  ]\n[ 1 ]\n[ 1 2 ]\n[ 1 2 2 ]\n[ 2 ]\n[ 2 2 ]",
+          "explanation": "Six unique subsets, including empty."
+        },
+        {
+          "input": "0\n",
+          "expected": "[  ]",
+          "explanation": "Only the empty subset exists."
+        },
+        {
+          "input": "3 4 4 4\n",
+          "expected": "[  ]\n[ 4 ]\n[ 4 4 ]\n[ 4 4 4 ]",
+          "explanation": "Choose zero through three copies of 4."
+        }
+      ],
+      "hints": [
+        "Sort input and start with an empty path.",
+        "Emit the path on entry. Loop from start, skipping equal adjacent values at that depth."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "After sorting, skip repeated sibling choices to construct each value sequence once.",
+          "steps": [
+            "Sort input and start with an empty path.",
+            "Emit the path on entry. Loop from start, skipping equal adjacent values at that depth.",
+            "Choose an element, recurse at i+1, then remove it."
+          ],
+          "time": "O(n × 2^n) including output",
+          "space": "O(n) path and stack"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,2], emit empty and choose 1.",
+        "From [1], choose 2 and then another 2.",
+        "Back at root choose the first 2; skip the second 2 as a sibling."
+      ],
+      "mistakes": [
+        "Skipping all equal values would lose [2,2].",
+        "Emit the empty subset before exploring."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid row(const vector<int>& v) {\n    cout << \"[ \";\n    for(int x:v) cout << x << \" \";\n    cout << \"]\\n\";\n}\nvoid go(const vector<int>&a,size_t start,vector<int>&cur) {\n    row(cur);\n    for(size_t i=start;i<a.size();++i) {\n        if(i>start&&a[i]==a[i-1])continue;\n        cur.push_back(a[i]);\n        go(a,i+1,cur);\n        cur.pop_back();\n    }\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<int>a(n);\n    for(int& x:a)cin>>x;\n    sort(a.begin(),a.end());\n    vector<int>cur;\n    go(a,0,cur);\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-permutations": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/16_permutation.cpp",
+      "statement": "Generate all permutations of distinct integers in lexicographic order.",
+      "input": "Read n and n distinct integers.",
+      "output": "Print each permutation as [ values ].",
+      "constraints": "1 ≤ n ≤ 7; |a[i]| ≤ 1000.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "3 3 1 2\n",
+          "expected": "[ 1 2 3 ]\n[ 1 3 2 ]\n[ 2 1 3 ]\n[ 2 3 1 ]\n[ 3 1 2 ]\n[ 3 2 1 ]",
+          "explanation": "Six permutations in sorted order."
+        },
+        {
+          "input": "1 7\n",
+          "expected": "[ 7 ]",
+          "explanation": "One possible ordering."
+        },
+        {
+          "input": "2 -1 0\n",
+          "expected": "[ -1 0 ]\n[ 0 -1 ]",
+          "explanation": "Both orderings are distinct."
+        }
+      ],
+      "hints": [
+        "Sort input to define traversal order.",
+        "At each depth choose any unused position, mark it and append its value."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "Mark input positions already used, and fill one slot at each recursion level.",
+          "steps": [
+            "Sort input to define traversal order.",
+            "At each depth choose any unused position, mark it and append its value.",
+            "At depth n emit the permutation; restore the mark and path when returning."
+          ],
+          "time": "O(n × n!)",
+          "space": "O(n) auxiliary space"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,3], choose 1 then 2 then 3.",
+        "Undo 2 and choose 3 then 2: [1,3,2].",
+        "Undo the root choice and repeat from 2, then 3."
+      ],
+      "mistakes": [
+        "Reset the used mark after recursion.",
+        "A subset and permutation are not the same: order matters."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid row(const vector<int>& v) {\n    cout << \"[ \";\n    for(int x:v) cout << x << \" \";\n    cout << \"]\\n\";\n}\nvoid go(const vector<int>&a,vector<bool>&used,vector<int>&cur) {\n    if(cur.size()==a.size()) {\n        row(cur);\n        return;\n    }\n    for(size_t i=0;i<a.size();++i) {\n        if(used[i])continue;\n        used[i]=true;\n        cur.push_back(a[i]);\n        go(a,used,cur);\n        cur.pop_back();\n        used[i]=false;\n    }\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<int>a(n);\n    for(int& x:a)cin>>x;\n    sort(a.begin(),a.end());\n    vector<bool>used(n);\n    vector<int>cur;\n    go(a,used,cur);\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-combination-sum-iii": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/17_combinationSum3.cpp",
+      "statement": "Choose exactly k distinct numbers from 1 to 9 that sum to target n.",
+      "input": "Read k and n.",
+      "output": "Print lexicographically sorted combinations as [ values ], or NONE.",
+      "constraints": "1 ≤ k ≤ 9; 0 ≤ n ≤ 45.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "3 7\n",
+          "expected": "[ 1 2 4 ]",
+          "explanation": "Only 1+2+4=7."
+        },
+        {
+          "input": "3 9\n",
+          "expected": "[ 1 2 6 ]\n[ 1 3 5 ]\n[ 2 3 4 ]",
+          "explanation": "Several increasing triples meet the target."
+        },
+        {
+          "input": "4 1\n",
+          "expected": "NONE",
+          "explanation": "Four distinct positive digits cannot sum to one."
+        }
+      ],
+      "hints": [
+        "Start with candidate 1, k remaining picks and remainder n.",
+        "For each available digit not exceeding remainder, choose it and recurse from digit+1."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "Increasing candidate choices enforce uniqueness; the remaining count and sum define the state.",
+          "steps": [
+            "Start with candidate 1, k remaining picks and remainder n.",
+            "For each available digit not exceeding remainder, choose it and recurse from digit+1.",
+            "When count is zero, emit only if remainder is zero; undo choices."
+          ],
+          "time": "O(9 × 2^9) upper bound including output",
+          "space": "O(9) stack and path"
+        }
+      ],
+      "dryRun": [
+        "k=3, n=7: choose 1 then 2.",
+        "Remaining sum 4 with one pick, so choose 4.",
+        "Other increasing triples cannot sum to 7."
+      ],
+      "mistakes": [
+        "Do not reuse a digit.",
+        "Check both count and sum at the base case."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid row(const vector<int>& v) {\n    cout << \"[ \";\n    for(int x:v) cout << x << \" \";\n    cout << \"]\\n\";\n}\nvoid go(int start,int k,int rem,vector<int>&cur,bool&found) {\n    if(k==0) {\n        if(rem==0) {\n            row(cur);\n            found=true;\n        }\n        return;\n    }\n    for(int x=start;x<=9&&x<=rem;++x) {\n        cur.push_back(x);\n        go(x+1,k-1,rem-x,cur,found);\n        cur.pop_back();\n    }\n}\nint main() {\n    int k,n;\n    cin>>k>>n;\n    vector<int>cur;\n    bool found=false;\n    go(1,k,n,cur,found);\n    if(!found)cout<<\"NONE\";\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-phone-letters": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/18_LetterCombinationsOfPhoneNumber.cpp",
+      "statement": "Generate all letter strings corresponding to digits 2–9 on a standard phone keypad.",
+      "input": "Read a digit string.",
+      "output": "Print combinations in lexicographic order, one per line.",
+      "constraints": "1 ≤ length ≤ 5; digits 2–9 only.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "23\n",
+          "expected": "ad\nae\naf\nbd\nbe\nbf\ncd\nce\ncf",
+          "explanation": "Three choices for each digit produce nine strings."
+        },
+        {
+          "input": "7\n",
+          "expected": "p\nq\nr\ns",
+          "explanation": "7 maps to p,q,r,s."
+        },
+        {
+          "input": "9\n",
+          "expected": "w\nx\ny\nz",
+          "explanation": "9 maps to w,x,y,z."
+        }
+      ],
+      "hints": [
+        "Map digits 2 through 9 to their letter strings.",
+        "Append each possible letter at the current index and recurse."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "At each position choose one letter from the corresponding keypad group.",
+          "steps": [
+            "Map digits 2 through 9 to their letter strings.",
+            "Append each possible letter at the current index and recurse.",
+            "At the final index print the string; pop the letter on return."
+          ],
+          "time": "O(d × 4^d) upper bound including output",
+          "space": "O(d) stack and prefix"
+        }
+      ],
+      "dryRun": [
+        "23 maps to abc and def.",
+        "Choose a: ad, ae, af.",
+        "Undo a and repeat for b and c."
+      ],
+      "mistakes": [
+        "Digits 7 and 9 have four letters.",
+        "Do not accidentally reuse a letter from a different digit group."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nconst vector<string> keys= {\n    \"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqrs\",\"tuv\",\"wxyz\"\n}\n;\nvoid go(const string&s,size_t i,string&cur) {\n    if(i==s.size()) {\n        cout<<cur<<\"\\n\";\n        return;\n    }\n    for(char c:keys[s[i]-'2']) {\n        cur+=c;\n        go(s,i+1,cur);\n        cur.pop_back();\n    }\n}\nint main() {\n    string s,cur;\n    cin>>s;\n    go(s,0,cur);\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-parentheses": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/19_GenerateParentheses.cpp",
+      "statement": "Generate every balanced sequence of n pairs of parentheses in lexicographic order.",
+      "input": "Read n.",
+      "output": "Print each balanced string on a separate line.",
+      "constraints": "1 ≤ n ≤ 7.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "2\n",
+          "expected": "(())\n()()",
+          "explanation": "Two valid arrangements: nested or adjacent."
+        },
+        {
+          "input": "1\n",
+          "expected": "()",
+          "explanation": "Only ()."
+        },
+        {
+          "input": "3\n",
+          "expected": "((()))\n(()())\n(())()\n()(())\n()()()",
+          "explanation": "There are five balanced arrangements."
+        }
+      ],
+      "hints": [
+        "Track counts of open and close parentheses.",
+        "Append ( if open<n; append ) if close<open."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "Only prefixes with close≤open≤n can become balanced complete strings.",
+          "steps": [
+            "Track counts of open and close parentheses.",
+            "Append ( if open<n; append ) if close<open.",
+            "At length 2n print; undo each appended character."
+          ],
+          "time": "O(n × 4^n) upper bound including output",
+          "space": "O(n) stack and prefix"
+        }
+      ],
+      "dryRun": [
+        "n=2: choose ((, then two closes to produce (()).",
+        "Backtrack to ( and choose ) to produce ().",
+        "Append () to emit ()()."
+      ],
+      "mistakes": [
+        "Do not close before an opening is available.",
+        "Do not stop merely because counts are equal at an intermediate prefix."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid go(int n,int op,int cl,string&cur) {\n    if(cl==n) {\n        cout<<cur<<\"\\n\";\n        return;\n    }\n    if(op<n) {\n        cur+='(';\n        go(n,op+1,cl,cur);\n        cur.pop_back();\n    }\n    if(cl<op) {\n        cur+=')';\n        go(n,op,cl+1,cur);\n        cur.pop_back();\n    }\n}\nint main() {\n    int n;\n    cin>>n;\n    string cur;\n    go(n,0,0,cur);\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-palindrome-partitions": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/20_PalindromePartitioning.cpp",
+      "statement": "Split a lowercase word into contiguous nonempty palindromes. List every valid partition, trying shorter next pieces before longer ones.",
+      "input": "Read a lowercase word s.",
+      "output": "Print each partition as [ pieces ], in lexicographic sequence order.",
+      "constraints": "1 ≤ |s| ≤ 12.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "aab\n",
+          "expected": "[ a a b ]\n[ aa b ]",
+          "explanation": "a|a|b and aa|b are both valid."
+        },
+        {
+          "input": "a\n",
+          "expected": "[ a ]",
+          "explanation": "A single character is a palindrome."
+        },
+        {
+          "input": "aba\n",
+          "expected": "[ a b a ]\n[ aba ]",
+          "explanation": "a|b|a and aba cover all possibilities."
+        }
+      ],
+      "hints": [
+        "Test candidate substrings with two pointers.",
+        "Choose each palindromic prefix, append it, and recurse from its end+1."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "At each cut position, only palindrome prefixes of the remaining suffix can be used.",
+          "steps": [
+            "Test candidate substrings with two pointers.",
+            "Choose each palindromic prefix, append it, and recurse from its end+1.",
+            "When the entire word is consumed, print the pieces and restore state."
+          ],
+          "time": "O(n² × 2^n) conservative bound",
+          "space": "O(n) total path characters and O(n) stack"
+        }
+      ],
+      "dryRun": [
+        "s=aab: choose a, then a, then b.",
+        "Backtrack to start and choose aa, then b.",
+        "ab and aab are not palindromes, so no other partition succeeds."
+      ],
+      "mistakes": [
+        "Substrings must be contiguous and cover the whole word.",
+        "Pass the original string by const reference to avoid repeated copies."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nbool pal(const string&s,size_t l,size_t r) {\n    while(l<r) {\n        if(s[l++]!=s[r--])return false;\n    }\n    return true;\n}\nvoid go(const string&s,size_t i,vector<string>&cur) {\n    if(i==s.size()) {\n        cout<<\"[ \";\n        for(const auto& x:cur)cout<<x<<\" \";\n        cout<<\"]\\n\";\n        return;\n    }\n    for(size_t j=i;j<s.size();++j) {\n        if(!pal(s,i,j))continue;\n        cur.push_back(s.substr(i,j-i+1));\n        go(s,j+1,cur);\n        cur.pop_back();\n    }\n}\nint main() {\n    string s;\n    cin>>s;\n    vector<string>cur;\n    go(s,0,cur);\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-n-queens": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/21_N_queen.cpp",
+      "statement": "Place n queens on an n×n chessboard so no two share a row, column or diagonal. Represent an arrangement by the 1-based column of the queen in each row.",
+      "input": "Read n.",
+      "output": "Print arrangements as [ columns ] in lexicographic order, or NONE.",
+      "constraints": "1 ≤ n ≤ 9.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "4\n",
+          "expected": "[ 2 4 1 3 ]\n[ 3 1 4 2 ]",
+          "explanation": "There are two distinct arrangements."
+        },
+        {
+          "input": "2\n",
+          "expected": "NONE",
+          "explanation": "No placement satisfies every constraint."
+        },
+        {
+          "input": "1\n",
+          "expected": "[ 1 ]",
+          "explanation": "The sole cell is valid."
+        }
+      ],
+      "hints": [
+        "Allocate column, row+column and row-column+n-1 occupancy arrays.",
+        "For each row try unused columns with both diagonals free."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "One queen per row is automatic. Track occupied columns and both diagonal families.",
+          "steps": [
+            "Allocate column, row+column and row-column+n-1 occupancy arrays.",
+            "For each row try unused columns with both diagonals free.",
+            "Mark, recurse to next row, then clear all three marks. Print when every row is filled."
+          ],
+          "time": "O(n × n!) conservative bound including candidate scans and output",
+          "space": "O(n) auxiliary space"
+        }
+      ],
+      "dryRun": [
+        "n=4: row 1 column 1 leads to dead ends.",
+        "Starting with column 2, choose columns 4,1,3 for subsequent rows.",
+        "Backtracking also finds [3,1,4,2]."
+      ],
+      "mistakes": [
+        "Check both diagonal indices.",
+        "Clear all marks when returning.",
+        "Use 1-based column numbers only for printing."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid row(const vector<int>& v) {\n    cout << \"[ \";\n    for(int x:v) cout << x << \" \";\n    cout << \"]\\n\";\n}\nvoid go(int n,int r,vector<bool>&c,vector<bool>&d,vector<bool>&e,vector<int>&cur,bool&found) {\n    if(r==n) {\n        row(cur);\n        found=true;\n        return;\n    }\n    for(int j=0;j<n;++j) {\n        int x=r+j,y=r-j+n-1;\n        if(c[j]||d[x]||e[y])continue;\n        c[j]=d[x]=e[y]=true;\n        cur.push_back(j+1);\n        go(n,r+1,c,d,e,cur,found);\n        cur.pop_back();\n        c[j]=d[x]=e[y]=false;\n    }\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<bool>c(n),d(2*n-1),e(2*n-1);\n    vector<int>cur;\n    bool found=false;\n    go(n,0,c,d,e,cur,found);\n    if(!found)cout<<\"NONE\";\n    return 0;\n}\n",
+      "sourceCaution": "The original prints board grids and searches column by column. This version uses row-wise 1-based column sequences for deterministic comparison."
+    },
+    "backtracking-rat-maze": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/22_RatInMaze.cpp",
+      "statement": "List all simple four-direction paths from the top-left to bottom-right of a square binary grid. A 1 is open and a 0 is blocked. No cell may be revisited within a path.",
+      "input": "Read n followed by n² binary integers in row order.",
+      "output": "Print path strings in lexicographic D,L,R,U order; NONE if no path, EMPTY for a valid zero-move path.",
+      "constraints": "1 ≤ n ≤ 4.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "2 1 1 1 1\n",
+          "expected": "DR\nRD",
+          "explanation": "DR and RD both reach the goal."
+        },
+        {
+          "input": "2 1 0 0 1\n",
+          "expected": "NONE",
+          "explanation": "Open endpoints are disconnected."
+        },
+        {
+          "input": "1 1\n",
+          "expected": "EMPTY",
+          "explanation": "The start is already the destination."
+        }
+      ],
+      "hints": [
+        "Check that both endpoints are open.",
+        "Mark current cell, then explore open unvisited neighbors in D,L,R,U order."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "A visited marker prevents cycles only within the current path.",
+          "steps": [
+            "Check that both endpoints are open.",
+            "Mark current cell, then explore open unvisited neighbors in D,L,R,U order.",
+            "Emit upon reaching destination; unmark on return so other paths can reuse cells."
+          ],
+          "time": "O(n² × 4^(n²)) loose bound including output",
+          "space": "O(n²) path, stack and visited grid"
+        }
+      ],
+      "dryRun": [
+        "All-open 2×2: start at (0,0).",
+        "Down then right gives DR.",
+        "Backtrack and go right then down: RD."
+      ],
+      "mistakes": [
+        "Do not mark cells permanently across separate paths.",
+        "A blocked starting or ending cell gives NONE."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid go(vector<vector<int>>&a,int x,int y,string&cur,bool&found) {\n    int n=int(a.size());\n    if(x==n-1&&y==n-1) {\n        cout<<(cur.empty()?\"EMPTY\":cur)<<\"\\n\";\n        found=true;\n        return;\n    }\n    a[x][y]=0;\n    int dx[]= {\n        1,0,0,-1\n    }\n    ,dy[]= {\n        0,-1,1,0\n    }\n    ;\n    string dir=\"DLRU\";\n    for(int k=0;k<4;++k) {\n        int u=x+dx[k],v=y+dy[k];\n        if(u<0||v<0||u>=n||v>=n||!a[u][v])continue;\n        cur+=dir[k];\n        go(a,u,v,cur,found);\n        cur.pop_back();\n    }\n    a[x][y]=1;\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<vector<int>>a(n,vector<int>(n));\n    for(auto& r:a)for(int& x:r)cin>>x;\n    string cur;\n    bool found=false;\n    if(a[0][0]&&a[n-1][n-1])go(a,0,0,cur,found);\n    if(!found)cout<<\"NONE\";\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-graph-coloring": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/23_McoloringProblem.cpp",
+      "statement": "Decide whether an undirected simple graph can be colored with at most m colors, such that endpoints of each edge have different colors.",
+      "input": "Read n and e, then e pairs of zero-based vertices, then m.",
+      "output": "Print YES or NO.",
+      "constraints": "1 ≤ n ≤ 9; 0 ≤ e ≤ n(n−1)/2; 1 ≤ m ≤ 4; no loops or duplicate edges.",
+      "prerequisites": [
+        "Backtracking",
+        "Graph adjacency lists"
+      ],
+      "examples": [
+        {
+          "input": "3 3 0 1 1 2 2 0 2\n",
+          "expected": "NO",
+          "explanation": "A triangle needs three colors."
+        },
+        {
+          "input": "3 3 0 1 1 2 2 0 3\n",
+          "expected": "YES",
+          "explanation": "Assign three different colors."
+        },
+        {
+          "input": "3 0 1\n",
+          "expected": "YES",
+          "explanation": "With no edges, one color suffices."
+        }
+      ],
+      "hints": [
+        "Build an undirected adjacency list and initialize colors to zero.",
+        "For the next vertex try each color not used by its colored neighbors."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "Assign colors vertex by vertex and reject a choice when an already colored neighbor has that color.",
+          "steps": [
+            "Build an undirected adjacency list and initialize colors to zero.",
+            "For the next vertex try each color not used by its colored neighbors.",
+            "Recurse; return success if all vertices are colored, otherwise clear the attempted color."
+          ],
+          "time": "O(n × m^n) upper bound",
+          "space": "O(n+e) adjacency and O(n) stack"
+        }
+      ],
+      "dryRun": [
+        "Triangle 0–1–2–0 with m=2.",
+        "Set vertex 0 to 1 and vertex 1 to 2.",
+        "Vertex 2 touches both colors, so no choice works; symmetric branches fail too."
+      ],
+      "mistakes": [
+        "Add edges in both directions.",
+        "Zero denotes an uncolored vertex, not an available color."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nbool go(const vector<vector<int>>&adj,vector<int>&c,int i,int m) {\n    if(i==int(c.size()))return true;\n    for(int k=1;k<=m;++k) {\n        bool ok=true;\n        for(int v:adj[i])if(c[v]==k)ok=false;\n        if(!ok)continue;\n        c[i]=k;\n        if(go(adj,c,i+1,m))return true;\n        c[i]=0;\n    }\n    return false;\n}\nint main() {\n    int n,e;\n    cin>>n>>e;\n    vector<vector<int>>adj(n);\n    while(e--) {\n        int u,v;\n        cin>>u>>v;\n        adj[u].push_back(v);\n        adj[v].push_back(u);\n    }\n    int m;\n    cin>>m;\n    vector<int>c(n);\n    cout<<(go(adj,c,0,m)?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-sudoku": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/24_sudoku.cpp",
+      "statement": "Complete a 9×9 Sudoku grid. Each row, column and 3×3 box must contain digits 1–9 once. Given clues must be preserved. Inputs have a unique solution or are inconsistent/unsolvable.",
+      "input": "Read nine strings of nine characters: digits 1–9 or . for blank.",
+      "output": "Print nine completed digit strings, or NONE if no solution.",
+      "constraints": "Fixed 9×9 grid; valid puzzles have a unique solution, at most 55 blanks.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "53..7.... 6..195... .98....6. 8...6...3 4..8.3..1 7...2...6 .6....28. ...419..5 ....8..79\n",
+          "expected": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179",
+          "explanation": "The standard puzzle has one completed grid."
+        },
+        {
+          "input": "534678912 672195348 198342567 859761423 426853791 713924856 961537284 287419635 345286179\n",
+          "expected": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179",
+          "explanation": "An already valid completed grid remains unchanged."
+        },
+        {
+          "input": ".34678912 672195348 198342567 859761423 426853791 713924856 961537284 287419635 345286179\n",
+          "expected": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179",
+          "explanation": "The missing digit is 5."
+        }
+      ],
+      "hints": [
+        "Check each given digit against its row, column and box while temporarily removing it.",
+        "Find the first blank, try legal digits 1–9 and recurse."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "Try legal values in the first blank and undo failed guesses. Validate givens before solving.",
+          "steps": [
+            "Check each given digit against its row, column and box while temporarily removing it.",
+            "Find the first blank, try legal digits 1–9 and recurse.",
+            "On failure restore the dot. A board without blanks after validation is solved."
+          ],
+          "time": "O(81 × 9^b) loose bound for b blanks",
+          "space": "O(b) call stack; fixed board"
+        }
+      ],
+      "dryRun": [
+        "In the sample puzzle the first blank is row 1, column 3.",
+        "Try a legal candidate; later contradictions force restoration.",
+        "The unique completed first row is 534678912, and all constraints hold."
+      ],
+      "mistakes": [
+        "Validate fully filled inputs too.",
+        "A 3×3 box begins at (r/3)*3,(c/3)*3.",
+        "Never overwrite a fixed clue."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nbool safe(const vector<string>&a,int r,int c,char v) {\n    for(int k=0;k<9;++k)if(a[r][k]==v||a[k][c]==v||a[r/3*3+k/3][c/3*3+k%3]==v)return false;\n    return true;\n}\nbool go(vector<string>&a) {\n    for(int r=0;r<9;++r)for(int c=0;c<9;++c)if(a[r][c]=='.') {\n        for(char v='1';v<='9';++v) {\n            if(!safe(a,r,c,v))continue;\n            a[r][c]=v;\n            if(go(a))return true;\n            a[r][c]='.';\n        }\n        return false;\n    }\n    return true;\n}\nint main() {\n    vector<string>a(9);\n    for(auto& s:a)cin>>s;\n    bool ok=true;\n    for(int r=0;r<9;++r)for(int c=0;c<9;++c)if(a[r][c]!='.') {\n        char v=a[r][c];\n        a[r][c]='.';\n        if(!safe(a,r,c,v))ok=false;\n        a[r][c]=v;\n    }\n    if(ok&&go(a)) {\n        for(const auto& s:a)cout<<s<<\"\\n\";\n    }\n    else cout<<\"NONE\";\n    return 0;\n}\n",
+      "sourceCaution": "The original solver ignores the failure return and does not validate givens. This version reports NONE and restricts successful puzzles to a unique solution for deterministic grading."
+    },
+    "backtracking-word-search": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/25_WordSearch.cpp",
+      "statement": "Determine whether a word can be spelled by adjacent cells in a rectangular grid using up/down/left/right moves. No cell may be reused in a single match.",
+      "input": "Read r c, then r strings of c uppercase letters, then a nonempty uppercase word.",
+      "output": "Print YES or NO.",
+      "constraints": "1 ≤ r,c ≤ 5; 1 ≤ |word| ≤ 12.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "2 2 AB CD ABD\n",
+          "expected": "YES",
+          "explanation": "A→B→D uses adjacent distinct cells."
+        },
+        {
+          "input": "2 2 AB CD ABA\n",
+          "expected": "NO",
+          "explanation": "The A cell would have to be reused."
+        },
+        {
+          "input": "1 1 X X\n",
+          "expected": "YES",
+          "explanation": "One matching cell suffices."
+        }
+      ],
+      "hints": [
+        "Reject out-of-bounds or mismatched cells.",
+        "If the last character matches, return success. Otherwise mark this cell and search its four neighbors."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "Search from every starting cell; mark only the cells in the current matching path.",
+          "steps": [
+            "Reject out-of-bounds or mismatched cells.",
+            "If the last character matches, return success. Otherwise mark this cell and search its four neighbors.",
+            "Restore the character even on success before returning. Try every start."
+          ],
+          "time": "O(r × c × 4^L) upper bound",
+          "space": "O(L) call stack; board reused"
+        }
+      ],
+      "dryRun": [
+        "Grid AB/ CD, word ABD.",
+        "Start A at (0,0), move right to B.",
+        "Move down to D; all letters match."
+      ],
+      "mistakes": [
+        "Diagonal moves are not allowed.",
+        "Do not reuse a cell in the same word.",
+        "Restore temporary markers before returning."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nbool go(vector<string>&a,const string&w,int i,int j,size_t k) {\n    if(i<0||j<0||i>=int(a.size())||j>=int(a[0].size())||a[i][j]!=w[k])return false;\n    if(k+1==w.size())return true;\n    char old=a[i][j];\n    a[i][j]='#';\n    bool ok=go(a,w,i+1,j,k+1)||go(a,w,i-1,j,k+1)||go(a,w,i,j+1,k+1)||go(a,w,i,j-1,k+1);\n    a[i][j]=old;\n    return ok;\n}\nint main() {\n    int r,c;\n    cin>>r>>c;\n    vector<string>a(r);\n    for(auto& s:a)cin>>s;\n    string w;\n    cin>>w;\n    bool ok=false;\n    for(int i=0;i<r&&!ok;++i)for(int j=0;j<c&&!ok;++j)ok=go(a,w,i,j,0);\n    cout<<(ok?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "The original source is retained. This exercise defines deterministic output and a bounded browser-friendly input contract."
+    },
+    "backtracking-word-break": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/26_WordBreak.cpp",
+      "statement": "Decide whether a word can be split into a sequence of dictionary words, reusing dictionary entries as needed.",
+      "input": "Read s, n, then n nonempty lowercase dictionary words.",
+      "output": "Print YES or NO.",
+      "constraints": "1 ≤ |s| ≤ 100; 0 ≤ n ≤ 100; word length ≤ 30.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "applepenapple 2 apple pen\n",
+          "expected": "YES",
+          "explanation": "apple can be reused."
+        },
+        {
+          "input": "catsandog 5 cats dog sand and cat\n",
+          "expected": "NO",
+          "explanation": "Every possible prefix chain eventually fails."
+        },
+        {
+          "input": "a 0\n",
+          "expected": "NO",
+          "explanation": "No dictionary entries means no nonempty segmentation."
+        }
+      ],
+      "hints": [
+        "Store dictionary words in a hash set.",
+        "From index i grow candidate prefixes; for a dictionary match recurse on the remaining suffix."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "Memoize whether a suffix is segmentable; the result depends only on its starting index.",
+          "steps": [
+            "Store dictionary words in a hash set.",
+            "From index i grow candidate prefixes; for a dictionary match recurse on the remaining suffix.",
+            "Cache success or failure for i; the empty suffix succeeds."
+          ],
+          "time": "O(L³) conservative expected bound including string hashing",
+          "space": "O(L²) worst-case live prefix strings, O(L) memo and stack; dictionary storage separate"
+        }
+      ],
+      "dryRun": [
+        "s=applepenapple, dictionary apple,pen.",
+        "Match apple at index 0; recurse at 5.",
+        "Match pen, then apple, reaching the empty suffix."
+      ],
+      "mistakes": [
+        "Do not require each dictionary word to be used only once.",
+        "Cache failed suffixes, not just successful ones."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nbool go(const string&s,const unordered_set<string>&d,size_t i,vector<int>&memo) {\n    if(i==s.size())return true;\n    if(memo[i]!=-1)return memo[i]!=0;\n    string cur;\n    for(size_t j=i;j<s.size();++j) {\n        cur+=s[j];\n        if(d.count(cur)&&go(s,d,j+1,memo)) {\n            memo[i]=1;\n            return true;\n        }\n    }\n    memo[i]=0;\n    return false;\n}\nint main() {\n    string s;\n    int n;\n    cin>>s>>n;\n    unordered_set<string>d;\n    while(n--) {\n        string x;\n        cin>>x;\n        d.insert(x);\n    }\n    vector<int>memo(s.size(),-1);\n    cout<<(go(s,d,0,memo)?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "The original repeats recursive suffix work and passes the full string by value. This version memoizes index states."
+    },
+    "backtracking-expression-operators": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/27_ExpressionAddOperators.cpp",
+      "statement": "Insert binary +, - or * between digits of a decimal string, or concatenate adjacent digits into one operand, so the expression equals target. No leading zeros in multi-digit operands. Standard multiplication precedence applies.",
+      "input": "Read digit string and signed target.",
+      "output": "Print matching expressions in ASCII lexicographic order, one per line; NONE if no expression.",
+      "constraints": "1 ≤ |digits| ≤ 9; |target| ≤ 10^9.",
+      "prerequisites": [
+        "Recursion",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "123 6\n",
+          "expected": "1*2*3\n1+2+3",
+          "explanation": "1*2*3 and 1+2+3 both equal 6."
+        },
+        {
+          "input": "105 5\n",
+          "expected": "1*0+5\n10-5",
+          "explanation": "1*0+5 and 10-5 work; 05 is forbidden."
+        },
+        {
+          "input": "00 0\n",
+          "expected": "0*0\n0+0\n0-0",
+          "explanation": "Three binary operator choices give zero."
+        }
+      ],
+      "hints": [
+        "Try every next operand, stopping after a single zero when it begins with zero.",
+        "For the first operand start the expression; otherwise branch on +, -, *."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive search with backtracking",
+          "idea": "Track the running value and last signed multiplicative term. Multiplication replaces that term rather than multiplying the whole expression.",
+          "steps": [
+            "Try every next operand, stopping after a single zero when it begins with zero.",
+            "For the first operand start the expression; otherwise branch on +, -, *.",
+            "For multiplication update value-last+last×operand and last=last×operand. Collect matches and sort."
+          ],
+          "time": "O(L² × 4^L) conservative bound including sorting",
+          "space": "O(L²) recursion strings plus O(R×L) stored expressions"
+        }
+      ],
+      "dryRun": [
+        "Digits 123, target 7.",
+        "After 1+2, value=3, last=2.",
+        "Appending *3 gives 3−2+6=7, so 1+2*3 succeeds."
+      ],
+      "mistakes": [
+        "Do not interpret 1+2*3 as (1+2)*3.",
+        "Reject multi-digit operands starting with zero.",
+        "Use long long consistently for intermediate arithmetic."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <set>\n#include <unordered_set>\n#include <functional>\nusing namespace std;\n\nvoid go(const string&s,size_t i,long long t,long long val,long long last,const string&cur,vector<string>&ans) {\n    if(i==s.size()) {\n        if(val==t)ans.push_back(cur);\n        return;\n    }\n    long long x=0;\n    for(size_t j=i;j<s.size();++j) {\n        if(j>i&&s[i]=='0')break;\n        x=x*10+s[j]-'0';\n        string part=s.substr(i,j-i+1);\n        if(i==0)go(s,j+1,t,x,x,part,ans);\n        else {\n            go(s,j+1,t,val+x,x,cur+\"+\"+part,ans);\n            go(s,j+1,t,val-x,-x,cur+\"-\"+part,ans);\n            go(s,j+1,t,val-last+last*x,last*x,cur+\"*\"+part,ans);\n        }\n    }\n}\nint main() {\n    string s;\n    long long t;\n    cin>>s>>t;\n    vector<string>ans;\n    go(s,0,t,0,0,\"\",ans);\n    sort(ans.begin(),ans.end());\n    if(ans.empty())cout<<\"NONE\";\n    for(const auto& x:ans)cout<<x<<\"\\n\";\n    return 0;\n}\n",
+      "sourceCaution": "The original uses platform-dependent long in several places. This version uses long long and deterministic ordering."
+    }
+  }
+}

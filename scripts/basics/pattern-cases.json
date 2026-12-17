@@ -1,0 +1,1284 @@
+{
+  "cpp-basics-09": [
+    {
+      "input": "1\n",
+      "expected": "*"
+    },
+    {
+      "input": "2\n",
+      "expected": "* *\n* *"
+    },
+    {
+      "input": "3\n",
+      "expected": "* * *\n* * *\n* * *"
+    },
+    {
+      "input": "4\n",
+      "expected": "* * * *\n* * * *\n* * * *\n* * * *"
+    },
+    {
+      "input": "5\n",
+      "expected": "* * * * *\n* * * * *\n* * * * *\n* * * * *\n* * * * *"
+    },
+    {
+      "input": "6\n",
+      "expected": "* * * * * *\n* * * * * *\n* * * * * *\n* * * * * *\n* * * * * *\n* * * * * *"
+    },
+    {
+      "input": "7\n",
+      "expected": "* * * * * * *\n* * * * * * *\n* * * * * * *\n* * * * * * *\n* * * * * * *\n* * * * * * *\n* * * * * * *"
+    },
+    {
+      "input": "8\n",
+      "expected": "* * * * * * * *\n* * * * * * * *\n* * * * * * * *\n* * * * * * * *\n* * * * * * * *\n* * * * * * * *\n* * * * * * * *\n* * * * * * * *"
+    },
+    {
+      "input": "9\n",
+      "expected": "* * * * * * * * *\n* * * * * * * * *\n* * * * * * * * *\n* * * * * * * * *\n* * * * * * * * *\n* * * * * * * * *\n* * * * * * * * *\n* * * * * * * * *\n* * * * * * * * *"
+    },
+    {
+      "input": "10\n",
+      "expected": "* * * * * * * * * *\n* * * * * * * * * *\n* * * * * * * * * *\n* * * * * * * * * *\n* * * * * * * * * *\n* * * * * * * * * *\n* * * * * * * * * *\n* * * * * * * * * *\n* * * * * * * * * *\n* * * * * * * * * *"
+    }
+  ],
+  "cpp-basics-10": [
+    {
+      "input": "1\n",
+      "expected": "*"
+    },
+    {
+      "input": "2\n",
+      "expected": "*\n* *"
+    },
+    {
+      "input": "3\n",
+      "expected": "*\n* *\n* * *"
+    },
+    {
+      "input": "4\n",
+      "expected": "*\n* *\n* * *\n* * * *"
+    },
+    {
+      "input": "5\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *"
+    },
+    {
+      "input": "6\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *\n* * * * * *"
+    },
+    {
+      "input": "7\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *\n* * * * * *\n* * * * * * *"
+    },
+    {
+      "input": "8\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *\n* * * * * *\n* * * * * * *\n* * * * * * * *"
+    },
+    {
+      "input": "9\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *\n* * * * * *\n* * * * * * *\n* * * * * * * *\n* * * * * * * * *"
+    },
+    {
+      "input": "10\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *\n* * * * * *\n* * * * * * *\n* * * * * * * *\n* * * * * * * * *\n* * * * * * * * * *"
+    }
+  ],
+  "cpp-basics-11": [
+    {
+      "input": "1\n",
+      "expected": "1"
+    },
+    {
+      "input": "2\n",
+      "expected": "1\n1 2"
+    },
+    {
+      "input": "3\n",
+      "expected": "1\n1 2\n1 2 3"
+    },
+    {
+      "input": "4\n",
+      "expected": "1\n1 2\n1 2 3\n1 2 3 4"
+    },
+    {
+      "input": "5\n",
+      "expected": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5"
+    },
+    {
+      "input": "6\n",
+      "expected": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5\n1 2 3 4 5 6"
+    },
+    {
+      "input": "7\n",
+      "expected": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5\n1 2 3 4 5 6\n1 2 3 4 5 6 7"
+    },
+    {
+      "input": "8\n",
+      "expected": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5\n1 2 3 4 5 6\n1 2 3 4 5 6 7\n1 2 3 4 5 6 7 8"
+    },
+    {
+      "input": "9\n",
+      "expected": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5\n1 2 3 4 5 6\n1 2 3 4 5 6 7\n1 2 3 4 5 6 7 8\n1 2 3 4 5 6 7 8 9"
+    },
+    {
+      "input": "10\n",
+      "expected": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5\n1 2 3 4 5 6\n1 2 3 4 5 6 7\n1 2 3 4 5 6 7 8\n1 2 3 4 5 6 7 8 9\n1 2 3 4 5 6 7 8 9 10"
+    }
+  ],
+  "cpp-basics-12": [
+    {
+      "input": "1\n",
+      "expected": "1"
+    },
+    {
+      "input": "2\n",
+      "expected": "1\n2 2"
+    },
+    {
+      "input": "3\n",
+      "expected": "1\n2 2\n3 3 3"
+    },
+    {
+      "input": "4\n",
+      "expected": "1\n2 2\n3 3 3\n4 4 4 4"
+    },
+    {
+      "input": "5\n",
+      "expected": "1\n2 2\n3 3 3\n4 4 4 4\n5 5 5 5 5"
+    },
+    {
+      "input": "6\n",
+      "expected": "1\n2 2\n3 3 3\n4 4 4 4\n5 5 5 5 5\n6 6 6 6 6 6"
+    },
+    {
+      "input": "7\n",
+      "expected": "1\n2 2\n3 3 3\n4 4 4 4\n5 5 5 5 5\n6 6 6 6 6 6\n7 7 7 7 7 7 7"
+    },
+    {
+      "input": "8\n",
+      "expected": "1\n2 2\n3 3 3\n4 4 4 4\n5 5 5 5 5\n6 6 6 6 6 6\n7 7 7 7 7 7 7\n8 8 8 8 8 8 8 8"
+    },
+    {
+      "input": "9\n",
+      "expected": "1\n2 2\n3 3 3\n4 4 4 4\n5 5 5 5 5\n6 6 6 6 6 6\n7 7 7 7 7 7 7\n8 8 8 8 8 8 8 8\n9 9 9 9 9 9 9 9 9"
+    },
+    {
+      "input": "10\n",
+      "expected": "1\n2 2\n3 3 3\n4 4 4 4\n5 5 5 5 5\n6 6 6 6 6 6\n7 7 7 7 7 7 7\n8 8 8 8 8 8 8 8\n9 9 9 9 9 9 9 9 9\n10 10 10 10 10 10 10 10 10 10"
+    }
+  ],
+  "cpp-basics-13": [
+    {
+      "input": "1\n",
+      "expected": "*"
+    },
+    {
+      "input": "2\n",
+      "expected": "* *\n*"
+    },
+    {
+      "input": "3\n",
+      "expected": "* * *\n* *\n*"
+    },
+    {
+      "input": "4\n",
+      "expected": "* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "5\n",
+      "expected": "* * * * *\n* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "6\n",
+      "expected": "* * * * * *\n* * * * *\n* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "7\n",
+      "expected": "* * * * * * *\n* * * * * *\n* * * * *\n* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "8\n",
+      "expected": "* * * * * * * *\n* * * * * * *\n* * * * * *\n* * * * *\n* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "9\n",
+      "expected": "* * * * * * * * *\n* * * * * * * *\n* * * * * * *\n* * * * * *\n* * * * *\n* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "10\n",
+      "expected": "* * * * * * * * * *\n* * * * * * * * *\n* * * * * * * *\n* * * * * * *\n* * * * * *\n* * * * *\n* * * *\n* * *\n* *\n*"
+    }
+  ],
+  "cpp-basics-14": [
+    {
+      "input": "1\n",
+      "expected": "1"
+    },
+    {
+      "input": "2\n",
+      "expected": "1 2\n1"
+    },
+    {
+      "input": "3\n",
+      "expected": "1 2 3\n1 2\n1"
+    },
+    {
+      "input": "4\n",
+      "expected": "1 2 3 4\n1 2 3\n1 2\n1"
+    },
+    {
+      "input": "5\n",
+      "expected": "1 2 3 4 5\n1 2 3 4\n1 2 3\n1 2\n1"
+    },
+    {
+      "input": "6\n",
+      "expected": "1 2 3 4 5 6\n1 2 3 4 5\n1 2 3 4\n1 2 3\n1 2\n1"
+    },
+    {
+      "input": "7\n",
+      "expected": "1 2 3 4 5 6 7\n1 2 3 4 5 6\n1 2 3 4 5\n1 2 3 4\n1 2 3\n1 2\n1"
+    },
+    {
+      "input": "8\n",
+      "expected": "1 2 3 4 5 6 7 8\n1 2 3 4 5 6 7\n1 2 3 4 5 6\n1 2 3 4 5\n1 2 3 4\n1 2 3\n1 2\n1"
+    },
+    {
+      "input": "9\n",
+      "expected": "1 2 3 4 5 6 7 8 9\n1 2 3 4 5 6 7 8\n1 2 3 4 5 6 7\n1 2 3 4 5 6\n1 2 3 4 5\n1 2 3 4\n1 2 3\n1 2\n1"
+    },
+    {
+      "input": "10\n",
+      "expected": "1 2 3 4 5 6 7 8 9 10\n1 2 3 4 5 6 7 8 9\n1 2 3 4 5 6 7 8\n1 2 3 4 5 6 7\n1 2 3 4 5 6\n1 2 3 4 5\n1 2 3 4\n1 2 3\n1 2\n1"
+    }
+  ],
+  "cpp-basics-15": [
+    {
+      "input": "1\n",
+      "expected": "*"
+    },
+    {
+      "input": "2\n",
+      "expected": " *\n***"
+    },
+    {
+      "input": "3\n",
+      "expected": "  *\n ***\n*****"
+    },
+    {
+      "input": "4\n",
+      "expected": "   *\n  ***\n *****\n*******"
+    },
+    {
+      "input": "5\n",
+      "expected": "    *\n   ***\n  *****\n *******\n*********"
+    },
+    {
+      "input": "6\n",
+      "expected": "     *\n    ***\n   *****\n  *******\n *********\n***********"
+    },
+    {
+      "input": "7\n",
+      "expected": "      *\n     ***\n    *****\n   *******\n  *********\n ***********\n*************"
+    },
+    {
+      "input": "8\n",
+      "expected": "       *\n      ***\n     *****\n    *******\n   *********\n  ***********\n *************\n***************"
+    },
+    {
+      "input": "9\n",
+      "expected": "        *\n       ***\n      *****\n     *******\n    *********\n   ***********\n  *************\n ***************\n*****************"
+    },
+    {
+      "input": "10\n",
+      "expected": "         *\n        ***\n       *****\n      *******\n     *********\n    ***********\n   *************\n  ***************\n *****************\n*******************"
+    }
+  ],
+  "cpp-basics-16": [
+    {
+      "input": "1\n",
+      "expected": "*"
+    },
+    {
+      "input": "2\n",
+      "expected": " *\n***"
+    },
+    {
+      "input": "3\n",
+      "expected": "  *\n ***\n*****"
+    },
+    {
+      "input": "4\n",
+      "expected": "   *\n  ***\n *****\n*******"
+    },
+    {
+      "input": "5\n",
+      "expected": "    *\n   ***\n  *****\n *******\n*********"
+    },
+    {
+      "input": "6\n",
+      "expected": "     *\n    ***\n   *****\n  *******\n *********\n***********"
+    },
+    {
+      "input": "7\n",
+      "expected": "      *\n     ***\n    *****\n   *******\n  *********\n ***********\n*************"
+    },
+    {
+      "input": "8\n",
+      "expected": "       *\n      ***\n     *****\n    *******\n   *********\n  ***********\n *************\n***************"
+    },
+    {
+      "input": "9\n",
+      "expected": "        *\n       ***\n      *****\n     *******\n    *********\n   ***********\n  *************\n ***************\n*****************"
+    },
+    {
+      "input": "10\n",
+      "expected": "         *\n        ***\n       *****\n      *******\n     *********\n    ***********\n   *************\n  ***************\n *****************\n*******************"
+    }
+  ],
+  "cpp-basics-17": [
+    {
+      "input": "1\n",
+      "expected": "*"
+    },
+    {
+      "input": "2\n",
+      "expected": "***\n *"
+    },
+    {
+      "input": "3\n",
+      "expected": "*****\n ***\n  *"
+    },
+    {
+      "input": "4\n",
+      "expected": "*******\n *****\n  ***\n   *"
+    },
+    {
+      "input": "5\n",
+      "expected": "*********\n *******\n  *****\n   ***\n    *"
+    },
+    {
+      "input": "6\n",
+      "expected": "***********\n *********\n  *******\n   *****\n    ***\n     *"
+    },
+    {
+      "input": "7\n",
+      "expected": "*************\n ***********\n  *********\n   *******\n    *****\n     ***\n      *"
+    },
+    {
+      "input": "8\n",
+      "expected": "***************\n *************\n  ***********\n   *********\n    *******\n     *****\n      ***\n       *"
+    },
+    {
+      "input": "9\n",
+      "expected": "*****************\n ***************\n  *************\n   ***********\n    *********\n     *******\n      *****\n       ***\n        *"
+    },
+    {
+      "input": "10\n",
+      "expected": "*******************\n *****************\n  ***************\n   *************\n    ***********\n     *********\n      *******\n       *****\n        ***\n         *"
+    }
+  ],
+  "cpp-basics-18": [
+    {
+      "input": "1\n",
+      "expected": "*"
+    },
+    {
+      "input": "2\n",
+      "expected": " *\n***\n *"
+    },
+    {
+      "input": "3\n",
+      "expected": "  *\n ***\n*****\n ***\n  *"
+    },
+    {
+      "input": "4\n",
+      "expected": "   *\n  ***\n *****\n*******\n *****\n  ***\n   *"
+    },
+    {
+      "input": "5\n",
+      "expected": "    *\n   ***\n  *****\n *******\n*********\n *******\n  *****\n   ***\n    *"
+    },
+    {
+      "input": "6\n",
+      "expected": "     *\n    ***\n   *****\n  *******\n *********\n***********\n *********\n  *******\n   *****\n    ***\n     *"
+    },
+    {
+      "input": "7\n",
+      "expected": "      *\n     ***\n    *****\n   *******\n  *********\n ***********\n*************\n ***********\n  *********\n   *******\n    *****\n     ***\n      *"
+    },
+    {
+      "input": "8\n",
+      "expected": "       *\n      ***\n     *****\n    *******\n   *********\n  ***********\n *************\n***************\n *************\n  ***********\n   *********\n    *******\n     *****\n      ***\n       *"
+    },
+    {
+      "input": "9\n",
+      "expected": "        *\n       ***\n      *****\n     *******\n    *********\n   ***********\n  *************\n ***************\n*****************\n ***************\n  *************\n   ***********\n    *********\n     *******\n      *****\n       ***\n        *"
+    },
+    {
+      "input": "10\n",
+      "expected": "         *\n        ***\n       *****\n      *******\n     *********\n    ***********\n   *************\n  ***************\n *****************\n*******************\n *****************\n  ***************\n   *************\n    ***********\n     *********\n      *******\n       *****\n        ***\n         *"
+    }
+  ],
+  "cpp-basics-19": [
+    {
+      "input": "1\n",
+      "expected": "*"
+    },
+    {
+      "input": "2\n",
+      "expected": "*\n* *\n*"
+    },
+    {
+      "input": "3\n",
+      "expected": "*\n* *\n* * *\n* *\n*"
+    },
+    {
+      "input": "4\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "5\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *\n* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "6\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *\n* * * * * *\n* * * * *\n* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "7\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *\n* * * * * *\n* * * * * * *\n* * * * * *\n* * * * *\n* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "8\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *\n* * * * * *\n* * * * * * *\n* * * * * * * *\n* * * * * * *\n* * * * * *\n* * * * *\n* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "9\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *\n* * * * * *\n* * * * * * *\n* * * * * * * *\n* * * * * * * * *\n* * * * * * * *\n* * * * * * *\n* * * * * *\n* * * * *\n* * * *\n* * *\n* *\n*"
+    },
+    {
+      "input": "10\n",
+      "expected": "*\n* *\n* * *\n* * * *\n* * * * *\n* * * * * *\n* * * * * * *\n* * * * * * * *\n* * * * * * * * *\n* * * * * * * * * *\n* * * * * * * * *\n* * * * * * * *\n* * * * * * *\n* * * * * *\n* * * * *\n* * * *\n* * *\n* *\n*"
+    }
+  ],
+  "cpp-basics-20": [
+    {
+      "input": "1\n",
+      "expected": "1"
+    },
+    {
+      "input": "2\n",
+      "expected": "1\n0 1"
+    },
+    {
+      "input": "3\n",
+      "expected": "1\n0 1\n1 0 1"
+    },
+    {
+      "input": "4\n",
+      "expected": "1\n0 1\n1 0 1\n0 1 0 1"
+    },
+    {
+      "input": "5\n",
+      "expected": "1\n0 1\n1 0 1\n0 1 0 1\n1 0 1 0 1"
+    },
+    {
+      "input": "6\n",
+      "expected": "1\n0 1\n1 0 1\n0 1 0 1\n1 0 1 0 1\n0 1 0 1 0 1"
+    },
+    {
+      "input": "7\n",
+      "expected": "1\n0 1\n1 0 1\n0 1 0 1\n1 0 1 0 1\n0 1 0 1 0 1\n1 0 1 0 1 0 1"
+    },
+    {
+      "input": "8\n",
+      "expected": "1\n0 1\n1 0 1\n0 1 0 1\n1 0 1 0 1\n0 1 0 1 0 1\n1 0 1 0 1 0 1\n0 1 0 1 0 1 0 1"
+    },
+    {
+      "input": "9\n",
+      "expected": "1\n0 1\n1 0 1\n0 1 0 1\n1 0 1 0 1\n0 1 0 1 0 1\n1 0 1 0 1 0 1\n0 1 0 1 0 1 0 1\n1 0 1 0 1 0 1 0 1"
+    },
+    {
+      "input": "10\n",
+      "expected": "1\n0 1\n1 0 1\n0 1 0 1\n1 0 1 0 1\n0 1 0 1 0 1\n1 0 1 0 1 0 1\n0 1 0 1 0 1 0 1\n1 0 1 0 1 0 1 0 1\n0 1 0 1 0 1 0 1 0 1"
+    }
+  ],
+  "cpp-basics-21": [
+    {
+      "input": "1\n",
+      "expected": "11"
+    },
+    {
+      "input": "2\n",
+      "expected": "1  1\n1221"
+    },
+    {
+      "input": "3\n",
+      "expected": "1    1\n12  21\n123321"
+    },
+    {
+      "input": "4\n",
+      "expected": "1      1\n12    21\n123  321\n12344321"
+    },
+    {
+      "input": "5\n",
+      "expected": "1        1\n12      21\n123    321\n1234  4321\n1234554321"
+    },
+    {
+      "input": "6\n",
+      "expected": "1          1\n12        21\n123      321\n1234    4321\n12345  54321\n123456654321"
+    },
+    {
+      "input": "7\n",
+      "expected": "1            1\n12          21\n123        321\n1234      4321\n12345    54321\n123456  654321\n12345677654321"
+    },
+    {
+      "input": "8\n",
+      "expected": "1              1\n12            21\n123          321\n1234        4321\n12345      54321\n123456    654321\n1234567  7654321\n1234567887654321"
+    },
+    {
+      "input": "9\n",
+      "expected": "1                1\n12              21\n123            321\n1234          4321\n12345        54321\n123456      654321\n1234567    7654321\n12345678  87654321\n123456789987654321"
+    }
+  ],
+  "cpp-basics-22": [
+    {
+      "input": "1\n",
+      "expected": "1"
+    },
+    {
+      "input": "2\n",
+      "expected": "1\n2 3"
+    },
+    {
+      "input": "3\n",
+      "expected": "1\n2 3\n4 5 6"
+    },
+    {
+      "input": "4\n",
+      "expected": "1\n2 3\n4 5 6\n7 8 9 10"
+    },
+    {
+      "input": "5\n",
+      "expected": "1\n2 3\n4 5 6\n7 8 9 10\n11 12 13 14 15"
+    },
+    {
+      "input": "6\n",
+      "expected": "1\n2 3\n4 5 6\n7 8 9 10\n11 12 13 14 15\n16 17 18 19 20 21"
+    },
+    {
+      "input": "7\n",
+      "expected": "1\n2 3\n4 5 6\n7 8 9 10\n11 12 13 14 15\n16 17 18 19 20 21\n22 23 24 25 26 27 28"
+    },
+    {
+      "input": "8\n",
+      "expected": "1\n2 3\n4 5 6\n7 8 9 10\n11 12 13 14 15\n16 17 18 19 20 21\n22 23 24 25 26 27 28\n29 30 31 32 33 34 35 36"
+    },
+    {
+      "input": "9\n",
+      "expected": "1\n2 3\n4 5 6\n7 8 9 10\n11 12 13 14 15\n16 17 18 19 20 21\n22 23 24 25 26 27 28\n29 30 31 32 33 34 35 36\n37 38 39 40 41 42 43 44 45"
+    },
+    {
+      "input": "10\n",
+      "expected": "1\n2 3\n4 5 6\n7 8 9 10\n11 12 13 14 15\n16 17 18 19 20 21\n22 23 24 25 26 27 28\n29 30 31 32 33 34 35 36\n37 38 39 40 41 42 43 44 45\n46 47 48 49 50 51 52 53 54 55"
+    }
+  ],
+  "cpp-basics-23": [
+    {
+      "input": "1\n",
+      "expected": "A"
+    },
+    {
+      "input": "2\n",
+      "expected": "A\nA B"
+    },
+    {
+      "input": "3\n",
+      "expected": "A\nA B\nA B C"
+    },
+    {
+      "input": "4\n",
+      "expected": "A\nA B\nA B C\nA B C D"
+    },
+    {
+      "input": "5\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E"
+    },
+    {
+      "input": "6\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F"
+    },
+    {
+      "input": "7\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G"
+    },
+    {
+      "input": "8\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H"
+    },
+    {
+      "input": "9\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I"
+    },
+    {
+      "input": "10\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J"
+    },
+    {
+      "input": "11\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K"
+    },
+    {
+      "input": "12\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L"
+    },
+    {
+      "input": "13\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M"
+    },
+    {
+      "input": "14\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N"
+    },
+    {
+      "input": "15\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O"
+    },
+    {
+      "input": "16\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O P"
+    },
+    {
+      "input": "17\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O P Q"
+    },
+    {
+      "input": "18\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P Q R"
+    },
+    {
+      "input": "19\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q R S"
+    },
+    {
+      "input": "20\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R S T"
+    },
+    {
+      "input": "21\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S T U"
+    },
+    {
+      "input": "22\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T U V"
+    },
+    {
+      "input": "23\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T U V\nA B C D E F G H I J K L M N O P Q R S T U V W"
+    },
+    {
+      "input": "24\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T U V\nA B C D E F G H I J K L M N O P Q R S T U V W\nA B C D E F G H I J K L M N O P Q R S T U V W X"
+    },
+    {
+      "input": "25\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T U V\nA B C D E F G H I J K L M N O P Q R S T U V W\nA B C D E F G H I J K L M N O P Q R S T U V W X\nA B C D E F G H I J K L M N O P Q R S T U V W X Y"
+    },
+    {
+      "input": "26\n",
+      "expected": "A\nA B\nA B C\nA B C D\nA B C D E\nA B C D E F\nA B C D E F G\nA B C D E F G H\nA B C D E F G H I\nA B C D E F G H I J\nA B C D E F G H I J K\nA B C D E F G H I J K L\nA B C D E F G H I J K L M\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T U V\nA B C D E F G H I J K L M N O P Q R S T U V W\nA B C D E F G H I J K L M N O P Q R S T U V W X\nA B C D E F G H I J K L M N O P Q R S T U V W X Y\nA B C D E F G H I J K L M N O P Q R S T U V W X Y Z"
+    }
+  ],
+  "cpp-basics-24": [
+    {
+      "input": "1\n",
+      "expected": "A"
+    },
+    {
+      "input": "2\n",
+      "expected": "A B\nA"
+    },
+    {
+      "input": "3\n",
+      "expected": "A B C\nA B\nA"
+    },
+    {
+      "input": "4\n",
+      "expected": "A B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "5\n",
+      "expected": "A B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "6\n",
+      "expected": "A B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "7\n",
+      "expected": "A B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "8\n",
+      "expected": "A B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "9\n",
+      "expected": "A B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "10\n",
+      "expected": "A B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "11\n",
+      "expected": "A B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "12\n",
+      "expected": "A B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "13\n",
+      "expected": "A B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "14\n",
+      "expected": "A B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "15\n",
+      "expected": "A B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "16\n",
+      "expected": "A B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "17\n",
+      "expected": "A B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "18\n",
+      "expected": "A B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "19\n",
+      "expected": "A B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "20\n",
+      "expected": "A B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "21\n",
+      "expected": "A B C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "22\n",
+      "expected": "A B C D E F G H I J K L M N O P Q R S T U V\nA B C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "23\n",
+      "expected": "A B C D E F G H I J K L M N O P Q R S T U V W\nA B C D E F G H I J K L M N O P Q R S T U V\nA B C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "24\n",
+      "expected": "A B C D E F G H I J K L M N O P Q R S T U V W X\nA B C D E F G H I J K L M N O P Q R S T U V W\nA B C D E F G H I J K L M N O P Q R S T U V\nA B C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "25\n",
+      "expected": "A B C D E F G H I J K L M N O P Q R S T U V W X Y\nA B C D E F G H I J K L M N O P Q R S T U V W X\nA B C D E F G H I J K L M N O P Q R S T U V W\nA B C D E F G H I J K L M N O P Q R S T U V\nA B C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    },
+    {
+      "input": "26\n",
+      "expected": "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z\nA B C D E F G H I J K L M N O P Q R S T U V W X Y\nA B C D E F G H I J K L M N O P Q R S T U V W X\nA B C D E F G H I J K L M N O P Q R S T U V W\nA B C D E F G H I J K L M N O P Q R S T U V\nA B C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O\nA B C D E F G H I J K L M N\nA B C D E F G H I J K L M\nA B C D E F G H I J K L\nA B C D E F G H I J K\nA B C D E F G H I J\nA B C D E F G H I\nA B C D E F G H\nA B C D E F G\nA B C D E F\nA B C D E\nA B C D\nA B C\nA B\nA"
+    }
+  ],
+  "cpp-basics-25": [
+    {
+      "input": "1\n",
+      "expected": "A"
+    },
+    {
+      "input": "2\n",
+      "expected": "A\nB B"
+    },
+    {
+      "input": "3\n",
+      "expected": "A\nB B\nC C C"
+    },
+    {
+      "input": "4\n",
+      "expected": "A\nB B\nC C C\nD D D D"
+    },
+    {
+      "input": "5\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E"
+    },
+    {
+      "input": "6\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F"
+    },
+    {
+      "input": "7\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G"
+    },
+    {
+      "input": "8\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H"
+    },
+    {
+      "input": "9\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I"
+    },
+    {
+      "input": "10\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J"
+    },
+    {
+      "input": "11\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K"
+    },
+    {
+      "input": "12\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L"
+    },
+    {
+      "input": "13\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M"
+    },
+    {
+      "input": "14\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N"
+    },
+    {
+      "input": "15\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O"
+    },
+    {
+      "input": "16\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O\nP P P P P P P P P P P P P P P P"
+    },
+    {
+      "input": "17\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O\nP P P P P P P P P P P P P P P P\nQ Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q"
+    },
+    {
+      "input": "18\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O\nP P P P P P P P P P P P P P P P\nQ Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q\nR R R R R R R R R R R R R R R R R R"
+    },
+    {
+      "input": "19\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O\nP P P P P P P P P P P P P P P P\nQ Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q\nR R R R R R R R R R R R R R R R R R\nS S S S S S S S S S S S S S S S S S S"
+    },
+    {
+      "input": "20\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O\nP P P P P P P P P P P P P P P P\nQ Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q\nR R R R R R R R R R R R R R R R R R\nS S S S S S S S S S S S S S S S S S S\nT T T T T T T T T T T T T T T T T T T T"
+    },
+    {
+      "input": "21\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O\nP P P P P P P P P P P P P P P P\nQ Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q\nR R R R R R R R R R R R R R R R R R\nS S S S S S S S S S S S S S S S S S S\nT T T T T T T T T T T T T T T T T T T T\nU U U U U U U U U U U U U U U U U U U U U"
+    },
+    {
+      "input": "22\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O\nP P P P P P P P P P P P P P P P\nQ Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q\nR R R R R R R R R R R R R R R R R R\nS S S S S S S S S S S S S S S S S S S\nT T T T T T T T T T T T T T T T T T T T\nU U U U U U U U U U U U U U U U U U U U U\nV V V V V V V V V V V V V V V V V V V V V V"
+    },
+    {
+      "input": "23\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O\nP P P P P P P P P P P P P P P P\nQ Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q\nR R R R R R R R R R R R R R R R R R\nS S S S S S S S S S S S S S S S S S S\nT T T T T T T T T T T T T T T T T T T T\nU U U U U U U U U U U U U U U U U U U U U\nV V V V V V V V V V V V V V V V V V V V V V\nW W W W W W W W W W W W W W W W W W W W W W W"
+    },
+    {
+      "input": "24\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O\nP P P P P P P P P P P P P P P P\nQ Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q\nR R R R R R R R R R R R R R R R R R\nS S S S S S S S S S S S S S S S S S S\nT T T T T T T T T T T T T T T T T T T T\nU U U U U U U U U U U U U U U U U U U U U\nV V V V V V V V V V V V V V V V V V V V V V\nW W W W W W W W W W W W W W W W W W W W W W W\nX X X X X X X X X X X X X X X X X X X X X X X X"
+    },
+    {
+      "input": "25\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O\nP P P P P P P P P P P P P P P P\nQ Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q\nR R R R R R R R R R R R R R R R R R\nS S S S S S S S S S S S S S S S S S S\nT T T T T T T T T T T T T T T T T T T T\nU U U U U U U U U U U U U U U U U U U U U\nV V V V V V V V V V V V V V V V V V V V V V\nW W W W W W W W W W W W W W W W W W W W W W W\nX X X X X X X X X X X X X X X X X X X X X X X X\nY Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y"
+    },
+    {
+      "input": "26\n",
+      "expected": "A\nB B\nC C C\nD D D D\nE E E E E\nF F F F F F\nG G G G G G G\nH H H H H H H H\nI I I I I I I I I\nJ J J J J J J J J J\nK K K K K K K K K K K\nL L L L L L L L L L L L\nM M M M M M M M M M M M M\nN N N N N N N N N N N N N N\nO O O O O O O O O O O O O O O\nP P P P P P P P P P P P P P P P\nQ Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q Q\nR R R R R R R R R R R R R R R R R R\nS S S S S S S S S S S S S S S S S S S\nT T T T T T T T T T T T T T T T T T T T\nU U U U U U U U U U U U U U U U U U U U U\nV V V V V V V V V V V V V V V V V V V V V V\nW W W W W W W W W W W W W W W W W W W W W W W\nX X X X X X X X X X X X X X X X X X X X X X X X\nY Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y\nZ Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z"
+    }
+  ],
+  "cpp-basics-26": [
+    {
+      "input": "1\n",
+      "expected": "A"
+    },
+    {
+      "input": "2\n",
+      "expected": " A\nABA"
+    },
+    {
+      "input": "3\n",
+      "expected": "  A\n ABA\nABCBA"
+    },
+    {
+      "input": "4\n",
+      "expected": "   A\n  ABA\n ABCBA\nABCDCBA"
+    },
+    {
+      "input": "5\n",
+      "expected": "    A\n   ABA\n  ABCBA\n ABCDCBA\nABCDEDCBA"
+    },
+    {
+      "input": "6\n",
+      "expected": "     A\n    ABA\n   ABCBA\n  ABCDCBA\n ABCDEDCBA\nABCDEFEDCBA"
+    },
+    {
+      "input": "7\n",
+      "expected": "      A\n     ABA\n    ABCBA\n   ABCDCBA\n  ABCDEDCBA\n ABCDEFEDCBA\nABCDEFGFEDCBA"
+    },
+    {
+      "input": "8\n",
+      "expected": "       A\n      ABA\n     ABCBA\n    ABCDCBA\n   ABCDEDCBA\n  ABCDEFEDCBA\n ABCDEFGFEDCBA\nABCDEFGHGFEDCBA"
+    },
+    {
+      "input": "9\n",
+      "expected": "        A\n       ABA\n      ABCBA\n     ABCDCBA\n    ABCDEDCBA\n   ABCDEFEDCBA\n  ABCDEFGFEDCBA\n ABCDEFGHGFEDCBA\nABCDEFGHIHGFEDCBA"
+    },
+    {
+      "input": "10\n",
+      "expected": "         A\n        ABA\n       ABCBA\n      ABCDCBA\n     ABCDEDCBA\n    ABCDEFEDCBA\n   ABCDEFGFEDCBA\n  ABCDEFGHGFEDCBA\n ABCDEFGHIHGFEDCBA\nABCDEFGHIJIHGFEDCBA"
+    },
+    {
+      "input": "11\n",
+      "expected": "          A\n         ABA\n        ABCBA\n       ABCDCBA\n      ABCDEDCBA\n     ABCDEFEDCBA\n    ABCDEFGFEDCBA\n   ABCDEFGHGFEDCBA\n  ABCDEFGHIHGFEDCBA\n ABCDEFGHIJIHGFEDCBA\nABCDEFGHIJKJIHGFEDCBA"
+    },
+    {
+      "input": "12\n",
+      "expected": "           A\n          ABA\n         ABCBA\n        ABCDCBA\n       ABCDEDCBA\n      ABCDEFEDCBA\n     ABCDEFGFEDCBA\n    ABCDEFGHGFEDCBA\n   ABCDEFGHIHGFEDCBA\n  ABCDEFGHIJIHGFEDCBA\n ABCDEFGHIJKJIHGFEDCBA\nABCDEFGHIJKLKJIHGFEDCBA"
+    },
+    {
+      "input": "13\n",
+      "expected": "            A\n           ABA\n          ABCBA\n         ABCDCBA\n        ABCDEDCBA\n       ABCDEFEDCBA\n      ABCDEFGFEDCBA\n     ABCDEFGHGFEDCBA\n    ABCDEFGHIHGFEDCBA\n   ABCDEFGHIJIHGFEDCBA\n  ABCDEFGHIJKJIHGFEDCBA\n ABCDEFGHIJKLKJIHGFEDCBA\nABCDEFGHIJKLMLKJIHGFEDCBA"
+    },
+    {
+      "input": "14\n",
+      "expected": "             A\n            ABA\n           ABCBA\n          ABCDCBA\n         ABCDEDCBA\n        ABCDEFEDCBA\n       ABCDEFGFEDCBA\n      ABCDEFGHGFEDCBA\n     ABCDEFGHIHGFEDCBA\n    ABCDEFGHIJIHGFEDCBA\n   ABCDEFGHIJKJIHGFEDCBA\n  ABCDEFGHIJKLKJIHGFEDCBA\n ABCDEFGHIJKLMLKJIHGFEDCBA\nABCDEFGHIJKLMNMLKJIHGFEDCBA"
+    },
+    {
+      "input": "15\n",
+      "expected": "              A\n             ABA\n            ABCBA\n           ABCDCBA\n          ABCDEDCBA\n         ABCDEFEDCBA\n        ABCDEFGFEDCBA\n       ABCDEFGHGFEDCBA\n      ABCDEFGHIHGFEDCBA\n     ABCDEFGHIJIHGFEDCBA\n    ABCDEFGHIJKJIHGFEDCBA\n   ABCDEFGHIJKLKJIHGFEDCBA\n  ABCDEFGHIJKLMLKJIHGFEDCBA\n ABCDEFGHIJKLMNMLKJIHGFEDCBA\nABCDEFGHIJKLMNONMLKJIHGFEDCBA"
+    },
+    {
+      "input": "16\n",
+      "expected": "               A\n              ABA\n             ABCBA\n            ABCDCBA\n           ABCDEDCBA\n          ABCDEFEDCBA\n         ABCDEFGFEDCBA\n        ABCDEFGHGFEDCBA\n       ABCDEFGHIHGFEDCBA\n      ABCDEFGHIJIHGFEDCBA\n     ABCDEFGHIJKJIHGFEDCBA\n    ABCDEFGHIJKLKJIHGFEDCBA\n   ABCDEFGHIJKLMLKJIHGFEDCBA\n  ABCDEFGHIJKLMNMLKJIHGFEDCBA\n ABCDEFGHIJKLMNONMLKJIHGFEDCBA\nABCDEFGHIJKLMNOPONMLKJIHGFEDCBA"
+    },
+    {
+      "input": "17\n",
+      "expected": "                A\n               ABA\n              ABCBA\n             ABCDCBA\n            ABCDEDCBA\n           ABCDEFEDCBA\n          ABCDEFGFEDCBA\n         ABCDEFGHGFEDCBA\n        ABCDEFGHIHGFEDCBA\n       ABCDEFGHIJIHGFEDCBA\n      ABCDEFGHIJKJIHGFEDCBA\n     ABCDEFGHIJKLKJIHGFEDCBA\n    ABCDEFGHIJKLMLKJIHGFEDCBA\n   ABCDEFGHIJKLMNMLKJIHGFEDCBA\n  ABCDEFGHIJKLMNONMLKJIHGFEDCBA\n ABCDEFGHIJKLMNOPONMLKJIHGFEDCBA\nABCDEFGHIJKLMNOPQPONMLKJIHGFEDCBA"
+    },
+    {
+      "input": "18\n",
+      "expected": "                 A\n                ABA\n               ABCBA\n              ABCDCBA\n             ABCDEDCBA\n            ABCDEFEDCBA\n           ABCDEFGFEDCBA\n          ABCDEFGHGFEDCBA\n         ABCDEFGHIHGFEDCBA\n        ABCDEFGHIJIHGFEDCBA\n       ABCDEFGHIJKJIHGFEDCBA\n      ABCDEFGHIJKLKJIHGFEDCBA\n     ABCDEFGHIJKLMLKJIHGFEDCBA\n    ABCDEFGHIJKLMNMLKJIHGFEDCBA\n   ABCDEFGHIJKLMNONMLKJIHGFEDCBA\n  ABCDEFGHIJKLMNOPONMLKJIHGFEDCBA\n ABCDEFGHIJKLMNOPQPONMLKJIHGFEDCBA\nABCDEFGHIJKLMNOPQRQPONMLKJIHGFEDCBA"
+    },
+    {
+      "input": "19\n",
+      "expected": "                  A\n                 ABA\n                ABCBA\n               ABCDCBA\n              ABCDEDCBA\n             ABCDEFEDCBA\n            ABCDEFGFEDCBA\n           ABCDEFGHGFEDCBA\n          ABCDEFGHIHGFEDCBA\n         ABCDEFGHIJIHGFEDCBA\n        ABCDEFGHIJKJIHGFEDCBA\n       ABCDEFGHIJKLKJIHGFEDCBA\n      ABCDEFGHIJKLMLKJIHGFEDCBA\n     ABCDEFGHIJKLMNMLKJIHGFEDCBA\n    ABCDEFGHIJKLMNONMLKJIHGFEDCBA\n   ABCDEFGHIJKLMNOPONMLKJIHGFEDCBA\n  ABCDEFGHIJKLMNOPQPONMLKJIHGFEDCBA\n ABCDEFGHIJKLMNOPQRQPONMLKJIHGFEDCBA\nABCDEFGHIJKLMNOPQRSRQPONMLKJIHGFEDCBA"
+    },
+    {
+      "input": "20\n",
+      "expected": "                   A\n                  ABA\n                 ABCBA\n                ABCDCBA\n               ABCDEDCBA\n              ABCDEFEDCBA\n             ABCDEFGFEDCBA\n            ABCDEFGHGFEDCBA\n           ABCDEFGHIHGFEDCBA\n          ABCDEFGHIJIHGFEDCBA\n         ABCDEFGHIJKJIHGFEDCBA\n        ABCDEFGHIJKLKJIHGFEDCBA\n       ABCDEFGHIJKLMLKJIHGFEDCBA\n      ABCDEFGHIJKLMNMLKJIHGFEDCBA\n     ABCDEFGHIJKLMNONMLKJIHGFEDCBA\n    ABCDEFGHIJKLMNOPONMLKJIHGFEDCBA\n   ABCDEFGHIJKLMNOPQPONMLKJIHGFEDCBA\n  ABCDEFGHIJKLMNOPQRQPONMLKJIHGFEDCBA\n ABCDEFGHIJKLMNOPQRSRQPONMLKJIHGFEDCBA\nABCDEFGHIJKLMNOPQRSTSRQPONMLKJIHGFEDCBA"
+    },
+    {
+      "input": "21\n",
+      "expected": "                    A\n                   ABA\n                  ABCBA\n                 ABCDCBA\n                ABCDEDCBA\n               ABCDEFEDCBA\n              ABCDEFGFEDCBA\n             ABCDEFGHGFEDCBA\n            ABCDEFGHIHGFEDCBA\n           ABCDEFGHIJIHGFEDCBA\n          ABCDEFGHIJKJIHGFEDCBA\n         ABCDEFGHIJKLKJIHGFEDCBA\n        ABCDEFGHIJKLMLKJIHGFEDCBA\n       ABCDEFGHIJKLMNMLKJIHGFEDCBA\n      ABCDEFGHIJKLMNONMLKJIHGFEDCBA\n     ABCDEFGHIJKLMNOPONMLKJIHGFEDCBA\n    ABCDEFGHIJKLMNOPQPONMLKJIHGFEDCBA\n   ABCDEFGHIJKLMNOPQRQPONMLKJIHGFEDCBA\n  ABCDEFGHIJKLMNOPQRSRQPONMLKJIHGFEDCBA\n ABCDEFGHIJKLMNOPQRSTSRQPONMLKJIHGFEDCBA\nABCDEFGHIJKLMNOPQRSTUTSRQPONMLKJIHGFEDCBA"
+    },
+    {
+      "input": "22\n",
+      "expected": "                     A\n                    ABA\n                   ABCBA\n                  ABCDCBA\n                 ABCDEDCBA\n                ABCDEFEDCBA\n               ABCDEFGFEDCBA\n              ABCDEFGHGFEDCBA\n             ABCDEFGHIHGFEDCBA\n            ABCDEFGHIJIHGFEDCBA\n           ABCDEFGHIJKJIHGFEDCBA\n          ABCDEFGHIJKLKJIHGFEDCBA\n         ABCDEFGHIJKLMLKJIHGFEDCBA\n        ABCDEFGHIJKLMNMLKJIHGFEDCBA\n       ABCDEFGHIJKLMNONMLKJIHGFEDCBA\n      ABCDEFGHIJKLMNOPONMLKJIHGFEDCBA\n     ABCDEFGHIJKLMNOPQPONMLKJIHGFEDCBA\n    ABCDEFGHIJKLMNOPQRQPONMLKJIHGFEDCBA\n   ABCDEFGHIJKLMNOPQRSRQPONMLKJIHGFEDCBA\n  ABCDEFGHIJKLMNOPQRSTSRQPONMLKJIHGFEDCBA\n ABCDEFGHIJKLMNOPQRSTUTSRQPONMLKJIHGFEDCBA\nABCDEFGHIJKLMNOPQRSTUVUTSRQPONMLKJIHGFEDCBA"
+    },
+    {
+      "input": "23\n",
+      "expected": "                      A\n                     ABA\n                    ABCBA\n                   ABCDCBA\n                  ABCDEDCBA\n                 ABCDEFEDCBA\n                ABCDEFGFEDCBA\n               ABCDEFGHGFEDCBA\n              ABCDEFGHIHGFEDCBA\n             ABCDEFGHIJIHGFEDCBA\n            ABCDEFGHIJKJIHGFEDCBA\n           ABCDEFGHIJKLKJIHGFEDCBA\n          ABCDEFGHIJKLMLKJIHGFEDCBA\n         ABCDEFGHIJKLMNMLKJIHGFEDCBA\n        ABCDEFGHIJKLMNONMLKJIHGFEDCBA\n       ABCDEFGHIJKLMNOPONMLKJIHGFEDCBA\n      ABCDEFGHIJKLMNOPQPONMLKJIHGFEDCBA\n     ABCDEFGHIJKLMNOPQRQPONMLKJIHGFEDCBA\n    ABCDEFGHIJKLMNOPQRSRQPONMLKJIHGFEDCBA\n   ABCDEFGHIJKLMNOPQRSTSRQPONMLKJIHGFEDCBA\n  ABCDEFGHIJKLMNOPQRSTUTSRQPONMLKJIHGFEDCBA\n ABCDEFGHIJKLMNOPQRSTUVUTSRQPONMLKJIHGFEDCBA\nABCDEFGHIJKLMNOPQRSTUVWVUTSRQPONMLKJIHGFEDCBA"
+    },
+    {
+      "input": "24\n",
+      "expected": "                       A\n                      ABA\n                     ABCBA\n                    ABCDCBA\n                   ABCDEDCBA\n                  ABCDEFEDCBA\n                 ABCDEFGFEDCBA\n                ABCDEFGHGFEDCBA\n               ABCDEFGHIHGFEDCBA\n              ABCDEFGHIJIHGFEDCBA\n             ABCDEFGHIJKJIHGFEDCBA\n            ABCDEFGHIJKLKJIHGFEDCBA\n           ABCDEFGHIJKLMLKJIHGFEDCBA\n          ABCDEFGHIJKLMNMLKJIHGFEDCBA\n         ABCDEFGHIJKLMNONMLKJIHGFEDCBA\n        ABCDEFGHIJKLMNOPONMLKJIHGFEDCBA\n       ABCDEFGHIJKLMNOPQPONMLKJIHGFEDCBA\n      ABCDEFGHIJKLMNOPQRQPONMLKJIHGFEDCBA\n     ABCDEFGHIJKLMNOPQRSRQPONMLKJIHGFEDCBA\n    ABCDEFGHIJKLMNOPQRSTSRQPONMLKJIHGFEDCBA\n   ABCDEFGHIJKLMNOPQRSTUTSRQPONMLKJIHGFEDCBA\n  ABCDEFGHIJKLMNOPQRSTUVUTSRQPONMLKJIHGFEDCBA\n ABCDEFGHIJKLMNOPQRSTUVWVUTSRQPONMLKJIHGFEDCBA\nABCDEFGHIJKLMNOPQRSTUVWXWVUTSRQPONMLKJIHGFEDCBA"
+    },
+    {
+      "input": "25\n",
+      "expected": "                        A\n                       ABA\n                      ABCBA\n                     ABCDCBA\n                    ABCDEDCBA\n                   ABCDEFEDCBA\n                  ABCDEFGFEDCBA\n                 ABCDEFGHGFEDCBA\n                ABCDEFGHIHGFEDCBA\n               ABCDEFGHIJIHGFEDCBA\n              ABCDEFGHIJKJIHGFEDCBA\n             ABCDEFGHIJKLKJIHGFEDCBA\n            ABCDEFGHIJKLMLKJIHGFEDCBA\n           ABCDEFGHIJKLMNMLKJIHGFEDCBA\n          ABCDEFGHIJKLMNONMLKJIHGFEDCBA\n         ABCDEFGHIJKLMNOPONMLKJIHGFEDCBA\n        ABCDEFGHIJKLMNOPQPONMLKJIHGFEDCBA\n       ABCDEFGHIJKLMNOPQRQPONMLKJIHGFEDCBA\n      ABCDEFGHIJKLMNOPQRSRQPONMLKJIHGFEDCBA\n     ABCDEFGHIJKLMNOPQRSTSRQPONMLKJIHGFEDCBA\n    ABCDEFGHIJKLMNOPQRSTUTSRQPONMLKJIHGFEDCBA\n   ABCDEFGHIJKLMNOPQRSTUVUTSRQPONMLKJIHGFEDCBA\n  ABCDEFGHIJKLMNOPQRSTUVWVUTSRQPONMLKJIHGFEDCBA\n ABCDEFGHIJKLMNOPQRSTUVWXWVUTSRQPONMLKJIHGFEDCBA\nABCDEFGHIJKLMNOPQRSTUVWXYXWVUTSRQPONMLKJIHGFEDCBA"
+    },
+    {
+      "input": "26\n",
+      "expected": "                         A\n                        ABA\n                       ABCBA\n                      ABCDCBA\n                     ABCDEDCBA\n                    ABCDEFEDCBA\n                   ABCDEFGFEDCBA\n                  ABCDEFGHGFEDCBA\n                 ABCDEFGHIHGFEDCBA\n                ABCDEFGHIJIHGFEDCBA\n               ABCDEFGHIJKJIHGFEDCBA\n              ABCDEFGHIJKLKJIHGFEDCBA\n             ABCDEFGHIJKLMLKJIHGFEDCBA\n            ABCDEFGHIJKLMNMLKJIHGFEDCBA\n           ABCDEFGHIJKLMNONMLKJIHGFEDCBA\n          ABCDEFGHIJKLMNOPONMLKJIHGFEDCBA\n         ABCDEFGHIJKLMNOPQPONMLKJIHGFEDCBA\n        ABCDEFGHIJKLMNOPQRQPONMLKJIHGFEDCBA\n       ABCDEFGHIJKLMNOPQRSRQPONMLKJIHGFEDCBA\n      ABCDEFGHIJKLMNOPQRSTSRQPONMLKJIHGFEDCBA\n     ABCDEFGHIJKLMNOPQRSTUTSRQPONMLKJIHGFEDCBA\n    ABCDEFGHIJKLMNOPQRSTUVUTSRQPONMLKJIHGFEDCBA\n   ABCDEFGHIJKLMNOPQRSTUVWVUTSRQPONMLKJIHGFEDCBA\n  ABCDEFGHIJKLMNOPQRSTUVWXWVUTSRQPONMLKJIHGFEDCBA\n ABCDEFGHIJKLMNOPQRSTUVWXYXWVUTSRQPONMLKJIHGFEDCBA\nABCDEFGHIJKLMNOPQRSTUVWXYZYXWVUTSRQPONMLKJIHGFEDCBA"
+    }
+  ],
+  "cpp-basics-27": [
+    {
+      "input": "1\n",
+      "expected": "A"
+    },
+    {
+      "input": "2\n",
+      "expected": "B\nA B"
+    },
+    {
+      "input": "3\n",
+      "expected": "C\nB C\nA B C"
+    },
+    {
+      "input": "4\n",
+      "expected": "D\nC D\nB C D\nA B C D"
+    },
+    {
+      "input": "5\n",
+      "expected": "E\nD E\nC D E\nB C D E\nA B C D E"
+    },
+    {
+      "input": "6\n",
+      "expected": "F\nE F\nD E F\nC D E F\nB C D E F\nA B C D E F"
+    },
+    {
+      "input": "7\n",
+      "expected": "G\nF G\nE F G\nD E F G\nC D E F G\nB C D E F G\nA B C D E F G"
+    },
+    {
+      "input": "8\n",
+      "expected": "H\nG H\nF G H\nE F G H\nD E F G H\nC D E F G H\nB C D E F G H\nA B C D E F G H"
+    },
+    {
+      "input": "9\n",
+      "expected": "I\nH I\nG H I\nF G H I\nE F G H I\nD E F G H I\nC D E F G H I\nB C D E F G H I\nA B C D E F G H I"
+    },
+    {
+      "input": "10\n",
+      "expected": "J\nI J\nH I J\nG H I J\nF G H I J\nE F G H I J\nD E F G H I J\nC D E F G H I J\nB C D E F G H I J\nA B C D E F G H I J"
+    },
+    {
+      "input": "11\n",
+      "expected": "K\nJ K\nI J K\nH I J K\nG H I J K\nF G H I J K\nE F G H I J K\nD E F G H I J K\nC D E F G H I J K\nB C D E F G H I J K\nA B C D E F G H I J K"
+    },
+    {
+      "input": "12\n",
+      "expected": "L\nK L\nJ K L\nI J K L\nH I J K L\nG H I J K L\nF G H I J K L\nE F G H I J K L\nD E F G H I J K L\nC D E F G H I J K L\nB C D E F G H I J K L\nA B C D E F G H I J K L"
+    },
+    {
+      "input": "13\n",
+      "expected": "M\nL M\nK L M\nJ K L M\nI J K L M\nH I J K L M\nG H I J K L M\nF G H I J K L M\nE F G H I J K L M\nD E F G H I J K L M\nC D E F G H I J K L M\nB C D E F G H I J K L M\nA B C D E F G H I J K L M"
+    },
+    {
+      "input": "14\n",
+      "expected": "N\nM N\nL M N\nK L M N\nJ K L M N\nI J K L M N\nH I J K L M N\nG H I J K L M N\nF G H I J K L M N\nE F G H I J K L M N\nD E F G H I J K L M N\nC D E F G H I J K L M N\nB C D E F G H I J K L M N\nA B C D E F G H I J K L M N"
+    },
+    {
+      "input": "15\n",
+      "expected": "O\nN O\nM N O\nL M N O\nK L M N O\nJ K L M N O\nI J K L M N O\nH I J K L M N O\nG H I J K L M N O\nF G H I J K L M N O\nE F G H I J K L M N O\nD E F G H I J K L M N O\nC D E F G H I J K L M N O\nB C D E F G H I J K L M N O\nA B C D E F G H I J K L M N O"
+    },
+    {
+      "input": "16\n",
+      "expected": "P\nO P\nN O P\nM N O P\nL M N O P\nK L M N O P\nJ K L M N O P\nI J K L M N O P\nH I J K L M N O P\nG H I J K L M N O P\nF G H I J K L M N O P\nE F G H I J K L M N O P\nD E F G H I J K L M N O P\nC D E F G H I J K L M N O P\nB C D E F G H I J K L M N O P\nA B C D E F G H I J K L M N O P"
+    },
+    {
+      "input": "17\n",
+      "expected": "Q\nP Q\nO P Q\nN O P Q\nM N O P Q\nL M N O P Q\nK L M N O P Q\nJ K L M N O P Q\nI J K L M N O P Q\nH I J K L M N O P Q\nG H I J K L M N O P Q\nF G H I J K L M N O P Q\nE F G H I J K L M N O P Q\nD E F G H I J K L M N O P Q\nC D E F G H I J K L M N O P Q\nB C D E F G H I J K L M N O P Q\nA B C D E F G H I J K L M N O P Q"
+    },
+    {
+      "input": "18\n",
+      "expected": "R\nQ R\nP Q R\nO P Q R\nN O P Q R\nM N O P Q R\nL M N O P Q R\nK L M N O P Q R\nJ K L M N O P Q R\nI J K L M N O P Q R\nH I J K L M N O P Q R\nG H I J K L M N O P Q R\nF G H I J K L M N O P Q R\nE F G H I J K L M N O P Q R\nD E F G H I J K L M N O P Q R\nC D E F G H I J K L M N O P Q R\nB C D E F G H I J K L M N O P Q R\nA B C D E F G H I J K L M N O P Q R"
+    },
+    {
+      "input": "19\n",
+      "expected": "S\nR S\nQ R S\nP Q R S\nO P Q R S\nN O P Q R S\nM N O P Q R S\nL M N O P Q R S\nK L M N O P Q R S\nJ K L M N O P Q R S\nI J K L M N O P Q R S\nH I J K L M N O P Q R S\nG H I J K L M N O P Q R S\nF G H I J K L M N O P Q R S\nE F G H I J K L M N O P Q R S\nD E F G H I J K L M N O P Q R S\nC D E F G H I J K L M N O P Q R S\nB C D E F G H I J K L M N O P Q R S\nA B C D E F G H I J K L M N O P Q R S"
+    },
+    {
+      "input": "20\n",
+      "expected": "T\nS T\nR S T\nQ R S T\nP Q R S T\nO P Q R S T\nN O P Q R S T\nM N O P Q R S T\nL M N O P Q R S T\nK L M N O P Q R S T\nJ K L M N O P Q R S T\nI J K L M N O P Q R S T\nH I J K L M N O P Q R S T\nG H I J K L M N O P Q R S T\nF G H I J K L M N O P Q R S T\nE F G H I J K L M N O P Q R S T\nD E F G H I J K L M N O P Q R S T\nC D E F G H I J K L M N O P Q R S T\nB C D E F G H I J K L M N O P Q R S T\nA B C D E F G H I J K L M N O P Q R S T"
+    },
+    {
+      "input": "21\n",
+      "expected": "U\nT U\nS T U\nR S T U\nQ R S T U\nP Q R S T U\nO P Q R S T U\nN O P Q R S T U\nM N O P Q R S T U\nL M N O P Q R S T U\nK L M N O P Q R S T U\nJ K L M N O P Q R S T U\nI J K L M N O P Q R S T U\nH I J K L M N O P Q R S T U\nG H I J K L M N O P Q R S T U\nF G H I J K L M N O P Q R S T U\nE F G H I J K L M N O P Q R S T U\nD E F G H I J K L M N O P Q R S T U\nC D E F G H I J K L M N O P Q R S T U\nB C D E F G H I J K L M N O P Q R S T U\nA B C D E F G H I J K L M N O P Q R S T U"
+    },
+    {
+      "input": "22\n",
+      "expected": "V\nU V\nT U V\nS T U V\nR S T U V\nQ R S T U V\nP Q R S T U V\nO P Q R S T U V\nN O P Q R S T U V\nM N O P Q R S T U V\nL M N O P Q R S T U V\nK L M N O P Q R S T U V\nJ K L M N O P Q R S T U V\nI J K L M N O P Q R S T U V\nH I J K L M N O P Q R S T U V\nG H I J K L M N O P Q R S T U V\nF G H I J K L M N O P Q R S T U V\nE F G H I J K L M N O P Q R S T U V\nD E F G H I J K L M N O P Q R S T U V\nC D E F G H I J K L M N O P Q R S T U V\nB C D E F G H I J K L M N O P Q R S T U V\nA B C D E F G H I J K L M N O P Q R S T U V"
+    },
+    {
+      "input": "23\n",
+      "expected": "W\nV W\nU V W\nT U V W\nS T U V W\nR S T U V W\nQ R S T U V W\nP Q R S T U V W\nO P Q R S T U V W\nN O P Q R S T U V W\nM N O P Q R S T U V W\nL M N O P Q R S T U V W\nK L M N O P Q R S T U V W\nJ K L M N O P Q R S T U V W\nI J K L M N O P Q R S T U V W\nH I J K L M N O P Q R S T U V W\nG H I J K L M N O P Q R S T U V W\nF G H I J K L M N O P Q R S T U V W\nE F G H I J K L M N O P Q R S T U V W\nD E F G H I J K L M N O P Q R S T U V W\nC D E F G H I J K L M N O P Q R S T U V W\nB C D E F G H I J K L M N O P Q R S T U V W\nA B C D E F G H I J K L M N O P Q R S T U V W"
+    },
+    {
+      "input": "24\n",
+      "expected": "X\nW X\nV W X\nU V W X\nT U V W X\nS T U V W X\nR S T U V W X\nQ R S T U V W X\nP Q R S T U V W X\nO P Q R S T U V W X\nN O P Q R S T U V W X\nM N O P Q R S T U V W X\nL M N O P Q R S T U V W X\nK L M N O P Q R S T U V W X\nJ K L M N O P Q R S T U V W X\nI J K L M N O P Q R S T U V W X\nH I J K L M N O P Q R S T U V W X\nG H I J K L M N O P Q R S T U V W X\nF G H I J K L M N O P Q R S T U V W X\nE F G H I J K L M N O P Q R S T U V W X\nD E F G H I J K L M N O P Q R S T U V W X\nC D E F G H I J K L M N O P Q R S T U V W X\nB C D E F G H I J K L M N O P Q R S T U V W X\nA B C D E F G H I J K L M N O P Q R S T U V W X"
+    },
+    {
+      "input": "25\n",
+      "expected": "Y\nX Y\nW X Y\nV W X Y\nU V W X Y\nT U V W X Y\nS T U V W X Y\nR S T U V W X Y\nQ R S T U V W X Y\nP Q R S T U V W X Y\nO P Q R S T U V W X Y\nN O P Q R S T U V W X Y\nM N O P Q R S T U V W X Y\nL M N O P Q R S T U V W X Y\nK L M N O P Q R S T U V W X Y\nJ K L M N O P Q R S T U V W X Y\nI J K L M N O P Q R S T U V W X Y\nH I J K L M N O P Q R S T U V W X Y\nG H I J K L M N O P Q R S T U V W X Y\nF G H I J K L M N O P Q R S T U V W X Y\nE F G H I J K L M N O P Q R S T U V W X Y\nD E F G H I J K L M N O P Q R S T U V W X Y\nC D E F G H I J K L M N O P Q R S T U V W X Y\nB C D E F G H I J K L M N O P Q R S T U V W X Y\nA B C D E F G H I J K L M N O P Q R S T U V W X Y"
+    },
+    {
+      "input": "26\n",
+      "expected": "Z\nY Z\nX Y Z\nW X Y Z\nV W X Y Z\nU V W X Y Z\nT U V W X Y Z\nS T U V W X Y Z\nR S T U V W X Y Z\nQ R S T U V W X Y Z\nP Q R S T U V W X Y Z\nO P Q R S T U V W X Y Z\nN O P Q R S T U V W X Y Z\nM N O P Q R S T U V W X Y Z\nL M N O P Q R S T U V W X Y Z\nK L M N O P Q R S T U V W X Y Z\nJ K L M N O P Q R S T U V W X Y Z\nI J K L M N O P Q R S T U V W X Y Z\nH I J K L M N O P Q R S T U V W X Y Z\nG H I J K L M N O P Q R S T U V W X Y Z\nF G H I J K L M N O P Q R S T U V W X Y Z\nE F G H I J K L M N O P Q R S T U V W X Y Z\nD E F G H I J K L M N O P Q R S T U V W X Y Z\nC D E F G H I J K L M N O P Q R S T U V W X Y Z\nB C D E F G H I J K L M N O P Q R S T U V W X Y Z\nA B C D E F G H I J K L M N O P Q R S T U V W X Y Z"
+    }
+  ],
+  "cpp-basics-28": [
+    {
+      "input": "1\n",
+      "expected": "**\n**"
+    },
+    {
+      "input": "2\n",
+      "expected": "****\n*  *\n*  *\n****"
+    },
+    {
+      "input": "3\n",
+      "expected": "******\n**  **\n*    *\n*    *\n**  **\n******"
+    },
+    {
+      "input": "4\n",
+      "expected": "********\n***  ***\n**    **\n*      *\n*      *\n**    **\n***  ***\n********"
+    },
+    {
+      "input": "5\n",
+      "expected": "**********\n****  ****\n***    ***\n**      **\n*        *\n*        *\n**      **\n***    ***\n****  ****\n**********"
+    },
+    {
+      "input": "6\n",
+      "expected": "************\n*****  *****\n****    ****\n***      ***\n**        **\n*          *\n*          *\n**        **\n***      ***\n****    ****\n*****  *****\n************"
+    },
+    {
+      "input": "7\n",
+      "expected": "**************\n******  ******\n*****    *****\n****      ****\n***        ***\n**          **\n*            *\n*            *\n**          **\n***        ***\n****      ****\n*****    *****\n******  ******\n**************"
+    },
+    {
+      "input": "8\n",
+      "expected": "****************\n*******  *******\n******    ******\n*****      *****\n****        ****\n***          ***\n**            **\n*              *\n*              *\n**            **\n***          ***\n****        ****\n*****      *****\n******    ******\n*******  *******\n****************"
+    },
+    {
+      "input": "9\n",
+      "expected": "******************\n********  ********\n*******    *******\n******      ******\n*****        *****\n****          ****\n***            ***\n**              **\n*                *\n*                *\n**              **\n***            ***\n****          ****\n*****        *****\n******      ******\n*******    *******\n********  ********\n******************"
+    },
+    {
+      "input": "10\n",
+      "expected": "********************\n*********  *********\n********    ********\n*******      *******\n******        ******\n*****          *****\n****            ****\n***              ***\n**                **\n*                  *\n*                  *\n**                **\n***              ***\n****            ****\n*****          *****\n******        ******\n*******      *******\n********    ********\n*********  *********\n********************"
+    }
+  ],
+  "cpp-basics-29": [
+    {
+      "input": "1\n",
+      "expected": "**"
+    },
+    {
+      "input": "2\n",
+      "expected": "*  *\n****\n*  *"
+    },
+    {
+      "input": "3\n",
+      "expected": "*    *\n**  **\n******\n**  **\n*    *"
+    },
+    {
+      "input": "4\n",
+      "expected": "*      *\n**    **\n***  ***\n********\n***  ***\n**    **\n*      *"
+    },
+    {
+      "input": "5\n",
+      "expected": "*        *\n**      **\n***    ***\n****  ****\n**********\n****  ****\n***    ***\n**      **\n*        *"
+    },
+    {
+      "input": "6\n",
+      "expected": "*          *\n**        **\n***      ***\n****    ****\n*****  *****\n************\n*****  *****\n****    ****\n***      ***\n**        **\n*          *"
+    },
+    {
+      "input": "7\n",
+      "expected": "*            *\n**          **\n***        ***\n****      ****\n*****    *****\n******  ******\n**************\n******  ******\n*****    *****\n****      ****\n***        ***\n**          **\n*            *"
+    },
+    {
+      "input": "8\n",
+      "expected": "*              *\n**            **\n***          ***\n****        ****\n*****      *****\n******    ******\n*******  *******\n****************\n*******  *******\n******    ******\n*****      *****\n****        ****\n***          ***\n**            **\n*              *"
+    },
+    {
+      "input": "9\n",
+      "expected": "*                *\n**              **\n***            ***\n****          ****\n*****        *****\n******      ******\n*******    *******\n********  ********\n******************\n********  ********\n*******    *******\n******      ******\n*****        *****\n****          ****\n***            ***\n**              **\n*                *"
+    },
+    {
+      "input": "10\n",
+      "expected": "*                  *\n**                **\n***              ***\n****            ****\n*****          *****\n******        ******\n*******      *******\n********    ********\n*********  *********\n********************\n*********  *********\n********    ********\n*******      *******\n******        ******\n*****          *****\n****            ****\n***              ***\n**                **\n*                  *"
+    }
+  ],
+  "cpp-basics-30": [
+    {
+      "input": "1\n",
+      "expected": "*"
+    },
+    {
+      "input": "2\n",
+      "expected": "**\n**"
+    },
+    {
+      "input": "3\n",
+      "expected": "***\n* *\n***"
+    },
+    {
+      "input": "4\n",
+      "expected": "****\n*  *\n*  *\n****"
+    },
+    {
+      "input": "5\n",
+      "expected": "*****\n*   *\n*   *\n*   *\n*****"
+    },
+    {
+      "input": "6\n",
+      "expected": "******\n*    *\n*    *\n*    *\n*    *\n******"
+    },
+    {
+      "input": "7\n",
+      "expected": "*******\n*     *\n*     *\n*     *\n*     *\n*     *\n*******"
+    },
+    {
+      "input": "8\n",
+      "expected": "********\n*      *\n*      *\n*      *\n*      *\n*      *\n*      *\n********"
+    },
+    {
+      "input": "9\n",
+      "expected": "*********\n*       *\n*       *\n*       *\n*       *\n*       *\n*       *\n*       *\n*********"
+    },
+    {
+      "input": "10\n",
+      "expected": "**********\n*        *\n*        *\n*        *\n*        *\n*        *\n*        *\n*        *\n*        *\n**********"
+    }
+  ],
+  "cpp-basics-31": [
+    {
+      "input": "1\n",
+      "expected": "1"
+    },
+    {
+      "input": "2\n",
+      "expected": "2 2 2\n2 1 2\n2 2 2"
+    },
+    {
+      "input": "3\n",
+      "expected": "3 3 3 3 3\n3 2 2 2 3\n3 2 1 2 3\n3 2 2 2 3\n3 3 3 3 3"
+    },
+    {
+      "input": "4\n",
+      "expected": "4 4 4 4 4 4 4\n4 3 3 3 3 3 4\n4 3 2 2 2 3 4\n4 3 2 1 2 3 4\n4 3 2 2 2 3 4\n4 3 3 3 3 3 4\n4 4 4 4 4 4 4"
+    },
+    {
+      "input": "5\n",
+      "expected": "5 5 5 5 5 5 5 5 5\n5 4 4 4 4 4 4 4 5\n5 4 3 3 3 3 3 4 5\n5 4 3 2 2 2 3 4 5\n5 4 3 2 1 2 3 4 5\n5 4 3 2 2 2 3 4 5\n5 4 3 3 3 3 3 4 5\n5 4 4 4 4 4 4 4 5\n5 5 5 5 5 5 5 5 5"
+    },
+    {
+      "input": "6\n",
+      "expected": "6 6 6 6 6 6 6 6 6 6 6\n6 5 5 5 5 5 5 5 5 5 6\n6 5 4 4 4 4 4 4 4 5 6\n6 5 4 3 3 3 3 3 4 5 6\n6 5 4 3 2 2 2 3 4 5 6\n6 5 4 3 2 1 2 3 4 5 6\n6 5 4 3 2 2 2 3 4 5 6\n6 5 4 3 3 3 3 3 4 5 6\n6 5 4 4 4 4 4 4 4 5 6\n6 5 5 5 5 5 5 5 5 5 6\n6 6 6 6 6 6 6 6 6 6 6"
+    },
+    {
+      "input": "7\n",
+      "expected": "7 7 7 7 7 7 7 7 7 7 7 7 7\n7 6 6 6 6 6 6 6 6 6 6 6 7\n7 6 5 5 5 5 5 5 5 5 5 6 7\n7 6 5 4 4 4 4 4 4 4 5 6 7\n7 6 5 4 3 3 3 3 3 4 5 6 7\n7 6 5 4 3 2 2 2 3 4 5 6 7\n7 6 5 4 3 2 1 2 3 4 5 6 7\n7 6 5 4 3 2 2 2 3 4 5 6 7\n7 6 5 4 3 3 3 3 3 4 5 6 7\n7 6 5 4 4 4 4 4 4 4 5 6 7\n7 6 5 5 5 5 5 5 5 5 5 6 7\n7 6 6 6 6 6 6 6 6 6 6 6 7\n7 7 7 7 7 7 7 7 7 7 7 7 7"
+    },
+    {
+      "input": "8\n",
+      "expected": "8 8 8 8 8 8 8 8 8 8 8 8 8 8 8\n8 7 7 7 7 7 7 7 7 7 7 7 7 7 8\n8 7 6 6 6 6 6 6 6 6 6 6 6 7 8\n8 7 6 5 5 5 5 5 5 5 5 5 6 7 8\n8 7 6 5 4 4 4 4 4 4 4 5 6 7 8\n8 7 6 5 4 3 3 3 3 3 4 5 6 7 8\n8 7 6 5 4 3 2 2 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 2 2 3 4 5 6 7 8\n8 7 6 5 4 3 3 3 3 3 4 5 6 7 8\n8 7 6 5 4 4 4 4 4 4 4 5 6 7 8\n8 7 6 5 5 5 5 5 5 5 5 5 6 7 8\n8 7 6 6 6 6 6 6 6 6 6 6 6 7 8\n8 7 7 7 7 7 7 7 7 7 7 7 7 7 8\n8 8 8 8 8 8 8 8 8 8 8 8 8 8 8"
+    },
+    {
+      "input": "9\n",
+      "expected": "9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9\n9 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 9\n9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 8 9\n9 8 7 6 6 6 6 6 6 6 6 6 6 6 7 8 9\n9 8 7 6 5 5 5 5 5 5 5 5 5 6 7 8 9\n9 8 7 6 5 4 4 4 4 4 4 4 5 6 7 8 9\n9 8 7 6 5 4 3 3 3 3 3 4 5 6 7 8 9\n9 8 7 6 5 4 3 2 2 2 3 4 5 6 7 8 9\n9 8 7 6 5 4 3 2 1 2 3 4 5 6 7 8 9\n9 8 7 6 5 4 3 2 2 2 3 4 5 6 7 8 9\n9 8 7 6 5 4 3 3 3 3 3 4 5 6 7 8 9\n9 8 7 6 5 4 4 4 4 4 4 4 5 6 7 8 9\n9 8 7 6 5 5 5 5 5 5 5 5 5 6 7 8 9\n9 8 7 6 6 6 6 6 6 6 6 6 6 6 7 8 9\n9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 8 9\n9 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 9\n9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9"
+    },
+    {
+      "input": "10\n",
+      "expected": "10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10\n10 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 10\n10 9 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 9 10\n10 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 8 9 10\n10 9 8 7 6 6 6 6 6 6 6 6 6 6 6 7 8 9 10\n10 9 8 7 6 5 5 5 5 5 5 5 5 5 6 7 8 9 10\n10 9 8 7 6 5 4 4 4 4 4 4 4 5 6 7 8 9 10\n10 9 8 7 6 5 4 3 3 3 3 3 4 5 6 7 8 9 10\n10 9 8 7 6 5 4 3 2 2 2 3 4 5 6 7 8 9 10\n10 9 8 7 6 5 4 3 2 1 2 3 4 5 6 7 8 9 10\n10 9 8 7 6 5 4 3 2 2 2 3 4 5 6 7 8 9 10\n10 9 8 7 6 5 4 3 3 3 3 3 4 5 6 7 8 9 10\n10 9 8 7 6 5 4 4 4 4 4 4 4 5 6 7 8 9 10\n10 9 8 7 6 5 5 5 5 5 5 5 5 5 6 7 8 9 10\n10 9 8 7 6 6 6 6 6 6 6 6 6 6 6 7 8 9 10\n10 9 8 7 7 7 7 7 7 7 7 7 7 7 7 7 8 9 10\n10 9 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 9 10\n10 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 10\n10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10"
+    }
+  ]
+}

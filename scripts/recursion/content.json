@@ -1,0 +1,1518 @@
+{
+  "problems": [
+    {
+      "id": "recursion-print",
+      "title": "Print 1 through n recursively",
+      "level": "Foundation",
+      "description": "Print the integers from 1 through n in increasing order using recursion.",
+      "contract": "Read n. Print n integers separated by spaces. 1 ≤ n ≤ 100.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n",
+          "expected": "1 2 3"
+        },
+        {
+          "input": "1\n",
+          "expected": "1"
+        },
+        {
+          "input": "5\n",
+          "expected": "1 2 3 4 5"
+        }
+      ]
+    },
+    {
+      "id": "recursion-print-name",
+      "title": "Repeat a word recursively",
+      "level": "Foundation",
+      "description": "Print the given word exactly n times, using a recursive function.",
+      "contract": "Read n and a word w. Print w on n lines. 1 ≤ n ≤ 100; w contains 1–30 ASCII letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 Cat\n",
+          "expected": "Cat\nCat\nCat"
+        },
+        {
+          "input": "1 DSA\n",
+          "expected": "DSA"
+        },
+        {
+          "input": "2 Code\n",
+          "expected": "Code\nCode"
+        }
+      ]
+    },
+    {
+      "id": "recursion-print-orders",
+      "title": "Print ascending and descending recursively",
+      "level": "Foundation",
+      "description": "Print 1 through n, then n through 1. Use recursion to demonstrate the difference between work before and after a recursive call.",
+      "contract": "Read n. Print the ascending sequence on line 1 and descending sequence on line 2. 1 ≤ n ≤ 100.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n",
+          "expected": "1 2 3\n3 2 1"
+        },
+        {
+          "input": "1\n",
+          "expected": "1\n1"
+        },
+        {
+          "input": "4\n",
+          "expected": "1 2 3 4\n4 3 2 1"
+        }
+      ]
+    },
+    {
+      "id": "recursion-sum-n",
+      "title": "Sum of first n natural numbers",
+      "level": "Foundation",
+      "description": "Find 1+2+…+n using recursion. The empty sum for n=0 is zero.",
+      "contract": "Read n. Print the sum. 0 ≤ n ≤ 1000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n",
+          "expected": "10"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        },
+        {
+          "input": "10\n",
+          "expected": "55"
+        }
+      ]
+    },
+    {
+      "id": "recursion-factorial",
+      "title": "Factorial with recursion",
+      "level": "Foundation",
+      "description": "Calculate n factorial, defined as the product of integers 1 through n. By convention 0!=1.",
+      "contract": "Read n. Print n!. 0 ≤ n ≤ 20.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n",
+          "expected": "24"
+        },
+        {
+          "input": "0\n",
+          "expected": "1"
+        },
+        {
+          "input": "20\n",
+          "expected": "2432902008176640000"
+        }
+      ]
+    },
+    {
+      "id": "recursion-fibonacci",
+      "title": "Fibonacci using memoized recursion",
+      "level": "Foundation",
+      "description": "Find F(n), with F(0)=0, F(1)=1 and F(n)=F(n-1)+F(n-2).",
+      "contract": "Read n. Print F(n). 0 ≤ n ≤ 90.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n",
+          "expected": "3"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        },
+        {
+          "input": "10\n",
+          "expected": "55"
+        }
+      ]
+    },
+    {
+      "id": "recursion-palindrome",
+      "title": "Recursive string palindrome",
+      "level": "Foundation",
+      "description": "Check if a nonempty word reads the same from left to right and right to left. Comparisons are case-sensitive.",
+      "contract": "Read a word s. Print YES or NO. 1 ≤ |s| ≤ 1000; ASCII letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "racecar\n",
+          "expected": "YES"
+        },
+        {
+          "input": "ab\n",
+          "expected": "NO"
+        },
+        {
+          "input": "Aa\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "recursion-normalized-palindrome",
+      "title": "Palindrome ignoring punctuation and case",
+      "level": "Foundation",
+      "description": "Determine whether the ASCII letters and digits in a line form a palindrome after lowercasing letters and ignoring other characters. A line with no letters or digits counts as a palindrome.",
+      "contract": "Read one full line. Print YES or NO. 0 ≤ line length ≤ 1000; printable ASCII.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "A man, a plan, a canal: Panama\n",
+          "expected": "YES"
+        },
+        {
+          "input": "0P\n",
+          "expected": "NO"
+        },
+        {
+          "input": "!!!\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "recursion-reverse-array",
+      "title": "Reverse an array recursively",
+      "level": "Foundation",
+      "description": "Reverse the order of all elements in an array using recursion and in-place swaps.",
+      "contract": "Read n followed by n integers. Print the reversed array. 1 ≤ n ≤ 1000; |a[i]| ≤ 1000000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 1 2 3 4 5\n",
+          "expected": "5 4 3 2 1"
+        },
+        {
+          "input": "1 -7\n",
+          "expected": "-7"
+        },
+        {
+          "input": "4 2 2 9 0\n",
+          "expected": "0 9 2 2"
+        }
+      ]
+    },
+    {
+      "id": "recursion-atoi",
+      "title": "Recursive string to integer",
+      "level": "Intermediate",
+      "description": "Convert the initial signed decimal integer in a line to a signed 32-bit value. Ignore leading spaces, accept one optional sign, stop at the first nondigit, return 0 if no digits occur, and clamp overflow to the nearest bound.",
+      "contract": "Read one full line s. Print the clamped integer. 0 ≤ |s| ≤ 200; printable ASCII.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "  -42 words\n",
+          "expected": "-42"
+        },
+        {
+          "input": "91283472332\n",
+          "expected": "2147483647"
+        },
+        {
+          "input": "words 9\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "recursion-power",
+      "title": "Recursive binary exponentiation",
+      "level": "Intermediate",
+      "description": "Compute x raised to integer exponent n, including negative exponents. Print exactly eight digits after the decimal point. Define x^0=1 even when x=0.",
+      "contract": "Read integers x and n. Print x^n to eight decimal places. −10 ≤ x ≤ 10; −8 ≤ n ≤ 8; x≠0 when n<0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 5\n",
+          "expected": "32.00000000"
+        },
+        {
+          "input": "2 -3\n",
+          "expected": "0.12500000"
+        },
+        {
+          "input": "-3 3\n",
+          "expected": "-27.00000000"
+        }
+      ]
+    },
+    {
+      "id": "recursion-good-numbers",
+      "title": "Count good digit strings",
+      "level": "Intermediate",
+      "description": "Count length-n digit strings in which zero-based even positions use one of 0,2,4,6,8 and odd positions use one of 2,3,5,7. Leading zeros are permitted. Return the count modulo 1,000,000,007.",
+      "contract": "Read n. Print the count modulo 1,000,000,007. 0 ≤ n ≤ 10^15.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "1\n",
+          "expected": "5"
+        },
+        {
+          "input": "3\n",
+          "expected": "100"
+        },
+        {
+          "input": "0\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "recursion-sort-stack",
+      "title": "Sort a stack recursively",
+      "level": "Intermediate",
+      "description": "Sort a stack using recursion and only stack push/pop/top/empty operations, so its largest element is on top. Input lists elements from bottom to top.",
+      "contract": "Read n followed by n integers from bottom to top. Print resulting elements from top to bottom, or EMPTY if n=0. 0 ≤ n ≤ 100; |a[i]| ≤ 1000000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 5 0 2 1\n",
+          "expected": "5 2 1 0"
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY"
+        },
+        {
+          "input": "4 2 -1 2 0\n",
+          "expected": "2 2 0 -1"
+        }
+      ]
+    },
+    {
+      "id": "recursion-reverse-stack",
+      "title": "Reverse a stack recursively",
+      "level": "Intermediate",
+      "description": "Reverse a stack using recursion and only stack push/pop/top/empty operations. Input lists elements from bottom to top.",
+      "contract": "Read n followed by n integers from bottom to top. Print resulting elements from top to bottom, or EMPTY if n=0. 0 ≤ n ≤ 100; |a[i]| ≤ 1000000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 5 0 2 1\n",
+          "expected": "5 0 2 1"
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY"
+        },
+        {
+          "input": "4 2 -1 2 0\n",
+          "expected": "2 -1 2 0"
+        }
+      ]
+    },
+    {
+      "id": "recursion-binary-strings",
+      "title": "Binary strings without adjacent zeros",
+      "level": "Intermediate",
+      "description": "Generate all binary strings of length n that do not contain two consecutive zeros. Print them in lexicographic order.",
+      "contract": "Read n. Print each valid binary string on its own line, in lexicographic order. 1 ≤ n ≤ 12.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2\n",
+          "expected": "01\n10\n11"
+        },
+        {
+          "input": "1\n",
+          "expected": "0\n1"
+        },
+        {
+          "input": "3\n",
+          "expected": "010\n011\n101\n110\n111"
+        }
+      ]
+    },
+    {
+      "id": "recursion-power-set",
+      "title": "All nonempty string subsequences",
+      "level": "Intermediate",
+      "description": "Generate all nonempty subsequences of a string, preserving original character order. Different index selections count separately even when their resulting strings are equal. Print in lexicographic order.",
+      "contract": "Read a lowercase ASCII word s. Print every nonempty subsequence, sorted lexicographically, one per line. 1 ≤ |s| ≤ 12.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abc\n",
+          "expected": "a\nab\nabc\nac\nb\nbc\nc"
+        },
+        {
+          "input": "aa\n",
+          "expected": "a\na\naa"
+        },
+        {
+          "input": "z\n",
+          "expected": "z"
+        }
+      ]
+    },
+    {
+      "id": "recursion-subsequence-sum",
+      "title": "Does a subsequence sum to target?",
+      "level": "Intermediate",
+      "description": "Determine whether at least one subsequence sums to k. The empty subsequence is allowed and has sum zero. Negative values and zeros are permitted.",
+      "contract": "Read n, then n integers, then target k. Print YES or NO. 0 ≤ n ≤ 20; |a[i]| ≤ 1000000; |k| ≤ 20000000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 1 2 1 2\n",
+          "expected": "YES"
+        },
+        {
+          "input": "2 2 4 3\n",
+          "expected": "NO"
+        },
+        {
+          "input": "2 0 0 0\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "recursion-count-subsequence-sum",
+      "title": "Count subsequences with target sum",
+      "level": "Intermediate",
+      "description": "Count all index-distinct subsequences whose sum equals k. The empty subsequence is allowed and has sum zero. Negative values and zeros are permitted.",
+      "contract": "Read n, then n integers, then target k. Print the count. 0 ≤ n ≤ 20; |a[i]| ≤ 1000000; |k| ≤ 20000000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    // TODO: read the input and implement the recursive solution.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 1 2 1 2\n",
+          "expected": "2"
+        },
+        {
+          "input": "2 2 4 3\n",
+          "expected": "0"
+        },
+        {
+          "input": "2 0 0 0\n",
+          "expected": "4"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "recursion-print": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/1_Basic/print.cpp",
+      "statement": "Print the integers from 1 through n in increasing order using recursion.",
+      "input": "Read n.",
+      "output": "Print n integers separated by spaces.",
+      "constraints": "1 ≤ n ≤ 100.",
+      "prerequisites": [
+        "Functions",
+        "Base cases"
+      ],
+      "examples": [
+        {
+          "input": "3\n",
+          "expected": "1 2 3",
+          "explanation": "Three calls print 1, 2 and 3."
+        },
+        {
+          "input": "1\n",
+          "expected": "1",
+          "explanation": "Only the initial call prints."
+        },
+        {
+          "input": "5\n",
+          "expected": "1 2 3 4 5",
+          "explanation": "The upper bound is included."
+        }
+      ],
+      "hints": [
+        "Keep the current number as a parameter.",
+        "Stop before printing when the current number exceeds n."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "Each call prints its own number and delegates the remaining range.",
+          "steps": [
+            "Start at current=1.",
+            "If current>n, return immediately.",
+            "Print current, then recurse with current+1."
+          ],
+          "time": "O(n)",
+          "space": "O(n) call stack"
+        }
+      ],
+      "dryRun": [
+        "print(1,3) emits 1.",
+        "print(2,3) emits 2.",
+        "print(3,3) emits 3.",
+        "print(4,3) returns; all calls unwind."
+      ],
+      "mistakes": [
+        "Forgetting the base case causes unbounded recursion.",
+        "Do not use a global counter that persists across runs."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nvoid print(int i,int n) {\n    if(i>n)return;\n    cout<<i<<\" \";\n    print(i+1,n);\n}\nint main() {\n    int n;\n    cin>>n;\n    print(1,n);\n    return 0;\n}\n",
+      "sourceCaution": "The original uses a global counter and always prints three numbers; this generalizes the input."
+    },
+    "recursion-print-name": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/1_Basic/printName.cpp",
+      "statement": "Print the given word exactly n times, using a recursive function.",
+      "input": "Read n and a word w.",
+      "output": "Print w on n lines.",
+      "constraints": "1 ≤ n ≤ 100; w contains 1–30 ASCII letters.",
+      "prerequisites": [
+        "Functions",
+        "Strings"
+      ],
+      "examples": [
+        {
+          "input": "3 Cat\n",
+          "expected": "Cat\nCat\nCat",
+          "explanation": "Cat appears on three lines."
+        },
+        {
+          "input": "1 DSA\n",
+          "expected": "DSA",
+          "explanation": "One copy is printed."
+        },
+        {
+          "input": "2 Code\n",
+          "expected": "Code\nCode",
+          "explanation": "Both lines are identical."
+        }
+      ],
+      "hints": [
+        "Pass the number of remaining copies.",
+        "A void function needs no returned value."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "Decrease the remaining count once per call.",
+          "steps": [
+            "If remaining is zero, return.",
+            "Print the word once.",
+            "Call the same function with remaining-1."
+          ],
+          "time": "O(n × |w|) including output",
+          "space": "O(n) call stack"
+        }
+      ],
+      "dryRun": [
+        "repeat(3,Cat) prints Cat.",
+        "repeat(2,Cat) prints Cat.",
+        "repeat(1,Cat) prints Cat.",
+        "repeat(0,Cat) returns."
+      ],
+      "mistakes": [
+        "A non-void function must return on every path.",
+        "Avoid copying the same string at every call."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nvoid repeat(int n,const string& w) {\n    if(n==0)return;\n    cout<<w<<\"\\n\";\n    repeat(n-1,w);\n}\nint main() {\n    int n;\n    string w;\n    cin>>n>>w;\n    repeat(n,w);\n    return 0;\n}\n",
+      "sourceCaution": "The original fixes the name and declares int without returning on all paths; use void and accept the word."
+    },
+    "recursion-print-orders": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/1_Basic/printNum.cpp",
+      "statement": "Print 1 through n, then n through 1. Use recursion to demonstrate the difference between work before and after a recursive call.",
+      "input": "Read n.",
+      "output": "Print the ascending sequence on line 1 and descending sequence on line 2.",
+      "constraints": "1 ≤ n ≤ 100.",
+      "prerequisites": [
+        "Call stack",
+        "Base cases"
+      ],
+      "examples": [
+        {
+          "input": "3\n",
+          "expected": "1 2 3\n3 2 1",
+          "explanation": "The ascending and descending sequences reverse each other."
+        },
+        {
+          "input": "1\n",
+          "expected": "1\n1",
+          "explanation": "Both sequences contain 1."
+        },
+        {
+          "input": "4\n",
+          "expected": "1 2 3 4\n4 3 2 1",
+          "explanation": "Four numbers appear per sequence."
+        }
+      ],
+      "hints": [
+        "Printing before recursion produces descending order.",
+        "Printing after recursion produces ascending order."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "The same recursive chain can emit output during descent or unwinding.",
+          "steps": [
+            "Define up(n): return at zero, call up(n-1), then print n.",
+            "Define down(n): return at zero, print n, then call down(n-1).",
+            "Call both with a newline between them."
+          ],
+          "time": "O(n)",
+          "space": "O(n) call stack"
+        }
+      ],
+      "dryRun": [
+        "up(3) calls up(2), then up(1), then up(0).",
+        "Unwinding emits 1,2,3.",
+        "down(3) emits 3 before calling down(2).",
+        "The descent emits 2 and 1, then stops."
+      ],
+      "mistakes": [
+        "Do not print zero.",
+        "Do not put both print operations on the same side of the recursive call."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nvoid up(int n) {\n    if(!n)return;\n    up(n-1);\n    cout<<n<<\" \";\n}\nvoid down(int n) {\n    if(!n)return;\n    cout<<n<<\" \";\n    down(n-1);\n}\nint main() {\n    int n;\n    cin>>n;\n    up(n);\n    cout<<\"\\n\";\n    down(n);\n    return 0;\n}\n",
+      "sourceCaution": "The exercise uses a defined standard-input and standard-output contract; the original source is retained separately."
+    },
+    "recursion-sum-n": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/1_Basic/sumN.cpp",
+      "statement": "Find 1+2+…+n using recursion. The empty sum for n=0 is zero.",
+      "input": "Read n.",
+      "output": "Print the sum.",
+      "constraints": "0 ≤ n ≤ 1000.",
+      "prerequisites": [
+        "Return values",
+        "Recursive calls"
+      ],
+      "examples": [
+        {
+          "input": "4\n",
+          "expected": "10",
+          "explanation": "4+3+2+1=10."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "The empty sum is zero."
+        },
+        {
+          "input": "10\n",
+          "expected": "55",
+          "explanation": "The first ten numbers sum to 55."
+        }
+      ],
+      "hints": [
+        "The sum up to n is n plus the sum up to n-1.",
+        "The empty sum is zero."
+      ],
+      "approaches": [
+        {
+          "name": "Arithmetic formula",
+          "idea": "Pair first and last terms.",
+          "steps": [
+            "Multiply n by n+1 using a wide integer.",
+            "Divide by two.",
+            "Print the result."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Recursive solution",
+          "idea": "A recursive call returns a partial sum to its caller.",
+          "steps": [
+            "Return 0 when n=0.",
+            "Compute sum(n-1).",
+            "Return n plus that result."
+          ],
+          "time": "O(n)",
+          "space": "O(n) call stack"
+        }
+      ],
+      "dryRun": [
+        "sum(4)=4+sum(3).",
+        "sum(3)=3+sum(2), sum(2)=2+sum(1).",
+        "sum(1)=1+sum(0)=1.",
+        "Unwind to 3,6,10."
+      ],
+      "mistakes": [
+        "Do not use 1 as the empty sum.",
+        "Remember to return the recursive expression."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nlong long sum(int n) {\n    return n==0?0:n+sum(n-1);\n}\nint main() {\n    int n;\n    cin>>n;\n    cout<<sum(n);\n    return 0;\n}\n",
+      "sourceCaution": "The exercise uses a defined standard-input and standard-output contract; the original source is retained separately."
+    },
+    "recursion-factorial": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/1_Basic/fact.cpp",
+      "statement": "Calculate n factorial, defined as the product of integers 1 through n. By convention 0!=1.",
+      "input": "Read n.",
+      "output": "Print n!.",
+      "constraints": "0 ≤ n ≤ 20.",
+      "prerequisites": [
+        "Multiplication",
+        "Base cases"
+      ],
+      "examples": [
+        {
+          "input": "4\n",
+          "expected": "24",
+          "explanation": "4×3×2×1=24."
+        },
+        {
+          "input": "0\n",
+          "expected": "1",
+          "explanation": "0! is 1."
+        },
+        {
+          "input": "20\n",
+          "expected": "2432902008176640000",
+          "explanation": "The largest allowed result fits long long."
+        }
+      ],
+      "hints": [
+        "Use 0!=1.",
+        "20! fits in a signed 64-bit integer, not a 32-bit integer."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "Each function returns n times the smaller factorial.",
+          "steps": [
+            "If n≤1, return 1.",
+            "Call factorial(n-1).",
+            "Multiply the returned value by n."
+          ],
+          "time": "O(n)",
+          "space": "O(n) call stack"
+        }
+      ],
+      "dryRun": [
+        "fact(4)=4×fact(3).",
+        "fact(3)=3×fact(2).",
+        "fact(2)=2×fact(1)=2.",
+        "Unwind: 6, then 24."
+      ],
+      "mistakes": [
+        "Returning zero at the base case makes every product zero.",
+        "Using int can overflow well before 20."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nlong long fact(int n) {\n    return n<=1?1:n*fact(n-1);\n}\nint main() {\n    int n;\n    cin>>n;\n    cout<<fact(n);\n    return 0;\n}\n",
+      "sourceCaution": "The original uses int; the reference uses long long and limits n to 20."
+    },
+    "recursion-fibonacci": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/1_Basic/fibonacci.cpp",
+      "statement": "Find F(n), with F(0)=0, F(1)=1 and F(n)=F(n-1)+F(n-2).",
+      "input": "Read n.",
+      "output": "Print F(n).",
+      "constraints": "0 ≤ n ≤ 90.",
+      "prerequisites": [
+        "Recursion",
+        "Vectors"
+      ],
+      "examples": [
+        {
+          "input": "4\n",
+          "expected": "3",
+          "explanation": "0,1,1,2,3 gives F(4)=3."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "The first base case returns zero."
+        },
+        {
+          "input": "10\n",
+          "expected": "55",
+          "explanation": "F(10)=55."
+        }
+      ],
+      "hints": [
+        "Write two base cases.",
+        "Cache F(k) so it is calculated only once."
+      ],
+      "approaches": [
+        {
+          "name": "Direct recursion",
+          "idea": "Expand both smaller Fibonacci calls.",
+          "steps": [
+            "Handle zero and one.",
+            "Call F(n-1) and F(n-2).",
+            "Add their results without caching."
+          ],
+          "time": "O(2^n) upper bound",
+          "space": "O(n) stack"
+        },
+        {
+          "name": "Recursive solution",
+          "idea": "Memoization turns overlapping recursive calls into one computation per state.",
+          "steps": [
+            "Initialize memo entries to -1.",
+            "Return n for n=0 or n=1; otherwise check the cache.",
+            "Store and return fib(n-1)+fib(n-2)."
+          ],
+          "time": "O(n)",
+          "space": "O(n) cache and stack"
+        }
+      ],
+      "dryRun": [
+        "fib(4) requests fib(3) and fib(2).",
+        "fib(3) requests fib(2) and fib(1).",
+        "fib(2)=1 is stored and reused.",
+        "fib(3)=2; fib(4)=3."
+      ],
+      "mistakes": [
+        "Naive recursion grows exponentially.",
+        "Zero is a valid answer, not an uncomputed sentinel."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nlong long fib(int n,vector<long long>& m) {\n    if(n<2)return n;\n    if(m[n]!=-1)return m[n];\n    return m[n]=fib(n-1,m)+fib(n-2,m);\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<long long> m(n+1,-1);\n    cout<<fib(n,m);\n    return 0;\n}\n",
+      "sourceCaution": "The original prints both F(n) and a sequence using naive recursion; this exercise returns only F(n)."
+    },
+    "recursion-palindrome": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/1_Basic/palindrom.cpp",
+      "statement": "Check if a nonempty word reads the same from left to right and right to left. Comparisons are case-sensitive.",
+      "input": "Read a word s.",
+      "output": "Print YES or NO.",
+      "constraints": "1 ≤ |s| ≤ 1000; ASCII letters.",
+      "prerequisites": [
+        "Strings",
+        "Two pointers"
+      ],
+      "examples": [
+        {
+          "input": "racecar\n",
+          "expected": "YES",
+          "explanation": "Matching pairs meet at the center."
+        },
+        {
+          "input": "ab\n",
+          "expected": "NO",
+          "explanation": "The outer pair differs."
+        },
+        {
+          "input": "Aa\n",
+          "expected": "NO",
+          "explanation": "Case-sensitive comparison fails."
+        }
+      ],
+      "hints": [
+        "Compare the first and last characters.",
+        "If they match, recurse on the inner substring using indices."
+      ],
+      "approaches": [
+        {
+          "name": "Reverse a copy",
+          "idea": "Compare the original word with its reversal.",
+          "steps": [
+            "Copy s.",
+            "Reverse the copy.",
+            "Compare the two strings."
+          ],
+          "time": "O(n)",
+          "space": "O(n) copy"
+        },
+        {
+          "name": "Recursive solution",
+          "idea": "Matching outer characters reduce the problem to the inner range.",
+          "steps": [
+            "Return true if left≥right.",
+            "Return false on a mismatch.",
+            "Recurse with left+1 and right-1."
+          ],
+          "time": "O(n)",
+          "space": "O(n) stack"
+        }
+      ],
+      "dryRun": [
+        "racecar: r matches r.",
+        "a matches a; c matches c.",
+        "The center e is reached.",
+        "Return true through all pending calls."
+      ],
+      "mistakes": [
+        "Do not copy substrings at every call.",
+        "Uppercase and lowercase are different here."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nbool pal(const string& s,int l,int r) {\n    return l>=r||(s[l]==s[r]&&pal(s,l+1,r-1));\n}\nint main() {\n    string s;\n    cin>>s;\n    cout<<(pal(s,0,int(s.size())-1)?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "The original reverses a copy; the new reference shows recursive indices."
+    },
+    "recursion-normalized-palindrome": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/1_Basic/palindrom_NIceQ.cpp",
+      "statement": "Determine whether the ASCII letters and digits in a line form a palindrome after lowercasing letters and ignoring other characters. A line with no letters or digits counts as a palindrome.",
+      "input": "Read one full line.",
+      "output": "Print YES or NO.",
+      "constraints": "0 ≤ line length ≤ 1000; printable ASCII.",
+      "prerequisites": [
+        "getline",
+        "Characters",
+        "Recursion"
+      ],
+      "examples": [
+        {
+          "input": "A man, a plan, a canal: Panama\n",
+          "expected": "YES",
+          "explanation": "The normalized letters read identically both ways."
+        },
+        {
+          "input": "0P\n",
+          "expected": "NO",
+          "explanation": "A digit and a letter differ."
+        },
+        {
+          "input": "!!!\n",
+          "expected": "YES",
+          "explanation": "No alphanumeric characters remain."
+        }
+      ],
+      "hints": [
+        "Use getline instead of >>.",
+        "Skip non-alphanumeric characters from either end before comparing."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "Two recursive indices move inward, skipping irrelevant characters.",
+          "steps": [
+            "If l≥r, return true.",
+            "If either end is not alphanumeric, recurse after moving that end.",
+            "Compare lowercased ends and recurse inward if equal."
+          ],
+          "time": "O(n)",
+          "space": "O(n) stack"
+        }
+      ],
+      "dryRun": [
+        "A man, a plan, a canal: Panama has matching A/a after case folding.",
+        "Skip spaces and punctuation as they are encountered.",
+        "Continue comparing the remaining letters.",
+        "The indices meet, so return YES."
+      ],
+      "mistakes": [
+        "Do not discard digits.",
+        "Do not use formatted extraction for a full line."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nbool al(char c) {\n    return (c>='0'&&c<='9')||(c>='A'&&c<='Z')||(c>='a'&&c<='z');\n}\nchar lower(char c) {\n    return c>='A'&&c<='Z'?char(c-'A'+'a'):c;\n}\nbool pal(const string& s,int l,int r) {\n    if(l>=r)return true;\n    if(!al(s[l]))return pal(s,l+1,r);\n    if(!al(s[r]))return pal(s,l,r-1);\n    return lower(s[l])==lower(s[r])&&pal(s,l+1,r-1);\n}\nint main() {\n    string s;\n    getline(cin,s);\n    cout<<(pal(s,0,int(s.size())-1)?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "The original normalizes and reverses a copy and prints diagnostic text. The reference uses ASCII-only recursive comparisons."
+    },
+    "recursion-reverse-array": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/1_Basic/reverseArray.cpp",
+      "statement": "Reverse the order of all elements in an array using recursion and in-place swaps.",
+      "input": "Read n followed by n integers.",
+      "output": "Print the reversed array.",
+      "constraints": "1 ≤ n ≤ 1000; |a[i]| ≤ 1000000.",
+      "prerequisites": [
+        "Arrays",
+        "References",
+        "Swapping"
+      ],
+      "examples": [
+        {
+          "input": "5 1 2 3 4 5\n",
+          "expected": "5 4 3 2 1",
+          "explanation": "Opposite endpoints are exchanged."
+        },
+        {
+          "input": "1 -7\n",
+          "expected": "-7",
+          "explanation": "A single element stays unchanged."
+        },
+        {
+          "input": "4 2 2 9 0\n",
+          "expected": "0 9 2 2",
+          "explanation": "Repeated values are preserved."
+        }
+      ],
+      "hints": [
+        "Swap opposite ends.",
+        "Stop when the two indices meet or cross."
+      ],
+      "approaches": [
+        {
+          "name": "Iterative two pointers",
+          "idea": "Swap without recursive calls.",
+          "steps": [
+            "Set left=0 and right=n-1.",
+            "Swap while left<right.",
+            "Advance left and decrement right."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        },
+        {
+          "name": "Recursive solution",
+          "idea": "After swapping the outer pair, only the inner interval remains to reverse.",
+          "steps": [
+            "Pass the vector by reference and initialize l=0,r=n-1.",
+            "If l≥r return; otherwise swap a[l] and a[r].",
+            "Recurse on l+1,r-1 and print the final array."
+          ],
+          "time": "O(n)",
+          "space": "O(n) call stack; no auxiliary array"
+        }
+      ],
+      "dryRun": [
+        "[1,2,3,4,5] swaps ends to [5,2,3,4,1].",
+        "Next swap gives [5,4,3,2,1].",
+        "The indices meet at 3; stop."
+      ],
+      "mistakes": [
+        "Pass by reference, not value.",
+        "Avoid accessing index n."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nvoid rev(vector<int>& a,int l,int r) {\n    if(l>=r)return;\n    swap(a[l],a[r]);\n    rev(a,l+1,r-1);\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<int>a(n);\n    for(int& x:a)cin>>x;\n    rev(a,0,n-1);\n    for(int x:a)cout<<x<<\" \";\n    return 0;\n}\n",
+      "sourceCaution": "The original uses iteration or std::reverse; this version teaches recursion."
+    },
+    "recursion-atoi": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/1_stoi.cpp",
+      "statement": "Convert the initial signed decimal integer in a line to a signed 32-bit value. Ignore leading spaces, accept one optional sign, stop at the first nondigit, return 0 if no digits occur, and clamp overflow to the nearest bound.",
+      "input": "Read one full line s.",
+      "output": "Print the clamped integer.",
+      "constraints": "0 ≤ |s| ≤ 200; printable ASCII.",
+      "prerequisites": [
+        "String indexing",
+        "Integer bounds",
+        "Recursion"
+      ],
+      "examples": [
+        {
+          "input": "  -42 words\n",
+          "expected": "-42",
+          "explanation": "The leading sign and digits form -42."
+        },
+        {
+          "input": "91283472332\n",
+          "expected": "2147483647",
+          "explanation": "Positive overflow clamps to INT_MAX."
+        },
+        {
+          "input": "words 9\n",
+          "expected": "0",
+          "explanation": "No digit occurs at the start."
+        }
+      ],
+      "hints": [
+        "Use getline to preserve leading spaces.",
+        "Clamp the accumulated magnitude before another multiplication."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "The helper consumes one digit per recursive call, stopping on a nondigit or overflow.",
+          "steps": [
+            "Skip initial spaces and consume one optional sign.",
+            "For each decimal digit, update the magnitude in long long and check the signed bounds.",
+            "Stop at the first nondigit or end and return the signed magnitude."
+          ],
+          "time": "O(n)",
+          "space": "O(n) call stack"
+        }
+      ],
+      "dryRun": [
+        "Input \"  -42 words\": skip two spaces and read minus.",
+        "Read 4, magnitude=4; read 2, magnitude=42.",
+        "The next space ends parsing.",
+        "Return -42."
+      ],
+      "mistakes": [
+        "Do not skip nondigits after parsing starts.",
+        "Do not use cin >> s for lines with spaces.",
+        "Clamp before additional multiplication can overflow."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nlong long parse(const string& s,size_t i,long long v,int sign) {\n    if(i==s.size()||s[i]<'0'||s[i]>'9')return sign*v;\n    v=v*10+s[i]-'0';\n    if(sign*v>2147483647LL)return 2147483647LL;\n    if(sign*v< -2147483648LL)return -2147483648LL;\n    return parse(s,i+1,v,sign);\n}\nint main() {\n    string s;\n    getline(cin,s);\n    size_t i=0;\n    while(i<s.size()&&s[i]==' ')++i;\n    int sign=1;\n    if(i<s.size()&&(s[i]=='+'||s[i]=='-')) {\n        if(s[i]=='-')sign=-1;\n        ++i;\n    }\n    cout<<parse(s,i,0,sign);\n    return 0;\n}\n",
+      "sourceCaution": "The original reads a single token, so it does not actually accept leading whitespace and trailing text."
+    },
+    "recursion-power": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/2_power.cpp",
+      "statement": "Compute x raised to integer exponent n, including negative exponents. Print exactly eight digits after the decimal point. Define x^0=1 even when x=0.",
+      "input": "Read integers x and n.",
+      "output": "Print x^n to eight decimal places.",
+      "constraints": "−10 ≤ x ≤ 10; −8 ≤ n ≤ 8; x≠0 when n<0.",
+      "prerequisites": [
+        "Multiplication",
+        "Recursion",
+        "Floating-point formatting"
+      ],
+      "examples": [
+        {
+          "input": "2 5\n",
+          "expected": "32.00000000",
+          "explanation": "Repeated squaring gives 32."
+        },
+        {
+          "input": "2 -3\n",
+          "expected": "0.12500000",
+          "explanation": "The reciprocal of 8 is 0.125."
+        },
+        {
+          "input": "-3 3\n",
+          "expected": "-27.00000000",
+          "explanation": "An odd exponent preserves the negative sign."
+        }
+      ],
+      "hints": [
+        "Compute the half exponent only once.",
+        "For odd exponents multiply the squared half by x.",
+        "Negative powers are reciprocals."
+      ],
+      "approaches": [
+        {
+          "name": "Repeated multiplication",
+          "idea": "Multiply once per unit of exponent.",
+          "steps": [
+            "Start from one.",
+            "Multiply |n| times.",
+            "Take the reciprocal if n is negative."
+          ],
+          "time": "O(|n|+1)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Recursive solution",
+          "idea": "Halving the exponent reduces the number of recursive levels logarithmically.",
+          "steps": [
+            "Return 1 for exponent zero.",
+            "Compute half=power(x,n/2), then square it. Multiply by x if odd.",
+            "For n<0 compute the positive exponent and take its reciprocal."
+          ],
+          "time": "O(log(|n|+1))",
+          "space": "O(log(|n|+1)) stack"
+        }
+      ],
+      "dryRun": [
+        "2^5 requests 2^2.",
+        "2^2 requests 2^1, which requests 2^0=1.",
+        "Return 2, then 4.",
+        "Odd exponent 5 gives 4×4×2=32."
+      ],
+      "mistakes": [
+        "Calling power twice for the same half wastes work.",
+        "Do not divide by zero for a negative exponent.",
+        "Use floating-point division for reciprocal results."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\ndouble power(double x,int n) {\n    if(n==0)return 1;\n    double h=power(x,n/2);\n    return h*h*(n%2?x:1);\n}\nint main() {\n    int x,n;\n    cin>>x>>n;\n    double ans=n<0?1.0/power(x,-n):power(x,n);\n    cout<<fixed<<setprecision(8)<<ans;\n    return 0;\n}\n",
+      "sourceCaution": "The bounded exercise uses exact output formatting and a domain that avoids overflow and zero division."
+    },
+    "recursion-good-numbers": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/3_CountGoodNumbers.cpp",
+      "statement": "Count length-n digit strings in which zero-based even positions use one of 0,2,4,6,8 and odd positions use one of 2,3,5,7. Leading zeros are permitted. Return the count modulo 1,000,000,007.",
+      "input": "Read n.",
+      "output": "Print the count modulo 1,000,000,007.",
+      "constraints": "0 ≤ n ≤ 10^15.",
+      "prerequisites": [
+        "Combinatorics",
+        "Modular arithmetic",
+        "Binary exponentiation"
+      ],
+      "examples": [
+        {
+          "input": "1\n",
+          "expected": "5",
+          "explanation": "Five valid one-digit strings."
+        },
+        {
+          "input": "3\n",
+          "expected": "100",
+          "explanation": "5×4×5=100."
+        },
+        {
+          "input": "0\n",
+          "expected": "1",
+          "explanation": "There is exactly one empty string."
+        }
+      ],
+      "hints": [
+        "There are five choices at an even index and four at an odd index.",
+        "Compute the two powers modulo M, using exponent halving."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "Independent positions multiply: 5^ceil(n/2) × 4^floor(n/2).",
+          "steps": [
+            "Count even positions as (n+1)/2 and odd as n/2.",
+            "Compute each power recursively, reducing after each multiplication.",
+            "Multiply both residues and reduce modulo M."
+          ],
+          "time": "O(log(n+1))",
+          "space": "O(log(n+1)) stack"
+        }
+      ],
+      "dryRun": [
+        "n=3 has even positions 0 and 2.",
+        "Each has five choices; index 1 has four.",
+        "5²×4=100.",
+        "Return 100 modulo M."
+      ],
+      "mistakes": [
+        "Index zero is even.",
+        "Reduce after each multiplication to prevent overflow.",
+        "Leading zero is allowed."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nconstexpr long long M=1000000007LL;\nlong long power(long long x,long long n) {\n    if(n==0)return 1;\n    long long h=power(x,n/2);\n    h=h*h%M;\n    return n%2?h*x%M:h;\n}\nint main() {\n    long long n;\n    cin>>n;\n    cout<<power(5,(n+1)/2)*power(4,n/2)%M;\n    return 0;\n}\n",
+      "sourceCaution": "The exercise uses a defined standard-input and standard-output contract; the original source is retained separately."
+    },
+    "recursion-sort-stack": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/4_sortStack.cpp",
+      "statement": "Sort a stack using recursion and only stack push/pop/top/empty operations, so its largest element is on top. Input lists elements from bottom to top.",
+      "input": "Read n followed by n integers from bottom to top.",
+      "output": "Print resulting elements from top to bottom, or EMPTY if n=0.",
+      "constraints": "0 ≤ n ≤ 100; |a[i]| ≤ 1000000.",
+      "prerequisites": [
+        "STL stack",
+        "Recursion"
+      ],
+      "examples": [
+        {
+          "input": "4 5 0 2 1\n",
+          "expected": "5 2 1 0",
+          "explanation": "Output follows the resulting top-to-bottom order."
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY",
+          "explanation": "Empty stack is explicitly represented."
+        },
+        {
+          "input": "4 2 -1 2 0\n",
+          "expected": "2 2 0 -1",
+          "explanation": "Repeated values remain in the stack."
+        }
+      ],
+      "hints": [
+        "Remove the top and recurse on the smaller stack.",
+        "Use a helper to insert the removed element at the correct sorted position."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "Recursively process the smaller stack, then reinsert the removed value.",
+          "steps": [
+            "Return if the stack is empty.",
+            "Pop the top and recursively process the remainder.",
+            "Use recursive insertion, restoring temporarily removed elements in reverse call order."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) stack"
+        }
+      ],
+      "dryRun": [
+        "Initial top is the last input value.",
+        "Original bottom→top: [5,0,2,1].",
+        "Remove 1, then 2, then 0, then 5.",
+        "As calls unwind, insert each removed value below larger elements.",
+        "Final top→bottom: 5,2,1,0."
+      ],
+      "mistakes": [
+        "Check empty before calling top().",
+        "The helper should return void; copying a stack adds unnecessary cost.",
+        "Restore the popped elements after insertion."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nvoid insert(stack<int>& s,int x) {\n    if(s.empty()||s.top()<=x) {\n        s.push(x);\n        return;\n    }\n    int y=s.top();\n    s.pop();\n    insert(s,x);\n    s.push(y);\n}\nvoid process(stack<int>& s) {\n    if(s.empty())return;\n    int x=s.top();\n    s.pop();\n    process(s);\n    insert(s,x);\n}\nint main() {\n    int n;\n    cin>>n;\n    stack<int>s;\n    for(int i=0,x;i<n;++i) {\n        cin>>x;\n        s.push(x);\n    }\n    process(s);\n    if(s.empty())cout<<\"EMPTY\";\n    while(!s.empty()) {\n        cout<<s.top()<<\" \";\n        s.pop();\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Original helpers return stack copies and lack an empty-stack base case in the main recursive function."
+    },
+    "recursion-reverse-stack": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/5_reverseStack.cpp",
+      "statement": "Reverse a stack using recursion and only stack push/pop/top/empty operations. Input lists elements from bottom to top.",
+      "input": "Read n followed by n integers from bottom to top.",
+      "output": "Print resulting elements from top to bottom, or EMPTY if n=0.",
+      "constraints": "0 ≤ n ≤ 100; |a[i]| ≤ 1000000.",
+      "prerequisites": [
+        "STL stack",
+        "Recursion"
+      ],
+      "examples": [
+        {
+          "input": "4 5 0 2 1\n",
+          "expected": "5 0 2 1",
+          "explanation": "Output follows the resulting top-to-bottom order."
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY",
+          "explanation": "Empty stack is explicitly represented."
+        },
+        {
+          "input": "4 2 -1 2 0\n",
+          "expected": "2 -1 2 0",
+          "explanation": "Repeated values remain in the stack."
+        }
+      ],
+      "hints": [
+        "Remove the top and recurse on the smaller stack.",
+        "Use a helper to insert the removed element at the bottom."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "Recursively process the smaller stack, then reinsert the removed value.",
+          "steps": [
+            "Return if the stack is empty.",
+            "Pop the top and recursively process the remainder.",
+            "Use recursive insertion, restoring temporarily removed elements in reverse call order."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) stack"
+        }
+      ],
+      "dryRun": [
+        "Initial top is the last input value.",
+        "Original bottom→top: [5,0,2,1].",
+        "Remove 1, then 2, then 0, then 5.",
+        "As calls unwind, insert each removed value at the bottom.",
+        "Final top→bottom: 5,0,2,1."
+      ],
+      "mistakes": [
+        "Check empty before calling top().",
+        "The helper should return void; copying a stack adds unnecessary cost.",
+        "Restore the popped elements after insertion."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nvoid insert(stack<int>& s,int x) {\n    if(s.empty()) {\n        s.push(x);\n        return;\n    }\n    int y=s.top();\n    s.pop();\n    insert(s,x);\n    s.push(y);\n}\nvoid process(stack<int>& s) {\n    if(s.empty())return;\n    int x=s.top();\n    s.pop();\n    process(s);\n    insert(s,x);\n}\nint main() {\n    int n;\n    cin>>n;\n    stack<int>s;\n    for(int i=0,x;i<n;++i) {\n        cin>>x;\n        s.push(x);\n    }\n    process(s);\n    if(s.empty())cout<<\"EMPTY\";\n    while(!s.empty()) {\n        cout<<s.top()<<\" \";\n        s.pop();\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Original helpers return stack copies and lack an empty-stack base case in the main recursive function."
+    },
+    "recursion-binary-strings": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/6_StringsWithoutAdjacentZeros.cpp",
+      "statement": "Generate all binary strings of length n that do not contain two consecutive zeros. Print them in lexicographic order.",
+      "input": "Read n.",
+      "output": "Print each valid binary string on its own line, in lexicographic order.",
+      "constraints": "1 ≤ n ≤ 12.",
+      "prerequisites": [
+        "Strings",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "2\n",
+          "expected": "01\n10\n11",
+          "explanation": "01, 10 and 11 are the only valid strings."
+        },
+        {
+          "input": "1\n",
+          "expected": "0\n1",
+          "explanation": "Both single characters are valid."
+        },
+        {
+          "input": "3\n",
+          "expected": "010\n011\n101\n110\n111",
+          "explanation": "Five strings avoid adjacent zeros."
+        }
+      ],
+      "hints": [
+        "A zero may be appended only when the prefix is empty or ends in one.",
+        "Try 0 before 1 for lexicographic order."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "Grow a single prefix, exploring only valid branches.",
+          "steps": [
+            "If prefix length equals n, print it.",
+            "If allowed, append 0, recurse, and pop it.",
+            "Append 1, recurse, and pop it."
+          ],
+          "time": "O(n×2^n) upper bound including output",
+          "space": "O(n) auxiliary stack and prefix"
+        }
+      ],
+      "dryRun": [
+        "n=2 starts with an empty prefix.",
+        "Choose 0; another 0 is forbidden, so emit 01.",
+        "Backtrack to empty and choose 1.",
+        "Emit 10 and 11."
+      ],
+      "mistakes": [
+        "Do not allow 00.",
+        "Undo the appended character before exploring another branch.",
+        "Do not generate results in arbitrary order."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nvoid go(int n,string& s) {\n    if(int(s.size())==n) {\n        cout<<s<<\"\\n\";\n        return;\n    }\n    if(s.empty()||s.back()!='0') {\n        s.push_back('0');\n        go(n,s);\n        s.pop_back();\n    }\n    s.push_back('1');\n    go(n,s);\n    s.pop_back();\n}\nint main() {\n    int n;\n    cin>>n;\n    string s;\n    go(n,s);\n    return 0;\n}\n",
+      "sourceCaution": "The original explores 1 before 0; this exercise requires lexicographic order."
+    },
+    "recursion-power-set": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/7_PowerSet.cpp",
+      "statement": "Generate all nonempty subsequences of a string, preserving original character order. Different index selections count separately even when their resulting strings are equal. Print in lexicographic order.",
+      "input": "Read a lowercase ASCII word s.",
+      "output": "Print every nonempty subsequence, sorted lexicographically, one per line.",
+      "constraints": "1 ≤ |s| ≤ 12.",
+      "prerequisites": [
+        "Subsequences",
+        "Backtracking",
+        "Sorting"
+      ],
+      "examples": [
+        {
+          "input": "abc\n",
+          "expected": "a\nab\nabc\nac\nb\nbc\nc",
+          "explanation": "All seven nonempty index subsets appear."
+        },
+        {
+          "input": "aa\n",
+          "expected": "a\na\naa",
+          "explanation": "There are two copies of a and one aa."
+        },
+        {
+          "input": "z\n",
+          "expected": "z",
+          "explanation": "Only z is nonempty."
+        }
+      ],
+      "hints": [
+        "At each position either include or exclude the character.",
+        "Store nonempty results, then sort them."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "The recursion tree enumerates every subset of indices exactly once.",
+          "steps": [
+            "At index i append s[i] and recurse on i+1.",
+            "Pop the character and recurse without it.",
+            "At the leaf store nonempty prefixes; sort and print all collected strings."
+          ],
+          "time": "O(n²×2^n) worst-case including lexicographic sorting",
+          "space": "O(n×2^n) for stored results; O(n) recursion"
+        }
+      ],
+      "dryRun": [
+        "s=ab: include a, include b → ab.",
+        "Include a, skip b → a.",
+        "Skip a, include b → b; skip both → empty, ignored.",
+        "Sort the three strings to a, ab, b."
+      ],
+      "mistakes": [
+        "Subsequences need not be contiguous.",
+        "Do not insert into a set: equal strings from distinct index selections must remain.",
+        "Exclude only the empty subsequence."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nvoid go(const string& s,size_t i,string& cur,vector<string>& out) {\n    if(i==s.size()) {\n        if(!cur.empty())out.push_back(cur);\n        return;\n    }\n    cur.push_back(s[i]);\n    go(s,i+1,cur,out);\n    cur.pop_back();\n    go(s,i+1,cur,out);\n}\nint main() {\n    string s,cur;\n    cin>>s;\n    vector<string>out;\n    go(s,0,cur,out);\n    sort(out.begin(),out.end());\n    for(const auto& x:out)cout<<x<<\"\\n\";\n    return 0;\n}\n",
+      "sourceCaution": "The original sorts the complete vector; its stated O(n) space omits the stored results."
+    },
+    "recursion-subsequence-sum": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/8_SubsequenceWithsumK.cpp",
+      "statement": "Determine whether at least one subsequence sums to k. The empty subsequence is allowed and has sum zero. Negative values and zeros are permitted.",
+      "input": "Read n, then n integers, then target k.",
+      "output": "Print YES or NO.",
+      "constraints": "0 ≤ n ≤ 20; |a[i]| ≤ 1000000; |k| ≤ 20000000.",
+      "prerequisites": [
+        "Recursion",
+        "Subsequences"
+      ],
+      "examples": [
+        {
+          "input": "3 1 2 1 2\n",
+          "expected": "YES",
+          "explanation": "[1,1] and [2] both meet target 2."
+        },
+        {
+          "input": "2 2 4 3\n",
+          "expected": "NO",
+          "explanation": "No subset sums to 3."
+        },
+        {
+          "input": "2 0 0 0\n",
+          "expected": "YES",
+          "explanation": "Every subset, including the empty subset, sums to zero."
+        }
+      ],
+      "hints": [
+        "The remaining target decreases when you include an element.",
+        "At the final index check whether the remaining target is zero."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "Each index contributes two disjoint decisions: take or skip.",
+          "steps": [
+            "If i equals n, return 1 for rem=0 and 0 otherwise.",
+            "Recurse on i+1 with rem-a[i] for taking and rem for skipping.",
+            "Combine results with logical OR, which short-circuits after success."
+          ],
+          "time": "O(2^n) worst-case",
+          "space": "O(n) call stack"
+        }
+      ],
+      "dryRun": [
+        "a=[1,2,1], k=2.",
+        "Taking first 1 leaves target 1; skipping 2 and taking last 1 succeeds.",
+        "Skipping first 1 and taking 2 also succeeds.",
+        "One successful branch is enough for YES."
+      ],
+      "mistakes": [
+        "Do not prune on a negative remainder when negative elements are allowed.",
+        "Do not stop early at remainder zero when counting: zeros or canceling values may add solutions.",
+        "Equal values at different indices represent distinct decisions."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nbool go(const vector<int>& a,size_t i,long long rem) {\n    if(i==a.size())return rem==0;\n    return go(a,i+1,rem-a[i]) || go(a,i+1,rem);\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<int>a(n);\n    for(int& x:a)cin>>x;\n    long long k;\n    cin>>k;\n    cout<<(go(a,0,k)?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "The source contains two complete programs with duplicate main functions; the exercise isolates existence."
+    },
+    "recursion-count-subsequence-sum": {
+      "module": "recursion",
+      "sourcePath": "04_Recursion/2_Advanced/9_CountSubsequenceWithsumK.cpp",
+      "statement": "Count all index-distinct subsequences whose sum equals k. The empty subsequence is allowed and has sum zero. Negative values and zeros are permitted.",
+      "input": "Read n, then n integers, then target k.",
+      "output": "Print the count.",
+      "constraints": "0 ≤ n ≤ 20; |a[i]| ≤ 1000000; |k| ≤ 20000000.",
+      "prerequisites": [
+        "Recursion",
+        "Subsequences"
+      ],
+      "examples": [
+        {
+          "input": "3 1 2 1 2\n",
+          "expected": "2",
+          "explanation": "[1,1] and [2] both meet target 2."
+        },
+        {
+          "input": "2 2 4 3\n",
+          "expected": "0",
+          "explanation": "No subset sums to 3."
+        },
+        {
+          "input": "2 0 0 0\n",
+          "expected": "4",
+          "explanation": "Every subset, including the empty subset, sums to zero."
+        }
+      ],
+      "hints": [
+        "The remaining target decreases when you include an element.",
+        "At the final index check whether the remaining target is zero."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive solution",
+          "idea": "Each index contributes two disjoint decisions: take or skip.",
+          "steps": [
+            "If i equals n, return 1 for rem=0 and 0 otherwise.",
+            "Recurse on i+1 with rem-a[i] for taking and rem for skipping.",
+            "Add both counts."
+          ],
+          "time": "O(2^n) worst-case",
+          "space": "O(n) call stack"
+        }
+      ],
+      "dryRun": [
+        "a=[1,2,1], k=2.",
+        "Taking first 1 leaves target 1; skipping 2 and taking last 1 succeeds.",
+        "Skipping first 1 and taking 2 also succeeds.",
+        "These are two index-distinct solutions."
+      ],
+      "mistakes": [
+        "Do not prune on a negative remainder when negative elements are allowed.",
+        "Do not stop early at remainder zero when counting: zeros or canceling values may add solutions.",
+        "Equal values at different indices represent distinct decisions."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <stack>\n#include <iomanip>\nusing namespace std;\n\nlong long go(const vector<int>& a,size_t i,long long rem) {\n    if(i==a.size())return rem==0;\n    return go(a,i+1,rem-a[i]) + go(a,i+1,rem);\n}\nint main() {\n    int n;\n    cin>>n;\n    vector<int>a(n);\n    for(int& x:a)cin>>x;\n    long long k;\n    cin>>k;\n    cout<<go(a,0,k);\n    return 0;\n}\n",
+      "sourceCaution": "The original counts index selections including the empty selection."
+    }
+  }
+}

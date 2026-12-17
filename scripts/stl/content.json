@@ -1,0 +1,1762 @@
+{
+  "problems": [
+    {
+      "id": "stl-deque",
+      "title": "Deque: operations at both ends",
+      "level": "Foundation",
+      "description": "Build a deque by adding values to both ends. Inspect its front and back.",
+      "contract": "Read n and n integers, then two integers f and b. Print the deque from front to back after adding f at the front and b at the back. Then print its front and back. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <deque>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; deque<int> d;\n    for (int i=0;i<n;++i) { int x; cin >> x; d.push_back(x); }\n    int f,b; cin >> f >> b;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 7 4 2 5 9\n",
+          "expected": "5 7 4 2 9\n5 9"
+        },
+        {
+          "input": "1 0 -1 1\n",
+          "expected": "-1 0 1\n-1 1"
+        },
+        {
+          "input": "2 4 4 4 4\n",
+          "expected": "4 4 4 4\n4 4"
+        }
+      ]
+    },
+    {
+      "id": "stl-iterator-begin",
+      "title": "Vector iterators: begin and forward movement",
+      "level": "Foundation",
+      "description": "Retrieve the element k positions forward from the first element using an iterator.",
+      "contract": "Read n, followed by n integers. Read k. Print the selected element. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 0 ≤ k < n.",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 10 20 30 40 2\n",
+          "expected": "30"
+        },
+        {
+          "input": "1 7 0\n",
+          "expected": "7"
+        },
+        {
+          "input": "3 -4 0 9 2\n",
+          "expected": "9"
+        }
+      ]
+    },
+    {
+      "id": "stl-iterator-end",
+      "title": "Vector iterators: end and backward movement",
+      "level": "Foundation",
+      "description": "Retrieve the element k positions backward from the last element using an iterator.",
+      "contract": "Read n, followed by n integers. Read k. Print the selected element. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 0 ≤ k < n.",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 10 20 30 40 2\n",
+          "expected": "20"
+        },
+        {
+          "input": "1 7 0\n",
+          "expected": "7"
+        },
+        {
+          "input": "3 -4 0 9 2\n",
+          "expected": "-4"
+        }
+      ]
+    },
+    {
+      "id": "stl-iterator-loop",
+      "title": "Traverse a vector with iterators",
+      "level": "Foundation",
+      "description": "Print a vector twice: once with explicit iterators and once with a range-based loop.",
+      "contract": "Read n, followed by n integers. Print all values in order on each of two lines. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 1 2 3\n",
+          "expected": "1 2 3\n1 2 3"
+        },
+        {
+          "input": "1 -5\n",
+          "expected": "-5\n-5"
+        },
+        {
+          "input": "4 0 2 0 2\n",
+          "expected": "0 2 0 2\n0 2 0 2"
+        }
+      ]
+    },
+    {
+      "id": "stl-lists",
+      "title": "List: insertion at the ends",
+      "level": "Foundation",
+      "description": "Store integers in a linked list and add an element at each end.",
+      "contract": "Read n, followed by n integers. Read f and b. Print the list after prepending f and appending b. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <list>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; list<int> a;\n    for (int i=0;i<n;++i) { int x; cin >> x; a.push_back(x); }\n    int f,b; cin >> f >> b;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 2 4 5 7\n",
+          "expected": "5 2 4 7"
+        },
+        {
+          "input": "1 0 -1 1\n",
+          "expected": "-1 0 1"
+        },
+        {
+          "input": "3 2 2 2 2 2\n",
+          "expected": "2 2 2 2 2"
+        }
+      ]
+    },
+    {
+      "id": "stl-lower-bound",
+      "title": "Ordered set: lower and upper bounds",
+      "level": "Intermediate",
+      "description": "Find the smallest set element at least x and the smallest element strictly greater than x.",
+      "contract": "Read n, followed by n integers. Read query x. Print the two values, using NONE for either missing bound. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <set>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; set<int> s;\n    for (int i=0;i<n;++i) {int v; cin >> v; s.insert(v);}\n    int x; cin >> x;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 1 2 3 4 5 3\n",
+          "expected": "3 4"
+        },
+        {
+          "input": "3 2 2 8 5\n",
+          "expected": "8 8"
+        },
+        {
+          "input": "2 1 4 4\n",
+          "expected": "4 NONE"
+        }
+      ]
+    },
+    {
+      "id": "stl-map",
+      "title": "Map: frequency and lookup",
+      "level": "Intermediate",
+      "description": "Count the occurrences of each integer using an ordered map and answer one frequency query.",
+      "contract": "Read n, followed by n integers. Read query x. Print its frequency, then print every distinct key and count in increasing key order (one pair per line). 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <map>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; map<int,int> m;\n    for(int i=0;i<n;++i){int v; cin >> v; ++m[v];}\n    int x; cin >> x;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 4 2 4 1 2 4\n",
+          "expected": "2\n1 1\n2 2\n4 2"
+        },
+        {
+          "input": "3 7 7 7 9\n",
+          "expected": "0\n7 3"
+        },
+        {
+          "input": "1 -2 -2\n",
+          "expected": "1\n-2 1"
+        }
+      ]
+    },
+    {
+      "id": "stl-maxelement",
+      "title": "Find the maximum with max_element",
+      "level": "Foundation",
+      "description": "Find the maximum value in a nonempty sequence using the standard algorithm.",
+      "contract": "Read n, followed by n integers. Print the maximum value. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <algorithm>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6 1 2 4 10 20 7\n",
+          "expected": "20"
+        },
+        {
+          "input": "3 -9 -2 -7\n",
+          "expected": "-2"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "stl-multisets",
+      "title": "Multiset: erase one and erase all",
+      "level": "Intermediate",
+      "description": "Insert all values into a multiset, erase one occurrence of x if present, then erase every occurrence of y.",
+      "contract": "Read n, followed by n integers. Read x and y. Print the remaining values in sorted order, or EMPTY if none remain. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <set>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; multiset<int> a;\n    for(int i=0;i<n;++i){int v;cin>>v;a.insert(v);}\n    int x,y;cin>>x>>y;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6 1 1 2 2 3 3 1 2\n",
+          "expected": "1 3 3"
+        },
+        {
+          "input": "3 5 5 5 5 5\n",
+          "expected": "EMPTY"
+        },
+        {
+          "input": "2 9 -1 0 0\n",
+          "expected": "-1 9"
+        }
+      ]
+    },
+    {
+      "id": "stl-pairs",
+      "title": "Pairs: store and access two values",
+      "level": "Foundation",
+      "description": "Store n integer pairs, then retrieve the pair at zero-based index k and print its sum.",
+      "contract": "Read n, then n pairs of integers, then k. Print the selected first value, second value and their sum. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 0 ≤ k < n.",
+      "starter": "#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;vector<pair<int,int>> a(n);\n    for(auto &p:a) cin>>p.first>>p.second;\n    int k;cin>>k;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 10 20 30 40 50 60 1\n",
+          "expected": "30 40 70"
+        },
+        {
+          "input": "1 -5 5 0\n",
+          "expected": "-5 5 0"
+        },
+        {
+          "input": "2 0 9 2 3 0\n",
+          "expected": "0 9 9"
+        }
+      ]
+    },
+    {
+      "id": "stl-permutation",
+      "title": "Generate distinct lexicographic permutations",
+      "level": "Intermediate",
+      "description": "Print every distinct permutation of a lowercase English string in lexicographic order.",
+      "contract": "Read one lowercase string s. Print each distinct permutation once, on its own line. 1 ≤ length(s) ≤ 6; letters a–z.",
+      "starter": "#include <iostream>\n#include <algorithm>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s; cin >> s;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "cab\n",
+          "expected": "abc\nacb\nbac\nbca\ncab\ncba"
+        },
+        {
+          "input": "aba\n",
+          "expected": "aab\naba\nbaa"
+        },
+        {
+          "input": "z\n",
+          "expected": "z"
+        }
+      ]
+    },
+    {
+      "id": "stl-popcount",
+      "title": "Count set bits with std::popcount",
+      "level": "Foundation",
+      "description": "For every nonnegative input integer, count the number of 1 bits in its binary representation.",
+      "contract": "Read n, followed by n integers. Print one count for every integer, in input order. 1 ≤ n ≤ 1000; 0 ≤ values ≤ 1000000.",
+      "starter": "#include <iostream>\n#include <bit>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6 4 5 6 7 10 15\n",
+          "expected": "1 2 2 3 2 4"
+        },
+        {
+          "input": "3 0 1 8\n",
+          "expected": "0 1 1"
+        },
+        {
+          "input": "2 255 256\n",
+          "expected": "8 1"
+        }
+      ]
+    },
+    {
+      "id": "stl-priorityqueue",
+      "title": "Priority queues: min and max heaps",
+      "level": "Intermediate",
+      "description": "Insert all values into both a max-heap and a min-heap. Print their first two extraction results.",
+      "contract": "Read n, followed by n integers. Print the two largest values (largest first), then the two smallest values (smallest first). Duplicates count. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. n ≥ 2.",
+      "starter": "#include <iostream>\n#include <queue>\n#include <vector>\n#include <functional>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;priority_queue<int> mx;priority_queue<int,vector<int>,greater<int>> mn;\n    for(int i=0;i<n;++i){int x;cin>>x;mx.push(x);mn.push(x);}\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 5 2 8 10\n",
+          "expected": "10 8\n2 5"
+        },
+        {
+          "input": "2 7 7\n",
+          "expected": "7 7\n7 7"
+        },
+        {
+          "input": "3 -3 0 -5\n",
+          "expected": "0 -3\n-5 -3"
+        }
+      ]
+    },
+    {
+      "id": "stl-queue",
+      "title": "Queue: first in, first out",
+      "level": "Foundation",
+      "description": "Read a sequence into a queue, add d to its last element, remove the first element, and inspect both ends.",
+      "contract": "Read n, followed by n integers. Read d. Print the removed value, then the new front and back. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. n ≥ 2; |d| ≤ 1000000.",
+      "starter": "#include <iostream>\n#include <queue>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;queue<int> q;\n    for(int i=0;i<n;++i){int x;cin>>x;q.push(x);}\n    int d;cin>>d;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 1 2 4 5\n",
+          "expected": "1\n2 9"
+        },
+        {
+          "input": "2 8 3 -2\n",
+          "expected": "8\n1 1"
+        },
+        {
+          "input": "3 -1 0 -2 0\n",
+          "expected": "-1\n0 -2"
+        }
+      ]
+    },
+    {
+      "id": "stl-sets",
+      "title": "Ordered set: unique values and deletion",
+      "level": "Foundation",
+      "description": "Create an ordered set, remove x if it exists, and print the remaining distinct values.",
+      "contract": "Read n, followed by n integers. Read x. Print the sorted remaining unique values, or EMPTY. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <set>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;set<int> a;\n    for(int i=0;i<n;++i){int v;cin>>v;a.insert(v);}\n    int x;cin>>x;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 4 1 2 2 3 2\n",
+          "expected": "1 3 4"
+        },
+        {
+          "input": "3 7 7 7 7\n",
+          "expected": "EMPTY"
+        },
+        {
+          "input": "2 9 -1 0\n",
+          "expected": "-1 9"
+        }
+      ]
+    },
+    {
+      "id": "stl-sort",
+      "title": "Sort ascending and descending",
+      "level": "Foundation",
+      "description": "Sort a vector in increasing order, then decreasing order, using std::sort.",
+      "contract": "Read n, followed by n integers. Print the ascending sequence, then the descending sequence. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <algorithm>\n#include <vector>\n#include <functional>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6 1 4 3 2 9 5\n",
+          "expected": "1 2 3 4 5 9\n9 5 4 3 2 1"
+        },
+        {
+          "input": "3 2 -1 2\n",
+          "expected": "-1 2 2\n2 2 -1"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0\n0"
+        }
+      ]
+    },
+    {
+      "id": "stl-sort-2",
+      "title": "Custom comparator: sort pairs",
+      "level": "Intermediate",
+      "description": "Order integer pairs by second value ascending; break ties by first value descending.",
+      "contract": "Read n followed by n pairs. Print sorted pairs, one pair per line. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <algorithm>\n#include <vector>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;vector<pair<int,int>> a(n);\n    for(auto &p:a)cin>>p.first>>p.second;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 1 2 2 1 4 1\n",
+          "expected": "4 1\n2 1\n1 2"
+        },
+        {
+          "input": "3 1 0 1 0 -1 0\n",
+          "expected": "1 0\n1 0\n-1 0"
+        },
+        {
+          "input": "1 -2 4\n",
+          "expected": "-2 4"
+        }
+      ]
+    },
+    {
+      "id": "stl-stack",
+      "title": "Stack: reverse input using LIFO",
+      "level": "Foundation",
+      "description": "Push values into a stack and print them in the order they are popped.",
+      "contract": "Read n, followed by n integers. Print all values from top to bottom. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <stack>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;stack<int> s;\n    for(int i=0;i<n;++i){int x;cin>>x;s.push(x);}\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 1 2 3 3 5\n",
+          "expected": "5 3 3 2 1"
+        },
+        {
+          "input": "1 -1\n",
+          "expected": "-1"
+        },
+        {
+          "input": "3 0 9 0\n",
+          "expected": "0 9 0"
+        }
+      ]
+    },
+    {
+      "id": "stl-unorderset",
+      "title": "Unordered set: membership queries",
+      "level": "Intermediate",
+      "description": "Store unique integers in a hash set and answer membership queries in their original order.",
+      "contract": "Read n, followed by n integers. Read q, then q query integers. Print YES for present keys and NO otherwise. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 1 ≤ q ≤ 1000.",
+      "starter": "#include <iostream>\n#include <unordered_set>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;unordered_set<int> s;\n    for(int i=0;i<n;++i){int v;cin>>v;s.insert(v);}\n    int q;cin>>q;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 1 2 2 4 7 3 2 3 7\n",
+          "expected": "YES\nNO\nYES"
+        },
+        {
+          "input": "1 -5 2 -5 0\n",
+          "expected": "YES\nNO"
+        },
+        {
+          "input": "3 0 0 0 2 0 0\n",
+          "expected": "YES\nYES"
+        }
+      ]
+    },
+    {
+      "id": "stl-vector",
+      "title": "Vector: append and inspect",
+      "level": "Foundation",
+      "description": "Build a dynamic array, append two more values, then report its size, first and last values.",
+      "contract": "Read n, followed by n integers. Read x and y. Print the resulting size, front and back, then the entire sequence. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;vector<int> a;\n    for(int i=0;i<n;++i){int v;cin>>v;a.push_back(v);}\n    int x,y;cin>>x>>y;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 1 2 3 4 5\n",
+          "expected": "5 1 5\n1 2 3 4 5"
+        },
+        {
+          "input": "1 0 -2 7\n",
+          "expected": "3 0 7\n0 -2 7"
+        },
+        {
+          "input": "2 8 8 8 8\n",
+          "expected": "4 8 8\n8 8 8 8"
+        }
+      ]
+    },
+    {
+      "id": "stl-vector-insert",
+      "title": "Vector: insert repeated values",
+      "level": "Foundation",
+      "description": "Insert k copies of x before zero-based position p in a vector.",
+      "contract": "Read n, followed by n integers. Read p, k and x. Print the new size, then the entire sequence. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 0 ≤ p ≤ n; 1 ≤ k ≤ 1000; |x| ≤ 1000000.",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    int p,k,x;cin>>p>>k>>x;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 1 2 3 1 2 9\n",
+          "expected": "5\n1 9 9 2 3"
+        },
+        {
+          "input": "1 4 0 1 -1\n",
+          "expected": "2\n-1 4"
+        },
+        {
+          "input": "2 5 6 2 2 7\n",
+          "expected": "4\n5 6 7 7"
+        }
+      ]
+    },
+    {
+      "id": "stl-vector-erase",
+      "title": "Vector: erase a half-open range",
+      "level": "Foundation",
+      "description": "Erase elements with original indices l through r-1 from a vector.",
+      "contract": "Read n, followed by n integers. Read l and r. Print the remaining elements in order, or EMPTY. 1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 0 ≤ l ≤ r ≤ n.",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    int l,r;cin>>l>>r;\n    // TODO: implement the required operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6 1 2 3 4 5 6 1 4\n",
+          "expected": "1 5 6"
+        },
+        {
+          "input": "2 8 9 0 2\n",
+          "expected": "EMPTY"
+        },
+        {
+          "input": "3 1 2 3 2 2\n",
+          "expected": "1 2 3"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "stl-deque": {
+      "module": "stl",
+      "sourcePath": "02_STL/deque.cpp",
+      "statement": "Build a deque by adding values to both ends. Inspect its front and back.",
+      "input": "Read n and n integers, then two integers f and b.",
+      "output": "Print the deque from front to back after adding f at the front and b at the back. Then print its front and back.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "3 7 4 2 5 9\n",
+          "expected": "5 7 4 2 9\n5 9",
+          "explanation": "Start with [7,4,2]. Prepend 5 and append 9."
+        },
+        {
+          "input": "1 0 -1 1\n",
+          "expected": "-1 0 1\n-1 1",
+          "explanation": "Both new values surround the original zero."
+        },
+        {
+          "input": "2 4 4 4 4\n",
+          "expected": "4 4 4 4\n4 4",
+          "explanation": "A deque permits repeated values."
+        }
+      ],
+      "hints": [
+        "Use push_front and push_back.",
+        "front and back return references to existing elements."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Read values into a deque in input order.",
+          "steps": [
+            "Read values into a deque in input order.",
+            "Prepend f and append b.",
+            "Traverse and inspect both ends."
+          ],
+          "time": "O(n) including printing",
+          "space": "O(n) deque storage; O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Read 7, 4, 2 into the deque: [7,4,2].",
+        "push_front(5) gives [5,7,4,2].",
+        "push_back(9) gives [5,7,4,2,9].",
+        "front() is 5 and back() is 9."
+      ],
+      "mistakes": [
+        "Do not call front or back on an empty deque.",
+        "Do not assume all elements occupy contiguous storage."
+      ],
+      "solution": "#include <iostream>\n#include <deque>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; deque<int> d;\n    for (int i=0;i<n;++i) { int x; cin >> x; d.push_back(x); }\n    int f,b; cin >> f >> b;\n    d.push_front(f); d.push_back(b);\n    for (int x:d) cout << x << ' ';\n    cout << '\\n' << d.front() << ' ' << d.back() << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original uses fixed values; this exercise accepts arbitrary values."
+    },
+    "stl-iterator-begin": {
+      "module": "stl",
+      "sourcePath": "02_STL/iterator_begin.cpp",
+      "statement": "Retrieve the element k positions forward from the first element using an iterator.",
+      "input": "Read n, followed by n integers. Read k.",
+      "output": "Print the selected element.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 0 ≤ k < n.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "4 10 20 30 40 2\n",
+          "expected": "30",
+          "explanation": "The selected zero-based index is 2."
+        },
+        {
+          "input": "1 7 0\n",
+          "expected": "7",
+          "explanation": "Zero moves leaves the iterator at the only element."
+        },
+        {
+          "input": "3 -4 0 9 2\n",
+          "expected": "9",
+          "explanation": "Move two positions to the opposite end."
+        }
+      ],
+      "hints": [
+        "begin() points to the first element.",
+        "Vector iterators support arithmetic within their valid range."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Create the iterator at begin().",
+          "steps": [
+            "Create the iterator at begin().",
+            "Move k positions forward.",
+            "Dereference the valid iterator."
+          ],
+          "time": "O(1) lookup; O(n) input",
+          "space": "O(n) vector; O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Vector = [10,20,30,40].",
+        "begin() points to index 0 (10).",
+        "Adding k=2 moves to index 2 (30).",
+        "Dereference to print 30."
+      ],
+      "mistakes": [
+        "Never dereference end().",
+        "Never move outside the valid iterator range."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    int k; cin >> k;\n    auto it=a.begin(); it+=k;\n    cout << *it << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original uses a fixed vector. Iterator arithmetic counts elements, not bytes."
+    },
+    "stl-iterator-end": {
+      "module": "stl",
+      "sourcePath": "02_STL/iterator_end.cpp",
+      "statement": "Retrieve the element k positions backward from the last element using an iterator.",
+      "input": "Read n, followed by n integers. Read k.",
+      "output": "Print the selected element.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 0 ≤ k < n.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "4 10 20 30 40 2\n",
+          "expected": "20",
+          "explanation": "The selected zero-based index is 4-1-2 = 1."
+        },
+        {
+          "input": "1 7 0\n",
+          "expected": "7",
+          "explanation": "Zero moves leaves the iterator at the only element."
+        },
+        {
+          "input": "3 -4 0 9 2\n",
+          "expected": "-4",
+          "explanation": "Move two positions to the opposite end."
+        }
+      ],
+      "hints": [
+        "end() is one past the final element.",
+        "Vector iterators support arithmetic within their valid range."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Create the iterator at end(), then decrement once.",
+          "steps": [
+            "Create the iterator at end(), then decrement once.",
+            "Move k positions backward.",
+            "Dereference the valid iterator."
+          ],
+          "time": "O(1) lookup; O(n) input",
+          "space": "O(n) vector; O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Vector = [10,20,30,40].",
+        "end() is the position after index 3.",
+        "Decrement once to index 3 (40).",
+        "Subtract k=2 to get index 1 (20); print 20."
+      ],
+      "mistakes": [
+        "Never dereference end().",
+        "Never move outside the valid iterator range."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    int k; cin >> k;\n    auto it=a.end(); --it; it-=k;\n    cout << *it << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original uses a fixed vector. Iterator arithmetic counts elements, not bytes."
+    },
+    "stl-iterator-loop": {
+      "module": "stl",
+      "sourcePath": "02_STL/iterator_loop.cpp",
+      "statement": "Print a vector twice: once with explicit iterators and once with a range-based loop.",
+      "input": "Read n, followed by n integers.",
+      "output": "Print all values in order on each of two lines.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "3 1 2 3\n",
+          "expected": "1 2 3\n1 2 3",
+          "explanation": "Both loops visit the same three elements in order."
+        },
+        {
+          "input": "1 -5\n",
+          "expected": "-5\n-5",
+          "explanation": "Each loop runs once."
+        },
+        {
+          "input": "4 0 2 0 2\n",
+          "expected": "0 2 0 2\n0 2 0 2",
+          "explanation": "Neither loop removes duplicates."
+        }
+      ],
+      "hints": [
+        "Use it != a.end() as the stopping condition.",
+        "A range-based loop receives values, not iterators."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Start at begin and dereference each iterator before incrementing.",
+          "steps": [
+            "Start at begin and dereference each iterator before incrementing.",
+            "Stop at end and print a newline.",
+            "Use a range-based for loop to print the same values."
+          ],
+          "time": "O(n)",
+          "space": "O(n) vector; O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Explicit iterator starts at index 0; print 1.",
+        "Increment and print 2, then 3.",
+        "After the final increment, it equals end(); stop.",
+        "Range loop independently visits 1, 2, 3."
+      ],
+      "mistakes": [
+        "Do not use <= end().",
+        "Do not dereference a range-loop int."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    for (auto it=a.begin();it!=a.end();++it) cout << *it << ' ';\n    cout << '\\n';\n    for (int x : a) { cout << x << ' '; }\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The exercise generalizes the fixed vector in the original."
+    },
+    "stl-lists": {
+      "module": "stl",
+      "sourcePath": "02_STL/lists.cpp",
+      "statement": "Store integers in a linked list and add an element at each end.",
+      "input": "Read n, followed by n integers. Read f and b.",
+      "output": "Print the list after prepending f and appending b.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "2 2 4 5 7\n",
+          "expected": "5 2 4 7",
+          "explanation": "The front becomes 5 and the back becomes 7."
+        },
+        {
+          "input": "1 0 -1 1\n",
+          "expected": "-1 0 1",
+          "explanation": "Both insertions preserve the original node."
+        },
+        {
+          "input": "3 2 2 2 2 2\n",
+          "expected": "2 2 2 2 2",
+          "explanation": "Lists preserve all duplicates."
+        }
+      ],
+      "hints": [
+        "Use std::list for linked storage.",
+        "push_front and push_back are constant-time operations."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Create a list and append each input.",
+          "steps": [
+            "Create a list and append each input.",
+            "Insert the two endpoint values.",
+            "Iterate over the nodes in order."
+          ],
+          "time": "O(n) including traversal",
+          "space": "O(n) list; O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Start with nodes 2 → 4.",
+        "push_front(5) attaches a new head: 5 → 2 → 4.",
+        "push_back(7) attaches a new tail: 5 → 2 → 4 → 7.",
+        "Traverse from head to tail."
+      ],
+      "mistakes": [
+        "list does not support operator[].",
+        "Random access requires traversal."
+      ],
+      "solution": "#include <iostream>\n#include <list>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; list<int> a;\n    for (int i=0;i<n;++i) { int x; cin >> x; a.push_back(x); }\n    int f,b; cin >> f >> b;\n    a.push_front(f); a.push_back(b);\n    for (int x : a) { cout << x << ' '; }\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The fixed-value example is extended to input-based practice."
+    },
+    "stl-lower-bound": {
+      "module": "stl",
+      "sourcePath": "02_STL/lower_bound.cpp",
+      "statement": "Find the smallest set element at least x and the smallest element strictly greater than x.",
+      "input": "Read n, followed by n integers. Read query x.",
+      "output": "Print the two values, using NONE for either missing bound.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "5 1 2 3 4 5 3\n",
+          "expected": "3 4",
+          "explanation": "3 is included by lower_bound; upper_bound skips it."
+        },
+        {
+          "input": "3 2 2 8 5\n",
+          "expected": "8 8",
+          "explanation": "5 is absent, so both bounds select 8."
+        },
+        {
+          "input": "2 1 4 4\n",
+          "expected": "4 NONE",
+          "explanation": "4 is the last value, and no greater value exists."
+        }
+      ],
+      "hints": [
+        "lower_bound means first value >= x.",
+        "Check against end before dereferencing."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Insert all values into the ordered set.",
+          "steps": [
+            "Insert all values into the ordered set.",
+            "Call the two member bound functions.",
+            "Print values or NONE for end iterators."
+          ],
+          "time": "O(n log(n+1)) construction; O(log(n+1)) query",
+          "space": "O(n) set storage; O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Ordered keys = {1,2,3,4,5}. Query x=3.",
+        "lower_bound(3) selects 3 because equality is allowed.",
+        "upper_bound(3) selects 4 because equality is excluded.",
+        "Both iterators are valid; print 3 4."
+      ],
+      "mistakes": [
+        "Do not reverse the inequality.",
+        "Do not dereference end()."
+      ],
+      "solution": "#include <iostream>\n#include <set>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; set<int> s;\n    for (int i=0;i<n;++i) {int v; cin >> v; s.insert(v);}\n    int x; cin >> x;\n    auto lo=s.lower_bound(x), hi=s.upper_bound(x);\n    if(lo==s.end()) cout << \"NONE\"; else cout << *lo;\n    cout << ' ';\n    if(hi==s.end()) cout << \"NONE\"; else cout << *hi;\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original comment reverses the lower-bound inequality; the function call itself is correct."
+    },
+    "stl-map": {
+      "module": "stl",
+      "sourcePath": "02_STL/map.cpp",
+      "statement": "Count the occurrences of each integer using an ordered map and answer one frequency query.",
+      "input": "Read n, followed by n integers. Read query x.",
+      "output": "Print its frequency, then print every distinct key and count in increasing key order (one pair per line).",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "5 4 2 4 1 2 4\n",
+          "expected": "2\n1 1\n2 2\n4 2",
+          "explanation": "The map counts 4 twice, 2 twice and 1 once."
+        },
+        {
+          "input": "3 7 7 7 9\n",
+          "expected": "0\n7 3",
+          "explanation": "find does not insert the missing 9."
+        },
+        {
+          "input": "1 -2 -2\n",
+          "expected": "1\n-2 1",
+          "explanation": "The single key has frequency one."
+        }
+      ],
+      "hints": [
+        "operator[] initializes a missing int value to zero.",
+        "Use find for a read-only query."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Increment the counter for each input key.",
+          "steps": [
+            "Increment the counter for each input key.",
+            "Look up x without adding a new key.",
+            "Traverse the map in key order."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(u) for u distinct keys"
+        }
+      ],
+      "dryRun": [
+        "Read 4, 2: map = {2:1,4:1}.",
+        "Read 4 again: map = {2:1,4:2}.",
+        "Read 1, then 2: map = {1:1,2:2,4:2}.",
+        "find(4) returns frequency 2; traverse in sorted key order."
+      ],
+      "mistakes": [
+        "operator[] may insert a new key when reading.",
+        "Check find against end before accessing second."
+      ],
+      "solution": "#include <iostream>\n#include <map>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; map<int,int> m;\n    for(int i=0;i<n;++i){int v; cin >> v; ++m[v];}\n    int x; cin >> x;\n    auto it=m.find(x); cout << (it==m.end()?0:it->second) << '\\n';\n    for (const auto &p:m) cout << p.first << ' ' << p.second << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original demonstrates map and pair keys; this exercise focuses on counting and safe lookup."
+    },
+    "stl-maxelement": {
+      "module": "stl",
+      "sourcePath": "02_STL/maxElement.cpp",
+      "statement": "Find the maximum value in a nonempty sequence using the standard algorithm.",
+      "input": "Read n, followed by n integers.",
+      "output": "Print the maximum value.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "6 1 2 4 10 20 7\n",
+          "expected": "20",
+          "explanation": "20 exceeds all other entries."
+        },
+        {
+          "input": "3 -9 -2 -7\n",
+          "expected": "-2",
+          "explanation": "The greatest negative value is -2."
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0",
+          "explanation": "A one-element array has that element as its maximum."
+        }
+      ],
+      "hints": [
+        "max_element returns an iterator, not the value.",
+        "Pass the half-open range [begin,end)."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Read the vector.",
+          "steps": [
+            "Read the vector.",
+            "Call max_element across the entire range.",
+            "Dereference its return value."
+          ],
+          "time": "O(n)",
+          "space": "O(n) vector; O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Start with 1 as the current maximum.",
+        "2, then 4, then 10 each improve it.",
+        "20 improves it; 7 does not.",
+        "max_element returns the iterator at value 20."
+      ],
+      "mistakes": [
+        "Do not dereference the result for an empty range.",
+        "Do not initialize a manual maximum to zero for negative inputs."
+      ],
+      "solution": "#include <iostream>\n#include <algorithm>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    cout << *max_element(a.begin(),a.end()) << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original uses a raw array; the standard algorithm also works with vector iterators."
+    },
+    "stl-multisets": {
+      "module": "stl",
+      "sourcePath": "02_STL/multisets.cpp",
+      "statement": "Insert all values into a multiset, erase one occurrence of x if present, then erase every occurrence of y.",
+      "input": "Read n, followed by n integers. Read x and y.",
+      "output": "Print the remaining values in sorted order, or EMPTY if none remain.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "6 1 1 2 2 3 3 1 2\n",
+          "expected": "1 3 3",
+          "explanation": "Erase one 1 and both 2s."
+        },
+        {
+          "input": "3 5 5 5 5 5\n",
+          "expected": "EMPTY",
+          "explanation": "After removing one 5, erase removes the remaining two."
+        },
+        {
+          "input": "2 9 -1 0 0\n",
+          "expected": "-1 9",
+          "explanation": "Neither requested key is present."
+        }
+      ],
+      "hints": [
+        "erase(iterator) removes one occurrence.",
+        "erase(key) removes all equal values."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Insert the input into a multiset.",
+          "steps": [
+            "Insert the input into a multiset.",
+            "Find x and erase only its iterator if valid.",
+            "Erase all copies of y and traverse the remaining entries."
+          ],
+          "time": "O(n log(n+1)) total; erase(key) O(log(n+1)+count(y))",
+          "space": "O(n) container storage"
+        }
+      ],
+      "dryRun": [
+        "Initial sorted multiset: [1,1,2,2,3,3].",
+        "find(1) locates one 1; erase its iterator: [1,2,2,3,3].",
+        "erase(2) removes both copies: [1,3,3].",
+        "Print the remaining multiset in sorted order."
+      ],
+      "mistakes": [
+        "Do not erase end().",
+        "Multiset iterators are not random access."
+      ],
+      "solution": "#include <iostream>\n#include <set>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; multiset<int> a;\n    for(int i=0;i<n;++i){int v;cin>>v;a.insert(v);}\n    int x,y;cin>>x>>y;\n    auto it=a.find(x); if(it!=a.end()) a.erase(it);\n    a.erase(y);\n    if(a.empty()) cout << \"EMPTY\"; else { for(int v:a) cout << v << ' '; }\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original demonstrates the same distinction with fixed duplicates."
+    },
+    "stl-pairs": {
+      "module": "stl",
+      "sourcePath": "02_STL/pairs.cpp",
+      "statement": "Store n integer pairs, then retrieve the pair at zero-based index k and print its sum.",
+      "input": "Read n, then n pairs of integers, then k.",
+      "output": "Print the selected first value, second value and their sum.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 0 ≤ k < n.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "3 10 20 30 40 50 60 1\n",
+          "expected": "30 40 70",
+          "explanation": "Index 1 selects the second pair."
+        },
+        {
+          "input": "1 -5 5 0\n",
+          "expected": "-5 5 0",
+          "explanation": "The two values cancel."
+        },
+        {
+          "input": "2 0 9 2 3 0\n",
+          "expected": "0 9 9",
+          "explanation": "Index zero selects the first pair."
+        }
+      ],
+      "hints": [
+        "pair<int,int> stores two values.",
+        "Use .first and .second to access them."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Read each pair into a vector.",
+          "steps": [
+            "Read each pair into a vector.",
+            "Select the pair at k.",
+            "Print both members and their sum."
+          ],
+          "time": "O(n) input; O(1) query",
+          "space": "O(n) vector; O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Store (10,20), (30,40), (50,60).",
+        "k=1 refers to (30,40).",
+        "first=30, second=40; sum=70."
+      ],
+      "mistakes": [
+        "Use zero-based indexing.",
+        "A pair is not a two-element vector."
+      ],
+      "solution": "#include <iostream>\n#include <utility>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;vector<pair<int,int>> a(n);\n    for(auto &p:a) cin>>p.first>>p.second;\n    int k;cin>>k;\n    auto p=a[k]; cout << p.first << ' ' << p.second << ' ' << (p.first+p.second) << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original also shows nested pairs; the core access operation is practiced here."
+    },
+    "stl-permutation": {
+      "module": "stl",
+      "sourcePath": "02_STL/permutation.cpp",
+      "statement": "Print every distinct permutation of a lowercase English string in lexicographic order.",
+      "input": "Read one lowercase string s.",
+      "output": "Print each distinct permutation once, on its own line.",
+      "constraints": "1 ≤ length(s) ≤ 6; letters a–z.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "cab\n",
+          "expected": "abc\nacb\nbac\nbca\ncab\ncba",
+          "explanation": "Sorting starts at abc; each next permutation advances lexicographically."
+        },
+        {
+          "input": "aba\n",
+          "expected": "aab\naba\nbaa",
+          "explanation": "Repeated a characters yield three distinct permutations."
+        },
+        {
+          "input": "z\n",
+          "expected": "z",
+          "explanation": "The do-while prints the only permutation."
+        }
+      ],
+      "hints": [
+        "Sort before calling next_permutation.",
+        "Use a do-while to include the initial arrangement."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Sort the string in ascending order.",
+          "steps": [
+            "Sort the string in ascending order.",
+            "Print the current permutation.",
+            "Repeat until next_permutation returns false."
+          ],
+          "time": "O(L log L + P·L), P = number of distinct permutations",
+          "space": "O(L) string storage; no separate permutation list"
+        }
+      ],
+      "dryRun": [
+        "Sort cab to abc.",
+        "Print abc; next_permutation advances to acb.",
+        "Continue with bac, bca, cab, cba.",
+        "From cba the next call returns false, resetting the string; stop without printing again."
+      ],
+      "mistakes": [
+        "Starting from an unsorted string misses earlier permutations.",
+        "Do not print after next_permutation returns false."
+      ],
+      "solution": "#include <iostream>\n#include <algorithm>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s; cin >> s;\n    sort(s.begin(),s.end());\n    do { cout << s << '\\n'; } while(next_permutation(s.begin(),s.end()));\n    return 0;\n}\n",
+      "sourceCaution": "The original sorts a fixed numeric string; repeated letters are included here."
+    },
+    "stl-popcount": {
+      "module": "stl",
+      "sourcePath": "02_STL/popcount.cpp",
+      "statement": "For every nonnegative input integer, count the number of 1 bits in its binary representation.",
+      "input": "Read n, followed by n integers.",
+      "output": "Print one count for every integer, in input order.",
+      "constraints": "1 ≤ n ≤ 1000; 0 ≤ values ≤ 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "6 4 5 6 7 10 15\n",
+          "expected": "1 2 2 3 2 4",
+          "explanation": "4=100₂ and 15=1111₂; count the ones."
+        },
+        {
+          "input": "3 0 1 8\n",
+          "expected": "0 1 1",
+          "explanation": "Zero has no set bits; powers of two have one."
+        },
+        {
+          "input": "2 255 256\n",
+          "expected": "8 1",
+          "explanation": "255 has eight ones, 256 has one."
+        }
+      ],
+      "hints": [
+        "Include <bit> and use C++20.",
+        "std::popcount accepts unsigned integer types."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Read an unsigned integer.",
+          "steps": [
+            "Read an unsigned integer.",
+            "Call popcount to count the set bits.",
+            "Repeat for every value."
+          ],
+          "time": "O(n) for fixed-width integers",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "4 = 100₂ → 1; 5 = 101₂ → 2.",
+        "6 = 110₂ → 2; 7 = 111₂ → 3.",
+        "10 = 1010₂ → 2; 15 = 1111₂ → 4."
+      ],
+      "mistakes": [
+        "Do not count decimal digits.",
+        "Do not pass a signed integer to std::popcount."
+      ],
+      "solution": "#include <iostream>\n#include <bit>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;\n    for(int i=0;i<n;++i){unsigned x;cin>>x;cout << popcount(x) << ' ';}\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original uses GCC-specific __builtin_popcount; the reference uses portable C++20."
+    },
+    "stl-priorityqueue": {
+      "module": "stl",
+      "sourcePath": "02_STL/priorityQueue.cpp",
+      "statement": "Insert all values into both a max-heap and a min-heap. Print their first two extraction results.",
+      "input": "Read n, followed by n integers.",
+      "output": "Print the two largest values (largest first), then the two smallest values (smallest first). Duplicates count.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. n ≥ 2.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "4 5 2 8 10\n",
+          "expected": "10 8\n2 5",
+          "explanation": "The max-heap extracts 10 then 8; min-heap extracts 2 then 5."
+        },
+        {
+          "input": "2 7 7\n",
+          "expected": "7 7\n7 7",
+          "explanation": "Duplicates remain independent heap entries."
+        },
+        {
+          "input": "3 -3 0 -5\n",
+          "expected": "0 -3\n-5 -3",
+          "explanation": "Negative values use ordinary numeric ordering."
+        }
+      ],
+      "hints": [
+        "The default priority_queue exposes the maximum.",
+        "Use greater<int> to expose the minimum."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Push every value into both heaps.",
+          "steps": [
+            "Push every value into both heaps.",
+            "Read top, pop, and read top again for each heap.",
+            "Keep the extraction order in the output."
+          ],
+          "time": "O(n log(n+1)) insertion; O(log n) pop",
+          "space": "O(n) heap storage"
+        }
+      ],
+      "dryRun": [
+        "Insert 5, 2, 8, 10 into both heaps.",
+        "Max-heap top=10; pop it; new top=8.",
+        "Min-heap top=2; pop it; new top=5.",
+        "Output 10 8, then 2 5."
+      ],
+      "mistakes": [
+        "pop returns void.",
+        "Heap storage is not necessarily fully sorted."
+      ],
+      "solution": "#include <iostream>\n#include <queue>\n#include <vector>\n#include <functional>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;priority_queue<int> mx;priority_queue<int,vector<int>,greater<int>> mn;\n    for(int i=0;i<n;++i){int x;cin>>x;mx.push(x);mn.push(x);}\n    cout << mx.top() << ' '; mx.pop(); cout << mx.top() << '\\n';\n    cout << mn.top() << ' '; mn.pop(); cout << mn.top() << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original fixed values are converted to a parameterized exercise."
+    },
+    "stl-queue": {
+      "module": "stl",
+      "sourcePath": "02_STL/queue.cpp",
+      "statement": "Read a sequence into a queue, add d to its last element, remove the first element, and inspect both ends.",
+      "input": "Read n, followed by n integers. Read d.",
+      "output": "Print the removed value, then the new front and back.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. n ≥ 2; |d| ≤ 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "3 1 2 4 5\n",
+          "expected": "1\n2 9",
+          "explanation": "The last becomes 9; removing 1 leaves [2,9]."
+        },
+        {
+          "input": "2 8 3 -2\n",
+          "expected": "8\n1 1",
+          "explanation": "One element remains and is both front and back."
+        },
+        {
+          "input": "3 -1 0 -2 0\n",
+          "expected": "-1\n0 -2",
+          "explanation": "Adding zero leaves the last value unchanged."
+        }
+      ],
+      "hints": [
+        "Use back() to modify the last value.",
+        "pop() removes the front and does not return it."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Push inputs in order.",
+          "steps": [
+            "Push inputs in order.",
+            "Modify back and print front before popping.",
+            "Print the new front and back."
+          ],
+          "time": "O(n) including input; O(1) per endpoint operation",
+          "space": "O(n) queue storage"
+        }
+      ],
+      "dryRun": [
+        "Initial queue, front to back: [1,2,4].",
+        "Add 5 to the back: [1,2,9].",
+        "Print front=1 and pop it: [2,9].",
+        "Print new front=2, back=9."
+      ],
+      "mistakes": [
+        "Never call front/back/pop on an empty queue.",
+        "Do not confuse FIFO with stack LIFO."
+      ],
+      "solution": "#include <iostream>\n#include <queue>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;queue<int> q;\n    for(int i=0;i<n;++i){int x;cin>>x;q.push(x);}\n    int d;cin>>d;\n    q.back()+=d; cout << q.front() << '\\n'; q.pop();\n    cout << q.front() << ' ' << q.back() << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The input size is at least two to keep endpoint access safe."
+    },
+    "stl-sets": {
+      "module": "stl",
+      "sourcePath": "02_STL/sets.cpp",
+      "statement": "Create an ordered set, remove x if it exists, and print the remaining distinct values.",
+      "input": "Read n, followed by n integers. Read x.",
+      "output": "Print the sorted remaining unique values, or EMPTY.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "5 4 1 2 2 3 2\n",
+          "expected": "1 3 4",
+          "explanation": "Duplicate 2 is stored once, then removed."
+        },
+        {
+          "input": "3 7 7 7 7\n",
+          "expected": "EMPTY",
+          "explanation": "Only one distinct key was present."
+        },
+        {
+          "input": "2 9 -1 0\n",
+          "expected": "-1 9",
+          "explanation": "Deleting a missing key has no effect."
+        }
+      ],
+      "hints": [
+        "set keeps unique keys in sorted order.",
+        "erase(key) is safe for missing keys."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Insert all values.",
+          "steps": [
+            "Insert all values.",
+            "Erase x by key.",
+            "Traverse or print EMPTY."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(u) for u distinct keys"
+        }
+      ],
+      "dryRun": [
+        "Insert 4,1,2,2,3: {1,2,3,4}.",
+        "The second insertion of 2 does not create another key.",
+        "erase(2) leaves {1,3,4}.",
+        "Traverse the ordered keys."
+      ],
+      "mistakes": [
+        "Do not redeclare an iterator in the same scope.",
+        "Do not pass an invalid iterator to erase."
+      ],
+      "solution": "#include <iostream>\n#include <set>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;set<int> a;\n    for(int i=0;i<n;++i){int v;cin>>v;a.insert(v);}\n    int x;cin>>x;\n    a.erase(x);\n    if(a.empty()) cout << \"EMPTY\"; else {for(int v:a) cout << v << ' ';}\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original redeclares it several times and contains inconsistent erase comments; the reference avoids both."
+    },
+    "stl-sort": {
+      "module": "stl",
+      "sourcePath": "02_STL/sort.cpp",
+      "statement": "Sort a vector in increasing order, then decreasing order, using std::sort.",
+      "input": "Read n, followed by n integers.",
+      "output": "Print the ascending sequence, then the descending sequence.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "6 1 4 3 2 9 5\n",
+          "expected": "1 2 3 4 5 9\n9 5 4 3 2 1",
+          "explanation": "The same six values appear in opposite sorted orders."
+        },
+        {
+          "input": "3 2 -1 2\n",
+          "expected": "-1 2 2\n2 2 -1",
+          "explanation": "Sorting preserves duplicates."
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0\n0",
+          "explanation": "A single value is already sorted."
+        }
+      ],
+      "hints": [
+        "The default comparator orders ascending.",
+        "greater<int>() orders descending."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Sort using the default comparator.",
+          "steps": [
+            "Sort using the default comparator.",
+            "Print the sequence.",
+            "Sort again with greater<int> and print."
+          ],
+          "time": "O(n log(n+1)) comparisons",
+          "space": "O(n) input; auxiliary space depends on sort implementation"
+        }
+      ],
+      "dryRun": [
+        "Input is [1,4,3,2,9,5].",
+        "Default sort orders the values as [1,2,3,4,5,9].",
+        "With greater<int>, sort orders them as [9,5,4,3,2,1]."
+      ],
+      "mistakes": [
+        "The end iterator is excluded.",
+        "Do not assume std::sort is stable."
+      ],
+      "solution": "#include <iostream>\n#include <algorithm>\n#include <vector>\n#include <functional>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    sort(a.begin(),a.end());\n    for (int x : a) { cout << x << ' '; }\n    cout << '\\n';\n    sort(a.begin(),a.end(),greater<int>());\n    for (int x : a) { cout << x << ' '; }\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original sorts a fixed array; this version uses a vector."
+    },
+    "stl-sort-2": {
+      "module": "stl",
+      "sourcePath": "02_STL/sort_2.cpp",
+      "statement": "Order integer pairs by second value ascending; break ties by first value descending.",
+      "input": "Read n followed by n pairs.",
+      "output": "Print sorted pairs, one pair per line.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "3 1 2 2 1 4 1\n",
+          "expected": "4 1\n2 1\n1 2",
+          "explanation": "The two pairs with second=1 come first; 4 precedes 2."
+        },
+        {
+          "input": "3 1 0 1 0 -1 0\n",
+          "expected": "1 0\n1 0\n-1 0",
+          "explanation": "Equal pairs compare false in both directions."
+        },
+        {
+          "input": "1 -2 4\n",
+          "expected": "-2 4",
+          "explanation": "One pair needs no ordering changes."
+        }
+      ],
+      "hints": [
+        "Compare second members first.",
+        "Use strict inequalities; identical elements must compare false."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Write a comparator that returns whether x precedes y.",
+          "steps": [
+            "Write a comparator that returns whether x precedes y.",
+            "Resolve equal second values by descending first value.",
+            "Sort and print the pairs."
+          ],
+          "time": "O(n log(n+1)) comparisons",
+          "space": "O(n) input; sort auxiliary space implementation-dependent"
+        }
+      ],
+      "dryRun": [
+        "Compare (1,2) and (2,1): second=1 takes priority.",
+        "Compare (2,1) and (4,1): second values tie, so 4 comes first.",
+        "Final order: (4,1), (2,1), (1,2)."
+      ],
+      "mistakes": [
+        "Do not use <= or >= for identical keys.",
+        "A comparator is an ordering predicate, not an instruction to swap."
+      ],
+      "solution": "#include <iostream>\n#include <algorithm>\n#include <vector>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;vector<pair<int,int>> a(n);\n    for(auto &p:a)cin>>p.first>>p.second;\n    sort(a.begin(),a.end(),[](const auto &x,const auto &y){\n        if(x.second!=y.second) return x.second<y.second;\n        return x.first>y.first;\n    });\n    for(const auto &p:a)cout<<p.first<<' '<<p.second<<'\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original comparator works but its swap comments are misleading."
+    },
+    "stl-stack": {
+      "module": "stl",
+      "sourcePath": "02_STL/stack.cpp",
+      "statement": "Push values into a stack and print them in the order they are popped.",
+      "input": "Read n, followed by n integers.",
+      "output": "Print all values from top to bottom.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "5 1 2 3 3 5\n",
+          "expected": "5 3 3 2 1",
+          "explanation": "The last pushed element is removed first."
+        },
+        {
+          "input": "1 -1\n",
+          "expected": "-1",
+          "explanation": "The one value is popped once."
+        },
+        {
+          "input": "3 0 9 0\n",
+          "expected": "0 9 0",
+          "explanation": "The two zeros are separate stack entries."
+        }
+      ],
+      "hints": [
+        "Stack uses last in, first out.",
+        "Read top before calling pop."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Push all values.",
+          "steps": [
+            "Push all values.",
+            "While the stack is nonempty, print top then pop.",
+            "Stop when empty."
+          ],
+          "time": "O(n)",
+          "space": "O(n) stack storage"
+        }
+      ],
+      "dryRun": [
+        "Push 1,2,3,3,5 in that order.",
+        "Top is 5; print and remove it.",
+        "Next two tops are both 3; pop each.",
+        "Finally pop 2 and 1; the stack is empty."
+      ],
+      "mistakes": [
+        "stack does not expose iterators.",
+        "Calling top or pop on an empty stack is invalid."
+      ],
+      "solution": "#include <iostream>\n#include <stack>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;stack<int> s;\n    for(int i=0;i<n;++i){int x;cin>>x;s.push(x);}\n    while(!s.empty()){cout << s.top() << ' ';s.pop();}\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original prints a copy to preserve the stack; here consuming it is intentional."
+    },
+    "stl-unorderset": {
+      "module": "stl",
+      "sourcePath": "02_STL/unorderSet.cpp",
+      "statement": "Store unique integers in a hash set and answer membership queries in their original order.",
+      "input": "Read n, followed by n integers. Read q, then q query integers.",
+      "output": "Print YES for present keys and NO otherwise.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 1 ≤ q ≤ 1000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "5 1 2 2 4 7 3 2 3 7\n",
+          "expected": "YES\nNO\nYES",
+          "explanation": "2 and 7 are present, but 3 is absent."
+        },
+        {
+          "input": "1 -5 2 -5 0\n",
+          "expected": "YES\nNO",
+          "explanation": "Only -5 is present."
+        },
+        {
+          "input": "3 0 0 0 2 0 0\n",
+          "expected": "YES\nYES",
+          "explanation": "Duplicates in input and queries do not change membership."
+        }
+      ],
+      "hints": [
+        "Use unordered_set for unique hash keys.",
+        "contains is available in C++20."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Insert the n values into a hash set.",
+          "steps": [
+            "Insert the n values into a hash set.",
+            "Read each query and check membership.",
+            "Print answers in query order, not container iteration order."
+          ],
+          "time": "Expected O(n+q); worst case O(n²+nq)",
+          "space": "O(u) stored keys"
+        }
+      ],
+      "dryRun": [
+        "Unique keys after insertion are {1,2,4,7}, shown here in sorted order only for explanation.",
+        "Query 2 exists: YES.",
+        "Query 3 is absent: NO.",
+        "Query 7 exists: YES."
+      ],
+      "mistakes": [
+        "Iteration order is not sorted or guaranteed.",
+        "lower_bound and upper_bound are not supported."
+      ],
+      "solution": "#include <iostream>\n#include <unordered_set>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;unordered_set<int> s;\n    for(int i=0;i<n;++i){int v;cin>>v;s.insert(v);}\n    int q;cin>>q;\n    for(int i=0;i<q;++i){int x;cin>>x;cout << (s.contains(x)?\"YES\":\"NO\") << '\\n';}\n    return 0;\n}\n",
+      "sourceCaution": "The original has no runnable operations beyond declaring the container; this is a new exercise for the same topic."
+    },
+    "stl-vector": {
+      "module": "stl",
+      "sourcePath": "02_STL/vector.cpp",
+      "statement": "Build a dynamic array, append two more values, then report its size, first and last values.",
+      "input": "Read n, followed by n integers. Read x and y.",
+      "output": "Print the resulting size, front and back, then the entire sequence.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "3 1 2 3 4 5\n",
+          "expected": "5 1 5\n1 2 3 4 5",
+          "explanation": "Appending two values increases size from 3 to 5."
+        },
+        {
+          "input": "1 0 -2 7\n",
+          "expected": "3 0 7\n0 -2 7",
+          "explanation": "The original zero stays at the front."
+        },
+        {
+          "input": "2 8 8 8 8\n",
+          "expected": "4 8 8\n8 8 8 8",
+          "explanation": "Duplicate values are allowed."
+        }
+      ],
+      "hints": [
+        "push_back adds a value at the end.",
+        "emplace_back constructs an element at the end."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Read values using push_back.",
+          "steps": [
+            "Read values using push_back.",
+            "Append x and y.",
+            "Use size, front and back, then traverse."
+          ],
+          "time": "O(n) amortized",
+          "space": "O(n) vector storage"
+        }
+      ],
+      "dryRun": [
+        "Start with [1,2,3], size=3.",
+        "push_back(4) gives [1,2,3,4].",
+        "emplace_back(5) gives [1,2,3,4,5].",
+        "size=5, front=1, back=5."
+      ],
+      "mistakes": [
+        "size and capacity are different.",
+        "Reallocation can invalidate references and iterators."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;vector<int> a;\n    for(int i=0;i<n;++i){int v;cin>>v;a.push_back(v);}\n    int x,y;cin>>x>>y;\n    a.push_back(x); a.emplace_back(y);\n    cout<<a.size()<<' '<<a.front()<<' '<<a.back()<<'\\n';\n    for (int x : a) { cout << x << ' '; }\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "emplace_back is not inherently faster for int; use whichever expresses intent clearly."
+    },
+    "stl-vector-insert": {
+      "module": "stl",
+      "sourcePath": "02_STL/vector.insert.cpp",
+      "statement": "Insert k copies of x before zero-based position p in a vector.",
+      "input": "Read n, followed by n integers. Read p, k and x.",
+      "output": "Print the new size, then the entire sequence.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 0 ≤ p ≤ n; 1 ≤ k ≤ 1000; |x| ≤ 1000000.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "3 1 2 3 1 2 9\n",
+          "expected": "5\n1 9 9 2 3",
+          "explanation": "Two 9s are inserted before index 1."
+        },
+        {
+          "input": "1 4 0 1 -1\n",
+          "expected": "2\n-1 4",
+          "explanation": "Position zero inserts at the front."
+        },
+        {
+          "input": "2 5 6 2 2 7\n",
+          "expected": "4\n5 6 7 7",
+          "explanation": "Position n inserts at end()."
+        }
+      ],
+      "hints": [
+        "Use insert(position,count,value).",
+        "begin()+n equals end and is valid for insertion."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Read the vector and insertion parameters.",
+          "steps": [
+            "Read the vector and insertion parameters.",
+            "Construct the position iterator.",
+            "Insert k copies, then print size and values."
+          ],
+          "time": "O(n+k) including input and printing",
+          "space": "O(n+k) final vector storage"
+        }
+      ],
+      "dryRun": [
+        "Vector=[1,2,3], p=1, k=2, x=9.",
+        "begin()+1 identifies the position before 2.",
+        "Insert two 9s; existing suffix [2,3] shifts right.",
+        "New vector=[1,9,9,2,3], size=5."
+      ],
+      "mistakes": [
+        "Do not use an index larger than size.",
+        "Insertion can invalidate saved iterators."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    int p,k,x;cin>>p>>k>>x;\n    a.insert(a.begin()+p,k,x);\n    cout << a.size() << '\\n';\n    for (int x : a) { cout << x << ' '; }\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original also demonstrates swap, clear and range insertion; this exercise focuses on the count overload."
+    },
+    "stl-vector-erase": {
+      "module": "stl",
+      "sourcePath": "02_STL/vector_erase.cpp",
+      "statement": "Erase elements with original indices l through r-1 from a vector.",
+      "input": "Read n, followed by n integers. Read l and r.",
+      "output": "Print the remaining elements in order, or EMPTY.",
+      "constraints": "1 ≤ n ≤ 1000; integer values are between -1000000 and 1000000. 0 ≤ l ≤ r ≤ n.",
+      "prerequisites": [
+        "C++ input/output",
+        "Variables and loops"
+      ],
+      "examples": [
+        {
+          "input": "6 1 2 3 4 5 6 1 4\n",
+          "expected": "1 5 6",
+          "explanation": "Indices 1,2,3 are removed; index 4 is kept."
+        },
+        {
+          "input": "2 8 9 0 2\n",
+          "expected": "EMPTY",
+          "explanation": "The full half-open range removes all entries."
+        },
+        {
+          "input": "3 1 2 3 2 2\n",
+          "expected": "1 2 3",
+          "explanation": "An empty range removes nothing."
+        }
+      ],
+      "hints": [
+        "The ending iterator is excluded.",
+        "Use begin()+l and begin()+r."
+      ],
+      "approaches": [
+        {
+          "name": "Standard library implementation",
+          "idea": "Create iterators for the two boundaries.",
+          "steps": [
+            "Create iterators for the two boundaries.",
+            "Erase the half-open range.",
+            "Print remaining values or EMPTY."
+          ],
+          "time": "O(n) including input and shifting",
+          "space": "O(n) vector storage; O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Vector=[1,2,3,4,5,6].",
+        "l=1 points to 2; r=4 points to 5 (excluded).",
+        "Erase 2,3,4; the suffix [5,6] shifts left.",
+        "Remaining vector=[1,5,6]."
+      ],
+      "mistakes": [
+        "Do not erase end() as a single element.",
+        "Iterators at or after the erased position become invalid."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n; cin >> n; vector<int> a(n); for (int &x : a) cin >> x;\n    int l,r;cin>>l>>r;\n    a.erase(a.begin()+l,a.begin()+r);\n    if(a.empty())cout<<\"EMPTY\";else {for(int x:a)cout<<x<<' ';}\n    cout<<'\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original demonstrates single-element and range erase; the exercise includes empty and full ranges."
+    }
+  }
+}

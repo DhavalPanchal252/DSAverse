@@ -1,0 +1,46 @@
+[
+  {
+    "path": "19_DP/4_DP_Strings/25_LongestCommonSubsequence.cpp",
+    "sha": "d42b0744009fe28769422f2f8664c12e6f85c09f"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/26_LCSprint.cpp",
+    "sha": "b2da2d66147eace7fb6a18b3f793c60db574f3ff"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/27_LongestCommonSubstring.cpp",
+    "sha": "aee3d6e017a36a0b1fed2706587f26c091cf1e14"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/28_LongestPalindromicSubsequence.cpp",
+    "sha": "c30c668c26983353dc9767da821aea2dae7213a7"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/29_MinInsertionToMakeStringPalindrome.cpp",
+    "sha": "ed9c083645f05d0645acd5f1627b985bbda578c6"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/30_MinDelationToMakeSameString.cpp",
+    "sha": "7d92e93c67b9d384364b4d6e862c4a815add97f7"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/31_ConvertStringAtoB.cpp",
+    "sha": "0d80bd4251069ec5932903c492a871f667141356"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/32_ShortestCommonSupersequence.cpp",
+    "sha": "3be4da8c4130112ebbfafcba1f08b9b74b6e4fa8"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/33_Distinctsubsequences.cpp",
+    "sha": "418e62811a33f0c22614d13f323e2904273effd9"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/34_EditDistance.cpp",
+    "sha": "80f7c067095fcca382ec5ee074fa13884402dbab"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/35_WildcardMatching.cpp",
+    "sha": "17764a640925ba902af1123f698f18f25bd28ce3"
+  }
+]

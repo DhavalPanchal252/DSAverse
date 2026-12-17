@@ -1,0 +1,290 @@
+{
+  "problems": [
+    {
+      "id": "graph-kosaraju",
+      "title": "Kosaraju’s algorithm — strongly connected components",
+      "level": "Advanced",
+      "description": "Count the maximal groups of vertices in a directed graph where every pair is mutually reachable.",
+      "contract": "Read n m followed by m directed pairs u v, each arc goes from u to v. Print the number of strongly connected components (SCCs). 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid zero-based endpoints; if n=0 then m=0. Directed arcs are unique; self-loops are allowed.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <utility>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<pair<int,int>> edges(m);\n    for(auto& [u,v]:edges)cin >> u >> v;\n    // TODO: Count the maximal groups of vertices in a directed graph where every pair is mutually reachable.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 6\n0 1\n1 2\n2 0\n2 3\n3 4\n4 3\n",
+          "expected": "2"
+        },
+        {
+          "input": "4 2\n0 1\n1 2\n",
+          "expected": "4"
+        },
+        {
+          "input": "0 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-bridges",
+      "title": "Bridges in a graph — low-link DFS",
+      "level": "Advanced",
+      "description": "Find every undirected edge whose individual removal increases the number of connected components.",
+      "contract": "Read n m followed by m undirected pairs u v. Parallel edges and self-loops are allowed, each input pair is a distinct edge. Print each bridge as u v with u<v, sort pairs lexicographically and separate pairs with literal |. Print EMPTY if no bridge exists. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid zero-based endpoints; if n=0 then m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <utility>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<pair<int,int>> edges(m);\n    for(auto& [u,v]:edges)cin >> u >> v;\n    // TODO: Find every undirected edge whose individual removal increases the number of connected components.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 5\n0 1\n1 2\n2 0\n2 3\n3 4\n",
+          "expected": "2 3 | 3 4"
+        },
+        {
+          "input": "4 3\n0 1\n0 1\n2 3\n",
+          "expected": "2 3"
+        },
+        {
+          "input": "3 3\n0 1\n1 2\n2 0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "graph-articulation-points",
+      "title": "Articulation points — low-link DFS",
+      "level": "Advanced",
+      "description": "Find every vertex whose deletion, together with its incident edges, increases the number of connected components.",
+      "contract": "Read n m followed by m undirected pairs u v. Parallel edges and self-loops are allowed, each input pair is a distinct edge. Print cut-vertex labels in ascending order separated by spaces; print -1 if there are none. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid zero-based endpoints; if n=0 then m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <utility>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<pair<int,int>> edges(m);\n    for(auto& [u,v]:edges)cin >> u >> v;\n    // TODO: Find every vertex whose deletion, together with its incident edges, increases the number of connected components.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6 7\n0 1\n1 2\n2 0\n2 3\n3 4\n4 5\n5 3\n",
+          "expected": "2 3"
+        },
+        {
+          "input": "5 3\n0 1\n0 2\n3 4\n",
+          "expected": "0"
+        },
+        {
+          "input": "3 3\n0 1\n1 2\n2 0\n",
+          "expected": "-1"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "graph-kosaraju": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/5_Other_Algo/53_KosarajusAlgorithm.cpp",
+      "statement": "Count the maximal groups of vertices in a directed graph where every pair is mutually reachable.",
+      "input": "Read n m followed by m directed pairs u v, each arc goes from u to v.",
+      "output": "Print the number of strongly connected components (SCCs).",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid zero-based endpoints; if n=0 then m=0. Directed arcs are unique; self-loops are allowed.",
+      "prerequisites": [
+        "Directed DFS",
+        "Transpose graph",
+        "Finishing order"
+      ],
+      "examples": [
+        {
+          "input": "5 6\n0 1\n1 2\n2 0\n2 3\n3 4\n4 3\n",
+          "expected": "2",
+          "explanation": "Vertices 0,1,2 are mutually reachable; 3,4 form a second SCC."
+        },
+        {
+          "input": "4 2\n0 1\n1 2\n",
+          "expected": "4",
+          "explanation": "A one-way chain does not create mutual reachability; vertex 3 is isolated."
+        },
+        {
+          "input": "0 0\n",
+          "expected": "0",
+          "explanation": "An empty graph has no SCC."
+        }
+      ],
+      "hints": [
+        "First DFS must append a vertex after all its discovered descendants finish, not upon entering.",
+        "Reverse every arc, then start the second pass in decreasing finishing-time order.",
+        "A singleton is always an SCC, even without a self-loop."
+      ],
+      "approaches": [
+        {
+          "name": "Pairwise mutual reachability",
+          "idea": "Compute reachability from each vertex and group mutually reachable pairs.",
+          "steps": [
+            "Run DFS/BFS from every vertex and save reachable labels.",
+            "Two vertices belong together exactly if each can reach the other.",
+            "Count equivalence classes of mutual reachability."
+          ],
+          "time": "O(n(n+m))",
+          "space": "O(n²+n+m)"
+        },
+        {
+          "name": "Kosaraju — two iterative DFS passes",
+          "idea": "Finishing times order the condensation DAG so a transpose search stays inside one unvisited SCC.",
+          "steps": [
+            "Build forward and reversed adjacency lists.",
+            "Use explicit DFS frames and append each vertex only on exit.",
+            "Clear visited flags and process the reverse finish order on the transpose.",
+            "Increment SCC count for each newly started search."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "First DFS from 0 reaches 1, 2, 3, 4; finish order is 4,3,2,1,0.",
+        "In the transpose, start at 0; discover 2 and 1, but not 3 or 4. This is SCC 1.",
+        "The next unseen label in reverse finish order is 3; its transpose DFS reaches 4, forming SCC 2."
+      ],
+      "mistakes": [
+        "Do not use entry order instead of finish order.",
+        "Do not forget to reset visited flags.",
+        "Explore all components in both passes."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <utility>\n#include <algorithm>\nusing namespace std;\nint stronglyConnectedCount(int n,const vector<pair<int,int>>& edges){\n    vector<vector<int>> adj(n),rev(n);\n    for(auto [u,v]:edges){adj[u].push_back(v);rev[v].push_back(u);}\n    vector<char> seen(n);\n    vector<int> finish;\n    for(int root=0;root<n;++root)if(!seen[root]){\n        vector<pair<int,size_t>> stack{{root,0}};\n        seen[root]=1;\n        while(!stack.empty()){\n            int u=stack.back().first;\n            size_t& cursor=stack.back().second;\n            if(cursor==adj[u].size()){finish.push_back(u);stack.pop_back();continue;}\n            int v=adj[u][cursor++];\n            if(!seen[v]){seen[v]=1;stack.push_back({v,0});}\n        }\n    }\n    fill(seen.begin(),seen.end(),0);\n    int count=0;\n    for(auto it=finish.rbegin();it!=finish.rend();++it)if(!seen[*it]){\n        ++count;\n        vector<int> work{*it};seen[*it]=1;\n        while(!work.empty()){\n            int u=work.back();work.pop_back();\n            for(int v:rev[u])if(!seen[v]){seen[v]=1;work.push_back(v);}\n        }\n    }\n    return count;\n}\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<pair<int,int>> edges(m);\n    for(auto& [u,v]:edges)cin >> u >> v;\n    cout << stronglyConnectedCount(n,edges);\n    return 0;\n}\n",
+      "sourceCaution": "The source uses recursive DFS; explicit frames and worklists avoid stack overflow on long chains."
+    },
+    "graph-bridges": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/5_Other_Algo/54_Bridges.cpp",
+      "statement": "Find every undirected edge whose individual removal increases the number of connected components.",
+      "input": "Read n m followed by m undirected pairs u v. Parallel edges and self-loops are allowed, each input pair is a distinct edge.",
+      "output": "Print each bridge as u v with u<v, sort pairs lexicographically and separate pairs with literal |. Print EMPTY if no bridge exists.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid zero-based endpoints; if n=0 then m=0.",
+      "prerequisites": [
+        "Undirected DFS",
+        "Back edges",
+        "Low-link values"
+      ],
+      "examples": [
+        {
+          "input": "5 5\n0 1\n1 2\n2 0\n2 3\n3 4\n",
+          "expected": "2 3 | 3 4",
+          "explanation": "The triangle has alternate routes; only the two tail edges are bridges."
+        },
+        {
+          "input": "4 3\n0 1\n0 1\n2 3\n",
+          "expected": "2 3",
+          "explanation": "Neither parallel edge is a bridge; the disconnected single-edge component has a bridge."
+        },
+        {
+          "input": "3 3\n0 1\n1 2\n2 0\n",
+          "expected": "EMPTY",
+          "explanation": "Removing any edge of a triangle leaves it connected."
+        }
+      ],
+      "hints": [
+        "tin[u] is the discovery time; low[u] tracks the smallest reachable discovery time via DFS tree edges and at most one back edge.",
+        "For a tree edge parent→child, it is a bridge exactly if low[child]>tin[parent].",
+        "Skip the entering edge ID, not every edge to the parent vertex."
+      ],
+      "approaches": [
+        {
+          "name": "Remove each edge and recount components",
+          "idea": "Implement the definition directly; remove an individual occurrence.",
+          "steps": [
+            "Count connected components in the original graph.",
+            "For each edge ID, run connectivity traversal ignoring only that edge.",
+            "If the component count increases, collect and normalize its endpoints; sort the collected pairs."
+          ],
+          "time": "O(m(n+m)+b log(b+1))",
+          "space": "O(n+m)"
+        },
+        {
+          "name": "Iterative low-link DFS",
+          "idea": "Use discovery/low values to identify tree edges with no alternate route to the parent or its ancestors.",
+          "steps": [
+            "Build undirected adjacency entries carrying original edge IDs.",
+            "For each unseen root, discover vertices using an explicit DFS stack and per-vertex cursor.",
+            "For a visited neighbor reached through a nonparent edge, minimize low[u] with tin[v].",
+            "After completing a child, propagate low[child] to its parent; emit a bridge only if low[child]>tin[parent].",
+            "Normalize endpoints and sort all bridge pairs."
+          ],
+          "time": "O(n+m+b log(b+1)) with b bridges",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "DFS into 0,1,2 discovers the back edge 2→0, so low[2]=tin[0].",
+        "Visit 3 then 4. Vertex 4 has no nonparent return, so low[4]>tin[3] and (3,4) is a bridge.",
+        "Returning from 3 gives low[3]>tin[2]; (2,3) is a bridge; no triangle edge satisfies the strict inequality."
+      ],
+      "mistakes": [
+        "A bridge requires strict >, not >=.",
+        "For an already visited neighbor, use tin[v], not low[v].",
+        "Do not start only from vertex 0: disconnected components can contain bridges.",
+        "Skip the exact parent edge, allowing parallel edges to act as alternate returns."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <utility>\n#include <algorithm>\nusing namespace std;\nstruct CutResult {\n    vector<pair<int,int>> bridges;\n    vector<char> marked;\n};\n\nCutResult analyze(int n,const vector<pair<int,int>>& edges){\n    vector<vector<pair<int,int>>> adj(n);\n    for(int id=0;id<static_cast<int>(edges.size());++id){\n        auto [u,v]=edges[id];\n        adj[u].push_back({v,id});adj[v].push_back({u,id});\n    }\n    vector<int> tin(n,-1),low(n),parent(n,-1),parentEdge(n,-1),children(n);\n    vector<size_t> next(n);\n    CutResult answer{{},vector<char>(n)};\n    int timer=0;\n    for(int root=0;root<n;++root)if(tin[root]==-1){\n        vector<int> stack{root};tin[root]=low[root]=timer++;\n        while(!stack.empty()){\n            int u=stack.back();\n            if(next[u]<adj[u].size()){\n                auto [v,id]=adj[u][next[u]++];\n                if(id==parentEdge[u])continue;\n                if(tin[v]==-1){\n                    parent[v]=u;parentEdge[v]=id;++children[u];\n                    tin[v]=low[v]=timer++;stack.push_back(v);\n                }else{\n                    low[u]=min(low[u],tin[v]);\n                }\n                continue;\n            }\n            // The child subtree is complete. Propagate the child's low value.\n            stack.pop_back();\n            int p=parent[u];\n            if(p==-1){\n                if(children[u]>1)answer.marked[u]=1;\n            }else{\n                low[p]=min(low[p],low[u]);\n                if(low[u]>tin[p])answer.bridges.push_back({min(p,u),max(p,u)});\n                if(parent[p]!=-1&&low[u]>=tin[p])answer.marked[p]=1;\n            }\n        }\n    }\n    return answer;\n}\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<pair<int,int>> edges(m);\n    for(auto& [u,v]:edges)cin >> u >> v;\n    auto result=analyze(n,edges);\n    sort(result.bridges.begin(),result.bridges.end());\n    if(result.bridges.empty())cout << \"EMPTY\";\n    for(size_t i=0;i<result.bridges.size();++i){\n        if(i)cout << \" | \";\n        cout << result.bridges[i].first << ' ' << result.bridges[i].second;\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Original visits only root 0 and updates low from low[v] for a visited neighbor; arena corrects the back-edge update, scans all components, uses edge IDs for multigraphs, and avoids recursion."
+    },
+    "graph-articulation-points": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/5_Other_Algo/55_ArticulationPpoint.cpp",
+      "statement": "Find every vertex whose deletion, together with its incident edges, increases the number of connected components.",
+      "input": "Read n m followed by m undirected pairs u v. Parallel edges and self-loops are allowed, each input pair is a distinct edge.",
+      "output": "Print cut-vertex labels in ascending order separated by spaces; print -1 if there are none.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid zero-based endpoints; if n=0 then m=0.",
+      "prerequisites": [
+        "DFS forest",
+        "Bridges",
+        "Discovery/low values"
+      ],
+      "examples": [
+        {
+          "input": "6 7\n0 1\n1 2\n2 0\n2 3\n3 4\n4 5\n5 3\n",
+          "expected": "2 3",
+          "explanation": "The two triangles connect through 2 and 3; deleting either breaks connectivity."
+        },
+        {
+          "input": "5 3\n0 1\n0 2\n3 4\n",
+          "expected": "0",
+          "explanation": "Root 0 has two separate DFS child subtrees. Removing vertices in the isolated edge does not increase components."
+        },
+        {
+          "input": "3 3\n0 1\n1 2\n2 0\n",
+          "expected": "-1",
+          "explanation": "Deleting any vertex of a triangle leaves one connected component."
+        }
+      ],
+      "hints": [
+        "A nonroot vertex u is a cut vertex when at least one DFS child v has low[v]>=tin[u].",
+        "A root is a cut vertex only if it has at least two DFS tree children.",
+        "Count actual DFS children, not all neighbors."
+      ],
+      "approaches": [
+        {
+          "name": "Delete vertices and recount",
+          "idea": "Evaluate the definition for every candidate.",
+          "steps": [
+            "Count components before any removal.",
+            "For each candidate, run BFS/DFS on all remaining vertices while ignoring all incident edges.",
+            "Report candidates whose deletion increases the original component count."
+          ],
+          "time": "O(n(n+m))",
+          "space": "O(n+m)"
+        },
+        {
+          "name": "Low-link DFS forest",
+          "idea": "Track discovery times, subtree escape times, parent edges and DFS child counts.",
+          "steps": [
+            "Build adjacency with edge IDs and start a DFS for every unvisited vertex.",
+            "Initialize tin and low on discovery; update low with tin of already visited nonparent neighbors.",
+            "On child completion, propagate low and mark a nonroot parent if low[child]>=tin[parent].",
+            "Mark each root only when it has more than one DFS child, then scan labels in ascending order."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "Start DFS at 0, exploring the first triangle, then tree edge 2→3.",
+        "In the second triangle, low of the subtree rooted at 4 equals tin[3]: it cannot reach an ancestor of 3, so 3 is marked.",
+        "The subtree of 3 cannot reach an ancestor of 2, so 2 is marked; root 0 has just one DFS child."
+      ],
+      "mistakes": [
+        "Use >= for nonroot articulation points, not strict > used for bridges.",
+        "Do not apply the nonroot rule to the DFS root.",
+        "An isolated vertex is not an articulation point."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <utility>\n#include <algorithm>\nusing namespace std;\nstruct CutResult {\n    vector<pair<int,int>> bridges;\n    vector<char> marked;\n};\n\nCutResult analyze(int n,const vector<pair<int,int>>& edges){\n    vector<vector<pair<int,int>>> adj(n);\n    for(int id=0;id<static_cast<int>(edges.size());++id){\n        auto [u,v]=edges[id];\n        adj[u].push_back({v,id});adj[v].push_back({u,id});\n    }\n    vector<int> tin(n,-1),low(n),parent(n,-1),parentEdge(n,-1),children(n);\n    vector<size_t> next(n);\n    CutResult answer{{},vector<char>(n)};\n    int timer=0;\n    for(int root=0;root<n;++root)if(tin[root]==-1){\n        vector<int> stack{root};tin[root]=low[root]=timer++;\n        while(!stack.empty()){\n            int u=stack.back();\n            if(next[u]<adj[u].size()){\n                auto [v,id]=adj[u][next[u]++];\n                if(id==parentEdge[u])continue;\n                if(tin[v]==-1){\n                    parent[v]=u;parentEdge[v]=id;++children[u];\n                    tin[v]=low[v]=timer++;stack.push_back(v);\n                }else{\n                    low[u]=min(low[u],tin[v]);\n                }\n                continue;\n            }\n            // The child subtree is complete. Propagate the child's low value.\n            stack.pop_back();\n            int p=parent[u];\n            if(p==-1){\n                if(children[u]>1)answer.marked[u]=1;\n            }else{\n                low[p]=min(low[p],low[u]);\n                if(low[u]>tin[p])answer.bridges.push_back({min(p,u),max(p,u)});\n                if(parent[p]!=-1&&low[u]>=tin[p])answer.marked[p]=1;\n            }\n        }\n    }\n    return answer;\n}\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<pair<int,int>> edges(m);\n    for(auto& [u,v]:edges)cin >> u >> v;\n    auto result=analyze(n,edges);\n    bool first=true;\n    for(int u=0;u<n;++u)if(result.marked[u]){\n        if(!first)cout << ' ';\n        cout << u;first=false;\n    }\n    if(first)cout << -1;\n    return 0;\n}\n",
+      "sourceCaution": "Preserves source -1 empty output but uses edge IDs and explicit DFS stack to also handle parallel edges and long chains."
+    }
+  }
+}

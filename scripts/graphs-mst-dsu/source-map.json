@@ -1,0 +1,46 @@
+[
+  {
+    "path": "18_Graphs/4_MST_DSU/42_PrimsAlgorithm.cpp",
+    "sha": "04480db51e7ab7bb4c98c62a424746f8ff8fd8a7"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/43_DisjointSetsUnionByRank.cpp",
+    "sha": "a64c2020521c1fdc57383895475c60db16057efc"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/44_DisjointSetsUnionBySize.cpp",
+    "sha": "e8613a4533ad80e9f6a5e75969f52f657f03dc7d"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/45_KruskalsAlgorithm.cpp",
+    "sha": "25f13b47afbda63c54d4b251fc5c4905c98e8ead"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/46_NumberofProvinces.cpp",
+    "sha": "98dae3421b1be311d30efa1b9ece5cc8c6fa3975"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/47_NumberOfOperationsToMakeNetworkConnected.cpp",
+    "sha": "447ca6be0bd2ca1f0fd8ca8aefaf34920f4a8e24"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/48_AccountsMerge.cpp",
+    "sha": "3aeacefc436049700b4f695b5ef0a31e9f8841c8"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/49_NumberOfIslandsII.cpp",
+    "sha": "caf02f8067277d23d6610d4b66e00de1b63530e7"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/50_MakingALargeIsland.cpp",
+    "sha": "43fb98167b8e2a445b33d8d25887f3a0505e99d2"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/51_MostStonesRemoved.cpp",
+    "sha": "55f9cb1686f091941a742fb7effdad77315dc002"
+  },
+  {
+    "path": "18_Graphs/4_MST_DSU/52_SwimInRisingWater.cpp",
+    "sha": "07aad683b84923f2e37f6daa31aa2fd03d470ac2"
+  }
+]

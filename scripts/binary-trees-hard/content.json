@@ -1,0 +1,1373 @@
+{
+  "problems": [
+    {
+      "id": "bt-root-leaf-paths",
+      "title": "All root-to-leaf paths",
+      "level": "Advanced",
+      "description": "List every root-to-leaf path from left to right. A leaf has no children.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Print each path as space-separated values separated by |, or EMPTY for an empty tree. 0 ≤ t ≤ 601; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: List every root-to-leaf path from left to right.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n",
+          "expected": "1 2 4 | 1 2 5 | 1 3 6 | 1 3 7"
+        },
+        {
+          "input": "4\n1 null -1 2\n",
+          "expected": "1 -1 2"
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "bt-lca",
+      "title": "Lowest common ancestor",
+      "level": "Advanced",
+      "description": "Find the deepest node that is an ancestor of both queried nodes, counting a node as its own ancestor.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Then read a b, the two query indices. Node indices are zero-based among non-null nodes in left-first breadth-first order, NOT positions of null tokens. Indices are signed 32-bit integers; invalid indices are handled as stated. Print the LCA node value or NONE if either index is invalid. 0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Find the deepest node that is an ancestor of both queried nodes, counting a node as its own ancestor.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n3 4\n",
+          "expected": "2"
+        },
+        {
+          "input": "7\n1 2 3 4 5 6 7\n1 3\n",
+          "expected": "2"
+        },
+        {
+          "input": "3\n7 7 8\n1 9\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "bt-max-width",
+      "title": "Maximum width of a binary tree",
+      "level": "Advanced",
+      "description": "Compute the largest width of a tree level, counting all conceptual complete-tree positions between its first and last existing nodes.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Print the maximum width as a 64-bit integer; empty tree gives 0. 0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted. Height is at most 60 nodes.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Compute the largest width of a tree level, counting all conceptual complete-tree positions between its first and last existing nodes.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n",
+          "expected": "4"
+        },
+        {
+          "input": "7\n1 2 3 4 null null 7\n",
+          "expected": "4"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bt-children-sum",
+      "title": "Check children sum property",
+      "level": "Advanced",
+      "description": "Check whether every non-leaf node equals the sum of its immediate children; an absent child contributes zero.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Print YES if the property holds, otherwise NO. Empty tree and every leaf satisfy the property. 0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Check whether every non-leaf node equals the sum of its immediate children; an absent child contributes zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n10 8 2 3 5 null 2\n",
+          "expected": "YES"
+        },
+        {
+          "input": "3\n0 2147483647 2147483647\n",
+          "expected": "NO"
+        },
+        {
+          "input": "0\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "bt-convert-children-sum",
+      "title": "Convert tree to children sum property",
+      "level": "Advanced",
+      "description": "Convert a nonnegative tree by only increasing values. At entry to a non-leaf, if its children sum is at least its current value, set it to that sum; otherwise set EACH existing child to its current value. After processing both subtrees, set the non-leaf to the final sum of its children. Preserve the structure and leave a leaf unchanged when processing it.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Print the final inorder sequence with 64-bit values, or EMPTY. 0 ≤ t ≤ 20,001; values are integers from 0 to 2,147,483,647; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    long long value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Convert a nonnegative tree by only increasing values.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n10 2 3\n",
+          "expected": "10 20 10"
+        },
+        {
+          "input": "3\n2 3 4\n",
+          "expected": "3 7 4"
+        },
+        {
+          "input": "3\n2147483647 0 0\n",
+          "expected": "2147483647 4294967294 2147483647"
+        }
+      ]
+    },
+    {
+      "id": "bt-distance-k",
+      "title": "Nodes at distance K",
+      "level": "Advanced",
+      "description": "Find all nodes exactly k edges from a selected node, traversing both parent and child links. Use BFS neighbor priority left, right, then parent.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Then read target index and k. Node indices are zero-based among non-null nodes in left-first breadth-first order, NOT positions of null tokens. Indices are signed 32-bit integers; invalid indices are handled as stated. Print the matching values in that BFS order, or EMPTY if the index is invalid or no nodes qualify. 0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted. 0 ≤ k ≤ 20,001.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Find all nodes exactly k edges from a selected node, traversing both parent and child links.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n1 2\n",
+          "expected": "3"
+        },
+        {
+          "input": "7\n1 2 2 4 5 6 7\n1 1\n",
+          "expected": "4 5 1"
+        },
+        {
+          "input": "1\n5\n0 0\n",
+          "expected": "5"
+        }
+      ]
+    },
+    {
+      "id": "bt-spread-time",
+      "title": "Time to spread across a binary tree",
+      "level": "Advanced",
+      "description": "Starting at a selected node at time zero, a signal spreads simultaneously across every parent-child edge, one edge per time unit. Find the time when every node has been reached.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Then read start index. Node indices are zero-based among non-null nodes in left-first breadth-first order, NOT positions of null tokens. Indices are signed 32-bit integers; invalid indices are handled as stated. Print the maximum distance from the start in edges, or -1 if start index is invalid (including empty tree). 0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Starting at a selected node at time zero, a signal spreads simultaneously across every parent-child edge, one edge per time unit.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n3\n",
+          "expected": "4"
+        },
+        {
+          "input": "1\n9\n0\n",
+          "expected": "0"
+        },
+        {
+          "input": "0\n0\n",
+          "expected": "-1"
+        }
+      ]
+    },
+    {
+      "id": "bt-complete-count",
+      "title": "Count nodes in a complete binary tree",
+      "level": "Advanced",
+      "description": "Count nodes using the complete-tree property: every level except possibly the last is full; the last fills from left to right.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Print the number of nodes, or 0 for empty. 0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted. The input tree is guaranteed complete.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Count nodes using the complete-tree property: every level except possibly the last is full; the last fills from left to right.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n",
+          "expected": "7"
+        },
+        {
+          "input": "6\n1 2 3 4 5 6\n",
+          "expected": "6"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bt-build-pre-in",
+      "title": "Construct binary tree from preorder and inorder",
+      "level": "Advanced",
+      "description": "Reconstruct the unique binary tree from its preorder and inorder traversals (distinct values).",
+      "contract": "Read n, then n preorder values, then n inorder values. Print the reconstructed tree in canonical compact BFS, with literal null for missing internal child slots and no trailing nulls; print EMPTY for an empty tree. 0 ≤ n ≤ 10,000; each value is a signed 32-bit integer. Values are distinct, both arrays contain exactly the same values, and the traversals are consistent with a binary tree. No height restriction.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    int n;cin>>n;vector<int> a(n),b(n);for(int& v:a)cin>>v;for(int& v:b)cin>>v;\n    // TODO: Reconstruct the unique binary tree from its preorder and inorder traversals (distinct values).\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n3 9 20 15 7\n9 3 15 20 7\n",
+          "expected": "3 9 20 null null 15 7"
+        },
+        {
+          "input": "3\n1 2 3\n1 2 3\n",
+          "expected": "1 null 2 null 3"
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "bt-build-in-post",
+      "title": "Construct binary tree from inorder and postorder",
+      "level": "Advanced",
+      "description": "Reconstruct the unique binary tree from inorder and postorder traversals with distinct values.",
+      "contract": "Read n, then n inorder values, then n postorder values. Print the reconstructed tree in canonical compact BFS, with literal null for missing internal child slots and no trailing nulls; print EMPTY for an empty tree. 0 ≤ n ≤ 10,000; each value is a signed 32-bit integer. Values are distinct, both arrays contain exactly the same values, and the traversals are consistent with a binary tree. No height restriction.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    int n;cin>>n;vector<int> a(n),b(n);for(int& v:a)cin>>v;for(int& v:b)cin>>v;\n    // TODO: Reconstruct the unique binary tree from inorder and postorder traversals with distinct values.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n9 3 15 20 7\n9 15 7 20 3\n",
+          "expected": "3 9 20 null null 15 7"
+        },
+        {
+          "input": "3\n3 2 1\n3 2 1\n",
+          "expected": "1 2 null 3"
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "bt-dfs-codec",
+      "title": "Serialize and deserialize tree with DFS",
+      "level": "Advanced",
+      "description": "Serialize a tree using preorder with explicit null markers, rebuild it from that encoding, and output the decoded structure.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Print the full encoded tokens (space-separated, # for each null slot), then literal |, then the decoded tree in canonical compact BFS (null for missing internal slots, no trailing nulls, EMPTY for no nodes). 0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Serialize a tree using preorder with explicit null markers, rebuild it from that encoding, and output the decoded structure.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 3 null null 4 5\n",
+          "expected": "1 2 # # 3 4 # # 5 # # | 1 2 3 null null 4 5"
+        },
+        {
+          "input": "1\n-1\n",
+          "expected": "-1 # # | -1"
+        },
+        {
+          "input": "0\n",
+          "expected": "# | EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "bt-bfs-codec",
+      "title": "Serialize and deserialize tree with BFS",
+      "level": "Advanced",
+      "description": "Serialize a tree breadth-first, including every absent child slot as #, rebuild from that encoding, and output the decoded structure.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Print the full encoded tokens (space-separated, # for each null slot), then literal |, then the decoded tree in canonical compact BFS (null for missing internal slots, no trailing nulls, EMPTY for no nodes). 0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Serialize a tree breadth-first, including every absent child slot as #, rebuild from that encoding, and output the decoded structure.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 3 null null 4 5\n",
+          "expected": "1 2 3 # # 4 5 # # # # | 1 2 3 null null 4 5"
+        },
+        {
+          "input": "3\n1 null 2\n",
+          "expected": "1 # 2 # # | 1 null 2"
+        },
+        {
+          "input": "0\n",
+          "expected": "# | EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "bt-morris-inorder",
+      "title": "Morris inorder traversal",
+      "level": "Advanced",
+      "description": "Compute left-root-right order without recursion or an explicit traversal stack, using temporary threads and restoring all original links.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Print traversal values (or EMPTY), then |, then the restored tree in canonical compact BFS (or EMPTY). 0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Compute left-root-right order without recursion or an explicit traversal stack, using temporary threads and restoring all original links.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n1 null 2 3\n",
+          "expected": "1 3 2 | 1 null 2 3"
+        },
+        {
+          "input": "7\n1 2 3 4 5 6 7\n",
+          "expected": "4 2 5 1 6 3 7 | 1 2 3 4 5 6 7"
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY | EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "bt-morris-preorder",
+      "title": "Morris preorder traversal",
+      "level": "Advanced",
+      "description": "Compute root-left-right order using temporary Morris threads without recursion or an explicit traversal stack; restore the original tree.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Print traversal values (or EMPTY), then |, then the restored tree in canonical compact BFS (or EMPTY). 0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Compute root-left-right order using temporary Morris threads without recursion or an explicit traversal stack; restore the original tree.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 2 3 4 5\n",
+          "expected": "1 2 4 5 3 | 1 2 3 4 5"
+        },
+        {
+          "input": "3\n1 null -1\n",
+          "expected": "1 -1 | 1 null -1"
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY | EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "bt-flatten",
+      "title": "Flatten binary tree into a linked list",
+      "level": "Advanced",
+      "description": "Modify the tree in place so all left links are null and its right links form the original preorder sequence.",
+      "contract": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Print the flattened right-chain values, or EMPTY. 0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();\n    // TODO: Modify the tree in place so all left links are null and its right links form the original preorder sequence.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 5 3 4 null 6\n",
+          "expected": "1 2 3 4 5 6"
+        },
+        {
+          "input": "4\n1 null 2 3\n",
+          "expected": "1 2 3"
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "bt-root-leaf-paths": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/21_PrintRootToLeafPathBT.cpp",
+      "statement": "List every root-to-leaf path from left to right. A leaf has no children.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree.",
+      "output": "Print each path as space-separated values separated by |, or EMPTY for an empty tree.",
+      "constraints": "0 ≤ t ≤ 601; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "prerequisites": [
+        "DFS",
+        "Backtracking",
+        "Stacks"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n",
+          "expected": "1 2 4 | 1 2 5 | 1 3 6 | 1 3 7",
+          "explanation": "The four leaves are visited left-first."
+        },
+        {
+          "input": "4\n1 null -1 2\n",
+          "expected": "1 -1 2",
+          "explanation": "The only leaf is 2."
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY",
+          "explanation": "No paths exist."
+        }
+      ],
+      "hints": [
+        "Keep a single active path.",
+        "Use enter and exit events to remove values when leaving a subtree."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Recursive DFS with backtracking.",
+          "steps": [
+            "Push the current node value.",
+            "At a leaf emit the active path; otherwise recurse left then right.",
+            "Pop the current value before returning."
+          ],
+          "time": "O(n+L), L = total output values",
+          "space": "O(h) call stack and path"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Use explicit enter/exit events and stream each leaf path.",
+          "steps": [
+            "Push a root enter event.",
+            "On entry append the value and push an exit event followed by right and left enter events.",
+            "On leaf entry print the path; on exit pop it."
+          ],
+          "time": "O(n+L)",
+          "space": "O(h) stack and active path, excluding output"
+        }
+      ],
+      "dryRun": [
+        "Enter 1 then 2 then 4; print 1 2 4.",
+        "Exit 4 and enter 5; print 1 2 5.",
+        "Exit left subtree and visit 3,6 then 3,7."
+      ],
+      "mistakes": [
+        "Do not print paths that end at internal nodes.",
+        "Backtrack the path on each exit, including leaves."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nint main(){\n\n    Tree tree=readTree();\n    if(!tree.root){cout<<\"EMPTY\";return 0;}\n    stack<pair<Node*,bool>> work;work.push({tree.root,false});\n    vector<int> path;bool first=true;\n    while(!work.empty()){\n        auto [p,exit]=work.top();work.pop();\n        if(exit){path.pop_back();continue;}\n        path.push_back(p->value);\n        if(!p->left&&!p->right){\n            if(!first)cout<<\" | \";\n            first=false;printValues(path);\n        }\n        work.push({p,true});\n        if(p->right)work.push({p->right,false});\n        if(p->left)work.push({p->left,false});\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Explicit | separators preserve distinct paths. The token cap bounds potentially quadratic output."
+    },
+    "bt-lca": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/22_LowestCommonAncestor.cpp",
+      "statement": "Find the deepest node that is an ancestor of both queried nodes, counting a node as its own ancestor.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Then read a b, the two query indices. Node indices are zero-based among non-null nodes in left-first breadth-first order, NOT positions of null tokens. Indices are signed 32-bit integers; invalid indices are handled as stated.",
+      "output": "Print the LCA node value or NONE if either index is invalid.",
+      "constraints": "0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "prerequisites": [
+        "Parents",
+        "Hash sets",
+        "Tree ancestry"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n3 4\n",
+          "expected": "2",
+          "explanation": "Indices 3 and 4 identify siblings 4 and 5."
+        },
+        {
+          "input": "7\n1 2 3 4 5 6 7\n1 3\n",
+          "expected": "2",
+          "explanation": "Node 2 is an ancestor of itself and node 4."
+        },
+        {
+          "input": "3\n7 7 8\n1 9\n",
+          "expected": "NONE",
+          "explanation": "Index 9 does not exist."
+        }
+      ],
+      "hints": [
+        "Identify nodes by index, not by value.",
+        "The first marked ancestor reached from the second node is the deepest common ancestor."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Recursive LCA with validated target existence.",
+          "steps": [
+            "Resolve both indices.",
+            "Return a target when encountered; recurse into both subtrees.",
+            "Return the current node if both sides return non-null, otherwise return the non-null side."
+          ],
+          "time": "O(n)",
+          "space": "O(h) call stack"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Parent chains with a set of the first target’s ancestors.",
+          "steps": [
+            "Resolve both nodes from non-null BFS order and build parent links.",
+            "Mark the first target and its ancestors to root.",
+            "Walk the second target upward until a marked pointer is reached."
+          ],
+          "time": "O(n) expected",
+          "space": "O(n) parent map and ancestors"
+        }
+      ],
+      "dryRun": [
+        "Index 3 has value 4; mark 4,2,1.",
+        "Index 4 has value 5, which is not marked.",
+        "Next parent is 2; return it."
+      ],
+      "mistakes": [
+        "Do not assume unique node values.",
+        "Do not return a partial match when a target index is invalid."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nint main(){\n\n    Tree tree=readTree();int a,b;cin>>a>>b;\n    auto order=bfsNodes(tree.root);\n    if(a<0||b<0||static_cast<size_t>(a)>=order.size()||static_cast<size_t>(b)>=order.size()){cout<<\"NONE\";return 0;}\n    auto par=parents(order);unordered_set<Node*> marked;\n    for(Node* p=order[a];p;p=par.at(p))marked.insert(p);\n    Node* p=order[b];while(!marked.count(p))p=par.at(p);\n    cout<<p->value;\n    return 0;\n}\n",
+      "sourceCaution": "Source receives node pointers. BFS indices provide stable unambiguous input even with duplicate values."
+    },
+    "bt-max-width": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/23_MaximumWidthBT.cpp",
+      "statement": "Compute the largest width of a tree level, counting all conceptual complete-tree positions between its first and last existing nodes.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree.",
+      "output": "Print the maximum width as a 64-bit integer; empty tree gives 0.",
+      "constraints": "0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted. Height is at most 60 nodes.",
+      "prerequisites": [
+        "BFS",
+        "Complete-tree indices",
+        "64-bit integers"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n",
+          "expected": "4",
+          "explanation": "The final level occupies four consecutive positions."
+        },
+        {
+          "input": "7\n1 2 3 4 null null 7\n",
+          "expected": "4",
+          "explanation": "Two middle gaps count toward width."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "No level exists."
+        }
+      ],
+      "hints": [
+        "Width differs from queue size on sparse levels.",
+        "Subtract the first index at each level before generating child indices."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Assign complete-tree positions using DFS and track the first/last positions per depth.",
+          "steps": [
+            "Traverse with depth and position.",
+            "Record minimum and maximum position at each depth.",
+            "Maximize their difference plus one."
+          ],
+          "time": "O(n)",
+          "space": "O(h) stack and depth arrays"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Level BFS with normalized unsigned 64-bit positions.",
+          "steps": [
+            "Start at position zero.",
+            "For each level subtract its first position and track the last relative position.",
+            "Generate child positions 2i and 2i+1; update maximum relative last plus one."
+          ],
+          "time": "O(n)",
+          "space": "O(w) queue"
+        }
+      ],
+      "dryRun": [
+        "Root has width 1.",
+        "At depth 1 positions 0 and 1 give width 2.",
+        "The four conceptual slots at depth 2 give width 4 even with internal gaps."
+      ],
+      "mistakes": [
+        "Do not use number of existing nodes as width.",
+        "Normalization alone does not bound a sparse level’s width; respect the height cap."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nint main(){\n\n    Tree tree=readTree();queue<pair<Node*,uint64_t>> q;\n    if(tree.root)q.push({tree.root,0});\n    uint64_t best=0;\n    while(!q.empty()){\n        size_t width=q.size();uint64_t first=q.front().second,last=0;\n        for(size_t i=0;i<width;++i){\n            auto [p,pos]=q.front();q.pop();last=pos-first;\n            if(p->left)q.push({p->left,2*last});\n            if(p->right)q.push({p->right,2*last+1});\n        }\n        best=max(best,last+1);\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "Source returns int. The arena uses uint64_t and limits height to 60 nodes to guarantee exact positions and avoid overflow."
+    },
+    "bt-children-sum": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/24_ChildrenSumProperty.cpp",
+      "statement": "Check whether every non-leaf node equals the sum of its immediate children; an absent child contributes zero.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree.",
+      "output": "Print YES if the property holds, otherwise NO. Empty tree and every leaf satisfy the property.",
+      "constraints": "0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "prerequisites": [
+        "Tree nodes",
+        "Traversal",
+        "64-bit arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "7\n10 8 2 3 5 null 2\n",
+          "expected": "YES",
+          "explanation": "10=8+2, 8=3+5, and 2=0+2."
+        },
+        {
+          "input": "3\n0 2147483647 2147483647\n",
+          "expected": "NO",
+          "explanation": "The actual sum exceeds 32-bit range and is not zero."
+        },
+        {
+          "input": "0\n",
+          "expected": "YES",
+          "explanation": "No non-leaf violates the property."
+        }
+      ],
+      "hints": [
+        "Check immediate children, not subtree totals.",
+        "Promote both child contributions to long long before adding."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Recursive verification.",
+          "steps": [
+            "Return true for null or leaf.",
+            "Test the immediate child sum.",
+            "Recursively require both subtrees to satisfy it."
+          ],
+          "time": "O(n)",
+          "space": "O(h) call stack"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Scan all allocated nodes.",
+          "steps": [
+            "Build the tree.",
+            "Skip leaves and add present children using 64-bit arithmetic.",
+            "Fail at the first mismatching non-leaf; otherwise return YES."
+          ],
+          "time": "O(n)",
+          "space": "O(1) extra beyond tree construction"
+        }
+      ],
+      "dryRun": [
+        "Root 10 matches child sum 10.",
+        "Node 8 matches 3+5; node 2 matches only child 2.",
+        "Leaves have no condition; output YES."
+      ],
+      "mistakes": [
+        "Do not demand that leaf values be zero.",
+        "Do not overflow by adding two int values before conversion."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nint main(){\n\n    Tree tree=readTree();bool ok=true;\n    for(const auto& u:tree.storage){\n        Node* p=u.get();if(!p->left&&!p->right)continue;\n        long long sum=(p->left?static_cast<long long>(p->left->value):0LL)+(p->right?static_cast<long long>(p->right->value):0LL);\n        if(sum!=p->value){ok=false;break;}\n    }\n    cout<<(ok?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "The source uses int arithmetic; this reference uses 64-bit sums and accepts negative node values."
+    },
+    "bt-convert-children-sum": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/25_ConvertBToChildrenSumProperty.cpp",
+      "statement": "Convert a nonnegative tree by only increasing values. At entry to a non-leaf, if its children sum is at least its current value, set it to that sum; otherwise set EACH existing child to its current value. After processing both subtrees, set the non-leaf to the final sum of its children. Preserve the structure and leave a leaf unchanged when processing it.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree.",
+      "output": "Print the final inorder sequence with 64-bit values, or EMPTY.",
+      "constraints": "0 ≤ t ≤ 20,001; values are integers from 0 to 2,147,483,647; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "prerequisites": [
+        "Children sum property",
+        "Top-down and bottom-up traversal",
+        "Monotone updates"
+      ],
+      "examples": [
+        {
+          "input": "3\n10 2 3\n",
+          "expected": "10 20 10",
+          "explanation": "Both children are raised to 10; root becomes 20."
+        },
+        {
+          "input": "3\n2 3 4\n",
+          "expected": "3 7 4",
+          "explanation": "Child sum already exceeds the parent."
+        },
+        {
+          "input": "3\n2147483647 0 0\n",
+          "expected": "2147483647 4294967294 2147483647",
+          "explanation": "The deterministic conversion can exceed int range."
+        }
+      ],
+      "hints": [
+        "When child sum is too small, raise every existing child to the parent value (not just one).",
+        "Recompute parent after its children finish; a leaf is never assigned zero."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Recursive two-phase conversion.",
+          "steps": [
+            "At non-leaf entry push the needed value down or update the parent.",
+            "Recurse on both children.",
+            "On return recompute the parent from final children."
+          ],
+          "time": "O(n)",
+          "space": "O(h) call stack"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Use forward and reverse allocation passes with 64-bit node values.",
+          "steps": [
+            "Process parents before descendants, performing the entry rule.",
+            "Process nodes backwards so final child sums are ready.",
+            "Iteratively print the inorder sequence of the mutated tree."
+          ],
+          "time": "O(n)",
+          "space": "O(h) traversal stack (conversion itself O(1) extra)"
+        }
+      ],
+      "dryRun": [
+        "Root 10 sees child sum 5.",
+        "Raise both children to 10.",
+        "Recompute root as 20 and print inorder 10 20 10."
+      ],
+      "mistakes": [
+        "Do not decrease values or use negative inputs for this prescribed rule.",
+        "Do not use 32-bit totals; do not choose a different valid conversion because outputs are exact."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    long long value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\n\nint main(){\n\n    Tree tree=readTree();\n    for(const auto& u:tree.storage){\n        Node* p=u.get();if(!p->left&&!p->right)continue;\n        long long sum=(p->left?p->left->value:0)+(p->right?p->right->value:0);\n        if(sum>=p->value)p->value=sum;\n        else{\n            if(p->left)p->left->value=p->value;\n            if(p->right)p->right->value=p->value;\n        }\n    }\n    for(auto it=tree.storage.rbegin();it!=tree.storage.rend();++it){\n        Node* p=it->get();\n        if(p->left||p->right)p->value=(p->left?p->left->value:0)+(p->right?p->right->value:0);\n    }\n    stack<Node*> st;Node* p=tree.root;bool first=true;\n    if(!p)cout<<\"EMPTY\";\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();if(!first)cout<<' ';first=false;cout<<p->value;p=p->right;\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Multiple valid transformations exist in general. This fixes the source’s precise both-children update rule for exact judging and uses long long."
+    },
+    "bt-distance-k": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/26_DistanceK.cpp",
+      "statement": "Find all nodes exactly k edges from a selected node, traversing both parent and child links. Use BFS neighbor priority left, right, then parent.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Then read target index and k. Node indices are zero-based among non-null nodes in left-first breadth-first order, NOT positions of null tokens. Indices are signed 32-bit integers; invalid indices are handled as stated.",
+      "output": "Print the matching values in that BFS order, or EMPTY if the index is invalid or no nodes qualify.",
+      "constraints": "0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted. 0 ≤ k ≤ 20,001.",
+      "prerequisites": [
+        "Undirected trees",
+        "BFS",
+        "Visited sets"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n1 2\n",
+          "expected": "3",
+          "explanation": "From node 2, node 3 is two edges away."
+        },
+        {
+          "input": "7\n1 2 2 4 5 6 7\n1 1\n",
+          "expected": "4 5 1",
+          "explanation": "Children precede the parent."
+        },
+        {
+          "input": "1\n5\n0 0\n",
+          "expected": "5",
+          "explanation": "A target is distance zero from itself."
+        }
+      ],
+      "hints": [
+        "Construct parent pointers once.",
+        "Mark nodes as soon as they are added to the work list."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "DFS through the undirected tree while avoiding the preceding node.",
+          "steps": [
+            "Build parent links.",
+            "Traverse in neighbor priority order, decrementing remaining distance.",
+            "Record nodes when remaining distance is zero."
+          ],
+          "time": "O(n)",
+          "space": "O(n) parent map + O(h) stack"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Compute graph distances with ordered BFS.",
+          "steps": [
+            "Find target by BFS node index.",
+            "Process neighbors left, right, parent, marking first discovery.",
+            "Select nodes at distance k in discovery order."
+          ],
+          "time": "O(n) expected",
+          "space": "O(n)"
+        }
+      ],
+      "dryRun": [
+        "Start at index 1, value 2, distance 0.",
+        "Discover 4,5,1 at distance 1.",
+        "Only 3 is newly reached at distance 2."
+      ],
+      "mistakes": [
+        "Do not follow only downward edges.",
+        "Do not deduplicate equal values: only repeated node pointers are excluded."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nvector<pair<Node*,int>> distances(Node* target,const unordered_map<Node*,Node*>& par){\n    vector<pair<Node*,int>> order;\n    unordered_set<Node*> seen;order.push_back({target,0});seen.insert(target);\n    for(size_t i=0;i<order.size();++i){\n        auto [p,d]=order[i];\n        for(Node* next:{p->left,p->right,par.at(p)})\n            if(next&&seen.insert(next).second)order.push_back({next,d+1});\n    }\n    return order;\n}\n\nint main(){\n\n    Tree tree=readTree();int a,k;cin>>a>>k;\n    auto order=bfsNodes(tree.root);\n    if(a<0||static_cast<size_t>(a)>=order.size()){cout<<\"EMPTY\";return 0;}\n    auto dist=distances(order[a],parents(order));vector<int> out;\n    for(auto [p,d]:dist)if(d==k)out.push_back(p->value);\n    printValues(out);\n    return 0;\n}\n",
+      "sourceCaution": "Stable indices replace pointer input; neighbor order follows the source."
+    },
+    "bt-spread-time": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/27_BurningTree.cpp",
+      "statement": "Starting at a selected node at time zero, a signal spreads simultaneously across every parent-child edge, one edge per time unit. Find the time when every node has been reached.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree. Then read start index. Node indices are zero-based among non-null nodes in left-first breadth-first order, NOT positions of null tokens. Indices are signed 32-bit integers; invalid indices are handled as stated.",
+      "output": "Print the maximum distance from the start in edges, or -1 if start index is invalid (including empty tree).",
+      "constraints": "0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "prerequisites": [
+        "BFS levels",
+        "Parent links",
+        "Graph distance"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n3\n",
+          "expected": "4",
+          "explanation": "Farthest nodes 6 and 7 are four edges from node 4."
+        },
+        {
+          "input": "1\n9\n0\n",
+          "expected": "0",
+          "explanation": "Only the start exists."
+        },
+        {
+          "input": "0\n0\n",
+          "expected": "-1",
+          "explanation": "There is no start node."
+        }
+      ],
+      "hints": [
+        "Spread is simultaneous, not sequential.",
+        "The answer equals the greatest graph distance from the start."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Explore unique paths with an explicit DFS stack.",
+          "steps": [
+            "Build parent links.",
+            "Walk away from the start in all directions, excluding the previously visited predecessor.",
+            "Track the deepest distance reached."
+          ],
+          "time": "O(n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Compute shortest distances with BFS.",
+          "steps": [
+            "Resolve source by index.",
+            "Expand child and parent neighbors once, assigning distance +1.",
+            "Return the last BFS distance."
+          ],
+          "time": "O(n) expected",
+          "space": "O(n)"
+        }
+      ],
+      "dryRun": [
+        "Start at node 4, distance 0.",
+        "Distances 1 and 2 reach node 2 and then 1,5.",
+        "Reach node 3 at distance 3 and leaves 6,7 at distance 4."
+      ],
+      "mistakes": [
+        "Do not count the initial time as one.",
+        "Do not dereference an invalid starting node."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nvector<pair<Node*,int>> distances(Node* target,const unordered_map<Node*,Node*>& par){\n    vector<pair<Node*,int>> order;\n    unordered_set<Node*> seen;order.push_back({target,0});seen.insert(target);\n    for(size_t i=0;i<order.size();++i){\n        auto [p,d]=order[i];\n        for(Node* next:{p->left,p->right,par.at(p)})\n            if(next&&seen.insert(next).second)order.push_back({next,d+1});\n    }\n    return order;\n}\n\nint main(){\n\n    Tree tree=readTree();int a;cin>>a;\n    auto order=bfsNodes(tree.root);\n    if(a<0||static_cast<size_t>(a)>=order.size()){cout<<-1;return 0;}\n    cout<<distances(order[a],parents(order)).back().second;\n    return 0;\n}\n",
+      "sourceCaution": "The source BurningTree models graph diffusion; stable BFS indices resolve duplicates and invalid input explicitly."
+    },
+    "bt-complete-count": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/28_TotalNodesInCompleteBT.cpp",
+      "statement": "Count nodes using the complete-tree property: every level except possibly the last is full; the last fills from left to right.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree.",
+      "output": "Print the number of nodes, or 0 for empty.",
+      "constraints": "0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted. The input tree is guaranteed complete.",
+      "prerequisites": [
+        "Complete binary trees",
+        "Perfect subtree formula",
+        "Recursion"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n",
+          "expected": "7",
+          "explanation": "Equal outer heights identify a perfect tree."
+        },
+        {
+          "input": "6\n1 2 3 4 5 6\n",
+          "expected": "6",
+          "explanation": "The last level is partially filled from the left."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "No nodes."
+        }
+      ],
+      "hints": [
+        "Equal leftmost and rightmost heights imply a perfect subtree only under the completeness guarantee.",
+        "A perfect subtree with h levels contains 2^h-1 nodes."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Visit every node.",
+          "steps": [
+            "Initialize a queue with the root if present.",
+            "Dequeue nodes and increment a counter.",
+            "Enqueue children and return the total."
+          ],
+          "time": "O(n)",
+          "space": "O(w) queue"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Count perfect subtrees by their heights.",
+          "steps": [
+            "Measure leftmost and rightmost heights.",
+            "If equal, return 2^h-1 directly.",
+            "Otherwise count both child subtrees plus the root; only one branch can be incomplete per level."
+          ],
+          "time": "O(log² n) after construction",
+          "space": "O(log n) call stack"
+        }
+      ],
+      "dryRun": [
+        "Full tree has left and right height 3.",
+        "Compute 2³-1=7.",
+        "For the six-node example recurse, using the perfect-subtree formula where applicable."
+      ],
+      "mistakes": [
+        "Do not apply the shortcut to arbitrary sparse trees.",
+        "Count height in nodes; empty height is zero."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nint countComplete(Node* p){\n    if(!p)return 0;\n    int l=0,r=0;\n    for(Node* q=p;q;q=q->left)++l;\n    for(Node* q=p;q;q=q->right)++r;\n    if(l==r)return static_cast<int>((uint64_t{1}<<l)-1);\n    return 1+countComplete(p->left)+countComplete(p->right);\n}\n\nint main(){\n\n    Tree tree=readTree();cout<<countComplete(tree.root);\n    return 0;\n}\n",
+      "sourceCaution": "The sublinear complexity refers to counting after reading/building the tree; full console input parsing is O(n)."
+    },
+    "bt-build-pre-in": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/29_BTfromInorderPreorder.cpp",
+      "statement": "Reconstruct the unique binary tree from its preorder and inorder traversals (distinct values).",
+      "input": "Read n, then n preorder values, then n inorder values.",
+      "output": "Print the reconstructed tree in canonical compact BFS, with literal null for missing internal child slots and no trailing nulls; print EMPTY for an empty tree.",
+      "constraints": "0 ≤ n ≤ 10,000; each value is a signed 32-bit integer. Values are distinct, both arrays contain exactly the same values, and the traversals are consistent with a binary tree. No height restriction.",
+      "prerequisites": [
+        "Preorder",
+        "Inorder",
+        "Subtree ranges",
+        "Hash maps"
+      ],
+      "examples": [
+        {
+          "input": "5\n3 9 20 15 7\n9 3 15 20 7\n",
+          "expected": "3 9 20 null null 15 7",
+          "explanation": "Preorder root 3 splits inorder into 9 and 15,20,7."
+        },
+        {
+          "input": "3\n1 2 3\n1 2 3\n",
+          "expected": "1 null 2 null 3",
+          "explanation": "A right chain has identical preorder and inorder."
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY",
+          "explanation": "Both traversals are empty."
+        }
+      ],
+      "hints": [
+        "The first element of a preorder segment is its root.",
+        "The root index in inorder determines the length of the left subtree."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Recursive ranges and linear search.",
+          "steps": [
+            "Pick the first preorder value.",
+            "Find its index by scanning the current inorder segment and derive the two subranges.",
+            "Recursively construct the left and right subtree."
+          ],
+          "time": "O(n²) worst case",
+          "space": "O(h) call stack plus constructed tree"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Use a value-index map and explicit half-open interval frames.",
+          "steps": [
+            "Build the inorder value-index map.",
+            "Pop a frame; allocate the first preorder value and split its inorder interval.",
+            "Push right and left frames with exact preorder starts; assign through child pointer slots."
+          ],
+          "time": "O(n) expected",
+          "space": "O(n) index map plus O(h) work stack"
+        }
+      ],
+      "dryRun": [
+        "First preorder value: 3.",
+        "Inorder position of 3 leaves exactly one value on the left.",
+        "Next left root is 9, and right root is 20, with children 15 and 7."
+      ],
+      "mistakes": [
+        "Preorder and inorder arrays are not interchangeable.",
+        "Do not use duplicate values with the index map."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nTree reconstruct(const vector<int>& in,const vector<int>& seq,bool post){\n    Tree out;unordered_map<int,int> index;\n    for(int i=0;i<static_cast<int>(in.size());++i)index[in[i]]=i;\n    struct Frame {int lo,hi,start;Node** slot;};\n    stack<Frame> pending;\n    pending.push({0,static_cast<int>(in.size()),0,&out.root});\n    while(!pending.empty()){\n        auto [lo,hi,start,slot]=pending.top();pending.pop();\n        if(lo>=hi){*slot=nullptr;continue;}\n        int len=hi-lo;\n        Node* p=out.makeNode(seq[post?start+len-1:start]);*slot=p;\n        int mid=index.at(p->value),left=mid-lo;\n        pending.push({mid+1,hi,start+left+(post?0:1),&p->right});\n        pending.push({lo,mid,start+(post?0:1),&p->left});\n    }\n    return out;\n}\n\nint main(){\n    int n;cin>>n;vector<int> a(n),b(n);for(int& v:a)cin>>v;for(int& v:b)cin>>v;\n    Tree tree=reconstruct(b,a,false);cout<<compact(tree.root);\n    return 0;\n}\n",
+      "sourceCaution": "Source prints inorder only; canonical BFS verifies structure and distinguishes missing child slots."
+    },
+    "bt-build-in-post": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/30_BTfromInorderPostorder.cpp",
+      "statement": "Reconstruct the unique binary tree from inorder and postorder traversals with distinct values.",
+      "input": "Read n, then n inorder values, then n postorder values.",
+      "output": "Print the reconstructed tree in canonical compact BFS, with literal null for missing internal child slots and no trailing nulls; print EMPTY for an empty tree.",
+      "constraints": "0 ≤ n ≤ 10,000; each value is a signed 32-bit integer. Values are distinct, both arrays contain exactly the same values, and the traversals are consistent with a binary tree. No height restriction.",
+      "prerequisites": [
+        "Inorder",
+        "Postorder",
+        "Subtree ranges",
+        "Hash maps"
+      ],
+      "examples": [
+        {
+          "input": "5\n9 3 15 20 7\n9 15 7 20 3\n",
+          "expected": "3 9 20 null null 15 7",
+          "explanation": "Last postorder value 3 is root."
+        },
+        {
+          "input": "3\n3 2 1\n3 2 1\n",
+          "expected": "1 2 null 3",
+          "explanation": "All nodes form a left chain."
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY",
+          "explanation": "No nodes to construct."
+        }
+      ],
+      "hints": [
+        "The final element of each postorder segment is its root.",
+        "Inorder determines the left length; the right segment begins immediately after the left segment."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Recursive ranges with a linear root search.",
+          "steps": [
+            "Take the last postorder value.",
+            "Find its position within inorder and split ranges.",
+            "Recursively build left and right children."
+          ],
+          "time": "O(n²) worst case",
+          "space": "O(h) call stack plus tree"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Use a map and explicit range frames.",
+          "steps": [
+            "Map values to inorder indices.",
+            "Find the last value in the current postorder segment to allocate its root.",
+            "Push left and right subranges with postorder starts start and start+leftLength."
+          ],
+          "time": "O(n) expected",
+          "space": "O(n) index map and O(h) stack"
+        }
+      ],
+      "dryRun": [
+        "Postorder ends in 3, which splits inorder.",
+        "Left segment contains only 9.",
+        "Right segment ends in 20, which splits children 15 and 7."
+      ],
+      "mistakes": [
+        "Do not treat first postorder value as root.",
+        "Check segment boundaries; the root occurs after both child segments."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nTree reconstruct(const vector<int>& in,const vector<int>& seq,bool post){\n    Tree out;unordered_map<int,int> index;\n    for(int i=0;i<static_cast<int>(in.size());++i)index[in[i]]=i;\n    struct Frame {int lo,hi,start;Node** slot;};\n    stack<Frame> pending;\n    pending.push({0,static_cast<int>(in.size()),0,&out.root});\n    while(!pending.empty()){\n        auto [lo,hi,start,slot]=pending.top();pending.pop();\n        if(lo>=hi){*slot=nullptr;continue;}\n        int len=hi-lo;\n        Node* p=out.makeNode(seq[post?start+len-1:start]);*slot=p;\n        int mid=index.at(p->value),left=mid-lo;\n        pending.push({mid+1,hi,start+left+(post?0:1),&p->right});\n        pending.push({lo,mid,start+(post?0:1),&p->left});\n    }\n    return out;\n}\n\nint main(){\n    int n;cin>>n;vector<int> a(n),b(n);for(int& v:a)cin>>v;for(int& v:b)cin>>v;\n    Tree tree=reconstruct(a,b,true);cout<<compact(tree.root);\n    return 0;\n}\n",
+      "sourceCaution": "Canonical BFS is stronger than checking one traversal alone; explicit stack supports deep chains."
+    },
+    "bt-dfs-codec": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/31_SerializeandDeserializeBTUsingDFS.cpp",
+      "statement": "Serialize a tree using preorder with explicit null markers, rebuild it from that encoding, and output the decoded structure.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree.",
+      "output": "Print the full encoded tokens (space-separated, # for each null slot), then literal |, then the decoded tree in canonical compact BFS (null for missing internal slots, no trailing nulls, EMPTY for no nodes).",
+      "constraints": "0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "prerequisites": [
+        "Preorder traversal",
+        "Null markers",
+        "Stack"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 null null 4 5\n",
+          "expected": "1 2 # # 3 4 # # 5 # # | 1 2 3 null null 4 5",
+          "explanation": "Every absent left/right link gets #."
+        },
+        {
+          "input": "1\n-1\n",
+          "expected": "-1 # # | -1",
+          "explanation": "Negative values are ordinary node values."
+        },
+        {
+          "input": "0\n",
+          "expected": "# | EMPTY",
+          "explanation": "Null root is encoded as #."
+        }
+      ],
+      "hints": [
+        "Record nulls as well as values to preserve shape.",
+        "In the decoder, the next token fills the next preorder child slot."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Recursive preorder codec.",
+          "steps": [
+            "Emit value then left/right encodings, or # at null.",
+            "Read a token; return null on #, otherwise allocate the node.",
+            "Recursively decode its left then right child."
+          ],
+          "time": "O(n)",
+          "space": "O(h) call stack plus tokens and decoded tree"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Explicit node and child-slot stacks.",
+          "steps": [
+            "Serialize using a stack, pushing right link before left (including nulls).",
+            "Decode with a stack of destination pointers, starting with root.",
+            "For each value allocate it and push its right slot then left slot; # fills a null."
+          ],
+          "time": "O(n)",
+          "space": "O(h) stack plus O(n) tokens and decoded tree"
+        }
+      ],
+      "dryRun": [
+        "Emit root 1.",
+        "Emit left subtree 2 # # and then the right subtree rooted at 3.",
+        "Consume the tokens in preorder slot order and verify compact BFS."
+      ],
+      "mistakes": [
+        "Do not omit null markers.",
+        "Do not treat -1 as a missing node or swap push order."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nvector<string> serialize(Node* root,bool breadth){\n    vector<string> tokens;\n    if(breadth){\n        vector<Node*> work{root};\n        for(size_t i=0;i<work.size();++i){\n            Node* p=work[i];\n            if(!p){tokens.push_back(\"#\");continue;}\n            tokens.push_back(to_string(p->value));\n            work.push_back(p->left);work.push_back(p->right);\n        }\n    }else{\n        stack<Node*> st;st.push(root);\n        while(!st.empty()){\n            Node* p=st.top();st.pop();\n            if(!p){tokens.push_back(\"#\");continue;}\n            tokens.push_back(to_string(p->value));st.push(p->right);st.push(p->left);\n        }\n    }\n    return tokens;\n}\nTree deserialize(const vector<string>& tokens,bool breadth){\n    Tree result;\n    if(breadth){\n        vector<Node**> slots{&result.root};\n        for(size_t i=0;i<tokens.size();++i){\n            Node** slot=slots[i];\n            if(tokens[i]==\"#\"){*slot=nullptr;continue;}\n            Node* p=result.makeNode(stoi(tokens[i]));*slot=p;\n            slots.push_back(&p->left);slots.push_back(&p->right);\n        }\n    }else{\n        stack<Node**> slots;slots.push(&result.root);\n        for(const auto& token:tokens){\n            Node** slot=slots.top();slots.pop();\n            if(token==\"#\"){*slot=nullptr;continue;}\n            Node* p=result.makeNode(stoi(token));*slot=p;\n            slots.push(&p->right);slots.push(&p->left);\n        }\n    }\n    return result;\n}\nvoid printCodec(Node* root,bool breadth){\n    auto tokens=serialize(root,breadth);\n    Tree decoded=deserialize(tokens,breadth);\n    for(size_t i=0;i<tokens.size();++i){if(i)cout<<' ';cout<<tokens[i];}\n    cout<<\" | \"<<compact(decoded.root);\n}\n\nint main(){\n    Tree tree=readTree();printCodec(tree.root,false);\n    return 0;\n}\n",
+      "sourceCaution": "Original # convention is retained. Empty roots use # and decoding is shown as canonical BFS."
+    },
+    "bt-bfs-codec": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/32_SerializeandDeserializeBTUsingBFS.cpp",
+      "statement": "Serialize a tree breadth-first, including every absent child slot as #, rebuild from that encoding, and output the decoded structure.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree.",
+      "output": "Print the full encoded tokens (space-separated, # for each null slot), then literal |, then the decoded tree in canonical compact BFS (null for missing internal slots, no trailing nulls, EMPTY for no nodes).",
+      "constraints": "0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "prerequisites": [
+        "Queue",
+        "Breadth-first order",
+        "Null markers"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 null null 4 5\n",
+          "expected": "1 2 3 # # 4 5 # # # # | 1 2 3 null null 4 5",
+          "explanation": "A non-null parent contributes two slots; nulls contribute none."
+        },
+        {
+          "input": "3\n1 null 2\n",
+          "expected": "1 # 2 # # | 1 null 2",
+          "explanation": "The missing left child is preserved."
+        },
+        {
+          "input": "0\n",
+          "expected": "# | EMPTY",
+          "explanation": "Use one explicit null token for the null tree."
+        }
+      ],
+      "hints": [
+        "Queue both child links of a non-null parent even if absent.",
+        "Null tokens must not generate child slots."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Use a comma-delimited BFS string with null markers.",
+          "steps": [
+            "Traverse in FIFO order and append each value or null marker.",
+            "Split the string on its delimiter.",
+            "Consume child slots from a queue of constructed parents."
+          ],
+          "time": "O(n)",
+          "space": "O(n) tokens and queue"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Use a vector as a FIFO list and decode into queued child slots.",
+          "steps": [
+            "Encode one root slot, then children of each real node.",
+            "For every token fill the oldest slot; allocate only for value tokens.",
+            "Append two child slots only when a new node was allocated, then output canonical BFS."
+          ],
+          "time": "O(n)",
+          "space": "O(n) queues, tokens and decoded tree"
+        }
+      ],
+      "dryRun": [
+        "Queue root 1 and emit it.",
+        "Queue 2 and 3; emit them, then their child slots.",
+        "Decode in the same breadth-first slot order to recover the gaps."
+      ],
+      "mistakes": [
+        "Do not skip internal null slots.",
+        "Do not append children of null nodes."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nvector<string> serialize(Node* root,bool breadth){\n    vector<string> tokens;\n    if(breadth){\n        vector<Node*> work{root};\n        for(size_t i=0;i<work.size();++i){\n            Node* p=work[i];\n            if(!p){tokens.push_back(\"#\");continue;}\n            tokens.push_back(to_string(p->value));\n            work.push_back(p->left);work.push_back(p->right);\n        }\n    }else{\n        stack<Node*> st;st.push(root);\n        while(!st.empty()){\n            Node* p=st.top();st.pop();\n            if(!p){tokens.push_back(\"#\");continue;}\n            tokens.push_back(to_string(p->value));st.push(p->right);st.push(p->left);\n        }\n    }\n    return tokens;\n}\nTree deserialize(const vector<string>& tokens,bool breadth){\n    Tree result;\n    if(breadth){\n        vector<Node**> slots{&result.root};\n        for(size_t i=0;i<tokens.size();++i){\n            Node** slot=slots[i];\n            if(tokens[i]==\"#\"){*slot=nullptr;continue;}\n            Node* p=result.makeNode(stoi(tokens[i]));*slot=p;\n            slots.push_back(&p->left);slots.push_back(&p->right);\n        }\n    }else{\n        stack<Node**> slots;slots.push(&result.root);\n        for(const auto& token:tokens){\n            Node** slot=slots.top();slots.pop();\n            if(token==\"#\"){*slot=nullptr;continue;}\n            Node* p=result.makeNode(stoi(token));*slot=p;\n            slots.push(&p->right);slots.push(&p->left);\n        }\n    }\n    return result;\n}\nvoid printCodec(Node* root,bool breadth){\n    auto tokens=serialize(root,breadth);\n    Tree decoded=deserialize(tokens,breadth);\n    for(size_t i=0;i<tokens.size();++i){if(i)cout<<' ';cout<<tokens[i];}\n    cout<<\" | \"<<compact(decoded.root);\n}\n\nint main(){\n    Tree tree=readTree();printCodec(tree.root,true);\n    return 0;\n}\n",
+      "sourceCaution": "Space-separated # replaces comma delimiters; # for empty is explicit rather than an empty string."
+    },
+    "bt-morris-inorder": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/33_MorrisInorderTraversal.cpp",
+      "statement": "Compute left-root-right order without recursion or an explicit traversal stack, using temporary threads and restoring all original links.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree.",
+      "output": "Print traversal values (or EMPTY), then |, then the restored tree in canonical compact BFS (or EMPTY).",
+      "constraints": "0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "prerequisites": [
+        "Inorder",
+        "Inorder predecessor",
+        "Pointer manipulation"
+      ],
+      "examples": [
+        {
+          "input": "4\n1 null 2 3\n",
+          "expected": "1 3 2 | 1 null 2 3",
+          "explanation": "The predecessor of 2 is 3; remove its return thread before visiting 2."
+        },
+        {
+          "input": "7\n1 2 3 4 5 6 7\n",
+          "expected": "4 2 5 1 6 3 7 | 1 2 3 4 5 6 7",
+          "explanation": "Inorder traverses left subtree, root and right subtree."
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY | EMPTY",
+          "explanation": "Empty tree remains unchanged."
+        }
+      ],
+      "hints": [
+        "Find the rightmost node in the left subtree, stopping if it already links to the current node.",
+        "For inorder, visit current on removing its thread, not creating it."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Stack-based inorder (comparison, not Morris constraint).",
+          "steps": [
+            "Push the entire left spine.",
+            "Pop and emit its top node.",
+            "Continue at the right child."
+          ],
+          "time": "O(n)",
+          "space": "O(h) stack"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Morris temporary threading.",
+          "steps": [
+            "Emit immediately if current has no left child.",
+            "Otherwise find its predecessor; set its empty right link to current and enter the left subtree.",
+            "On the second encounter remove the thread, emit current and move right."
+          ],
+          "time": "O(n)",
+          "space": "O(1) traversal overhead excluding output, construction and final check"
+        }
+      ],
+      "dryRun": [
+        "Visit 1, which has no left child.",
+        "At 2, predecessor 3 gets a thread back to 2.",
+        "Visit 3, return through the thread, remove it and visit 2."
+      ],
+      "mistakes": [
+        "Do not create permanent links.",
+        "Do not emit current on first encounter when a left subtree exists."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nvector<int> morris(Node* cur,bool preorder){\n    vector<int> out;\n    while(cur){\n        if(!cur->left){\n            out.push_back(cur->value);cur=cur->right;continue;\n        }\n        Node* prev=cur->left;\n        while(prev->right&&prev->right!=cur)prev=prev->right;\n        if(!prev->right){\n            if(preorder)out.push_back(cur->value);\n            prev->right=cur;cur=cur->left;\n        }else{\n            prev->right=nullptr;\n            if(!preorder)out.push_back(cur->value);\n            cur=cur->right;\n        }\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();auto out=morris(tree.root,false);printValues(out);cout<<\" | \"<<compact(tree.root);\n    return 0;\n}\n",
+      "sourceCaution": "The restored compact encoding is added to test restoration, beyond the source’s traversal output. Exact-output scoring cannot enforce O(1) workspace."
+    },
+    "bt-morris-preorder": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/34_MorrisPreorderTraversal.cpp",
+      "statement": "Compute root-left-right order using temporary Morris threads without recursion or an explicit traversal stack; restore the original tree.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree.",
+      "output": "Print traversal values (or EMPTY), then |, then the restored tree in canonical compact BFS (or EMPTY).",
+      "constraints": "0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "prerequisites": [
+        "Preorder",
+        "Morris traversal",
+        "Pointer manipulation"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 3 4 5\n",
+          "expected": "1 2 4 5 3 | 1 2 3 4 5",
+          "explanation": "Emit a node at its first encounter."
+        },
+        {
+          "input": "3\n1 null -1\n",
+          "expected": "1 -1 | 1 null -1",
+          "explanation": "No left subtree means no thread is necessary."
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY | EMPTY",
+          "explanation": "Empty tree stays empty."
+        }
+      ],
+      "hints": [
+        "Morris preorder emits when first creating the thread.",
+        "When returning from left subtree, remove the thread but do not emit current again."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Explicit stack (comparison only).",
+          "steps": [
+            "Push root.",
+            "Pop and visit a node.",
+            "Push right child then left child."
+          ],
+          "time": "O(n)",
+          "space": "O(h) stack"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Use predecessor threads with first-visit output.",
+          "steps": [
+            "At a node with no left child emit and move right.",
+            "Otherwise find predecessor; if no thread, emit current, create thread and move left.",
+            "If thread already points at current, erase it and move right."
+          ],
+          "time": "O(n)",
+          "space": "O(1) traversal overhead excluding output, construction and final check"
+        }
+      ],
+      "dryRun": [
+        "Emit 1 while creating its thread from node 5.",
+        "Emit 2 before traversing 4 and 5.",
+        "Remove return threads and then emit 3."
+      ],
+      "mistakes": [
+        "Do not emit on thread removal, which gives inorder behavior.",
+        "Do not leave threads installed."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nvector<int> morris(Node* cur,bool preorder){\n    vector<int> out;\n    while(cur){\n        if(!cur->left){\n            out.push_back(cur->value);cur=cur->right;continue;\n        }\n        Node* prev=cur->left;\n        while(prev->right&&prev->right!=cur)prev=prev->right;\n        if(!prev->right){\n            if(preorder)out.push_back(cur->value);\n            prev->right=cur;cur=cur->left;\n        }else{\n            prev->right=nullptr;\n            if(!preorder)out.push_back(cur->value);\n            cur=cur->right;\n        }\n    }\n    return out;\n}\n\nint main(){\n    Tree tree=readTree();auto out=morris(tree.root,true);printValues(out);cout<<\" | \"<<compact(tree.root);\n    return 0;\n}\n",
+      "sourceCaution": "Output adds restored shape to exercise pointer restoration; exact-output checker cannot enforce algorithm choice."
+    },
+    "bt-flatten": {
+      "module": "binary-trees",
+      "sourcePath": "16_Binary_Trees/3_HardProblems/35_FlattenBTtoLinkedList.cpp",
+      "statement": "Modify the tree in place so all left links are null and its right links form the original preorder sequence.",
+      "input": "Read t, followed by exactly t whitespace-separated compact breadth-first tokens: root, then the left and right slots of each non-null parent. Use literal null for absent children; trailing absent slots may be omitted. t=0 or t=1 with null denotes an empty tree.",
+      "output": "Print the flattened right-chain values, or EMPTY.",
+      "constraints": "0 ≤ t ≤ 20,001; values are signed 32-bit integers including -1; duplicates allowed. Encoding is valid; no excess tokens after all child slots are exhausted.",
+      "prerequisites": [
+        "Preorder",
+        "Pointer rewiring",
+        "Morris-style traversal"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 5 3 4 null 6\n",
+          "expected": "1 2 3 4 5 6",
+          "explanation": "The entire left subtree is placed before the old right subtree."
+        },
+        {
+          "input": "4\n1 null 2 3\n",
+          "expected": "1 2 3",
+          "explanation": "The inner left child becomes the next right-chain node."
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY",
+          "explanation": "No links to change."
+        }
+      ],
+      "hints": [
+        "Before moving a left subtree, preserve the original right subtree.",
+        "Attach that original right subtree to the rightmost node of the left subtree."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Reverse preorder with a previous pointer.",
+          "steps": [
+            "Visit right subtree, then left subtree.",
+            "Set node.right to the previously processed node.",
+            "Null the left link and update previous."
+          ],
+          "time": "O(n)",
+          "space": "O(h) call stack"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "In-place Morris-style splice.",
+          "steps": [
+            "At current node inspect its left subtree.",
+            "If present, find its rightmost node and attach the old right subtree there; move left to right, set left null.",
+            "Advance along right links until the chain ends."
+          ],
+          "time": "O(n) amortized",
+          "space": "O(1) restructuring workspace excluding output"
+        }
+      ],
+      "dryRun": [
+        "At node 1, connect the left subtree’s rightmost node 4 to old right subtree 5.",
+        "Move subtree rooted at 2 to the right of 1 and clear the left link.",
+        "Repeat splices until all nodes lie on the right chain in preorder."
+      ],
+      "mistakes": [
+        "Do not lose the old right subtree during assignment.",
+        "Do not build a separate value-only list when the task requires existing node rewiring."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <queue>\n#include <stack>\n#include <memory>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <unordered_map>\n#include <unordered_set>\n#include <cstdint>\n#include <cassert>\nusing namespace std;\n\nstruct Node {\n    int value;\n    Node* left=nullptr;\n    Node* right=nullptr;\n    explicit Node(int x):value(x){}\n};\nstruct Tree {\n    vector<unique_ptr<Node>> storage;\n    Node* root=nullptr;\n    Node* makeNode(int x){\n        storage.push_back(make_unique<Node>(x));\n        return storage.back().get();\n    }\n};\nTree readTree(){\n    int t;cin>>t;\n    vector<string> tokens(t);\n    for(string& token:tokens)cin>>token;\n    Tree tree;\n    if(tokens.empty()||tokens[0]==\"null\")return tree;\n    tree.root=tree.makeNode(stoi(tokens[0]));\n    queue<Node*> parents;\n    parents.push(tree.root);\n    int i=1;\n    while(i<t&&!parents.empty()){\n        Node* p=parents.front();parents.pop();\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->left=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->left);\n            }\n            ++i;\n        }\n        if(i<t){\n            if(tokens[i]!=\"null\"){\n                p->right=tree.makeNode(stoi(tokens[i]));\n                parents.push(p->right);\n            }\n            ++i;\n        }\n    }\n    return tree;\n}\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){if(i)cout<<' ';cout<<values[i];}\n}\n\nvector<Node*> bfsNodes(Node* root){\n    vector<Node*> order;\n    if(root)order.push_back(root);\n    for(size_t i=0;i<order.size();++i){\n        Node* p=order[i];\n        if(p->left)order.push_back(p->left);\n        if(p->right)order.push_back(p->right);\n    }\n    return order;\n}\nunordered_map<Node*,Node*> parents(const vector<Node*>& order){\n    unordered_map<Node*,Node*> par;\n    if(!order.empty())par[order.front()]=nullptr;\n    for(Node* p:order){\n        if(p->left)par[p->left]=p;\n        if(p->right)par[p->right]=p;\n    }\n    return par;\n}\nstring compact(Node* root){\n    if(!root)return \"EMPTY\";\n    vector<Node*> q{root};\n    vector<string> tokens;\n    for(size_t i=0;i<q.size();++i){\n        Node* p=q[i];\n        if(!p){tokens.push_back(\"null\");continue;}\n        tokens.push_back(to_string(p->value));\n        q.push_back(p->left);q.push_back(p->right);\n    }\n    while(tokens.back()==\"null\")tokens.pop_back();\n    string out;\n    for(const auto& s:tokens){if(!out.empty())out+=' ';out+=s;}\n    return out;\n}\nvector<int> inorderValues(Node* root){\n    vector<int> out;stack<Node*> st;Node* p=root;\n    while(p||!st.empty()){\n        while(p){st.push(p);p=p->left;}\n        p=st.top();st.pop();out.push_back(p->value);p=p->right;\n    }\n    return out;\n}\n\n\nint main(){\n\n    Tree tree=readTree();\n    for(Node* p=tree.root;p;p=p->right){\n        if(!p->left)continue;\n        Node* tail=p->left;while(tail->right)tail=tail->right;\n        tail->right=p->right;p->right=p->left;p->left=nullptr;\n    }\n    if(!tree.root){cout<<\"EMPTY\";return 0;}\n    bool first=true;size_t count=0;\n    for(Node* p=tree.root;p;p=p->right){\n        assert(!p->left&&count<tree.storage.size());++count;\n        if(!first)cout<<' ';\n        first=false;cout<<p->value;\n    }\n    assert(count==tree.storage.size());\n    return 0;\n}\n",
+      "sourceCaution": "Uses original-node splicing and checks the reference chain’s left links and node count; output alone cannot enforce in-place behavior."
+    }
+  }
+}

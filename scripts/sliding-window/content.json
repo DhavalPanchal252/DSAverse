@@ -1,0 +1,1201 @@
+{
+  "problems": [
+    {
+      "id": "window-longest-at-most-sum",
+      "title": "Longest subarray with sum at most K",
+      "level": "Foundation",
+      "description": "Find the greatest length of a contiguous segment whose sum is no more than K. The array is nonnegative; an empty segment has length zero.",
+      "contract": "Read n, then n integers, then K. Print the maximum length. 0 ≤ n ≤ 100,000; 0 ≤ each value ≤ 1,000,000,000; 0 ≤ K ≤ 1,000,000,000,000,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    long long k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n2 1 3 1 1\n5\n",
+          "expected": "3"
+        },
+        {
+          "input": "3\n0 0 0\n0\n",
+          "expected": "3"
+        },
+        {
+          "input": "1\n5\n2\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "window-card-points",
+      "title": "Maximum points from the two ends",
+      "level": "Intermediate",
+      "description": "Select exactly K cards by repeatedly taking either endpoint of a row. Return the greatest obtainable total.",
+      "contract": "Read n, then n signed card values, then K. Print the maximum total. 0 ≤ n ≤ 100,000; each value is in [-1,000,000,000, 1,000,000,000]. 0 ≤ K ≤ n.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 3 4 5 6 1\n3\n",
+          "expected": "12"
+        },
+        {
+          "input": "3\n-8 -2 -6\n2\n",
+          "expected": "-8"
+        },
+        {
+          "input": "1\n99\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "window-unique-substring",
+      "title": "Longest substring without repeated characters",
+      "level": "Intermediate",
+      "description": "Find the length of the longest contiguous substring containing no repeated character. Spaces count as characters.",
+      "contract": "Read one full line s (possibly empty). Print the maximum length. 0 ≤ |s| ≤ 100,000; printable ASCII characters (32 through 126), including spaces.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abba\n",
+          "expected": "2"
+        },
+        {
+          "input": "a b a\n",
+          "expected": "3"
+        },
+        {
+          "input": "\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "window-max-ones",
+      "title": "Maximum consecutive ones after K flips",
+      "level": "Intermediate",
+      "description": "Find the longest contiguous segment that can become all ones by changing at most K zeroes to ones.",
+      "contract": "Read n, then n binary integers, then K. Print the maximum length. 0 ≤ n ≤ 100,000; every array value is 0 or 1. 0 ≤ K ≤ n.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "8\n1 1 0 0 1 1 1 0\n2\n",
+          "expected": "7"
+        },
+        {
+          "input": "3\n0 0 0\n0\n",
+          "expected": "0"
+        },
+        {
+          "input": "3\n0 1 0\n3\n",
+          "expected": "3"
+        }
+      ]
+    },
+    {
+      "id": "window-two-fruit-types",
+      "title": "Fruit baskets — at most two distinct types",
+      "level": "Intermediate",
+      "description": "Each integer labels a fruit type. Find the maximum number of consecutive trees that can be collected using two baskets, each dedicated to one type.",
+      "contract": "Read n, then n integer fruit labels. Print the longest length. 0 ≤ n ≤ 100,000; each value is in [-1,000,000,000, 1,000,000,000].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 1 3 3 2 2\n",
+          "expected": "4"
+        },
+        {
+          "input": "3\n-9 -9 -9\n",
+          "expected": "3"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "window-k-distinct-substring",
+      "title": "Longest substring with at most K distinct characters",
+      "level": "Intermediate",
+      "description": "Find the longest contiguous substring containing no more than K distinct letters.",
+      "contract": "Read a line s, then integer K on the next line. Print the maximum length. 0 ≤ |s| ≤ 100,000; only English letters (case-sensitive). 0 ≤ K ≤ 52.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "eceba\n2\n",
+          "expected": "3"
+        },
+        {
+          "input": "aaa\n0\n",
+          "expected": "0"
+        },
+        {
+          "input": "aAaA\n2\n",
+          "expected": "4"
+        }
+      ]
+    },
+    {
+      "id": "window-character-replacement",
+      "title": "Longest repeating character replacement",
+      "level": "Intermediate",
+      "description": "Change at most K letters within a contiguous segment to make every letter in that segment equal. Find its greatest achievable length.",
+      "contract": "Read uppercase string s on one line, then K. Print the maximum length. 0 ≤ |s| ≤ 100,000; s contains A–Z; 0 ≤ K ≤ |s|.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "AABABBA\n1\n",
+          "expected": "4"
+        },
+        {
+          "input": "ABCD\n0\n",
+          "expected": "1"
+        },
+        {
+          "input": "ABC\n3\n",
+          "expected": "3"
+        }
+      ]
+    },
+    {
+      "id": "window-binary-sum",
+      "title": "Count binary subarrays with exact sum",
+      "level": "Intermediate",
+      "description": "Count the nonempty contiguous subarrays of a binary array whose sum equals the target K. Count different index intervals separately.",
+      "contract": "Read n, then n binary values, then K. Print the number of matching subarrays. 0 ≤ n ≤ 100,000; every array value is 0 or 1. 0 ≤ K ≤ n.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 0 1 0 1\n2\n",
+          "expected": "4"
+        },
+        {
+          "input": "3\n0 0 0\n0\n",
+          "expected": "6"
+        },
+        {
+          "input": "2\n1 1\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "window-nice-subarrays",
+      "title": "Count subarrays with exactly K odd numbers",
+      "level": "Intermediate",
+      "description": "Count nonempty contiguous intervals containing exactly K odd values. Negative odd numbers are odd too.",
+      "contract": "Read n, then n signed integers, then K. Print the number of qualifying intervals. 0 ≤ n ≤ 100,000; each value is in [-1,000,000,000, 1,000,000,000]. 0 ≤ K ≤ n.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 1 2 1 1\n3\n",
+          "expected": "2"
+        },
+        {
+          "input": "3\n-3 2 -1\n1\n",
+          "expected": "4"
+        },
+        {
+          "input": "3\n2 4 6\n0\n",
+          "expected": "6"
+        }
+      ]
+    },
+    {
+      "id": "window-all-three-characters",
+      "title": "Count substrings containing a, b and c",
+      "level": "Intermediate",
+      "description": "Given a string over a, b, and c, count all nonempty substrings that contain at least one of each letter.",
+      "contract": "Read one line s. Print the number of qualifying substrings. 0 ≤ |s| ≤ 100,000; every letter is a, b, or c.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abcabc\n",
+          "expected": "10"
+        },
+        {
+          "input": "aaaa\n",
+          "expected": "0"
+        },
+        {
+          "input": "cab\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "window-exact-k-distinct",
+      "title": "Count subarrays with exactly K distinct integers",
+      "level": "Advanced",
+      "description": "Count the nonempty contiguous array intervals that contain precisely K distinct integer values.",
+      "contract": "Read n, then n integers, then K. Print the count. 0 ≤ n ≤ 100,000; each value is in [-1,000,000,000, 1,000,000,000]. 0 ≤ K ≤ n.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 2 1 2 3\n2\n",
+          "expected": "7"
+        },
+        {
+          "input": "3\n4 4 4\n1\n",
+          "expected": "6"
+        },
+        {
+          "input": "2\n1 2\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "window-minimum-substring",
+      "title": "Minimum window substring",
+      "level": "Advanced",
+      "description": "Find the shortest contiguous segment of s that contains all letters of t with at least their required multiplicities. Letter order within the segment does not matter.",
+      "contract": "Read s on the first line and t on the second line. Print the shortest qualifying substring; break equal-length ties by earliest start. Print NONE if there is no qualifying window. 0 ≤ |s| ≤ 100,000; only English letters (case-sensitive). 1 ≤ |t| ≤ 100,000; t also contains only English letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    string t=readLine();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "ADOBECODEBANC\nABC\n",
+          "expected": "BANC"
+        },
+        {
+          "input": "aabbaa\naa\n",
+          "expected": "aa"
+        },
+        {
+          "input": "xyz\nzz\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "window-minimum-subsequence",
+      "title": "Minimum window subsequence",
+      "level": "Advanced",
+      "description": "Find the shortest contiguous segment of s in which t can be read in order, not necessarily at adjacent positions. Unlike a minimum window substring, matching the letters in the wrong order does not qualify.",
+      "contract": "Read s on the first line and t on the second line. Print the shortest qualifying substring; break equal-length ties by earliest start. Print NONE if there is no qualifying window. 0 ≤ |s| ≤ 10,000; 1 ≤ |t| ≤ 100; both strings contain only English letters (case-sensitive).",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    string t=readLine();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abcdebdde\nbde\n",
+          "expected": "bcde"
+        },
+        {
+          "input": "cba\nabc\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "aaaa\naa\n",
+          "expected": "aa"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "window-longest-at-most-sum": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/1_longestWindowOfAtmostSumK.cpp",
+      "statement": "Find the greatest length of a contiguous segment whose sum is no more than K. The array is nonnegative; an empty segment has length zero.",
+      "input": "Read n, then n integers, then K.",
+      "output": "Print the maximum length.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ each value ≤ 1,000,000,000; 0 ≤ K ≤ 1,000,000,000,000,000.",
+      "prerequisites": [
+        "Arrays",
+        "Two pointers",
+        "Running sums"
+      ],
+      "examples": [
+        {
+          "input": "5\n2 1 3 1 1\n5\n",
+          "expected": "3",
+          "explanation": "[1,3,1] and [3,1,1] are both valid length-three windows."
+        },
+        {
+          "input": "3\n0 0 0\n0\n",
+          "expected": "3",
+          "explanation": "All zeroes fit even with K=0."
+        },
+        {
+          "input": "1\n5\n2\n",
+          "expected": "0",
+          "explanation": "No nonempty segment fits."
+        }
+      ],
+      "hints": [
+        "After extending the right end, remove left values until the total is small enough.",
+        "The nonnegative condition makes validity monotone during shrinking."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Try all starts and extend each segment.",
+          "steps": [
+            "Initialize best=0.",
+            "For each left, reset the sum and extend right.",
+            "Update best whenever the sum fits."
+          ],
+          "time": "O(n²)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Keep the longest valid suffix ending at each right index; both pointers only move forward.",
+          "steps": [
+            "Set left=0, sum=0 and best=0.",
+            "Add each new right value to the sum.",
+            "While sum exceeds K, subtract a[left] and advance left.",
+            "Update best with right-left+1."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [2,1,3,1,1], K=5: [2,1] has sum 3.",
+        "Adding 3 gives 6; drop 2, leaving [1,3] with sum 4.",
+        "Adding 1 gives [1,3,1], length 3; adding another 1 drops the first 1 and preserves length 3."
+      ],
+      "mistakes": [
+        "Negative numbers invalidate this monotone-window argument.",
+        "Do not use a 32-bit running sum."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    long long k; cin >> k;\n    long long sum=0;\n    int l=0,best=0;\n    for(int r=0;r<n;++r){\n        sum+=a[r];\n        while(sum>k)sum-=a[l++];\n        best=max(best,r-l+1);\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "The original uses int sums; this version uses long long and states the nonnegative requirement."
+    },
+    "window-card-points": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/2_MaximumPointsYouCanObtainfromCards.cpp",
+      "statement": "Select exactly K cards by repeatedly taking either endpoint of a row. Return the greatest obtainable total.",
+      "input": "Read n, then n signed card values, then K.",
+      "output": "Print the maximum total.",
+      "constraints": "0 ≤ n ≤ 100,000; each value is in [-1,000,000,000, 1,000,000,000]. 0 ≤ K ≤ n.",
+      "prerequisites": [
+        "Arrays",
+        "Fixed-size windows"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 1\n3\n",
+          "expected": "12",
+          "explanation": "Take 5,6,1 from the right."
+        },
+        {
+          "input": "3\n-8 -2 -6\n2\n",
+          "expected": "-8",
+          "explanation": "The two rightmost cards total -8; exactly two must be taken."
+        },
+        {
+          "input": "1\n99\n0\n",
+          "expected": "0",
+          "explanation": "Taking zero cards scores zero."
+        }
+      ],
+      "hints": [
+        "Any outcome consists of a prefix and a suffix whose lengths add to K.",
+        "Replace one chosen left card by one new right card each step."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Enumerate each possible prefix/suffix split and recompute its total.",
+          "steps": [
+            "Try every prefix length 0 through K.",
+            "Sum that prefix and the corresponding suffix.",
+            "Keep the largest sum."
+          ],
+          "time": "O(K²) after input",
+          "space": "O(1)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Evaluate all K+1 possible prefix/suffix splits in O(K) after input.",
+          "steps": [
+            "Sum the first K cards and initialize best to this total.",
+            "For i from 1 to K, remove a[K-i] from the prefix.",
+            "Add a[n-i] to the selected suffix.",
+            "Track the maximum total after every swap."
+          ],
+          "time": "O(n + K) including input; O(K) after input",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Start with left cards [1,2,3], score 6.",
+        "Swap 3 for 1: total 4; swap 2 for 6: total 8.",
+        "Swap 1 for 5: total 12, the maximum."
+      ],
+      "mistakes": [
+        "Do not initialize best to zero: all feasible scores may be negative.",
+        "You cannot take a card from the middle without first removing the cards before it."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    long long total=0;\n    for(int i=0;i<k;++i)total+=a[i];\n    long long best=total;\n    for(int i=1;i<=k;++i){\n        total-=a[k-i];\n        total+=a[n-i];\n        best=max(best,total);\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "Use 64-bit totals; signed point values and K=0 are explicit."
+    },
+    "window-unique-substring": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/3_LongestSubstringWithoutRepeatingCharacters.cpp",
+      "statement": "Find the length of the longest contiguous substring containing no repeated character. Spaces count as characters.",
+      "input": "Read one full line s (possibly empty).",
+      "output": "Print the maximum length.",
+      "constraints": "0 ≤ |s| ≤ 100,000; printable ASCII characters (32 through 126), including spaces.",
+      "prerequisites": [
+        "Strings",
+        "Arrays as lookup tables",
+        "Two pointers"
+      ],
+      "examples": [
+        {
+          "input": "abba\n",
+          "expected": "2",
+          "explanation": "The longest valid windows are ab and ba."
+        },
+        {
+          "input": "a b a\n",
+          "expected": "3",
+          "explanation": "The window a-space-b has three different characters."
+        },
+        {
+          "input": "\n",
+          "expected": "0",
+          "explanation": "An empty line has no characters."
+        }
+      ],
+      "hints": [
+        "Record the most recent index of each character.",
+        "Only move left forward, never backward."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Start at every index and stop at the first repeat.",
+          "steps": [
+            "Clear a seen table for each start.",
+            "Extend while a character is new.",
+            "Record the maximum length."
+          ],
+          "time": "O(n × min(n,95)) for printable ASCII",
+          "space": "O(1)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Jump the left boundary beyond a repeat only when it is inside the current window.",
+          "steps": [
+            "Initialize last-seen positions to -1.",
+            "For each character at right, set left=max(left,last[character]+1).",
+            "Update the character position and compute window length."
+          ],
+          "time": "O(n)",
+          "space": "O(1): fixed ASCII table"
+        }
+      ],
+      "dryRun": [
+        "Read a at index 0; left=0, best=1.",
+        "Read b at index 1; best=2.",
+        "Read b again at index 2; left jumps to 2.",
+        "Read a at index 3; old index 0 is outside, so left stays 2."
+      ],
+      "mistakes": [
+        "Use max to prevent left from moving backward.",
+        "Token input would silently lose spaces."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    array<int,128> last; last.fill(-1);\n    int l=0,best=0;\n    for(int r=0;r<int(s.size());++r){\n        unsigned char c=s[r];\n        l=max(l,last[c]+1);\n        last[c]=r;\n        best=max(best,r-l+1);\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "The original uses a 255-entry table indexed by char; ASCII is explicit and indexing here is unsigned."
+    },
+    "window-max-ones": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/4_MaxConsecutiveOnesIII.cpp",
+      "statement": "Find the longest contiguous segment that can become all ones by changing at most K zeroes to ones.",
+      "input": "Read n, then n binary integers, then K.",
+      "output": "Print the maximum length.",
+      "constraints": "0 ≤ n ≤ 100,000; every array value is 0 or 1. 0 ≤ K ≤ n.",
+      "prerequisites": [
+        "Binary arrays",
+        "Variable windows"
+      ],
+      "examples": [
+        {
+          "input": "8\n1 1 0 0 1 1 1 0\n2\n",
+          "expected": "7",
+          "explanation": "Flip both zeroes in the first seven positions."
+        },
+        {
+          "input": "3\n0 0 0\n0\n",
+          "expected": "0",
+          "explanation": "No zero can be flipped."
+        },
+        {
+          "input": "3\n0 1 0\n3\n",
+          "expected": "3",
+          "explanation": "Both zeroes can be flipped."
+        }
+      ],
+      "hints": [
+        "Maintain the number of zeroes, not the number of ones.",
+        "A window is valid exactly when its zero count is at most K."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Check all contiguous intervals.",
+          "steps": [
+            "Start each interval with zero zeroes.",
+            "Extend right while tracking zeroes.",
+            "Update the longest valid length."
+          ],
+          "time": "O(n²)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Restore the zero-budget invariant by moving the left boundary after each addition.",
+          "steps": [
+            "Begin with zero left, best and zero count.",
+            "Add the right element; increment the zero count if needed.",
+            "Remove left elements until zero count ≤ K.",
+            "Update maximum window length."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "First four values [1,1,0,0] consume two flips.",
+        "Extend through the next three ones; length becomes seven.",
+        "The last zero exceeds budget; move left until the first zero leaves."
+      ],
+      "mistakes": [
+        "Do not require exactly K flips.",
+        "Remember to decrement zero count only when the removed value was zero."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    int l=0,zeros=0,best=0;\n    for(int r=0;r<n;++r){\n        zeros+=(a[r]==0);\n        while(zeros>k)zeros-=(a[l++]==0);\n        best=max(best,r-l+1);\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "Supports K=0 and empty arrays."
+    },
+    "window-two-fruit-types": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/5_FruitsIntoBasket.cpp",
+      "statement": "Each integer labels a fruit type. Find the maximum number of consecutive trees that can be collected using two baskets, each dedicated to one type.",
+      "input": "Read n, then n integer fruit labels.",
+      "output": "Print the longest length.",
+      "constraints": "0 ≤ n ≤ 100,000; each value is in [-1,000,000,000, 1,000,000,000].",
+      "prerequisites": [
+        "Frequency maps",
+        "Variable windows"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 1 3 3 2 2\n",
+          "expected": "4",
+          "explanation": "The final four trees [3,3,2,2] use two types."
+        },
+        {
+          "input": "3\n-9 -9 -9\n",
+          "expected": "3",
+          "explanation": "One type is also allowed."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "There are no trees."
+        }
+      ],
+      "hints": [
+        "The validity test concerns distinct types, not the total fruit count.",
+        "Erase a label from the frequency map when its last occurrence leaves."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Explore all starts, tracking encountered types.",
+          "steps": [
+            "Create an empty set at each start.",
+            "Add successive tree labels until a third type appears.",
+            "Update best for every valid interval."
+          ],
+          "time": "O(n²) expected",
+          "space": "O(1)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "A frequency map of the current segment keeps at most two keys after shrinking.",
+          "steps": [
+            "Include each next tree and increment its type frequency.",
+            "While more than two distinct keys remain, remove trees from the left.",
+            "Erase keys with zero count and update the maximum length."
+          ],
+          "time": "O(n) expected",
+          "space": "O(1) auxiliary: at most three keys transiently"
+        }
+      ],
+      "dryRun": [
+        "[1,2,1] uses two types and gives length 3.",
+        "Add 3; drop 1,2 until only types 1 and 3 remain.",
+        "Eventually [3,3,2,2] uses two types and gives length 4."
+      ],
+      "mistakes": [
+        "Do not erase a type while another copy is still in the segment.",
+        "Do not sort the array: the tree order must stay unchanged."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    unordered_map<int,int> freq;\n    int l=0,best=0;\n    for(int r=0;r<n;++r){\n        ++freq[a[r]];\n        while(freq.size()>2){\n            int x=a[l++];\n            if(--freq[x]==0)freq.erase(x);\n        }\n        best=max(best,r-l+1);\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "Integer labels may be negative; a map avoids indexed-array bounds issues."
+    },
+    "window-k-distinct-substring": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/6_LongestSubstringWithAtMostKDistinctCharacters.cpp",
+      "statement": "Find the longest contiguous substring containing no more than K distinct letters.",
+      "input": "Read a line s, then integer K on the next line.",
+      "output": "Print the maximum length.",
+      "constraints": "0 ≤ |s| ≤ 100,000; only English letters (case-sensitive). 0 ≤ K ≤ 52.",
+      "prerequisites": [
+        "Frequency tables",
+        "Strings",
+        "Two pointers"
+      ],
+      "examples": [
+        {
+          "input": "eceba\n2\n",
+          "expected": "3",
+          "explanation": "ece contains e and c only."
+        },
+        {
+          "input": "aaa\n0\n",
+          "expected": "0",
+          "explanation": "A nonempty substring contains at least one distinct letter."
+        },
+        {
+          "input": "aAaA\n2\n",
+          "expected": "4",
+          "explanation": "Lowercase a and uppercase A count as two distinct letters."
+        }
+      ],
+      "hints": [
+        "Increment distinct only when a count changes from zero to one.",
+        "On removing a letter, decrement distinct only when its count reaches zero."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "For each start, count distinct letters as the right boundary advances.",
+          "steps": [
+            "Reset counts.",
+            "Extend until more than K different letters appear.",
+            "Track valid maximum."
+          ],
+          "time": "O(n²)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Track exact frequencies and shrink until the number of active letters is within the budget.",
+          "steps": [
+            "Initialize frequency table, left and distinct count.",
+            "Add each right letter and update distinct.",
+            "While distinct exceeds K, remove from left and update counts.",
+            "Record the maximum valid length."
+          ],
+          "time": "O(n)",
+          "space": "O(1): fixed ASCII table"
+        }
+      ],
+      "dryRun": [
+        "For eceba and K=2, ece is valid, length 3.",
+        "Adding b introduces a third letter.",
+        "Drop e then c; eb is valid, length 2.",
+        "Adding a requires another shrink; best stays 3."
+      ],
+      "mistakes": [
+        "Do not confuse at most K with exactly K.",
+        "K=0 must return zero, not one."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    int k; cin >> k;\n    array<int,128> freq{};\n    int l=0,distinct=0,best=0;\n    for(int r=0;r<int(s.size());++r){\n        if(++freq[static_cast<unsigned char>(s[r])]==1)++distinct;\n        while(distinct>k){\n            if(--freq[static_cast<unsigned char>(s[l++])]==0)--distinct;\n        }\n        best=max(best,r-l+1);\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "Explicit empty-line and zero-budget handling."
+    },
+    "window-character-replacement": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/7_LongestRepeatingCharacterReplacement.cpp",
+      "statement": "Change at most K letters within a contiguous segment to make every letter in that segment equal. Find its greatest achievable length.",
+      "input": "Read uppercase string s on one line, then K.",
+      "output": "Print the maximum length.",
+      "constraints": "0 ≤ |s| ≤ 100,000; s contains A–Z; 0 ≤ K ≤ |s|.",
+      "prerequisites": [
+        "Frequency tables",
+        "Sliding window"
+      ],
+      "examples": [
+        {
+          "input": "AABABBA\n1\n",
+          "expected": "4",
+          "explanation": "AABA can become AAAA with one change."
+        },
+        {
+          "input": "ABCD\n0\n",
+          "expected": "1",
+          "explanation": "No changes are possible."
+        },
+        {
+          "input": "ABC\n3\n",
+          "expected": "3",
+          "explanation": "Change two letters to match the third."
+        }
+      ],
+      "hints": [
+        "Keeping the most frequent letter minimizes the required changes.",
+        "The exact replacement cost is window length minus its maximum frequency."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Enumerate intervals and compute their replacement cost.",
+          "steps": [
+            "Clear 26 counts per start.",
+            "Extend right, updating counts and maximum.",
+            "Keep intervals whose length minus maximum frequency fits."
+          ],
+          "time": "O(n²)",
+          "space": "O(26)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Recompute the largest frequency among 26 letters as necessary so the window is always truly valid.",
+          "steps": [
+            "Add the new right letter to the frequency table.",
+            "Compute maximum frequency and compare required changes to K.",
+            "Remove from the left until the replacement cost fits.",
+            "Record the maximum length."
+          ],
+          "time": "O(26n) = O(n) for uppercase alphabet",
+          "space": "O(26) = O(1)"
+        }
+      ],
+      "dryRun": [
+        "AAB is achievable with one change; best=3.",
+        "AABA has three As and one B, so best=4.",
+        "AABAB needs two changes; shrink until cost is at most one.",
+        "No later window improves on length four."
+      ],
+      "mistakes": [
+        "Do not count distinct letters as replacement cost.",
+        "If using a cached maximum, understand why it can be stale; this solution recomputes it."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    int k; cin >> k;\n    array<int,26> freq{};\n    int l=0,best=0;\n    for(int r=0;r<int(s.size());++r){\n        ++freq[s[r]-'A'];\n        while(r-l+1-*max_element(freq.begin(),freq.end())>k){\n            --freq[s[l++]-'A'];\n        }\n        best=max(best,r-l+1);\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "The original main contains stray uncommented text; this reference compiles and uses exact frequency maxima."
+    },
+    "window-binary-sum": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/8_BinarySubarraysWithSum.cpp",
+      "statement": "Count the nonempty contiguous subarrays of a binary array whose sum equals the target K. Count different index intervals separately.",
+      "input": "Read n, then n binary values, then K.",
+      "output": "Print the number of matching subarrays.",
+      "constraints": "0 ≤ n ≤ 100,000; every array value is 0 or 1. 0 ≤ K ≤ n.",
+      "prerequisites": [
+        "At-most window counting",
+        "Running sums",
+        "64-bit integers"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 0 1 0 1\n2\n",
+          "expected": "4",
+          "explanation": "Four distinct index intervals have two ones."
+        },
+        {
+          "input": "3\n0 0 0\n0\n",
+          "expected": "6",
+          "explanation": "Every nonempty interval has sum zero."
+        },
+        {
+          "input": "2\n1 1\n0\n",
+          "expected": "0",
+          "explanation": "Every nonempty interval contains a one."
+        }
+      ],
+      "hints": [
+        "Every valid suffix ending at right also fits the at-most budget.",
+        "Exactly K equals atMost(K) minus atMost(K-1)."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Enumerate each start and end independently.",
+          "steps": [
+            "Reset metric at each left index.",
+            "Extend right and update metric.",
+            "Count whenever the metric equals K."
+          ],
+          "time": "O(n²)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Use two linear passes to count windows with sum at most K and K-1.",
+          "steps": [
+            "Define atMost(K); return zero for a negative budget.",
+            "Expand right and increase the metric.",
+            "Shrink until the metric is at most the budget; add right-left+1 valid suffixes.",
+            "Subtract atMost(K-1) from atMost(K)."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,0,1,0,1], goal=2.",
+        "atMost(2) counts 14 intervals: all except the entire array.",
+        "atMost(1) counts 10 intervals.",
+        "Subtract 10 from 14 to get 4."
+      ],
+      "mistakes": [
+        "A single valid suffix does not mean only one interval ends at right.",
+        "Handle K=0 before subtracting; use long long for the count."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nlong long atMost(const vector<int>& a,int k){\n    if(k<0)return 0;\n    long long count=0;\n    int l=0,sum=0;\n    for(int r=0;r<int(a.size());++r){\n        sum+=a[r];\n        while(sum>k)sum-=a[l++];\n        count+=r-l+1;\n    }\n    return count;\n}\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    cout<<atMost(a,k)-atMost(a,k-1);\n    return 0;\n}\n",
+      "sourceCaution": "64-bit counts prevent overflow on long zero arrays."
+    },
+    "window-nice-subarrays": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/9_CountNumberofNiceSubarrays.cpp",
+      "statement": "Count nonempty contiguous intervals containing exactly K odd values. Negative odd numbers are odd too.",
+      "input": "Read n, then n signed integers, then K.",
+      "output": "Print the number of qualifying intervals.",
+      "constraints": "0 ≤ n ≤ 100,000; each value is in [-1,000,000,000, 1,000,000,000]. 0 ≤ K ≤ n.",
+      "prerequisites": [
+        "Modulo",
+        "At-most counting",
+        "Binary indicator arrays"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 1 2 1 1\n3\n",
+          "expected": "2",
+          "explanation": "Intervals [1,1,2,1] and [1,2,1,1] contain three odds."
+        },
+        {
+          "input": "3\n-3 2 -1\n1\n",
+          "expected": "4",
+          "explanation": "Each negative odd contributes one; [−3], [−3,2], [2,−1], [−1] count."
+        },
+        {
+          "input": "3\n2 4 6\n0\n",
+          "expected": "6",
+          "explanation": "Every interval contains zero odds."
+        }
+      ],
+      "hints": [
+        "Convert each value to an indicator using (x % 2 != 0).",
+        "Then solve the exact binary-sum counting problem."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Enumerate each start and end independently.",
+          "steps": [
+            "Reset metric at each left index.",
+            "Extend right and update metric.",
+            "Count whenever the metric equals K."
+          ],
+          "time": "O(n²)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Transform parity to zero/one in-place, and subtract two at-most counts.",
+          "steps": [
+            "Map every even value to 0 and odd value to 1.",
+            "Define atMost(K); return zero for a negative budget.",
+            "Expand right and increase the metric.",
+            "Shrink until the metric is at most the budget; add right-left+1 valid suffixes.",
+            "Subtract atMost(K-1) from atMost(K)."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary; reuses input array"
+        }
+      ],
+      "dryRun": [
+        "[-3,2,-1] becomes [1,0,1].",
+        "At most one odd gives five intervals.",
+        "At most zero odds gives one interval.",
+        "Exactly one odd gives four."
+      ],
+      "mistakes": [
+        "C++ negative odd numbers may have remainder -1; use a boolean test.",
+        "A 32-bit count may overflow when many intervals match."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nlong long atMost(const vector<int>& a,int k){\n    if(k<0)return 0;\n    long long count=0;\n    int l=0,sum=0;\n    for(int r=0;r<int(a.size());++r){\n        sum+=a[r];\n        while(sum>k)sum-=a[l++];\n        count+=r-l+1;\n    }\n    return count;\n}\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    for(int& x:a)x=(x%2!=0);\n    cout<<atMost(a,k)-atMost(a,k-1);\n    return 0;\n}\n",
+      "sourceCaution": "Fixes negative parity by normalizing nonzero remainders; uses long long for interval counts."
+    },
+    "window-all-three-characters": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/10_NumberofSubstringsContainingAllThreeCharacters.cpp",
+      "statement": "Given a string over a, b, and c, count all nonempty substrings that contain at least one of each letter.",
+      "input": "Read one line s.",
+      "output": "Print the number of qualifying substrings.",
+      "constraints": "0 ≤ |s| ≤ 100,000; every letter is a, b, or c.",
+      "prerequisites": [
+        "Last-seen positions",
+        "Substring counting"
+      ],
+      "examples": [
+        {
+          "input": "abcabc\n",
+          "expected": "10",
+          "explanation": "The contributions by ending index are 0,0,1,2,3,4."
+        },
+        {
+          "input": "aaaa\n",
+          "expected": "0",
+          "explanation": "There is neither b nor c."
+        },
+        {
+          "input": "cab\n",
+          "expected": "1",
+          "explanation": "Only the whole string contains all three."
+        }
+      ],
+      "hints": [
+        "For a fixed right endpoint, all starts no later than the earliest last-seen index are valid.",
+        "Initialize absent positions to -1."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Enumerate start/end pairs and track which letters exist.",
+          "steps": [
+            "Reset presence at each start.",
+            "Extend right, mark the letter.",
+            "Count whenever all three are present."
+          ],
+          "time": "O(n²)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Track last occurrence of each required letter and count valid left boundaries for every right boundary.",
+          "steps": [
+            "Set the three last-seen indices to -1.",
+            "Update the index of the current letter.",
+            "Find the minimum of the three last-seen indices.",
+            "Add that minimum + 1 to the total."
+          ],
+          "time": "O(n)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "a: last=[0,-1,-1], add 0.",
+        "b: last=[0,1,-1], add 0.",
+        "c: last=[0,1,2], add 1.",
+        "Next a,b,c add 2,3,4: total 10."
+      ],
+      "mistakes": [
+        "Count intervals, not just distinct substring contents.",
+        "Use 64-bit total; a three-letter cyclic string can have billions of answers."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    array<int,3> last; last.fill(-1);\n    long long count=0;\n    for(int r=0;r<int(s.size());++r){\n        last[s[r]-'a']=r;\n        count+=1+*min_element(last.begin(),last.end());\n    }\n    cout<<count;\n    return 0;\n}\n",
+      "sourceCaution": "Equivalent last-seen method avoids repeated shrinking and uses 64-bit counts."
+    },
+    "window-exact-k-distinct": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/11_SubarrayswithKDifferentIntegers.cpp",
+      "statement": "Count the nonempty contiguous array intervals that contain precisely K distinct integer values.",
+      "input": "Read n, then n integers, then K.",
+      "output": "Print the count.",
+      "constraints": "0 ≤ n ≤ 100,000; each value is in [-1,000,000,000, 1,000,000,000]. 0 ≤ K ≤ n.",
+      "prerequisites": [
+        "Frequency maps",
+        "At-most counting"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 1 2 3\n2\n",
+          "expected": "7",
+          "explanation": "Seven index intervals have exactly two distinct values."
+        },
+        {
+          "input": "3\n4 4 4\n1\n",
+          "expected": "6",
+          "explanation": "All six nonempty intervals have one distinct value."
+        },
+        {
+          "input": "2\n1 2\n0\n",
+          "expected": "0",
+          "explanation": "No nonempty interval can have zero distinct values."
+        }
+      ],
+      "hints": [
+        "At most K distinct is monotone under deleting a left element.",
+        "The difference of two nested at-most counts isolates exactly K."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Enumerate intervals and track distinct values.",
+          "steps": [
+            "Create an empty set for each left.",
+            "Extend right and insert each value.",
+            "Count intervals when set size equals K."
+          ],
+          "time": "O(n²) expected",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Count valid suffixes for each budget using a frequency map that has no zero-count keys.",
+          "steps": [
+            "Return zero for a negative budget.",
+            "Extend right and update the map.",
+            "Shrink while the number of keys exceeds the budget, erasing zero counts.",
+            "Add the number of valid suffixes; subtract the smaller-budget total."
+          ],
+          "time": "O(n) expected",
+          "space": "O(min(n,K+1)) auxiliary (transient keys)"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,1,2,3], K=2, count suffixes 1,2,3,4,2: total 12.",
+        "For K=1, count one suffix at every right: total 5.",
+        "Difference 12−5=7."
+      ],
+      "mistakes": [
+        "A repeated value does not introduce a new distinct key.",
+        "Always erase zero frequencies; use long long for counts."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nlong long atMost(const vector<int>& a,int k){\n    if(k<0)return 0;\n    unordered_map<int,int> freq;\n    long long count=0;\n    int l=0;\n    for(int r=0;r<int(a.size());++r){\n        ++freq[a[r]];\n        while(static_cast<int>(freq.size())>k){\n            int x=a[l++];\n            if(--freq[x]==0)freq.erase(x);\n        }\n        count+=r-l+1;\n    }\n    return count;\n}\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    cout<<atMost(a,k)-atMost(a,k-1);\n    return 0;\n}\n",
+      "sourceCaution": "Handles K=0 safely, signed keys, and large counts."
+    },
+    "window-minimum-substring": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/12_MinimumWindowSubstring.cpp",
+      "statement": "Find the shortest contiguous segment of s that contains all letters of t with at least their required multiplicities. Letter order within the segment does not matter.",
+      "input": "Read s on the first line and t on the second line.",
+      "output": "Print the shortest qualifying substring; break equal-length ties by earliest start. Print NONE if there is no qualifying window.",
+      "constraints": "0 ≤ |s| ≤ 100,000; only English letters (case-sensitive). 1 ≤ |t| ≤ 100,000; t also contains only English letters.",
+      "prerequisites": [
+        "Frequency tables",
+        "Variable windows",
+        "Character multiplicity"
+      ],
+      "examples": [
+        {
+          "input": "ADOBECODEBANC\nABC\n",
+          "expected": "BANC",
+          "explanation": "BANC contains A, B and C and no shorter segment does."
+        },
+        {
+          "input": "aabbaa\naa\n",
+          "expected": "aa",
+          "explanation": "The earliest length-two window meets both required copies."
+        },
+        {
+          "input": "xyz\nzz\n",
+          "expected": "NONE",
+          "explanation": "Only one z is available."
+        }
+      ],
+      "hints": [
+        "Count how many individual required letters are missing, not just distinct letters.",
+        "Once all requirements are met, shrink until removing a necessary letter breaks coverage."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Try each start and extend until all required counts are met.",
+          "steps": [
+            "Build target demands.",
+            "For every start, reset counts and scan right.",
+            "At first full coverage, compare length and keep earliest tie."
+          ],
+          "time": "O(m+n²)",
+          "space": "O(1) for fixed alphabet"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Decrement the demand table on expansion (negative means surplus); increase on removal and track unsatisfied copies.",
+          "steps": [
+            "Initialize need from t and missing to |t|.",
+            "For each right letter, reduce missing if its demand was positive, then decrement demand.",
+            "While missing is zero, update shortest window and restore the departing letter demand.",
+            "If a needed copy leaves, stop shrinking; print NONE or the earliest shortest window."
+          ],
+          "time": "O(n + m)",
+          "space": "O(1) auxiliary: fixed alphabet (excluding output)"
+        }
+      ],
+      "dryRun": [
+        "The first complete window ADOBEC has length 6.",
+        "Later windows cover the target; shrink each until one required letter is removed.",
+        "BANC has length 4 and improves the best."
+      ],
+      "mistakes": [
+        "Set membership alone fails when t contains duplicates.",
+        "Use a strict improvement test to keep the earliest equal-length window."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    string t=readLine();\n    array<int,128> need{};\n    for(unsigned char c:t)++need[c];\n    int missing=int(t.size()),l=0,start=-1,best=int(s.size())+1;\n    for(int r=0;r<int(s.size());++r){\n        unsigned char c=s[r];\n        if(need[c]>0)--missing;\n        --need[c];\n        while(missing==0){\n            if(r-l+1<best){best=r-l+1;start=l;}\n            unsigned char d=s[l++];\n            if(++need[d]>0)++missing;\n        }\n    }\n    cout<<(start<0?\"NONE\":s.substr(start,best));\n    return 0;\n}\n",
+      "sourceCaution": "Tie-breaking and NONE make output deterministic for the arena; target is nonempty."
+    },
+    "window-minimum-subsequence": {
+      "module": "sliding-window",
+      "sourcePath": "13_Sliding_Window/13_MinimumWindowSubsequence.cpp",
+      "statement": "Find the shortest contiguous segment of s in which t can be read in order, not necessarily at adjacent positions. Unlike a minimum window substring, matching the letters in the wrong order does not qualify.",
+      "input": "Read s on the first line and t on the second line.",
+      "output": "Print the shortest qualifying substring; break equal-length ties by earliest start. Print NONE if there is no qualifying window.",
+      "constraints": "0 ≤ |s| ≤ 10,000; 1 ≤ |t| ≤ 100; both strings contain only English letters (case-sensitive).",
+      "prerequisites": [
+        "Subsequence vs substring",
+        "Prefix-state dynamic programming"
+      ],
+      "examples": [
+        {
+          "input": "abcdebdde\nbde\n",
+          "expected": "bcde",
+          "explanation": "Both bcde and bdde have length four; bcde starts earlier."
+        },
+        {
+          "input": "cba\nabc\n",
+          "expected": "NONE",
+          "explanation": "The right letters exist but cannot be read in target order."
+        },
+        {
+          "input": "aaaa\naa\n",
+          "expected": "aa",
+          "explanation": "Two separate matching positions are required."
+        }
+      ],
+      "hints": [
+        "For each prefix of t, remember the latest possible start among matches seen so far.",
+        "Update prefix lengths backwards so one character cannot match multiple target positions."
+      ],
+      "approaches": [
+        {
+          "name": "Brute-force approach",
+          "idea": "Try each start and greedily seek the target in order.",
+          "steps": [
+            "For each start, set matched prefix length to zero.",
+            "Extend right and advance target pointer on matching letters.",
+            "At the first full match, compare window length."
+          ],
+          "time": "O(n²)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "One-dimensional dynamic programming tracks the latest start for each matched prefix. A later start minimizes the window for a fixed end.",
+          "steps": [
+            "Create latest[0..m-1] initialized to -1.",
+            "Scan right across s and process target indices from m−1 down to 0.",
+            "On a match, set latest[0]=right or extend the prior prefix start if valid.",
+            "After each right, check the full-prefix start and update the best only on strictly shorter lengths."
+          ],
+          "time": "O(nm)",
+          "space": "O(m) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "At b (index 1), the prefix b can start at 1.",
+        "At d (index 3), bd can start at 1; at e (index 4), bde starts at 1 and gives bcde.",
+        "A later b and d extend to e at index 8, yielding bdde.",
+        "Both have length 4; the earlier bcde remains."
+      ],
+      "mistakes": [
+        "A frequency map ignores the target order.",
+        "Forward in-place target updates may reuse a single source character for repeated target letters."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <unordered_map>\nusing namespace std;\n\nstring readLine(){\n    string s; getline(cin,s);\n    if(!s.empty() && s.back()=='\\r')s.pop_back();\n    return s;\n}\n\n\nint main(){\n    string s=readLine();\n    string t=readLine();\n    int m=int(t.size()),start=-1,best=int(s.size())+1;\n    vector<int> latest(m,-1);\n    for(int r=0;r<int(s.size());++r){\n        for(int j=m-1;j>=0;--j){\n            if(s[r]!=t[j])continue;\n            if(j==0)latest[0]=r;\n            else if(latest[j-1]!=-1)latest[j]=latest[j-1];\n        }\n        if(latest[m-1]!=-1 && r-latest[m-1]+1<best){\n            start=latest[m-1];best=r-start+1;\n        }\n    }\n    cout<<(start<0?\"NONE\":s.substr(start,best));\n    return 0;\n}\n",
+      "sourceCaution": "Uses prefix-state DP rather than the original forward/backtrack method; deterministic tie-breaking, nonempty target and bounded nm."
+    }
+  }
+}

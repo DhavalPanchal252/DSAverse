@@ -1,0 +1,50 @@
+[
+  {
+    "path": "14_heaps/01_BinaryHeadClass.cpp",
+    "sha": "60ed4faa0e72a98d7a27419c977482bf73b516fc"
+  },
+  {
+    "path": "14_heaps/02_insert.cpp",
+    "sha": "37383baa172eba2e4e1d7f1729f50f9406d8c5d5"
+  },
+  {
+    "path": "14_heaps/03_kthLargetstElement.cpp",
+    "sha": "3dd37d8888cc10bf096a5a1b1c70a117452dbf0f"
+  },
+  {
+    "path": "14_heaps/04_kthSmallestElement.cpp",
+    "sha": "a6e0894f0ad08464da38cdcf6c816fddf7820483"
+  },
+  {
+    "path": "14_heaps/05_NearlySorted.cpp",
+    "sha": "339a00525689335687deadfb2f6910e8a18f10ef"
+  },
+  {
+    "path": "14_heaps/06_MergeKSortedLists.cpp",
+    "sha": "4fbd0964e0a3a5b9f67c5102dde94656b88dbc61"
+  },
+  {
+    "path": "14_heaps/07_TaskSchedular.cpp",
+    "sha": "94b620f67277a2d49a0d1639b45ca5ca88ef4739"
+  },
+  {
+    "path": "14_heaps/08_HandOfStraights.cpp",
+    "sha": "035202d59fbf919223c09bf01cf2be1cd7ec86e8"
+  },
+  {
+    "path": "14_heaps/09_MinCostToConnectRopes.cpp",
+    "sha": "8960f785835accb1282a36e57783f5483d89f7d8"
+  },
+  {
+    "path": "14_heaps/10_TopKFrequentElements.cpp",
+    "sha": "4ccb04c2e5b79e133432ea57540c1acf0585bc03"
+  },
+  {
+    "path": "14_heaps/11_KthLargestElementInStream.cpp",
+    "sha": "d3f2e273ee7326c48e8d87cd73f864c7bf577ed6"
+  },
+  {
+    "path": "14_heaps/12_FindMedianFromDataStream.cpp",
+    "sha": "813950a7ae2525102ac914793bc44598414ec763"
+  }
+]

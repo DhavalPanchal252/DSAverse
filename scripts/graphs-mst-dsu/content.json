@@ -1,0 +1,1013 @@
+{
+  "problems": [
+    {
+      "id": "graph-mst-prim",
+      "title": "Minimum spanning tree — Prim’s algorithm",
+      "level": "Intermediate",
+      "description": "Find the minimum possible sum of weights connecting every vertex in an undirected graph.",
+      "contract": "Read n m followed by m undirected triples u v w, labels 0 through n−1. Print the minimum total weight of a spanning tree, or IMPOSSIBLE if the graph is disconnected. 1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no self-loops or repeated unordered edges; −10^9 ≤ w ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<Edge> edges(m);\n    for(auto& [w,u,v]:edges)cin >> u >> v >> w;\n    // TODO: Find the minimum possible sum of weights connecting every vertex in an undirected graph.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 5\n0 1 2\n0 2 6\n0 3 3\n1 3 8\n2 3 7\n",
+          "expected": "11"
+        },
+        {
+          "input": "3 1\n0 1 -5\n",
+          "expected": "IMPOSSIBLE"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-dsu-rank",
+      "title": "Disjoint set union by rank",
+      "level": "Foundation",
+      "description": "Maintain disjoint components under merge and query operations.",
+      "contract": "Read n q followed by q operations. Vertices are 0 through n−1 and initially separate. U u v merges their sets; Q u v checks if they are connected. Print YES/NO for each Q in operation order, space-separated; print EMPTY if there are no output queries. 1 ≤ n ≤ 100,000; 0 ≤ q ≤ 200,000; all vertices valid; self and repeated unions allowed.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int n,q;cin >> n >> q;\n    vector<tuple<char,int,int>> operations;\n    for(int i=0;i<q;++i){\n        char op;int u,v=0;cin >> op >> u;\n        if(op!='S')cin >> v;\n        operations.emplace_back(op,u,v);\n    }\n    // TODO: Maintain disjoint components under merge and query operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 4\nU 0 1\nU 1 2\nQ 0 2\nQ 0 4\n",
+          "expected": "YES NO"
+        },
+        {
+          "input": "3 4\nU 0 0\nU 0 1\nU 0 1\nQ 1 0\n",
+          "expected": "YES"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "graph-dsu-size",
+      "title": "Disjoint set union by size",
+      "level": "Foundation",
+      "description": "Maintain disjoint components under merge and query operations.",
+      "contract": "Read n q followed by q operations. Vertices are 0 through n−1 and initially separate. U u v merges their sets; Q u v checks if they are connected. S u asks for the current component size. Print YES/NO for each Q and an integer for each S in operation order, space-separated; print EMPTY if there are no output queries. 1 ≤ n ≤ 100,000; 0 ≤ q ≤ 200,000; all vertices valid; self and repeated unions allowed.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int n,q;cin >> n >> q;\n    vector<tuple<char,int,int>> operations;\n    for(int i=0;i<q;++i){\n        char op;int u,v=0;cin >> op >> u;\n        if(op!='S')cin >> v;\n        operations.emplace_back(op,u,v);\n    }\n    // TODO: Maintain disjoint components under merge and query operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 5\nU 0 1\nU 1 2\nQ 0 2\nQ 0 4\nS 1\n",
+          "expected": "YES NO 3"
+        },
+        {
+          "input": "3 6\nU 0 0\nU 0 1\nU 0 1\nQ 1 0\nS 0\nS 2\n",
+          "expected": "YES 2 1"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "graph-mst-kruskal",
+      "title": "Minimum spanning tree — Kruskal’s algorithm",
+      "level": "Intermediate",
+      "description": "Find the minimum spanning tree weight using sorted edges and disjoint sets.",
+      "contract": "Read n m followed by m undirected triples u v w, labels 0 through n−1. Print the minimum total weight of a spanning tree, or IMPOSSIBLE if the graph is disconnected. 1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no self-loops or repeated unordered edges; −10^9 ≤ w ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<Edge> edges(m);\n    for(auto& [w,u,v]:edges)cin >> u >> v >> w;\n    // TODO: Find the minimum spanning tree weight using sorted edges and disjoint sets.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 5\n0 1 2\n0 2 6\n0 3 3\n1 3 8\n2 3 7\n",
+          "expected": "11"
+        },
+        {
+          "input": "3 1\n0 1 -5\n",
+          "expected": "IMPOSSIBLE"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-provinces-dsu",
+      "title": "Number of provinces — DSU",
+      "level": "Intermediate",
+      "description": "Count connected components represented by a symmetric city adjacency matrix.",
+      "contract": "Read n followed by an n×n binary matrix; 1 denotes a connection, diagonal entries are 1, and the matrix is symmetric. Print the number of connected components. 0 ≤ n ≤ 500; cells are 0 or 1; n=0 denotes no cities.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int n;cin >> n;\n    vector<vector<int>> g(n,vector<int>(n));\n    for(auto& row:g)for(int& x:row)cin >> x;\n    // TODO: Count connected components represented by a symmetric city adjacency matrix.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 1 0\n1 1 0\n0 0 1\n",
+          "expected": "2"
+        },
+        {
+          "input": "2\n1 0\n0 1\n",
+          "expected": "2"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-network-connect-operations",
+      "title": "Minimum operations to make network connected",
+      "level": "Intermediate",
+      "description": "Find the fewest existing redundant cables that must be relocated to connect all computers.",
+      "contract": "Read n m followed by m undirected pairs u v. Labels are 0 through n−1. A move removes a redundant cable and uses it to connect two components. Print the minimum number of moves, or -1 if impossible. 1 ≤ n ≤ 100,000; 0 ≤ m ≤ 200,000; distinct unordered pairs, no self-loops.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<pair<int,int>> edges(m);\n    for(auto& [u,v]:edges)cin >> u >> v;\n    // TODO: Find the fewest existing redundant cables that must be relocated to connect all computers.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 4\n0 1\n0 2\n1 2\n3 4\n",
+          "expected": "1"
+        },
+        {
+          "input": "4 2\n0 1\n2 3\n",
+          "expected": "-1"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-accounts-merge",
+      "title": "Accounts merge using DSU",
+      "level": "Advanced",
+      "description": "Merge records linked transitively by shared email addresses. Identical names alone do not connect accounts.",
+      "contract": "Read n, then for each account read name k followed by k email tokens. All accounts in a shared-email component have the same name. Tokens are case-sensitive. Print each merged row as name followed by unique emails in ascending lexicographic order; sort complete rows lexicographically and separate rows with literal |. Print EMPTY if n=0. 0 ≤ n ≤ 10,000; each account has 1 ≤ k ≤ 100 emails; at most 50,000 email occurrences; names and emails use ASCII letters/digits or . _ - @ +, length 1–80; repeated emails allowed.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int n;cin >> n;\n    vector<string> names(n);vector<vector<string>> emails(n);\n    for(int i=0;i<n;++i){\n        int k;cin >> names[i] >> k;\n        emails[i].resize(k);for(auto& e:emails[i])cin >> e;\n    }\n    // TODO: Merge records linked transitively by shared email addresses. Identical names alone do not connect accounts.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\nAsha 2 a@example.test b@example.test\nAsha 2 b@example.test c@example.test\nAsha 1 d@example.test\nBen 1 z@example.test\n",
+          "expected": "Asha a@example.test b@example.test c@example.test | Asha d@example.test | Ben z@example.test"
+        },
+        {
+          "input": "2\nSam 2 x@example.test x@example.test\nSam 1 x@example.test\n",
+          "expected": "Sam x@example.test"
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "graph-islands-dynamic",
+      "title": "Number of Islands II",
+      "level": "Advanced",
+      "description": "Report the number of islands after each operation that changes a water cell into land.",
+      "contract": "Read r c q followed by q pairs x y (zero-based). Initially every cell is water. Each operation makes that cell land; repeated operations leave it unchanged. Land connects orthogonally. Print q island counts in operation order, separated by spaces, or EMPTY if q=0. 1 ≤ r,c ≤ 500; r*c ≤ 250,000; 0 ≤ q ≤ 200,000; all cells valid.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int r,c,q;cin >> r >> c >> q;\n    vector<pair<int,int>> ops(q);\n    for(auto& [x,y]:ops)cin >> x >> y;\n    // TODO: Report the number of islands after each operation that changes a water cell into land.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 3 5\n0 0\n0 2\n0 1\n0 1\n1 1\n",
+          "expected": "1 2 1 1 1"
+        },
+        {
+          "input": "2 2 2\n0 0\n1 1\n",
+          "expected": "1 2"
+        },
+        {
+          "input": "1 1 0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "graph-largest-island",
+      "title": "Making a large island",
+      "level": "Advanced",
+      "description": "Maximize the size of a four-connected land component by changing at most one water cell into land.",
+      "contract": "Read n followed by n×n binary cells, 1=land and 0=water. Print the maximum attainable island size. 1 ≤ n ≤ 200; cells are binary.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int n;cin >> n;\n    vector<vector<int>> g(n,vector<int>(n));\n    for(auto& row:g)for(int& x:row)cin >> x;\n    // TODO: Maximize the size of a four-connected land component by changing at most one water cell into land.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2\n1 0\n0 1\n",
+          "expected": "3"
+        },
+        {
+          "input": "2\n1 1\n1 1\n",
+          "expected": "4"
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "graph-remove-stones",
+      "title": "Most stones removed",
+      "level": "Advanced",
+      "description": "Maximize removals where a stone may be removed if some other remaining stone shares its row or column.",
+      "contract": "Read n followed by n unique coordinate pairs r c. Print the maximum removable stone count. 0 ≤ n ≤ 20,000; 0 ≤ r,c ≤ 10^9; no duplicate coordinate pairs.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int n;cin >> n;vector<pair<int,int>> stones(n);\n    for(auto& [r,c]:stones)cin >> r >> c;\n    // TODO: Maximize removals where a stone may be removed if some other remaining stone shares its row or column.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n0 0\n0 2\n1 1\n2 0\n2 2\n",
+          "expected": "3"
+        },
+        {
+          "input": "3\n1000000000 0\n1000000000 1\n0 1\n",
+          "expected": "2"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-swim-rising-water",
+      "title": "Swim in rising water — DSU",
+      "level": "Advanced",
+      "description": "Find the minimum water level at which the top-left and bottom-right cells are connected by a four-neighbor path through cells with elevation at most that level.",
+      "contract": "Read n followed by n×n nonnegative elevations. Equal elevations are allowed. Print the minimum required level, including both endpoint elevations. 1 ≤ n ≤ 200; 0 ≤ elevation ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int n;cin >> n;\n    vector<vector<int>> g(n,vector<int>(n));\n    for(auto& row:g)for(int& x:row)cin >> x;\n    // TODO: Find the minimum water level at which the top-left and bottom-right cells are connected by a four-neighbor path through cells with elevation at most that level.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2\n0 2\n1 3\n",
+          "expected": "3"
+        },
+        {
+          "input": "2\n9 1\n1 1\n",
+          "expected": "9"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "graph-mst-prim": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/4_MST_DSU/42_PrimsAlgorithm.cpp",
+      "statement": "Find the minimum possible sum of weights connecting every vertex in an undirected graph.",
+      "input": "Read n m followed by m undirected triples u v w, labels 0 through n−1.",
+      "output": "Print the minimum total weight of a spanning tree, or IMPOSSIBLE if the graph is disconnected.",
+      "constraints": "1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no self-loops or repeated unordered edges; −10^9 ≤ w ≤ 10^9.",
+      "examples": [
+        {
+          "input": "4 5\n0 1 2\n0 2 6\n0 3 3\n1 3 8\n2 3 7\n",
+          "expected": "11",
+          "explanation": "Edges of weights 2, 3, and 6 span the four vertices."
+        },
+        {
+          "input": "3 1\n0 1 -5\n",
+          "expected": "IMPOSSIBLE",
+          "explanation": "Vertex 2 is isolated."
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0",
+          "explanation": "A single vertex needs zero edges."
+        }
+      ],
+      "hints": [
+        "Only an edge crossing from included to excluded vertices can grow the tree.",
+        "Negative weights are legal because the cut property does not require nonnegative edges."
+      ],
+      "approaches": [
+        {
+          "name": "Kruskal with DSU",
+          "idea": "Process edges in increasing weight, adding only edges between distinct components.",
+          "steps": [
+            "Sort all edges by weight.",
+            "Find the roots of both endpoints, adding an edge only if their sets merge.",
+            "Stop when n−1 edges were accepted; otherwise report disconnected."
+          ],
+          "time": "O(n+m log(m+1)+mα(n))",
+          "space": "O(n+m) total; O(n) DSU"
+        },
+        {
+          "name": "Lazy heap Prim",
+          "idea": "Maintain the cheapest crossing edge from the growing tree to an unseen vertex.",
+          "steps": [
+            "Seed the heap with a synthetic weight-0 entry for vertex 0.",
+            "Pop cheapest entry; skip already included vertices.",
+            "Add its weight and push edges to unseen neighbors.",
+            "Reject if fewer than n vertices were included."
+          ],
+          "time": "O(n+m log(m+1))",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "Begin with vertex 0 or singleton components.",
+        "Select weight-2 edge 0–1 and weight-3 edge 0–3.",
+        "Select edge 0–2 of weight 6; 3 edges connect 4 vertices and total is 11."
+      ],
+      "mistakes": [
+        "Prim selects edge weight, not distance from source.",
+        "A partial component tree is not a spanning tree.",
+        "Use 64-bit totals."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<Edge> edges(m);\n    for(auto& [w,u,v]:edges)cin >> u >> v >> w;\n    vector<vector<pair<int,ll>>> adj(n);\n    for(auto [w,u,v]:edges){adj[u].push_back({v,w});adj[v].push_back({u,w});}\n    vector<char> used(n);\n    priority_queue<pair<ll,int>,vector<pair<ll,int>>,greater<pair<ll,int>>> q;\n    q.push({0,0});ll total=0;int seen=0;\n    while(!q.empty()){\n        auto [w,u]=q.top();q.pop();if(used[u])continue;\n        used[u]=1;++seen;total+=w;\n        for(auto [v,cost]:adj[u])if(!used[v])q.push({cost,v});\n    }\n    if(seen==n)cout << total;else cout << \"IMPOSSIBLE\";\n    return 0;\n}\n",
+      "prerequisites": [
+        "Undirected weighted graphs",
+        "Min-heap",
+        "MST cut property"
+      ],
+      "sourceCaution": "The original prints chosen edges and can silently return a partial component weight; the deterministic arena returns only the total or IMPOSSIBLE and uses a 64-bit sum."
+    },
+    "graph-dsu-rank": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/4_MST_DSU/43_DisjointSetsUnionByRank.cpp",
+      "statement": "Maintain disjoint components under merge and query operations.",
+      "input": "Read n q followed by q operations. Vertices are 0 through n−1 and initially separate. U u v merges their sets; Q u v checks if they are connected.",
+      "output": "Print YES/NO for each Q in operation order, space-separated; print EMPTY if there are no output queries.",
+      "constraints": "1 ≤ n ≤ 100,000; 0 ≤ q ≤ 200,000; all vertices valid; self and repeated unions allowed.",
+      "examples": [
+        {
+          "input": "5 4\nU 0 1\nU 1 2\nQ 0 2\nQ 0 4\n",
+          "expected": "YES NO",
+          "explanation": "Vertices 0,1,2 merge transitively; vertex 4 remains separate."
+        },
+        {
+          "input": "3 4\nU 0 0\nU 0 1\nU 0 1\nQ 1 0\n",
+          "expected": "YES",
+          "explanation": "Repeated/self unions cannot change already merged sets."
+        },
+        {
+          "input": "1 0\n",
+          "expected": "EMPTY",
+          "explanation": "No queries require output."
+        }
+      ],
+      "hints": [
+        "Find returns a representative, not necessarily the smallest element.",
+        "Union updates metadata at roots only."
+      ],
+      "approaches": [
+        {
+          "name": "Explicit component labels",
+          "idea": "Store a component ID for every element.",
+          "steps": [
+            "Start with distinct component IDs.",
+            "For a union, relabel every element carrying one of the two IDs.",
+            "Compare IDs for connectivity; count matching labels for size."
+          ],
+          "time": "O(nq+n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Union by rank + path compression",
+          "idea": "Attach smaller rank tree below larger rank tree and compress find paths.",
+          "steps": [
+            "Initialize each parent to itself and rank to zero.",
+            "Find representative roots before every union and skip when they match.",
+            "Attach lower rank root; update rank only when equal ranks merge.",
+            "Answer queries by comparing roots."
+          ],
+          "time": "O(n+qα(n)) amortized",
+          "space": "O(n+q) including operations and output; O(n) DSU"
+        }
+      ],
+      "dryRun": [
+        "Initially each element is its own parent.",
+        "Merge 0 and 1, then merge the root of 1 with 2; all three now share a root.",
+        "Q 0 2 is YES, Q 0 4 is NO."
+      ],
+      "mistakes": [
+        "Never attach arbitrary nonroot nodes.",
+        "Repeated union must not increase rank or size."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\nclass DSU {\n    vector<int> parent, rank;\npublic:\n    explicit DSU(int n):parent(n),rank(n,0){iota(parent.begin(),parent.end(),0);}\n    int find(int u){\n        if(parent[u]!=u)parent[u]=find(parent[u]);\n        return parent[u];\n    }\n    bool unite(int u,int v){\n        u=find(u);v=find(v);\n        if(u==v)return false;\n        if(rank[u]<rank[v])swap(u,v);\n        parent[v]=u;\n        if(rank[u]==rank[v])++rank[u];\n        return true;\n    }\n};\n\nint main(){\n    int n,q;cin >> n >> q;\n    vector<tuple<char,int,int>> operations;\n    for(int i=0;i<q;++i){\n        char op;int u,v=0;cin >> op >> u;\n        if(op!='S')cin >> v;\n        operations.emplace_back(op,u,v);\n    }\n    DSU ds(n);\n    vector<string> answers;\n    for(auto [op,u,v]:operations){\n        if(op=='U')ds.unite(u,v);\n        else if(op=='Q')answers.push_back(ds.find(u)==ds.find(v)?\"YES\":\"NO\");\n    }\n    if(answers.empty())cout << \"EMPTY\";\n    else for(size_t i=0;i<answers.size();++i){if(i)cout << ' ';cout << answers[i];}\n    return 0;\n}\n",
+      "prerequisites": [
+        "Arrays",
+        "Trees",
+        "Connected components"
+      ],
+      "sourceCaution": "Queries check abstract connectivity, not the exact root ID; the judge does not enforce which correct union heuristic was used."
+    },
+    "graph-dsu-size": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/4_MST_DSU/44_DisjointSetsUnionBySize.cpp",
+      "statement": "Maintain disjoint components under merge and query operations.",
+      "input": "Read n q followed by q operations. Vertices are 0 through n−1 and initially separate. U u v merges their sets; Q u v checks if they are connected. S u asks for the current component size.",
+      "output": "Print YES/NO for each Q and an integer for each S in operation order, space-separated; print EMPTY if there are no output queries.",
+      "constraints": "1 ≤ n ≤ 100,000; 0 ≤ q ≤ 200,000; all vertices valid; self and repeated unions allowed.",
+      "examples": [
+        {
+          "input": "5 5\nU 0 1\nU 1 2\nQ 0 2\nQ 0 4\nS 1\n",
+          "expected": "YES NO 3",
+          "explanation": "Vertices 0,1,2 merge transitively; vertex 4 remains separate."
+        },
+        {
+          "input": "3 6\nU 0 0\nU 0 1\nU 0 1\nQ 1 0\nS 0\nS 2\n",
+          "expected": "YES 2 1",
+          "explanation": "Repeated/self unions cannot change already merged sets."
+        },
+        {
+          "input": "1 0\n",
+          "expected": "EMPTY",
+          "explanation": "No queries require output."
+        }
+      ],
+      "hints": [
+        "Find returns a representative, not necessarily the smallest element.",
+        "Union updates metadata at roots only."
+      ],
+      "approaches": [
+        {
+          "name": "Explicit component labels",
+          "idea": "Store a component ID for every element.",
+          "steps": [
+            "Start with distinct component IDs.",
+            "For a union, relabel every element carrying one of the two IDs.",
+            "Compare IDs for connectivity; count matching labels for size."
+          ],
+          "time": "O(nq+n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Union by size + path compression",
+          "idea": "Attach smaller set to larger set and compress find paths.",
+          "steps": [
+            "Initialize each parent to itself and size to one.",
+            "Find representative roots before every union and skip when they match.",
+            "Attach lower size root; update size at the surviving root.",
+            "Answer queries by comparing roots or reading root size."
+          ],
+          "time": "O(n+qα(n)) amortized",
+          "space": "O(n+q) including operations and output; O(n) DSU"
+        }
+      ],
+      "dryRun": [
+        "Initially each element is its own parent.",
+        "Merge 0 and 1, then merge the root of 1 with 2; all three now share a root.",
+        "Q 0 2 is YES, Q 0 4 is NO; S 1 is 3."
+      ],
+      "mistakes": [
+        "Never attach arbitrary nonroot nodes.",
+        "Repeated union must not increase rank or size."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\nclass DSU {\n    vector<int> parent, size;\npublic:\n    explicit DSU(int n):parent(n),size(n,1){iota(parent.begin(),parent.end(),0);}\n    int find(int u){\n        while(parent[u]!=u){parent[u]=parent[parent[u]];u=parent[u];}\n        return u;\n    }\n    bool unite(int u,int v){\n        u=find(u);v=find(v);\n        if(u==v)return false;\n        if(size[u]<size[v])swap(u,v);\n        parent[v]=u;size[u]+=size[v];return true;\n    }\n    int count(int u){return size[find(u)];}\n};\n\nint main(){\n    int n,q;cin >> n >> q;\n    vector<tuple<char,int,int>> operations;\n    for(int i=0;i<q;++i){\n        char op;int u,v=0;cin >> op >> u;\n        if(op!='S')cin >> v;\n        operations.emplace_back(op,u,v);\n    }\n    DSU ds(n);\n    vector<string> answers;\n    for(auto [op,u,v]:operations){\n        if(op=='U')ds.unite(u,v);\n        else if(op=='Q')answers.push_back(ds.find(u)==ds.find(v)?\"YES\":\"NO\");\n        else answers.push_back(to_string(ds.count(u)));\n    }\n    if(answers.empty())cout << \"EMPTY\";\n    else for(size_t i=0;i<answers.size();++i){if(i)cout << ' ';cout << answers[i];}\n    return 0;\n}\n",
+      "prerequisites": [
+        "Arrays",
+        "Trees",
+        "Connected components"
+      ],
+      "sourceCaution": "Queries check abstract connectivity and size, not the exact root ID; the judge does not enforce which correct union heuristic was used."
+    },
+    "graph-mst-kruskal": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/4_MST_DSU/45_KruskalsAlgorithm.cpp",
+      "statement": "Find the minimum spanning tree weight using sorted edges and disjoint sets.",
+      "input": "Read n m followed by m undirected triples u v w, labels 0 through n−1.",
+      "output": "Print the minimum total weight of a spanning tree, or IMPOSSIBLE if the graph is disconnected.",
+      "constraints": "1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no self-loops or repeated unordered edges; −10^9 ≤ w ≤ 10^9.",
+      "examples": [
+        {
+          "input": "4 5\n0 1 2\n0 2 6\n0 3 3\n1 3 8\n2 3 7\n",
+          "expected": "11",
+          "explanation": "Edges of weights 2, 3, and 6 span the four vertices."
+        },
+        {
+          "input": "3 1\n0 1 -5\n",
+          "expected": "IMPOSSIBLE",
+          "explanation": "Vertex 2 is isolated."
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0",
+          "explanation": "A single vertex needs zero edges."
+        }
+      ],
+      "hints": [
+        "Edges with equal weights can have different valid choices but equal optimal total.",
+        "A successful union means the edge joins two components."
+      ],
+      "approaches": [
+        {
+          "name": "Lazy heap Prim",
+          "idea": "Maintain the cheapest crossing edge from the growing tree to an unseen vertex.",
+          "steps": [
+            "Seed the heap with a synthetic weight-0 entry for vertex 0.",
+            "Pop cheapest entry; skip already included vertices.",
+            "Add its weight and push edges to unseen neighbors.",
+            "Reject if fewer than n vertices were included."
+          ],
+          "time": "O(n+m log(m+1))",
+          "space": "O(n+m)"
+        },
+        {
+          "name": "Kruskal with DSU",
+          "idea": "Process edges in increasing weight, adding only edges between distinct components.",
+          "steps": [
+            "Sort all edges by weight.",
+            "Find the roots of both endpoints, adding an edge only if their sets merge.",
+            "Stop when n−1 edges were accepted; otherwise report disconnected."
+          ],
+          "time": "O(n+m log(m+1)+mα(n))",
+          "space": "O(n+m) total; O(n) DSU"
+        }
+      ],
+      "dryRun": [
+        "Begin with vertex 0 or singleton components.",
+        "Select weight-2 edge 0–1 and weight-3 edge 0–3.",
+        "Select edge 0–2 of weight 6; 3 edges connect 4 vertices and total is 11."
+      ],
+      "mistakes": [
+        "Never take an edge whose endpoints already share a root.",
+        "Check that exactly n−1 edges were accepted."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\nclass DSU {\n    vector<int> parent, size;\npublic:\n    explicit DSU(int n):parent(n),size(n,1){iota(parent.begin(),parent.end(),0);}\n    int find(int u){\n        while(parent[u]!=u){parent[u]=parent[parent[u]];u=parent[u];}\n        return u;\n    }\n    bool unite(int u,int v){\n        u=find(u);v=find(v);\n        if(u==v)return false;\n        if(size[u]<size[v])swap(u,v);\n        parent[v]=u;size[u]+=size[v];return true;\n    }\n    int count(int u){return size[find(u)];}\n};\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<Edge> edges(m);\n    for(auto& [w,u,v]:edges)cin >> u >> v >> w;\n    sort(edges.begin(),edges.end());DSU ds(n);ll total=0;int accepted=0;\n    for(auto [w,u,v]:edges)if(ds.unite(u,v)){\n        total+=w;if(++accepted==n-1)break;\n    }\n    if(accepted==n-1)cout << total;else cout << \"IMPOSSIBLE\";\n    return 0;\n}\n",
+      "prerequisites": [
+        "Undirected graphs",
+        "Connected components",
+        "Disjoint sets"
+      ],
+      "sourceCaution": "Report disconnected input rather than the source’s minimum spanning forest total; sum in 64-bit integers."
+    },
+    "graph-provinces-dsu": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/4_MST_DSU/46_NumberofProvinces.cpp",
+      "statement": "Count connected components represented by a symmetric city adjacency matrix.",
+      "input": "Read n followed by an n×n binary matrix; 1 denotes a connection, diagonal entries are 1, and the matrix is symmetric.",
+      "output": "Print the number of connected components.",
+      "constraints": "0 ≤ n ≤ 500; cells are 0 or 1; n=0 denotes no cities.",
+      "examples": [
+        {
+          "input": "3\n1 1 0\n1 1 0\n0 0 1\n",
+          "expected": "2",
+          "explanation": "Cities 0 and 1 connect; city 2 is alone."
+        },
+        {
+          "input": "2\n1 0\n0 1\n",
+          "expected": "2",
+          "explanation": "Both cities are isolated."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "There are no cities."
+        }
+      ],
+      "hints": [
+        "Indirect connections belong to the same province.",
+        "Because the matrix is symmetric, only its upper triangle is needed."
+      ],
+      "approaches": [
+        {
+          "name": "Matrix BFS",
+          "idea": "Scan rows to explore connected components.",
+          "steps": [
+            "Start a traversal at each unseen city.",
+            "Inspect its whole row and enqueue unseen neighbors with entry 1.",
+            "Count how many traversals were started."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) beyond matrix"
+        },
+        {
+          "name": "DSU on upper triangle",
+          "idea": "Merge each unordered connected pair once.",
+          "steps": [
+            "Initialize n separate components.",
+            "Scan entries above the diagonal and union every pair with value 1.",
+            "Decrease count on each successful union."
+          ],
+          "time": "O(n²α(n)+n)",
+          "space": "O(n) DSU beyond matrix"
+        }
+      ],
+      "dryRun": [
+        "Initialize 3 components.",
+        "Matrix entry (0,1) merges two cities, reducing count to 2.",
+        "No further cross-component edge exists."
+      ],
+      "mistakes": [
+        "Do not count all diagonal ones as separate provinces after unions.",
+        "Do not decrement on a redundant merge."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\nclass DSU {\n    vector<int> parent, size;\npublic:\n    explicit DSU(int n):parent(n),size(n,1){iota(parent.begin(),parent.end(),0);}\n    int find(int u){\n        while(parent[u]!=u){parent[u]=parent[parent[u]];u=parent[u];}\n        return u;\n    }\n    bool unite(int u,int v){\n        u=find(u);v=find(v);\n        if(u==v)return false;\n        if(size[u]<size[v])swap(u,v);\n        parent[v]=u;size[u]+=size[v];return true;\n    }\n    int count(int u){return size[find(u)];}\n};\n\nint main(){\n    int n;cin >> n;\n    vector<vector<int>> g(n,vector<int>(n));\n    for(auto& row:g)for(int& x:row)cin >> x;\n    DSU ds(n);int components=n;\n    for(int i=0;i<n;++i)for(int j=i+1;j<n;++j)if(g[i][j]&&ds.unite(i,j))--components;\n    cout << components;\n    return 0;\n}\n",
+      "prerequisites": [
+        "Adjacency matrix",
+        "Connected components",
+        "Union by size"
+      ]
+    },
+    "graph-network-connect-operations": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/4_MST_DSU/47_NumberOfOperationsToMakeNetworkConnected.cpp",
+      "statement": "Find the fewest existing redundant cables that must be relocated to connect all computers.",
+      "input": "Read n m followed by m undirected pairs u v. Labels are 0 through n−1. A move removes a redundant cable and uses it to connect two components.",
+      "output": "Print the minimum number of moves, or -1 if impossible.",
+      "constraints": "1 ≤ n ≤ 100,000; 0 ≤ m ≤ 200,000; distinct unordered pairs, no self-loops.",
+      "examples": [
+        {
+          "input": "5 4\n0 1\n0 2\n1 2\n3 4\n",
+          "expected": "1",
+          "explanation": "One redundant cable in the first component connects the two groups."
+        },
+        {
+          "input": "4 2\n0 1\n2 3\n",
+          "expected": "-1",
+          "explanation": "Two cables cannot connect four computers."
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0",
+          "explanation": "One computer is already connected."
+        }
+      ],
+      "hints": [
+        "For c components, at least c−1 connections must be made.",
+        "Every DSU union that fails identifies a redundant cable."
+      ],
+      "approaches": [
+        {
+          "name": "BFS component counting",
+          "idea": "If there are at least n−1 total cables, components can be joined.",
+          "steps": [
+            "Build adjacency and count connected components.",
+            "If m<n−1, report impossible.",
+            "Otherwise return components−1."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n+m)"
+        },
+        {
+          "name": "DSU redundant-edge counting",
+          "idea": "Track successful and failed merges.",
+          "steps": [
+            "Start with n components.",
+            "Decrease component count on successful union; increment spare cables on redundant pairs.",
+            "Return c−1 if spares suffice, otherwise -1."
+          ],
+          "time": "O(n+mα(n))",
+          "space": "O(n) beyond edge list"
+        }
+      ],
+      "dryRun": [
+        "Merge 0–1 and 0–2, then 1–2 is redundant.",
+        "Merge 3–4, leaving 2 components and 1 spare cable.",
+        "Need 2−1=1 move."
+      ],
+      "mistakes": [
+        "Do not count all cables as available to move.",
+        "If m<n−1, no arrangement can connect n vertices."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\nclass DSU {\n    vector<int> parent, size;\npublic:\n    explicit DSU(int n):parent(n),size(n,1){iota(parent.begin(),parent.end(),0);}\n    int find(int u){\n        while(parent[u]!=u){parent[u]=parent[parent[u]];u=parent[u];}\n        return u;\n    }\n    bool unite(int u,int v){\n        u=find(u);v=find(v);\n        if(u==v)return false;\n        if(size[u]<size[v])swap(u,v);\n        parent[v]=u;size[u]+=size[v];return true;\n    }\n    int count(int u){return size[find(u)];}\n};\n\nint main(){\n    int n,m;cin >> n >> m;\n    vector<pair<int,int>> edges(m);\n    for(auto& [u,v]:edges)cin >> u >> v;\n    DSU ds(n);int components=n,spares=0;\n    for(auto [u,v]:edges){if(ds.unite(u,v))--components;else ++spares;}\n    cout << (spares>=components-1?components-1:-1);\n    return 0;\n}\n",
+      "prerequisites": [
+        "Undirected graphs",
+        "Connected components",
+        "Disjoint sets"
+      ]
+    },
+    "graph-accounts-merge": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/4_MST_DSU/48_AccountsMerge.cpp",
+      "statement": "Merge records linked transitively by shared email addresses. Identical names alone do not connect accounts.",
+      "input": "Read n, then for each account read name k followed by k email tokens. All accounts in a shared-email component have the same name. Tokens are case-sensitive.",
+      "output": "Print each merged row as name followed by unique emails in ascending lexicographic order; sort complete rows lexicographically and separate rows with literal |. Print EMPTY if n=0.",
+      "constraints": "0 ≤ n ≤ 10,000; each account has 1 ≤ k ≤ 100 emails; at most 50,000 email occurrences; names and emails use ASCII letters/digits or . _ - @ +, length 1–80; repeated emails allowed.",
+      "examples": [
+        {
+          "input": "4\nAsha 2 a@example.test b@example.test\nAsha 2 b@example.test c@example.test\nAsha 1 d@example.test\nBen 1 z@example.test\n",
+          "expected": "Asha a@example.test b@example.test c@example.test | Asha d@example.test | Ben z@example.test",
+          "explanation": "The first two accounts share b; the third has the same name but no common email."
+        },
+        {
+          "input": "2\nSam 2 x@example.test x@example.test\nSam 1 x@example.test\n",
+          "expected": "Sam x@example.test",
+          "explanation": "Duplicate occurrences collapse to one email."
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY",
+          "explanation": "No accounts exist."
+        }
+      ],
+      "hints": [
+        "An email-to-first-account map supplies a union edge whenever the email repeats.",
+        "Group by final roots after all unions, and sort emails and rows independently."
+      ],
+      "approaches": [
+        {
+          "name": "Account-email graph traversal",
+          "idea": "Use a bipartite graph of account IDs and distinct email IDs.",
+          "steps": [
+            "Index all emails and connect each account to its emails.",
+            "Traverse components and collect unique emails and their owner name.",
+            "Sort email lists and complete rows."
+          ],
+          "time": "O(L log(L+1)) including ordered indexing and sorting; L=total occurrences",
+          "space": "O(n+L) tokens"
+        },
+        {
+          "name": "DSU with ordered email map",
+          "idea": "Merge accounts on repeated email, then collect emails by representative.",
+          "steps": [
+            "Map each distinct email to an initial account index, union on repeats.",
+            "After all unions, iterate distinct email entries and group by final account root.",
+            "Build rows with the name and sorted emails, sort rows and serialize."
+          ],
+          "time": "O(n+L(α(n)+log(L+1))) token comparisons/operations (L occurrences)",
+          "space": "O(n+L) tokens"
+        }
+      ],
+      "dryRun": [
+        "Map a and b to account 0; b repeats in account 1, so merge 0 and 1.",
+        "Add c to their combined set; d and z belong to separate components.",
+        "Sort each email group and sort all three rows."
+      ],
+      "mistakes": [
+        "Do not merge by name alone.",
+        "Do not group by roots before all unions finish.",
+        "Do not retain duplicate emails."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\nclass DSU {\n    vector<int> parent, size;\npublic:\n    explicit DSU(int n):parent(n),size(n,1){iota(parent.begin(),parent.end(),0);}\n    int find(int u){\n        while(parent[u]!=u){parent[u]=parent[parent[u]];u=parent[u];}\n        return u;\n    }\n    bool unite(int u,int v){\n        u=find(u);v=find(v);\n        if(u==v)return false;\n        if(size[u]<size[v])swap(u,v);\n        parent[v]=u;size[u]+=size[v];return true;\n    }\n    int count(int u){return size[find(u)];}\n};\n\nint main(){\n    int n;cin >> n;\n    vector<string> names(n);vector<vector<string>> emails(n);\n    for(int i=0;i<n;++i){\n        int k;cin >> names[i] >> k;\n        emails[i].resize(k);for(auto& e:emails[i])cin >> e;\n    }\n    DSU ds(n);map<string,int> owner;\n    for(int i=0;i<n;++i)for(const auto& email:emails[i]){\n        auto [it,inserted]=owner.emplace(email,i);\n        if(!inserted)ds.unite(i,it->second);\n    }\n    vector<vector<string>> grouped(n),rows;\n    for(const auto& [email,index]:owner)grouped[ds.find(index)].push_back(email);\n    for(int i=0;i<n;++i)if(!grouped[i].empty()){\n        vector<string> row{names[i]};\n        row.insert(row.end(),grouped[i].begin(),grouped[i].end());rows.push_back(row);\n    }\n    sort(rows.begin(),rows.end());\n    if(rows.empty())cout << \"EMPTY\";\n    for(size_t i=0;i<rows.size();++i){\n        if(i)cout << \" | \";\n        for(size_t j=0;j<rows[i].size();++j){if(j)cout << ' ';cout << rows[i][j];}\n    }\n    return 0;\n}\n",
+      "prerequisites": [
+        "String maps",
+        "Sorting",
+        "DSU"
+      ],
+      "sourceCaution": "Assumes at least one email per account and consistent names within shared-email components; sorts complete rows for deterministic grading."
+    },
+    "graph-islands-dynamic": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/4_MST_DSU/49_NumberOfIslandsII.cpp",
+      "statement": "Report the number of islands after each operation that changes a water cell into land.",
+      "input": "Read r c q followed by q pairs x y (zero-based). Initially every cell is water. Each operation makes that cell land; repeated operations leave it unchanged. Land connects orthogonally.",
+      "output": "Print q island counts in operation order, separated by spaces, or EMPTY if q=0.",
+      "constraints": "1 ≤ r,c ≤ 500; r*c ≤ 250,000; 0 ≤ q ≤ 200,000; all cells valid.",
+      "examples": [
+        {
+          "input": "2 3 5\n0 0\n0 2\n0 1\n0 1\n1 1\n",
+          "expected": "1 2 1 1 1",
+          "explanation": "The third operation links two islands; the repeated operation changes nothing."
+        },
+        {
+          "input": "2 2 2\n0 0\n1 1\n",
+          "expected": "1 2",
+          "explanation": "Diagonal cells are not connected."
+        },
+        {
+          "input": "1 1 0\n",
+          "expected": "EMPTY",
+          "explanation": "No results are needed."
+        }
+      ],
+      "hints": [
+        "Each new land cell increases island count by one.",
+        "Decrease count exactly once for each successful union with a neighboring land component."
+      ],
+      "approaches": [
+        {
+          "name": "Recount components after each update",
+          "idea": "Recompute the islands using grid BFS.",
+          "steps": [
+            "Activate each requested cell.",
+            "Run BFS from every unseen land cell.",
+            "Record the count after each update."
+          ],
+          "time": "O(qrc)",
+          "space": "O(rc)"
+        },
+        {
+          "name": "Incremental DSU",
+          "idea": "Keep a land marker and merge new land into neighboring components.",
+          "steps": [
+            "Flatten the grid with index x*c+y and initialize all cells inactive.",
+            "On a new cell, mark active and increment count.",
+            "Check four valid land neighbors; decrement only if union succeeds.",
+            "Output current count after every operation."
+          ],
+          "time": "O(rc+qα(rc))",
+          "space": "O(rc+q) including operations; O(rc) working"
+        }
+      ],
+      "dryRun": [
+        "Activate (0,0) and (0,2), producing 2 islands.",
+        "Activate (0,1), temporarily 3 islands; two successful unions reduce to 1.",
+        "Repeat (0,1) without changes, then attach (1,1), still 1."
+      ],
+      "mistakes": [
+        "Do not union water cells.",
+        "Do not increment for duplicate operations.",
+        "Neighbors in the same component must not reduce count twice."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\nclass DSU {\n    vector<int> parent, size;\npublic:\n    explicit DSU(int n):parent(n),size(n,1){iota(parent.begin(),parent.end(),0);}\n    int find(int u){\n        while(parent[u]!=u){parent[u]=parent[parent[u]];u=parent[u];}\n        return u;\n    }\n    bool unite(int u,int v){\n        u=find(u);v=find(v);\n        if(u==v)return false;\n        if(size[u]<size[v])swap(u,v);\n        parent[v]=u;size[u]+=size[v];return true;\n    }\n    int count(int u){return size[find(u)];}\n};\nconst int dr[]={-1,1,0,0};\nconst int dc[]={0,0,-1,1};\n\nint main(){\n    int r,c,q;cin >> r >> c >> q;\n    vector<pair<int,int>> ops(q);\n    for(auto& [x,y]:ops)cin >> x >> y;\n    DSU ds(r*c);vector<char> land(r*c);int count=0;\n    if(!q)cout << \"EMPTY\";\n    for(int i=0;i<q;++i){\n        auto [x,y]=ops[i];int u=x*c+y;\n        if(!land[u]){\n            land[u]=1;++count;\n            for(int k=0;k<4;++k){\n                int a=x+dr[k],b=y+dc[k];\n                if(a>=0&&b>=0&&a<r&&b<c&&land[a*c+b]&&ds.unite(u,a*c+b))--count;\n            }\n        }\n        if(i)cout << ' ';\n        cout << count;\n    }\n    return 0;\n}\n",
+      "prerequisites": [
+        "Flattened grid",
+        "Union by size",
+        "Four-neighbor connectivity"
+      ]
+    },
+    "graph-largest-island": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/4_MST_DSU/50_MakingALargeIsland.cpp",
+      "statement": "Maximize the size of a four-connected land component by changing at most one water cell into land.",
+      "input": "Read n followed by n×n binary cells, 1=land and 0=water.",
+      "output": "Print the maximum attainable island size.",
+      "constraints": "1 ≤ n ≤ 200; cells are binary.",
+      "examples": [
+        {
+          "input": "2\n1 0\n0 1\n",
+          "expected": "3",
+          "explanation": "Flipping either zero links both diagonal singleton islands."
+        },
+        {
+          "input": "2\n1 1\n1 1\n",
+          "expected": "4",
+          "explanation": "The grid is already one complete island."
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "1",
+          "explanation": "Flip the only water cell."
+        }
+      ],
+      "hints": [
+        "Build original land components and their sizes before trying flips.",
+        "Deduplicate adjacent component roots to avoid counting one island twice."
+      ],
+      "approaches": [
+        {
+          "name": "Component labeling with BFS",
+          "idea": "Label each island and compute its size, then evaluate every zero.",
+          "steps": [
+            "Flood fill each land component with an ID and size.",
+            "At a zero collect distinct neighboring IDs.",
+            "Add their sizes plus one; also retain largest existing island."
+          ],
+          "time": "O(n²)",
+          "space": "O(n²)"
+        },
+        {
+          "name": "DSU + local unique roots",
+          "idea": "Union land neighbors, then test each water cell without permanently merging it.",
+          "steps": [
+            "Initialize DSU and union adjacent land cells.",
+            "For each original land cell track its component size.",
+            "For each zero collect distinct roots of adjacent land; sum their sizes plus one.",
+            "Return largest candidate."
+          ],
+          "time": "O(n²α(n²))",
+          "space": "O(n²)"
+        }
+      ],
+      "dryRun": [
+        "The two diagonal land cells form separate roots of size 1.",
+        "A zero has both roots as orthogonal neighbors, so its candidate is 1+1+1=3.",
+        "The other zero gives the same result; max is 3."
+      ],
+      "mistakes": [
+        "Do not permanently flip multiple cells across candidates.",
+        "Deduplicate adjacent roots.",
+        "The all-land case already has size n²."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\nclass DSU {\n    vector<int> parent, size;\npublic:\n    explicit DSU(int n):parent(n),size(n,1){iota(parent.begin(),parent.end(),0);}\n    int find(int u){\n        while(parent[u]!=u){parent[u]=parent[parent[u]];u=parent[u];}\n        return u;\n    }\n    bool unite(int u,int v){\n        u=find(u);v=find(v);\n        if(u==v)return false;\n        if(size[u]<size[v])swap(u,v);\n        parent[v]=u;size[u]+=size[v];return true;\n    }\n    int count(int u){return size[find(u)];}\n};\nconst int dr[]={-1,1,0,0};\nconst int dc[]={0,0,-1,1};\n\nint main(){\n    int n;cin >> n;\n    vector<vector<int>> g(n,vector<int>(n));\n    for(auto& row:g)for(int& x:row)cin >> x;\n    DSU ds(n*n);\n    for(int x=0;x<n;++x)for(int y=0;y<n;++y)if(g[x][y]){\n        if(x+1<n&&g[x+1][y])ds.unite(x*n+y,(x+1)*n+y);\n        if(y+1<n&&g[x][y+1])ds.unite(x*n+y,x*n+y+1);\n    }\n    int best=0;\n    for(int x=0;x<n;++x)for(int y=0;y<n;++y){\n        if(g[x][y]){best=max(best,ds.count(x*n+y));continue;}\n        set<int> roots;\n        for(int k=0;k<4;++k){\n            int a=x+dr[k],b=y+dc[k];\n            if(a>=0&&b>=0&&a<n&&b<n&&g[a][b])roots.insert(ds.find(a*n+b));\n        }\n        int candidate=1;\n        for(int u:roots)candidate+=ds.count(u);\n        best=max(best,candidate);\n    }\n    cout << best;\n    return 0;\n}\n",
+      "prerequisites": [
+        "Grid connectivity",
+        "Component size",
+        "Unique roots"
+      ]
+    },
+    "graph-remove-stones": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/4_MST_DSU/51_MostStonesRemoved.cpp",
+      "statement": "Maximize removals where a stone may be removed if some other remaining stone shares its row or column.",
+      "input": "Read n followed by n unique coordinate pairs r c.",
+      "output": "Print the maximum removable stone count.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ r,c ≤ 10^9; no duplicate coordinate pairs.",
+      "examples": [
+        {
+          "input": "5\n0 0\n0 2\n1 1\n2 0\n2 2\n",
+          "expected": "3",
+          "explanation": "Four stones form one connected group and the middle stone is isolated."
+        },
+        {
+          "input": "3\n1000000000 0\n1000000000 1\n0 1\n",
+          "expected": "2",
+          "explanation": "Row and column links make all three connected."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "There are no stones."
+        }
+      ],
+      "hints": [
+        "Model rows and columns as two disjoint node types.",
+        "Each nonempty connected component must retain at least one stone, and all others can be removed by traversing a spanning tree of stone adjacency."
+      ],
+      "approaches": [
+        {
+          "name": "Stone adjacency graph",
+          "idea": "Join two stone indices if their coordinates share a row or column.",
+          "steps": [
+            "Build pairwise edges for matching rows or columns.",
+            "Count connected components with BFS.",
+            "Return number of stones minus components."
+          ],
+          "time": "O(n²)",
+          "space": "O(n²)"
+        },
+        {
+          "name": "Compressed bipartite DSU",
+          "idea": "Map only used rows and columns to compact independent IDs.",
+          "steps": [
+            "Collect and sort unique row and column labels separately.",
+            "Union each observed row ID with its column ID offset by row count.",
+            "Count distinct roots of used row IDs; every nonempty component contains a row.",
+            "Return n minus component count."
+          ],
+          "time": "O(n log(n+1)+nα(n))",
+          "space": "O(n)"
+        }
+      ],
+      "dryRun": [
+        "The four corner stones connect via rows 0,2 and columns 0,2.",
+        "Stone (1,1) belongs to another component.",
+        "There are 2 components, so remove 5−2=3."
+      ],
+      "mistakes": [
+        "Do not reuse the same ID for equal row and column numbers.",
+        "Do not count unused coordinate labels as components."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\nclass DSU {\n    vector<int> parent, size;\npublic:\n    explicit DSU(int n):parent(n),size(n,1){iota(parent.begin(),parent.end(),0);}\n    int find(int u){\n        while(parent[u]!=u){parent[u]=parent[parent[u]];u=parent[u];}\n        return u;\n    }\n    bool unite(int u,int v){\n        u=find(u);v=find(v);\n        if(u==v)return false;\n        if(size[u]<size[v])swap(u,v);\n        parent[v]=u;size[u]+=size[v];return true;\n    }\n    int count(int u){return size[find(u)];}\n};\n\nint main(){\n    int n;cin >> n;vector<pair<int,int>> stones(n);\n    for(auto& [r,c]:stones)cin >> r >> c;\n    vector<int> rows,cols;\n    for(auto [r,c]:stones){rows.push_back(r);cols.push_back(c);}\n    sort(rows.begin(),rows.end());rows.erase(unique(rows.begin(),rows.end()),rows.end());\n    sort(cols.begin(),cols.end());cols.erase(unique(cols.begin(),cols.end()),cols.end());\n    int R=static_cast<int>(rows.size()),C=static_cast<int>(cols.size());DSU ds(R+C);\n    for(auto [r,c]:stones){\n        int a=static_cast<int>(lower_bound(rows.begin(),rows.end(),r)-rows.begin());\n        int b=static_cast<int>(lower_bound(cols.begin(),cols.end(),c)-cols.begin());\n        ds.unite(a,R+b);\n    }\n    set<int> roots;for(int i=0;i<R;++i)roots.insert(ds.find(i));\n    cout << n-static_cast<int>(roots.size());\n    return 0;\n}\n",
+      "prerequisites": [
+        "Coordinate compression",
+        "Bipartite graphs",
+        "DSU"
+      ],
+      "sourceCaution": "Coordinate compression avoids allocating arrays sized by the maximum row/column values; supports sparse labels up to 10^9."
+    },
+    "graph-swim-rising-water": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/4_MST_DSU/52_SwimInRisingWater.cpp",
+      "statement": "Find the minimum water level at which the top-left and bottom-right cells are connected by a four-neighbor path through cells with elevation at most that level.",
+      "input": "Read n followed by n×n nonnegative elevations. Equal elevations are allowed.",
+      "output": "Print the minimum required level, including both endpoint elevations.",
+      "constraints": "1 ≤ n ≤ 200; 0 ≤ elevation ≤ 10^9.",
+      "examples": [
+        {
+          "input": "2\n0 2\n1 3\n",
+          "expected": "3",
+          "explanation": "The destination has elevation 3."
+        },
+        {
+          "input": "2\n9 1\n1 1\n",
+          "expected": "9",
+          "explanation": "The high source requires level 9 even though other cells are low."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7",
+          "explanation": "The only cell must itself be submerged."
+        }
+      ],
+      "hints": [
+        "Activate cells in nondecreasing elevation, never union inactive neighbors.",
+        "The first activation level at which both endpoints are active and share a root is minimal."
+      ],
+      "approaches": [
+        {
+          "name": "Binary search + BFS",
+          "idea": "Test whether endpoints connect at a candidate level.",
+          "steps": [
+            "Choose a candidate level.",
+            "Reject if source or target exceeds it; BFS through permissible cells.",
+            "Binary search the smallest feasible level."
+          ],
+          "time": "O(n² log(10^9+1))",
+          "space": "O(n²)"
+        },
+        {
+          "name": "Sorted activation + DSU",
+          "idea": "As water rises, connectivity only increases.",
+          "steps": [
+            "Sort cells by elevation.",
+            "Activate each in ascending order and union with active orthogonal neighbors.",
+            "When both endpoints are active and connected, return current elevation."
+          ],
+          "time": "O(n² log(n²+1))",
+          "space": "O(n²)"
+        }
+      ],
+      "dryRun": [
+        "Activate height 0 at the source, then height 1 at bottom-left.",
+        "Activate height 2 at top-right; destination still inactive.",
+        "Activate destination at height 3 and connect it to the active component."
+      ],
+      "mistakes": [
+        "Do not check connectivity before verifying both endpoints are active.",
+        "Do not sum heights; only the maximum level matters."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <queue>\n#include <set>\n#include <map>\n#include <string>\n#include <tuple>\n#include <utility>\n#include <functional>\nusing namespace std;\nusing ll = long long;\nusing Edge = tuple<ll,int,int>;\nclass DSU {\n    vector<int> parent, size;\npublic:\n    explicit DSU(int n):parent(n),size(n,1){iota(parent.begin(),parent.end(),0);}\n    int find(int u){\n        while(parent[u]!=u){parent[u]=parent[parent[u]];u=parent[u];}\n        return u;\n    }\n    bool unite(int u,int v){\n        u=find(u);v=find(v);\n        if(u==v)return false;\n        if(size[u]<size[v])swap(u,v);\n        parent[v]=u;size[u]+=size[v];return true;\n    }\n    int count(int u){return size[find(u)];}\n};\nconst int dr[]={-1,1,0,0};\nconst int dc[]={0,0,-1,1};\n\nint main(){\n    int n;cin >> n;\n    vector<vector<int>> g(n,vector<int>(n));\n    for(auto& row:g)for(int& x:row)cin >> x;\n    vector<pair<int,int>> cells;\n    for(int x=0;x<n;++x)for(int y=0;y<n;++y)cells.push_back({g[x][y],x*n+y});\n    sort(cells.begin(),cells.end());DSU ds(n*n);vector<char> active(n*n);\n    for(auto [height,u]:cells){\n        active[u]=1;int x=u/n,y=u%n;\n        for(int k=0;k<4;++k){\n            int a=x+dr[k],b=y+dc[k];\n            if(a>=0&&b>=0&&a<n&&b<n&&active[a*n+b])ds.unite(u,a*n+b);\n        }\n        if(active[0]&&active[n*n-1]&&ds.find(0)==ds.find(n*n-1)){cout << height;return 0;}\n    }\n    return 0;\n}\n",
+      "prerequisites": [
+        "Grid graphs",
+        "Sorting",
+        "Incremental connectivity"
+      ]
+    }
+  }
+}

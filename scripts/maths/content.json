@@ -1,0 +1,826 @@
+{
+  "problems": [
+    {
+      "id": "maths-count-digits",
+      "title": "Count decimal digits",
+      "level": "Foundation",
+      "description": "Count the decimal digits of an integer, ignoring its sign. Zero has one digit.",
+      "contract": "Read one integer n. Print the digit count. −2147483648 ≤ n ≤ 2147483647.",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    // TODO: implement the algorithm.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "1234\n",
+          "expected": "4"
+        },
+        {
+          "input": "0\n",
+          "expected": "1"
+        },
+        {
+          "input": "-908\n",
+          "expected": "3"
+        }
+      ]
+    },
+    {
+      "id": "maths-reverse-number",
+      "title": "Reverse a signed integer",
+      "level": "Foundation",
+      "description": "Reverse the decimal digits of a signed 32-bit integer. Preserve its sign, discard leading zeros in the reversed result, and print 0 if that result is outside the signed 32-bit range.",
+      "contract": "Read one integer n. Print the reversed integer, or 0 on overflow. −2147483648 ≤ n ≤ 2147483647.",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    // TODO: implement the algorithm.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "120\n",
+          "expected": "21"
+        },
+        {
+          "input": "-305\n",
+          "expected": "-503"
+        },
+        {
+          "input": "1534236469\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "maths-palindrome",
+      "title": "Palindrome number",
+      "level": "Foundation",
+      "description": "Determine whether a nonnegative integer reads the same forward and backward in decimal. Negative integers are not palindromes.",
+      "contract": "Read one integer n. Print YES if it is a palindrome, otherwise NO. −2147483648 ≤ n ≤ 2147483647.",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    // TODO: implement the algorithm.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "121\n",
+          "expected": "YES"
+        },
+        {
+          "input": "-121\n",
+          "expected": "NO"
+        },
+        {
+          "input": "10\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "maths-armstrong",
+      "title": "Armstrong number",
+      "level": "Foundation",
+      "description": "A nonnegative integer with d decimal digits is an Armstrong number if the sum of each digit raised to power d equals the original integer. Determine whether n satisfies this rule.",
+      "contract": "Read one integer n. Print YES or NO in uppercase. 0 ≤ n ≤ 2147483647.",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    // TODO: implement the algorithm.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "153\n",
+          "expected": "YES"
+        },
+        {
+          "input": "9474\n",
+          "expected": "YES"
+        },
+        {
+          "input": "10\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "maths-divisors",
+      "title": "List all positive divisors",
+      "level": "Foundation",
+      "description": "Print every positive divisor of n in increasing order, with no duplicates.",
+      "contract": "Read one integer n. Print the divisors separated by spaces. 1 ≤ n ≤ 1000000000.",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    // TODO: implement the algorithm.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "12\n",
+          "expected": "1 2 3 4 6 12"
+        },
+        {
+          "input": "36\n",
+          "expected": "1 2 3 4 6 9 12 18 36"
+        },
+        {
+          "input": "1\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "maths-gcd",
+      "title": "Greatest common divisor",
+      "level": "Foundation",
+      "description": "Find the greatest common divisor of two nonnegative integers a and b. Define gcd(0,0) as 0.",
+      "contract": "Read two integers a and b. Print their GCD. 0 ≤ a,b ≤ 1000000000.",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a,b; cin >> a >> b;\n    // TODO: implement the algorithm.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "48 18\n",
+          "expected": "6"
+        },
+        {
+          "input": "0 25\n",
+          "expected": "25"
+        },
+        {
+          "input": "0 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "maths-prime",
+      "title": "Check prime number",
+      "level": "Foundation",
+      "description": "Determine whether n is prime: a positive integer greater than one with exactly two positive divisors.",
+      "contract": "Read one integer n. Print YES for prime, otherwise NO. −2147483648 ≤ n ≤ 2147483647.",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    // TODO: implement the algorithm.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "29\n",
+          "expected": "YES"
+        },
+        {
+          "input": "49\n",
+          "expected": "NO"
+        },
+        {
+          "input": "1\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "maths-prime-factorization",
+      "title": "Unique prime factors",
+      "level": "Intermediate",
+      "description": "Find the distinct prime divisors of n in increasing order. Repeated powers of a prime are printed only once.",
+      "contract": "Read one integer n. Print the distinct prime factors separated by spaces, or NONE if n=1. 1 ≤ n ≤ 1000000000.",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    // TODO: implement the algorithm.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "84\n",
+          "expected": "2 3 7"
+        },
+        {
+          "input": "64\n",
+          "expected": "2"
+        },
+        {
+          "input": "1\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "maths-sieve",
+      "title": "Count primes below n",
+      "level": "Intermediate",
+      "description": "Count prime numbers strictly less than n using the Sieve of Eratosthenes.",
+      "contract": "Read one integer n. Print the count of primes p satisfying 2 ≤ p < n. 0 ≤ n ≤ 1000000.",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    // TODO: implement the algorithm.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "10\n",
+          "expected": "4"
+        },
+        {
+          "input": "2\n",
+          "expected": "0"
+        },
+        {
+          "input": "20\n",
+          "expected": "8"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "maths-count-digits": {
+      "module": "maths",
+      "sourcePath": "03_MATHS/count_digits.cpp",
+      "statement": "Count the decimal digits of an integer, ignoring its sign. Zero has one digit.",
+      "input": "Read one integer n.",
+      "output": "Print the digit count.",
+      "constraints": "−2147483648 ≤ n ≤ 2147483647.",
+      "prerequisites": [
+        "Integer division",
+        "Loops"
+      ],
+      "examples": [
+        {
+          "input": "1234\n",
+          "expected": "4",
+          "explanation": "Four decimal positions."
+        },
+        {
+          "input": "0\n",
+          "expected": "1",
+          "explanation": "Zero is written using one digit."
+        },
+        {
+          "input": "-908\n",
+          "expected": "3",
+          "explanation": "The minus sign is not a digit."
+        }
+      ],
+      "hints": [
+        "Dividing an integer by 10 removes its last decimal digit.",
+        "Use a do-while loop so zero is counted once."
+      ],
+      "approaches": [
+        {
+          "name": "String conversion",
+          "idea": "Count the characters except the sign.",
+          "steps": [
+            "Convert n to a decimal string.",
+            "Subtract one from the length if the first character is a minus sign.",
+            "Print the length."
+          ],
+          "time": "O(d)",
+          "space": "O(d) for the string"
+        },
+        {
+          "name": "Repeated division",
+          "idea": "Remove one decimal digit per iteration.",
+          "steps": [
+            "Initialize count to zero.",
+            "Increment count and divide n by 10 at least once.",
+            "Repeat until n becomes zero and print count."
+          ],
+          "time": "O(d), d = number of digits",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "n=1234, count=0.",
+        "After division: 123, count=1.",
+        "Then 12, count=2; then 1, count=3.",
+        "Then 0, count=4; stop."
+      ],
+      "mistakes": [
+        "A while(n != 0) loop alone returns zero for input 0.",
+        "Do not count the negative sign.",
+        "Integer division toward zero works for negative inputs too."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    int count = 0;\n    do { ++count; n /= 10; } while (n != 0);\n    cout << count << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original returns 0 for input zero; this solution handles it explicitly."
+    },
+    "maths-reverse-number": {
+      "module": "maths",
+      "sourcePath": "03_MATHS/reverse_number.cpp",
+      "statement": "Reverse the decimal digits of a signed 32-bit integer. Preserve its sign, discard leading zeros in the reversed result, and print 0 if that result is outside the signed 32-bit range.",
+      "input": "Read one integer n.",
+      "output": "Print the reversed integer, or 0 on overflow.",
+      "constraints": "−2147483648 ≤ n ≤ 2147483647.",
+      "prerequisites": [
+        "Remainder and division",
+        "Signed integers"
+      ],
+      "examples": [
+        {
+          "input": "120\n",
+          "expected": "21",
+          "explanation": "Reversing 120 yields 021, which represents 21."
+        },
+        {
+          "input": "-305\n",
+          "expected": "-503",
+          "explanation": "The sign stays negative and digits reverse to 503."
+        },
+        {
+          "input": "1534236469\n",
+          "expected": "0",
+          "explanation": "The reversal 9646324351 exceeds the signed 32-bit maximum."
+        }
+      ],
+      "hints": [
+        "n % 10 extracts the final digit, including its sign.",
+        "Append a digit with reversed = reversed * 10 + digit.",
+        "Use a wider integer for the intermediate value."
+      ],
+      "approaches": [
+        {
+          "name": "Arithmetic reversal",
+          "idea": "Accumulate decimal digits in reverse order.",
+          "steps": [
+            "Initialize reversed to zero using long long.",
+            "Append n % 10 and divide n by 10 until zero.",
+            "Check the final 32-bit bounds and print the result or 0."
+          ],
+          "time": "O(d)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "n=-305, reversed=0.",
+        "Digit -5: reversed=-5, n=-30.",
+        "Digit 0: reversed=-50, n=-3.",
+        "Digit -3: reversed=-503, n=0.",
+        "The result fits signed 32-bit; print -503."
+      ],
+      "mistakes": [
+        "Returning from main without printing on overflow violates this exercise contract.",
+        "Do not multiply in a 32-bit accumulator before checking overflow.",
+        "Do not treat the sign as a decimal digit."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    long long reversed = 0;\n    while (n != 0) { reversed = reversed * 10 + n % 10; n /= 10; }\n    cout << (reversed < -2147483648LL || reversed > 2147483647LL ? 0 : reversed) << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "Original exits silently on overflow; this exercise explicitly prints 0."
+    },
+    "maths-palindrome": {
+      "module": "maths",
+      "sourcePath": "03_MATHS/palindrom.cpp",
+      "statement": "Determine whether a nonnegative integer reads the same forward and backward in decimal. Negative integers are not palindromes.",
+      "input": "Read one integer n.",
+      "output": "Print YES if it is a palindrome, otherwise NO.",
+      "constraints": "−2147483648 ≤ n ≤ 2147483647.",
+      "prerequisites": [
+        "Digit extraction",
+        "Conditionals"
+      ],
+      "examples": [
+        {
+          "input": "121\n",
+          "expected": "YES",
+          "explanation": "The reversed digits are also 121."
+        },
+        {
+          "input": "-121\n",
+          "expected": "NO",
+          "explanation": "Negative numbers are excluded by definition."
+        },
+        {
+          "input": "10\n",
+          "expected": "NO",
+          "explanation": "The reversed value is 1, not 10."
+        }
+      ],
+      "hints": [
+        "Save the original number before modifying a copy.",
+        "Reject negative numbers before reversal."
+      ],
+      "approaches": [
+        {
+          "name": "String comparison",
+          "idea": "Compare characters at opposite ends.",
+          "steps": [
+            "Convert a nonnegative value to a string.",
+            "Compare the first and last characters, then move inward.",
+            "Return NO at a mismatch and YES if all pairs match."
+          ],
+          "time": "O(d)",
+          "space": "O(d) string storage"
+        },
+        {
+          "name": "Arithmetic reversal",
+          "idea": "Reverse the digits in a wide accumulator and compare.",
+          "steps": [
+            "Reject negative n.",
+            "Store n and reverse a working copy.",
+            "Compare the reversed value with the original."
+          ],
+          "time": "O(d)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "n=121, original=121.",
+        "Extract 1: reverse=1; remaining=12.",
+        "Extract 2: reverse=12; remaining=1.",
+        "Extract 1: reverse=121; remaining=0.",
+        "121 equals original; YES."
+      ],
+      "mistakes": [
+        "Do not lose the original value.",
+        "Zero is a palindrome.",
+        "Avoid overflowing a 32-bit reversed value."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    if (n < 0) { cout << \"NO\\n\"; return 0; }\n    long long original = n, reversed = 0;\n    while (n != 0) { reversed = reversed * 10 + n % 10; n /= 10; }\n    cout << (original == reversed ? \"YES\" : \"NO\") << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "The original may accept negative symmetric numbers and exit silently on overflow; this lesson defines both cases."
+    },
+    "maths-armstrong": {
+      "module": "maths",
+      "sourcePath": "03_MATHS/armstrong.cpp",
+      "statement": "A nonnegative integer with d decimal digits is an Armstrong number if the sum of each digit raised to power d equals the original integer. Determine whether n satisfies this rule.",
+      "input": "Read one integer n.",
+      "output": "Print YES or NO in uppercase.",
+      "constraints": "0 ≤ n ≤ 2147483647.",
+      "prerequisites": [
+        "Digit counting",
+        "Nested loops"
+      ],
+      "examples": [
+        {
+          "input": "153\n",
+          "expected": "YES",
+          "explanation": "1³ + 5³ + 3³ = 153."
+        },
+        {
+          "input": "9474\n",
+          "expected": "YES",
+          "explanation": "9⁴ + 4⁴ + 7⁴ + 4⁴ = 9474."
+        },
+        {
+          "input": "10\n",
+          "expected": "NO",
+          "explanation": "1² + 0² = 1, not 10."
+        }
+      ],
+      "hints": [
+        "First count the digits, including zero.",
+        "Use integer multiplication to compute powers exactly.",
+        "There are only ten possible decimal digits, so their powers can be precomputed."
+      ],
+      "approaches": [
+        {
+          "name": "Repeated integer powers",
+          "idea": "Compute each digit power separately.",
+          "steps": [
+            "Count digits d.",
+            "Extract each digit and multiply it by itself d times starting from 1.",
+            "Add all powers and compare with n."
+          ],
+          "time": "O(d²)",
+          "space": "O(1) auxiliary"
+        },
+        {
+          "name": "Precompute digit powers",
+          "idea": "Reuse the ten possible powers.",
+          "steps": [
+            "Count d using division.",
+            "Fill an array of ten values digit^d using integer multiplication.",
+            "Extract each digit, sum its stored power, and compare with n."
+          ],
+          "time": "O(10d + d) = O(d)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "n=153 has d=3.",
+        "Extract 3: add 27, sum=27.",
+        "Extract 5: add 125, sum=152.",
+        "Extract 1: add 1, sum=153.",
+        "The sum equals n: YES."
+      ],
+      "mistakes": [
+        "Do not hard-code power 3.",
+        "Avoid floating-point pow when exact integer results are needed.",
+        "Use long long: 9^10 exceeds signed 32-bit range."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    int d = 0; long long t = n;\n    do { ++d; t /= 10; } while (t != 0);\n    long long powers[10]{};\n    for (int k = 0; k < 10; ++k) {\n        powers[k] = 1;\n        for (int j = 0; j < d; ++j) powers[k] *= k;\n    }\n    long long sum = 0; t = n;\n    do { sum += powers[t % 10]; t /= 10; } while (t != 0);\n    cout << (sum == n ? \"YES\" : \"NO\") << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "Uses exact integer powers instead of floating-point pow and a wider sum."
+    },
+    "maths-divisors": {
+      "module": "maths",
+      "sourcePath": "03_MATHS/divisors.cpp",
+      "statement": "Print every positive divisor of n in increasing order, with no duplicates.",
+      "input": "Read one integer n.",
+      "output": "Print the divisors separated by spaces.",
+      "constraints": "1 ≤ n ≤ 1000000000.",
+      "prerequisites": [
+        "Remainder",
+        "Square root",
+        "Loops"
+      ],
+      "examples": [
+        {
+          "input": "12\n",
+          "expected": "1 2 3 4 6 12",
+          "explanation": "The factor pairs are (1,12), (2,6), (3,4)."
+        },
+        {
+          "input": "36\n",
+          "expected": "1 2 3 4 6 9 12 18 36",
+          "explanation": "The pair (6,6) contributes only one copy of 6."
+        },
+        {
+          "input": "1\n",
+          "expected": "1",
+          "explanation": "The only positive divisor of 1 is 1."
+        }
+      ],
+      "hints": [
+        "Each divisor i has a partner n/i.",
+        "Only test i up to the square root.",
+        "Print small factors in increasing order and their large partners in reverse order."
+      ],
+      "approaches": [
+        {
+          "name": "Full scan",
+          "idea": "Test every positive candidate.",
+          "steps": [
+            "Start at 1.",
+            "Test each integer through n for divisibility.",
+            "Print those with zero remainder."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        },
+        {
+          "name": "Factor pairs in two passes",
+          "idea": "Produce ordered output without sorting or storing factors.",
+          "steps": [
+            "Scan i from 1 through floor(sqrt(n)), printing divisors i.",
+            "Scan the same range backward, printing n/i for each divisor where i != n/i.",
+            "The second pass emits larger partners in increasing order."
+          ],
+          "time": "O(sqrt(n))",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "n=12: floor(sqrt(n))=3.",
+        "Forward pass finds 1, 2, 3.",
+        "Backward pass i=3,2,1 produces 4,6,12.",
+        "Combined output: 1 2 3 4 6 12."
+      ],
+      "mistakes": [
+        "Do not print the square root twice.",
+        "Factor-pair discovery order is not sorted by itself.",
+        "Use i <= n/i to avoid multiplication overflow."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    long long i = 1;\n    for (; i <= n / i; ++i) if (n % i == 0) cout << i << ' ';\n    for (--i; i >= 1; --i) if (n % i == 0 && i != n/i) cout << n/i << ' ';\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "Original collects and sorts factor pairs; the two-pass solution avoids additional storage and sorting."
+    },
+    "maths-gcd": {
+      "module": "maths",
+      "sourcePath": "03_MATHS/gcd.cpp",
+      "statement": "Find the greatest common divisor of two nonnegative integers a and b. Define gcd(0,0) as 0.",
+      "input": "Read two integers a and b.",
+      "output": "Print their GCD.",
+      "constraints": "0 ≤ a,b ≤ 1000000000.",
+      "prerequisites": [
+        "Modulo",
+        "Loops"
+      ],
+      "examples": [
+        {
+          "input": "48 18\n",
+          "expected": "6",
+          "explanation": "The largest common divisor is 6."
+        },
+        {
+          "input": "0 25\n",
+          "expected": "25",
+          "explanation": "Every positive divisor of 25 divides zero; the GCD is 25."
+        },
+        {
+          "input": "0 0\n",
+          "expected": "0",
+          "explanation": "The exercise defines this result as zero."
+        }
+      ],
+      "hints": [
+        "If b is nonzero, gcd(a,b) equals gcd(b,a%b).",
+        "When b becomes zero, a is the answer."
+      ],
+      "approaches": [
+        {
+          "name": "Descending scan",
+          "idea": "Try possible common divisors from the largest down.",
+          "steps": [
+            "Handle zero inputs first.",
+            "Scan from min(a,b) down to 1.",
+            "Return the first number dividing both."
+          ],
+          "time": "O(min(a,b)) for positive inputs",
+          "space": "O(1) auxiliary"
+        },
+        {
+          "name": "Euclidean algorithm",
+          "idea": "Replacing a pair by (b,a%b) preserves the common divisors.",
+          "steps": [
+            "While b is nonzero, compute remainder a%b.",
+            "Replace a with b and b with remainder.",
+            "Print a once b is zero."
+          ],
+          "time": "O(log(min(a,b)+1)+1) modulo operations; zero inputs take constant time",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "a=48, b=18; remainder=12.",
+        "a=18, b=12; remainder=6.",
+        "a=12, b=6; remainder=0.",
+        "a=6, b=0; print 6."
+      ],
+      "mistakes": [
+        "Never evaluate a%b when b is zero.",
+        "Subtraction alone can take many more steps.",
+        "The recursive version uses stack space; the iterative one does not."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a,b; cin >> a >> b;\n    while (b != 0) { long long r = a % b; a = b; b = r; }\n    cout << a << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "Original calls undefined GCD and labels Euclidean complexity linear; corrected iterative implementation and logarithmic step count."
+    },
+    "maths-prime": {
+      "module": "maths",
+      "sourcePath": "03_MATHS/prime.cpp",
+      "statement": "Determine whether n is prime: a positive integer greater than one with exactly two positive divisors.",
+      "input": "Read one integer n.",
+      "output": "Print YES for prime, otherwise NO.",
+      "constraints": "−2147483648 ≤ n ≤ 2147483647.",
+      "prerequisites": [
+        "Divisibility",
+        "Factor pairs"
+      ],
+      "examples": [
+        {
+          "input": "29\n",
+          "expected": "YES",
+          "explanation": "No integer from 2 to 5 divides 29."
+        },
+        {
+          "input": "49\n",
+          "expected": "NO",
+          "explanation": "7 × 7 = 49, so it is composite."
+        },
+        {
+          "input": "1\n",
+          "expected": "NO",
+          "explanation": "One is not prime."
+        }
+      ],
+      "hints": [
+        "Numbers below 2 are not prime.",
+        "If n is composite, at least one factor is at most sqrt(n).",
+        "Use i <= n/i as a safe loop bound."
+      ],
+      "approaches": [
+        {
+          "name": "Full trial division",
+          "idea": "Try all possible proper divisors.",
+          "steps": [
+            "Reject n below 2.",
+            "Test integers 2 through n−1.",
+            "Return NO if one divides n, otherwise YES."
+          ],
+          "time": "O(n) worst case",
+          "space": "O(1) auxiliary"
+        },
+        {
+          "name": "Square-root trial division",
+          "idea": "Check only one member of each possible factor pair.",
+          "steps": [
+            "Reject n below 2.",
+            "Loop i from 2 while i <= n/i.",
+            "Stop at a divisor, or report YES when none exists."
+          ],
+          "time": "O(sqrt(n)) worst case",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "n=29.",
+        "Test i=2,3,4,5; none divides 29.",
+        "i=6 exceeds n/i=4, so stop.",
+        "Print YES."
+      ],
+      "mistakes": [
+        "Do not classify 1 as prime.",
+        "Include the square root itself when n is a perfect square.",
+        "Do not return YES after only the first failed divisor test."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    bool ok = n >= 2;\n    for (long long i = 2; ok && i <= n/i; ++i) if (n%i == 0) ok = false;\n    cout << (ok ? \"YES\" : \"NO\") << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "Replaces repeated floating-point sqrt calls with an integer loop condition."
+    },
+    "maths-prime-factorization": {
+      "module": "maths",
+      "sourcePath": "03_MATHS/prime_factorization.cpp",
+      "statement": "Find the distinct prime divisors of n in increasing order. Repeated powers of a prime are printed only once.",
+      "input": "Read one integer n.",
+      "output": "Print the distinct prime factors separated by spaces, or NONE if n=1.",
+      "constraints": "1 ≤ n ≤ 1000000000.",
+      "prerequisites": [
+        "Prime numbers",
+        "Divisibility"
+      ],
+      "examples": [
+        {
+          "input": "84\n",
+          "expected": "2 3 7",
+          "explanation": "84=2²×3×7, so print 2 3 7."
+        },
+        {
+          "input": "64\n",
+          "expected": "2",
+          "explanation": "64=2⁶; print 2 only once."
+        },
+        {
+          "input": "1\n",
+          "expected": "NONE",
+          "explanation": "One has no prime factors."
+        }
+      ],
+      "hints": [
+        "Try candidate divisors in increasing order.",
+        "Remove all copies of a factor after finding it.",
+        "If the remaining value exceeds one after the loop, it must be prime."
+      ],
+      "approaches": [
+        {
+          "name": "Trial division with shrinking remainder",
+          "idea": "Strip prime powers as they are found.",
+          "steps": [
+            "Loop i from 2 while i <= n/i.",
+            "When i divides n, print i once and repeatedly divide n by i.",
+            "After the loop, print n if n>1; handle original n=1 separately."
+          ],
+          "time": "O(sqrt(original n)) worst case",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "n=84; i=2 divides it. Print 2 and divide twice: n=21.",
+        "i=3 divides 21. Print 3 and divide once: n=7.",
+        "Next candidate exceeds the square root of 7.",
+        "Remaining 7 is prime; print 7."
+      ],
+      "mistakes": [
+        "Do not print a prime again for every occurrence.",
+        "Do not forget the leftover factor.",
+        "One is not a prime factor."
+      ],
+      "solution": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    if (n == 1) { cout << \"NONE\\n\"; return 0; }\n    for (long long i = 2; i <= n/i; ++i) {\n        if (n%i == 0) { cout << i << ' '; while (n%i == 0) n /= i; }\n    }\n    if (n > 1) cout << n;\n    cout << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "Original hard-codes 84; exercise accepts input and defines empty output as NONE."
+    },
+    "maths-sieve": {
+      "module": "maths",
+      "sourcePath": "03_MATHS/24_SieveofEratosthenes.cpp",
+      "statement": "Count prime numbers strictly less than n using the Sieve of Eratosthenes.",
+      "input": "Read one integer n.",
+      "output": "Print the count of primes p satisfying 2 ≤ p < n.",
+      "constraints": "0 ≤ n ≤ 1000000.",
+      "prerequisites": [
+        "Prime numbers",
+        "Arrays",
+        "Nested loops"
+      ],
+      "examples": [
+        {
+          "input": "10\n",
+          "expected": "4",
+          "explanation": "The primes below 10 are 2,3,5,7; count 4."
+        },
+        {
+          "input": "2\n",
+          "expected": "0",
+          "explanation": "The upper endpoint is excluded; no primes below 2."
+        },
+        {
+          "input": "20\n",
+          "expected": "8",
+          "explanation": "2,3,5,7,11,13,17,19: eight primes."
+        }
+      ],
+      "hints": [
+        "A boolean array can represent candidate primality for each index.",
+        "For a prime p, multiples below p*p have already been marked by smaller primes.",
+        "Exclude the upper bound n from the count."
+      ],
+      "approaches": [
+        {
+          "name": "Repeated primality tests",
+          "idea": "Check each candidate individually.",
+          "steps": [
+            "Loop through integers 2 to n−1.",
+            "Use square-root trial division for each.",
+            "Count those with no divisors."
+          ],
+          "time": "O(n sqrt(n)) upper bound",
+          "space": "O(1) auxiliary"
+        },
+        {
+          "name": "Sieve of Eratosthenes",
+          "idea": "Mark composite multiples in one shared array.",
+          "steps": [
+            "Handle n<=2 by printing 0.",
+            "Initialize n flags to true, then set 0 and 1 false.",
+            "For each unmarked p with p*p<n, mark multiples starting at p*p as false.",
+            "Count true flags from 2 to n−1."
+          ],
+          "time": "O(n log log n) for large n",
+          "space": "O(n) flags"
+        }
+      ],
+      "dryRun": [
+        "n=10: candidates 2 through 9.",
+        "p=2: mark 4,6,8 composite.",
+        "p=3: mark 9 composite.",
+        "No further p has p*p<10.",
+        "Remaining 2,3,5,7; count=4."
+      ],
+      "mistakes": [
+        "0 and 1 are not prime.",
+        "Do not count n itself.",
+        "Start at p*p, not p, or the prime will be marked composite.",
+        "Handle n=0 and n=1 before indexing the flag array."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    long long n; cin >> n;\n    if (n <= 2) { cout << \"0\\n\"; return 0; }\n    vector<bool> isPrime(n,true); isPrime[0]=isPrime[1]=false;\n    for (long long p=2; p*p<n; ++p) if (isPrime[p])\n        for (long long j=p*p; j<n; j+=p) isPrime[j]=false;\n    int count=0;\n    for (long long i=2; i<n; ++i) if (isPrime[i]) ++count;\n    cout << count << '\\n';\n    return 0;\n}\n",
+      "sourceCaution": "Original hard-codes n=10; this exercise takes input and retains the strictly-less-than contract."
+    }
+  }
+}

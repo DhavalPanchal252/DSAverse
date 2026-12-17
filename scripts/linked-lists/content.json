@@ -1,0 +1,1270 @@
+{
+  "problems": [
+    {
+      "id": "ll-node",
+      "title": "Create a singly linked-list node",
+      "level": "Foundation",
+      "description": "Construct one node containing the supplied value and a null next pointer.",
+      "contract": "Read one integer x. Print x followed by NULL. -1000000 ≤ x ≤ 1000000.",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nint main() {\n    int x; cin >> x;\n    // TODO: implement the linked-list algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "10\n",
+          "expected": "10 NULL"
+        },
+        {
+          "input": "0\n",
+          "expected": "0 NULL"
+        },
+        {
+          "input": "-7\n",
+          "expected": "-7 NULL"
+        }
+      ]
+    },
+    {
+      "id": "ll-array-to-list",
+      "title": "Convert array to linked list",
+      "level": "Foundation",
+      "description": "Build a singly linked list in the same order as the supplied array, then traverse it.",
+      "contract": "Read n, followed by n integer node values. Print the resulting list in order, separated by spaces, or NONE for an empty list. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = nullptr;\n    // Read n values and build the list yourself.\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n3 1 4\n",
+          "expected": "3 1 4"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "1\n-2\n",
+          "expected": "-2"
+        }
+      ]
+    },
+    {
+      "id": "ll-length",
+      "title": "Length of a linked list",
+      "level": "Foundation",
+      "description": "Count the number of nodes in a singly linked list.",
+      "contract": "Read n, followed by n integer node values. Print one integer: its length. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n5 5 1\n",
+          "expected": "3"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        },
+        {
+          "input": "1\n2\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "ll-search",
+      "title": "Search in a linked list",
+      "level": "Foundation",
+      "description": "Determine whether a node with the requested data exists.",
+      "contract": "Read n, followed by n integer node values. Then read target x. Print YES if found, otherwise NO. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. Target has the same value bounds.",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    int x; cin >> x;\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n2 9 2\n9\n",
+          "expected": "YES"
+        },
+        {
+          "input": "2\n1 3\n4\n",
+          "expected": "NO"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "ll-delete",
+      "title": "Delete a node from a linked list",
+      "level": "Intermediate",
+      "description": "Apply one deletion: first node, last node, zero-based position, or first matching value. An absent target, invalid position or empty list is unchanged.",
+      "contract": "Read n, followed by n integer node values. Then read FRONT, BACK, POS k, or VALUE x. Print the resulting list in order, separated by spaces, or NONE for an empty list. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. -1000000 ≤ k,x ≤ 1000000.",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 2 3\nFRONT\n",
+          "expected": "2 3"
+        },
+        {
+          "input": "3\n4 7 4\nVALUE 4\n",
+          "expected": "7 4"
+        },
+        {
+          "input": "1\n9\nBACK\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "ll-insert",
+      "title": "Insert a node into a linked list",
+      "level": "Intermediate",
+      "description": "Insert a node at the front, back, zero-based position, before the first matching target, or after the first matching target. Invalid positions or absent targets leave the list unchanged.",
+      "contract": "Read n, followed by n integer node values. Then read FRONT x, BACK x, POS k x, BEFORE t x, or AFTER t x. Print the resulting list in order, separated by spaces, or NONE for an empty list. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. -1000000 ≤ x,k,t ≤ 1000000; insertion at index n is valid.",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2\n1 3\nPOS 1 2\n",
+          "expected": "1 2 3"
+        },
+        {
+          "input": "0\n\nBACK 8\n",
+          "expected": "8"
+        },
+        {
+          "input": "3\n2 4 2\nAFTER 2 9\n",
+          "expected": "2 9 4 2"
+        }
+      ]
+    },
+    {
+      "id": "ll-middle",
+      "title": "Find the middle node",
+      "level": "Intermediate",
+      "description": "Find the middle node; for even length choose the second middle.",
+      "contract": "Read n, followed by n integer node values. Print the middle node data, or NONE if empty. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n1 2 3 4\n",
+          "expected": "3"
+        },
+        {
+          "input": "3\n7 8 9\n",
+          "expected": "8"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "ll-reverse",
+      "title": "Reverse a singly linked list",
+      "level": "Intermediate",
+      "description": "Reverse the links of the list in place.",
+      "contract": "Read n, followed by n integer node values. Print the resulting list in order, separated by spaces, or NONE for an empty list. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "3 2 1"
+        },
+        {
+          "input": "1\n4\n",
+          "expected": "4"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "ll-cycle",
+      "title": "Detect a cycle",
+      "level": "Intermediate",
+      "description": "Determine whether following next pointers ever revisits a node.",
+      "contract": "Read n, followed by n integer node values. Then read pos: -1 means no cycle; otherwise connect the tail to the node at zero-based index pos. Print YES if a cycle exists, otherwise NO. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. pos=-1 or 0 ≤ pos < n; for n=0, pos=-1.",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    int pos; cin >> pos;\n    Node* tail = nullptr;\n    Node* entry = nullptr;\n    int index = 0;\n    for (Node* p = head; p; p = p->next, ++index) {\n        if (index == pos) entry = p;\n        tail = p;\n    }\n    if (tail) tail->next = entry;\n    // Analyze the cycle before breaking the link for cleanup.\n    // TODO: implement the linked-list algorithm and print the result.\n    if (tail) tail->next = nullptr;\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 2 3\n1\n",
+          "expected": "YES"
+        },
+        {
+          "input": "2\n2 2\n-1\n",
+          "expected": "NO"
+        },
+        {
+          "input": "1\n7\n0\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "ll-cycle-entry",
+      "title": "Find the starting node of a cycle",
+      "level": "Intermediate",
+      "description": "Find the zero-based index of the first node belonging to the cycle.",
+      "contract": "Read n, followed by n integer node values. Then read pos: -1 means no cycle; otherwise connect the tail to the node at zero-based index pos. Print its index, or -1 if there is no cycle. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. pos=-1 or 0 ≤ pos < n; for n=0, pos=-1.",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    int pos; cin >> pos;\n    Node* tail = nullptr;\n    Node* entry = nullptr;\n    int index = 0;\n    for (Node* p = head; p; p = p->next, ++index) {\n        if (index == pos) entry = p;\n        tail = p;\n    }\n    if (tail) tail->next = entry;\n    // Analyze the cycle before breaking the link for cleanup.\n    // TODO: implement the linked-list algorithm and print the result.\n    if (tail) tail->next = nullptr;\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n5 5 5 5\n2\n",
+          "expected": "2"
+        },
+        {
+          "input": "1\n9\n0\n",
+          "expected": "0"
+        },
+        {
+          "input": "2\n1 2\n-1\n",
+          "expected": "-1"
+        }
+      ]
+    },
+    {
+      "id": "ll-cycle-length",
+      "title": "Length of a linked-list cycle",
+      "level": "Intermediate",
+      "description": "Count the distinct nodes in the cycle, or zero if the list is acyclic.",
+      "contract": "Read n, followed by n integer node values. Then read pos: -1 means no cycle; otherwise connect the tail to the node at zero-based index pos. Print one integer. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. pos=-1 or 0 ≤ pos < n; for n=0, pos=-1.",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    int pos; cin >> pos;\n    Node* tail = nullptr;\n    Node* entry = nullptr;\n    int index = 0;\n    for (Node* p = head; p; p = p->next, ++index) {\n        if (index == pos) entry = p;\n        tail = p;\n    }\n    if (tail) tail->next = entry;\n    // Analyze the cycle before breaking the link for cleanup.\n    // TODO: implement the linked-list algorithm and print the result.\n    if (tail) tail->next = nullptr;\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n1 2 3 4\n1\n",
+          "expected": "3"
+        },
+        {
+          "input": "1\n8\n0\n",
+          "expected": "1"
+        },
+        {
+          "input": "2\n1 2\n-1\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "ll-palindrome",
+      "title": "Check palindrome linked list",
+      "level": "Intermediate",
+      "description": "Determine whether node values form a palindrome; preserve the original list after checking.",
+      "contract": "Read n, followed by n integer node values. Print YES or NO. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n1 2 2 1\n",
+          "expected": "YES"
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "NO"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "ll-odd-even",
+      "title": "Odd-even position linked list",
+      "level": "Intermediate",
+      "description": "Reorder nodes by their original one-based positions: odd positions first, then even positions, preserving relative order within both groups.",
+      "contract": "Read n, followed by n integer node values. Print the resulting list in order, separated by spaces, or NONE for an empty list. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n10 20 30 40 50\n",
+          "expected": "10 30 50 20 40"
+        },
+        {
+          "input": "4\n2 1 4 3\n",
+          "expected": "2 4 1 3"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "ll-remove-nth",
+      "title": "Remove the Nth node from the end",
+      "level": "Intermediate",
+      "description": "Remove the kth node counting from the tail (k=1 is the last). Invalid k leaves the list unchanged.",
+      "contract": "Read n, followed by n integer node values. Then read k. Print the resulting list in order, separated by spaces, or NONE for an empty list. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. -1000000 ≤ k ≤ 1000000.",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    int k; cin >> k;\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 2 3 4 5\n2\n",
+          "expected": "1 2 3 5"
+        },
+        {
+          "input": "1\n9\n1\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "2\n2 3\n3\n",
+          "expected": "2 3"
+        }
+      ]
+    },
+    {
+      "id": "ll-delete-middle",
+      "title": "Delete the middle node",
+      "level": "Intermediate",
+      "description": "Remove the middle node. For an even-length list remove the second middle; an empty list stays empty.",
+      "contract": "Read n, followed by n integer node values. Print the resulting list in order, separated by spaces, or NONE for an empty list. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n1 2 3 4\n",
+          "expected": "1 2 4"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "1 3"
+        }
+      ]
+    },
+    {
+      "id": "ll-sort",
+      "title": "Sort a linked list using merge sort",
+      "level": "Advanced",
+      "description": "Sort the list in nondecreasing order by relinking the existing nodes.",
+      "contract": "Read n, followed by n integer node values. Print the resulting list in order, separated by spaces, or NONE for an empty list. 0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    // TODO: implement the linked-list algorithm and print the result.\n    destroy(head);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n4 2 1 3\n",
+          "expected": "1 2 3 4"
+        },
+        {
+          "input": "4\n3 -1 3 0\n",
+          "expected": "-1 0 3 3"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "ll-node": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/1_node.cpp",
+      "statement": "Construct one node containing the supplied value and a null next pointer.",
+      "input": "Read one integer x.",
+      "output": "Print x followed by NULL.",
+      "constraints": "-1000000 ≤ x ≤ 1000000.",
+      "prerequisites": [
+        "C++ variables and pointers",
+        "Structs and constructors"
+      ],
+      "examples": [
+        {
+          "input": "10\n",
+          "expected": "10 NULL",
+          "explanation": "The new node stores 10 and has no successor."
+        },
+        {
+          "input": "0\n",
+          "expected": "0 NULL",
+          "explanation": "Zero is a valid stored value."
+        },
+        {
+          "input": "-7\n",
+          "expected": "-7 NULL",
+          "explanation": "Negative node data is allowed."
+        }
+      ],
+      "hints": [
+        "A node stores data and a pointer.",
+        "Initialize next to nullptr."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A node constructor initializes its fields, not its address.",
+          "steps": [
+            "Read x.",
+            "Allocate Node(x).",
+            "Print data and NULL if next is nullptr; release the node."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "Read x=10.",
+        "Allocate a node with data=10 and next=nullptr.",
+        "Print 10 NULL, then delete the node."
+      ],
+      "mistakes": [
+        "Do not print a raw memory address; it changes between runs.",
+        "Do not leave next uninitialized."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nint main() {\n    int x; cin >> x;\n    Node* node = new Node(x);\n    cout << node->data << ' ' << (node->next == nullptr ? \"NULL\" : \"LINKED\");\n    delete node;\n    return 0;\n}\n",
+      "sourceCaution": "The source prints a process-specific address. The arena checks stable data and NULL instead."
+    },
+    "ll-array-to-list": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/2_convertArrayToList.cpp",
+      "statement": "Build a singly linked list in the same order as the supplied array, then traverse it.",
+      "input": "Read n, followed by n integer node values.",
+      "output": "Print the resulting list in order, separated by spaces, or NONE for an empty list.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "prerequisites": [
+        "C++ variables and pointers",
+        "Structs and constructors"
+      ],
+      "examples": [
+        {
+          "input": "3\n3 1 4\n",
+          "expected": "3 1 4",
+          "explanation": "Each input value becomes a node in order."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE",
+          "explanation": "No nodes are allocated."
+        },
+        {
+          "input": "1\n-2\n",
+          "expected": "-2",
+          "explanation": "One node is both head and tail."
+        }
+      ],
+      "hints": [
+        "Maintain a pointer to the next link to fill.",
+        "Append each node to the tail rather than prepending."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Connect new nodes through their next links and then traverse from head.",
+          "steps": [
+            "Start with head=nullptr.",
+            "For each value allocate a node and assign the current tail link.",
+            "Advance the tail link, then traverse from head."
+          ],
+          "time": "O(n)",
+          "space": "O(n) for the constructed nodes; O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Input [3,1,4]: head becomes 3.",
+        "Append 1 after 3, then 4 after 1.",
+        "Traverse 3 → 1 → 4 → null."
+      ],
+      "mistakes": [
+        "Do not dereference the first element when n=0.",
+        "Prepending reverses the order."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    printList(head);\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Supports empty lists and uses NONE for empty output. The reference constructs the list with readList; the starter leaves construction to the learner."
+    },
+    "ll-length": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/3_lengthOfList.cpp",
+      "statement": "Count the number of nodes in a singly linked list.",
+      "input": "Read n, followed by n integer node values.",
+      "output": "Print one integer: its length.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "3\n5 5 1\n",
+          "expected": "3",
+          "explanation": "Repeated values are separate nodes."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "An empty list has length zero."
+        },
+        {
+          "input": "1\n2\n",
+          "expected": "1",
+          "explanation": "One node counts as one."
+        }
+      ],
+      "hints": [
+        "Use a counter starting at zero.",
+        "Move through next until nullptr."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Each visited node contributes one to the count.",
+          "steps": [
+            "Initialize count=0.",
+            "Visit each node once and increment count.",
+            "Print count when the pointer is null."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Start at 5 in 5→5→1.",
+        "Count rises to 1, 2, then 3.",
+        "The next pointer is null, so print 3."
+      ],
+      "mistakes": [
+        "Do not count distinct values.",
+        "Do not dereference a null pointer."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    int count = 0;\n    for (Node* p = head; p; p = p->next) ++count;\n    cout << count;\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Standardizes console I/O and adds safe empty-list handling."
+    },
+    "ll-search": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/4_searchInList.cpp",
+      "statement": "Determine whether a node with the requested data exists.",
+      "input": "Read n, followed by n integer node values. Then read target x.",
+      "output": "Print YES if found, otherwise NO.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. Target has the same value bounds.",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "3\n2 9 2\n9\n",
+          "expected": "YES",
+          "explanation": "9 is stored in the second node."
+        },
+        {
+          "input": "2\n1 3\n4\n",
+          "expected": "NO",
+          "explanation": "4 is absent."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "NO",
+          "explanation": "An empty list contains no target."
+        }
+      ],
+      "hints": [
+        "Compare data, not pointer addresses.",
+        "A match can end the search immediately."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Walk from head until finding a matching data value or reaching null.",
+          "steps": [
+            "Read the target.",
+            "Check each visited node.",
+            "Return YES on a match; otherwise NO."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 2→9→2, target=9.",
+        "2 differs; advance to 9.",
+        "A match is found; print YES."
+      ],
+      "mistakes": [
+        "Do not assume the list is sorted.",
+        "Handle empty lists."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    int x; cin >> x;\n    bool found = false;\n    for (Node* p = head; p; p = p->next)\n        if (p->data == x) { found = true; break; }\n    cout << (found ? \"YES\" : \"NO\");\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "The source demo searches for a fixed zero; the arena reads the target and uses YES/NO."
+    },
+    "ll-delete": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/5_deletion.cpp",
+      "statement": "Apply one deletion: first node, last node, zero-based position, or first matching value. An absent target, invalid position or empty list is unchanged.",
+      "input": "Read n, followed by n integer node values. Then read FRONT, BACK, POS k, or VALUE x.",
+      "output": "Print the resulting list in order, separated by spaces, or NONE for an empty list.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. -1000000 ≤ k,x ≤ 1000000.",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 2 3\nFRONT\n",
+          "expected": "2 3",
+          "explanation": "Removing the head updates head."
+        },
+        {
+          "input": "3\n4 7 4\nVALUE 4\n",
+          "expected": "7 4",
+          "explanation": "Only the first matching 4 is removed."
+        },
+        {
+          "input": "1\n9\nBACK\n",
+          "expected": "NONE",
+          "explanation": "Removing the only node leaves null."
+        }
+      ],
+      "hints": [
+        "A pointer to the link pointing at the target simplifies head deletion.",
+        "Save the target and bypass it before freeing it."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Find the link owning the target node, redirect it, and delete the detached node.",
+          "steps": [
+            "Select the deletion mode.",
+            "Traverse to the relevant link, if it exists.",
+            "Assign that link to the target next and delete the target."
+          ],
+          "time": "O(n) worst case; FRONT O(1)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 4→7→4, VALUE 4 matches head.",
+        "Redirect head to 7; delete the old first node.",
+        "The result is 7→4."
+      ],
+      "mistakes": [
+        "Do not delete all occurrences for VALUE.",
+        "Never dereference a missing node or use a node after delete."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    string op; cin >> op;\n    Node** link = &head;\n    if (op == \"BACK\") {\n        while (*link && (*link)->next) link = &((*link)->next);\n    } else if (op == \"POS\") {\n        int k; cin >> k;\n        if (k < 0) { printList(head); destroy(head); return 0; }\n        while (*link && k-- > 0) link = &((*link)->next);\n    } else if (op == \"VALUE\") {\n        int x; cin >> x;\n        while (*link && (*link)->data != x) link = &((*link)->next);\n    }\n    if (*link) {\n        Node* victim = *link;\n        *link = victim->next;\n        delete victim;\n    }\n    printList(head);\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Combines the four source deletion variants in a single operation-based console contract."
+    },
+    "ll-insert": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/6_insertion.cpp",
+      "statement": "Insert a node at the front, back, zero-based position, before the first matching target, or after the first matching target. Invalid positions or absent targets leave the list unchanged.",
+      "input": "Read n, followed by n integer node values. Then read FRONT x, BACK x, POS k x, BEFORE t x, or AFTER t x.",
+      "output": "Print the resulting list in order, separated by spaces, or NONE for an empty list.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. -1000000 ≤ x,k,t ≤ 1000000; insertion at index n is valid.",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "2\n1 3\nPOS 1 2\n",
+          "expected": "1 2 3",
+          "explanation": "Insert at index 1 before 3."
+        },
+        {
+          "input": "0\n\nBACK 8\n",
+          "expected": "8",
+          "explanation": "Appending to empty list creates head."
+        },
+        {
+          "input": "3\n2 4 2\nAFTER 2 9\n",
+          "expected": "2 9 4 2",
+          "explanation": "Insert after the first matching 2."
+        }
+      ],
+      "hints": [
+        "Find the link where the new node should be attached.",
+        "Set newNode->next before overwriting that link."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Locate the insertion link and splice a new node into it.",
+          "steps": [
+            "Read operation and arguments.",
+            "Locate the correct link; reject missing target or invalid index.",
+            "Allocate new node, point it to the old successor, and update the link."
+          ],
+          "time": "O(n) worst case; FRONT O(1)",
+          "space": "O(1) auxiliary plus one new node"
+        }
+      ],
+      "dryRun": [
+        "For 1→3 and POS 1 2, find the link after 1.",
+        "Set new node 2 next to 3.",
+        "Change node 1 next to 2."
+      ],
+      "mistakes": [
+        "Do not allocate a node until the insertion is valid.",
+        "Position n is a valid append, but n+1 is not."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    string op; cin >> op;\n    int x = 0;\n    bool valid = true;\n    Node** link = &head;\n    if (op == \"FRONT\" || op == \"BACK\") {\n        cin >> x;\n        if (op == \"BACK\") while (*link) link = &((*link)->next);\n    } else if (op == \"POS\") {\n        int k; cin >> k >> x;\n        if (k < 0) valid = false;\n        else {\n            while (*link && k > 0) { link = &((*link)->next); --k; }\n            valid = k == 0;\n        }\n    } else {\n        int t; cin >> t >> x;\n        while (*link && (*link)->data != t) link = &((*link)->next);\n        valid = *link != nullptr;\n        if (valid && op == \"AFTER\") link = &((*link)->next);\n    }\n    if (valid) {\n        Node* node = new Node(x);\n        node->next = *link;\n        *link = node;\n    }\n    printList(head);\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Combines the five source insertion variants; indices are zero-based."
+    },
+    "ll-middle": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/7_middleElement.cpp",
+      "statement": "Find the middle node; for even length choose the second middle.",
+      "input": "Read n, followed by n integer node values.",
+      "output": "Print the middle node data, or NONE if empty.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "4\n1 2 3 4\n",
+          "expected": "3",
+          "explanation": "The second of two middle nodes is 3."
+        },
+        {
+          "input": "3\n7 8 9\n",
+          "expected": "8",
+          "explanation": "8 is the unique middle."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE",
+          "explanation": "No middle exists."
+        }
+      ],
+      "hints": [
+        "Move slow one step and fast two steps.",
+        "When fast reaches null or the last node, slow is at index floor(n/2)."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Use the tortoise-and-hare traversal.",
+          "steps": [
+            "Start both pointers at head.",
+            "Advance while fast and fast->next exist.",
+            "Print slow data if slow is nonnull."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 1→2→3→4, both start at 1.",
+        "After one step slow=2, fast=3.",
+        "After two steps slow=3, fast=null; print 3."
+      ],
+      "mistakes": [
+        "Check fast before fast->next.",
+        "Use the second middle for even lengths."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    Node* slow = head;\n    Node* fast = head;\n    while (fast && fast->next) {\n        slow = slow->next;\n        fast = fast->next->next;\n    }\n    if (slow) cout << slow->data;\n    else cout << \"NONE\";\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "The source returns a middle pointer and prints the remaining suffix; the arena tests its data only."
+    },
+    "ll-reverse": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/8_reverseLL.cpp",
+      "statement": "Reverse the links of the list in place.",
+      "input": "Read n, followed by n integer node values.",
+      "output": "Print the resulting list in order, separated by spaces, or NONE for an empty list.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "3 2 1",
+          "explanation": "All next links are reversed."
+        },
+        {
+          "input": "1\n4\n",
+          "expected": "4",
+          "explanation": "A single node stays unchanged."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE",
+          "explanation": "Empty remains empty."
+        }
+      ],
+      "hints": [
+        "Save the next pointer before modifying it.",
+        "The previous pointer becomes the new head."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Iterative three-pointer reversal changes next links without allocating new nodes.",
+          "steps": [
+            "Initialize prev=nullptr and curr=head.",
+            "Save curr next; point curr next to prev.",
+            "Advance prev and curr, then use prev as head."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Initially prev=null, curr=1.",
+        "Reverse 1→null, then 2→1.",
+        "Reverse 3→2 and set head=3."
+      ],
+      "mistakes": [
+        "Do not overwrite curr->next before saving it.",
+        "Update head after reversal."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nNode* reverseList(Node* head) {\n    Node* prev = nullptr;\n    while (head) {\n        Node* next = head->next;\n        head->next = prev;\n        prev = head;\n        head = next;\n    }\n    return prev;\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    head = reverseList(head);\n    printList(head);\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Standardizes console I/O and adds safe empty-list handling."
+    },
+    "ll-cycle": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/9_detectCycle.cpp",
+      "statement": "Determine whether following next pointers ever revisits a node.",
+      "input": "Read n, followed by n integer node values. Then read pos: -1 means no cycle; otherwise connect the tail to the node at zero-based index pos.",
+      "output": "Print YES if a cycle exists, otherwise NO.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. pos=-1 or 0 ≤ pos < n; for n=0, pos=-1.",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 2 3\n1\n",
+          "expected": "YES",
+          "explanation": "Tail links back to node at index 1."
+        },
+        {
+          "input": "2\n2 2\n-1\n",
+          "expected": "NO",
+          "explanation": "Equal data is not a cycle."
+        },
+        {
+          "input": "1\n7\n0\n",
+          "expected": "YES",
+          "explanation": "A one-node self-loop is a cycle."
+        }
+      ],
+      "hints": [
+        "Compare node addresses rather than data.",
+        "Use Floyd slow/fast pointers; guard fast and fast->next."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Floyd’s algorithm detects a cycle by comparing pointer identity.",
+          "steps": [
+            "Use slow and fast pointers.",
+            "Advance slow by one and fast by two.",
+            "A meeting means a cycle; reaching null means no cycle."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 1→2→3 with tail→2, slow and fast start at 1.",
+        "Slow advances to 2; fast advances to 3.",
+        "After another iteration they meet at 3; print YES."
+      ],
+      "mistakes": [
+        "Do not traverse a cyclic list until null.",
+        "Treat a self-loop as a real cycle."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nNode* meeting(Node* head) {\n    Node* slow = head;\n    Node* fast = head;\n    while (fast && fast->next) {\n        slow = slow->next;\n        fast = fast->next->next;\n        if (slow == fast) return slow;\n    }\n    return nullptr;\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    int pos; cin >> pos;\n    Node* tail = nullptr;\n    Node* entry = nullptr;\n    int index = 0;\n    for (Node* p = head; p; p = p->next, ++index) {\n        if (index == pos) entry = p;\n        tail = p;\n    }\n    if (tail) tail->next = entry;\n    cout << (meeting(head) ? \"YES\" : \"NO\");\n    if (tail) tail->next = nullptr;\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Replaces fixed cycle construction with explicit pos input. Cycle-entry output uses index, not data; self-loops are supported."
+    },
+    "ll-cycle-entry": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/10_startingPointInLoopLL.cpp",
+      "statement": "Find the zero-based index of the first node belonging to the cycle.",
+      "input": "Read n, followed by n integer node values. Then read pos: -1 means no cycle; otherwise connect the tail to the node at zero-based index pos.",
+      "output": "Print its index, or -1 if there is no cycle.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. pos=-1 or 0 ≤ pos < n; for n=0, pos=-1.",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "4\n5 5 5 5\n2\n",
+          "expected": "2",
+          "explanation": "The repeated pointer first occurs at index 2, despite identical data."
+        },
+        {
+          "input": "1\n9\n0\n",
+          "expected": "0",
+          "explanation": "The only node loops to itself."
+        },
+        {
+          "input": "2\n1 2\n-1\n",
+          "expected": "-1",
+          "explanation": "There is no cycle."
+        }
+      ],
+      "hints": [
+        "Compare node addresses rather than data.",
+        "Use Floyd slow/fast pointers; guard fast and fast->next."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "After Floyd pointers meet, advance one from head and one from the meeting point at equal speed.",
+          "steps": [
+            "Find a meeting pointer or establish no cycle.",
+            "Start a second pointer at head; move both one step until equal.",
+            "Count steps from head to that pointer; print the index."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 1→2→3→4 with tail→3, a meeting occurs inside the loop.",
+        "Reset one pointer to head and advance both once per step.",
+        "They meet at node 3, index 2."
+      ],
+      "mistakes": [
+        "Do not traverse a cyclic list until null.",
+        "Treat a self-loop as a real cycle."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nNode* meeting(Node* head) {\n    Node* slow = head;\n    Node* fast = head;\n    while (fast && fast->next) {\n        slow = slow->next;\n        fast = fast->next->next;\n        if (slow == fast) return slow;\n    }\n    return nullptr;\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    int pos; cin >> pos;\n    Node* tail = nullptr;\n    Node* entry = nullptr;\n    int index = 0;\n    for (Node* p = head; p; p = p->next, ++index) {\n        if (index == pos) entry = p;\n        tail = p;\n    }\n    if (tail) tail->next = entry;\n    Node* hit = meeting(head);\n    if (!hit) cout << -1;\n    else {\n        Node* p = head;\n        int answer = 0;\n        while (p != hit) { p = p->next; hit = hit->next; ++answer; }\n        cout << answer;\n    }\n    if (tail) tail->next = nullptr;\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Replaces fixed cycle construction with explicit pos input. Cycle-entry output uses index, not data; self-loops are supported."
+    },
+    "ll-cycle-length": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/11_lengthOfLoopLL.cpp",
+      "statement": "Count the distinct nodes in the cycle, or zero if the list is acyclic.",
+      "input": "Read n, followed by n integer node values. Then read pos: -1 means no cycle; otherwise connect the tail to the node at zero-based index pos.",
+      "output": "Print one integer.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. pos=-1 or 0 ≤ pos < n; for n=0, pos=-1.",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "4\n1 2 3 4\n1\n",
+          "expected": "3",
+          "explanation": "Nodes at indices 1, 2, 3 form the loop."
+        },
+        {
+          "input": "1\n8\n0\n",
+          "expected": "1",
+          "explanation": "Self-loop length is one."
+        },
+        {
+          "input": "2\n1 2\n-1\n",
+          "expected": "0",
+          "explanation": "No loop exists."
+        }
+      ],
+      "hints": [
+        "Compare node addresses rather than data.",
+        "Use Floyd slow/fast pointers; guard fast and fast->next."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Once Floyd finds a meeting point, traverse one full lap until returning to it.",
+          "steps": [
+            "Find a cycle meeting point.",
+            "If null, return zero.",
+            "Otherwise walk a complete lap and count nodes."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 1→2→3→4 and tail→2, Floyd meets inside the loop.",
+        "Walk around the loop until revisiting the meeting node.",
+        "Three distinct nodes belong to the cycle."
+      ],
+      "mistakes": [
+        "Do not traverse a cyclic list until null.",
+        "Treat a self-loop as a real cycle."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nNode* meeting(Node* head) {\n    Node* slow = head;\n    Node* fast = head;\n    while (fast && fast->next) {\n        slow = slow->next;\n        fast = fast->next->next;\n        if (slow == fast) return slow;\n    }\n    return nullptr;\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    int pos; cin >> pos;\n    Node* tail = nullptr;\n    Node* entry = nullptr;\n    int index = 0;\n    for (Node* p = head; p; p = p->next, ++index) {\n        if (index == pos) entry = p;\n        tail = p;\n    }\n    if (tail) tail->next = entry;\n    Node* hit = meeting(head);\n    int answer = 0;\n    if (hit) {\n        answer = 1;\n        for (Node* p = hit->next; p != hit; p = p->next) ++answer;\n    }\n    cout << answer;\n    if (tail) tail->next = nullptr;\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Replaces fixed cycle construction with explicit pos input. Cycle-entry output uses index, not data; self-loops are supported."
+    },
+    "ll-palindrome": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/12_palindromLL.cpp",
+      "statement": "Determine whether node values form a palindrome; preserve the original list after checking.",
+      "input": "Read n, followed by n integer node values.",
+      "output": "Print YES or NO.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "4\n1 2 2 1\n",
+          "expected": "YES",
+          "explanation": "The two halves mirror each other."
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "NO",
+          "explanation": "The first and last values differ."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "YES",
+          "explanation": "The empty sequence is a palindrome."
+        }
+      ],
+      "hints": [
+        "Find the end of the first half using slow and fast.",
+        "Reverse the second half, compare, and restore it."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Reverse the latter half temporarily, compare paired values, and restore pointers.",
+          "steps": [
+            "Find the first-half end.",
+            "Reverse its successor chain and compare against the first half.",
+            "Restore the reversed half, then print the result."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 1→2→2→1, first half ends at the first 2.",
+        "Reverse second half to 1→2; compare 1 and 2 pairs.",
+        "Reverse it back; print YES."
+      ],
+      "mistakes": [
+        "Do not return early on mismatch before restoring.",
+        "Do not compare the middle node twice."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nNode* reverseList(Node* head) {\n    Node* prev = nullptr;\n    while (head) {\n        Node* next = head->next;\n        head->next = prev;\n        prev = head;\n        head = next;\n    }\n    return prev;\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    bool ok = true;\n    if (head && head->next) {\n        Node* slow = head;\n        Node* fast = head;\n        while (fast->next && fast->next->next) {\n            slow = slow->next; fast = fast->next->next;\n        }\n        Node* second = reverseList(slow->next);\n        Node* a = head;\n        for (Node* b = second; b; b = b->next, a = a->next)\n            if (a->data != b->data) ok = false;\n        slow->next = reverseList(second);\n    }\n    cout << (ok ? \"YES\" : \"NO\");\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Restores links after checking, unlike the source demonstration."
+    },
+    "ll-odd-even": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/13_evenOddLL.cpp",
+      "statement": "Reorder nodes by their original one-based positions: odd positions first, then even positions, preserving relative order within both groups.",
+      "input": "Read n, followed by n integer node values.",
+      "output": "Print the resulting list in order, separated by spaces, or NONE for an empty list.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "5\n10 20 30 40 50\n",
+          "expected": "10 30 50 20 40",
+          "explanation": "Odd indices 1,3,5 precede 2,4."
+        },
+        {
+          "input": "4\n2 1 4 3\n",
+          "expected": "2 4 1 3",
+          "explanation": "Grouping uses positions, not values."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE",
+          "explanation": "Nothing to reorder."
+        }
+      ],
+      "hints": [
+        "Keep the original second node as the even chain head.",
+        "Advance odd and even pointers alternately."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Split the existing links into odd/even chains and concatenate them.",
+          "steps": [
+            "Set odd=head and even=head->next.",
+            "Rewire each chain to its next node of the same positional parity.",
+            "Attach the saved even head after the final odd node."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 10→20→30→40→50, odd starts at 10, even at 20.",
+        "Advance odd link to 30 then 50; even to 40.",
+        "Join 50 to 20, giving 10 30 50 20 40."
+      ],
+      "mistakes": [
+        "Do not group by value parity.",
+        "Save evenHead before advancing even."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    if (head && head->next) {\n        Node* odd = head;\n        Node* even = head->next;\n        Node* evenHead = even;\n        while (even && even->next) {\n            odd->next = even->next;\n            odd = odd->next;\n            even->next = odd->next;\n            even = even->next;\n        }\n        odd->next = evenHead;\n    }\n    printList(head);\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Standardizes console I/O and adds safe empty-list handling."
+    },
+    "ll-remove-nth": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/14_removeNthNodeFromEndLL.cpp",
+      "statement": "Remove the kth node counting from the tail (k=1 is the last). Invalid k leaves the list unchanged.",
+      "input": "Read n, followed by n integer node values. Then read k.",
+      "output": "Print the resulting list in order, separated by spaces, or NONE for an empty list.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000]. -1000000 ≤ k ≤ 1000000.",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 3 4 5\n2\n",
+          "expected": "1 2 3 5",
+          "explanation": "The second node from the end is 4."
+        },
+        {
+          "input": "1\n9\n1\n",
+          "expected": "NONE",
+          "explanation": "Removing the last remaining node yields empty."
+        },
+        {
+          "input": "2\n2 3\n3\n",
+          "expected": "2 3",
+          "explanation": "k=3 is out of bounds."
+        }
+      ],
+      "hints": [
+        "A dummy predecessor makes head removal uniform.",
+        "Advance fast k steps; then maintain the gap."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Maintain a k-node gap between two pointers so slow stops before the target.",
+          "steps": [
+            "If k is nonpositive, leave list unchanged.",
+            "Advance fast k times from a dummy predecessor; reject if impossible.",
+            "Advance both until fast is at the tail, bypass and delete slow next."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 1→2→3→4→5 and k=2, fast starts two nodes ahead.",
+        "Move together until fast reaches 5 and slow reaches 3.",
+        "Bypass 4 and delete it."
+      ],
+      "mistakes": [
+        "k=0 is invalid.",
+        "Handle head deletion and k greater than length."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    int k; cin >> k;\n    Node dummy(0); dummy.next = head;\n    Node* fast = &dummy;\n    if (k > 0) {\n        while (k > 0 && fast) { fast = fast->next; --k; }\n        if (fast) {\n            Node* slow = &dummy;\n            while (fast->next) { fast = fast->next; slow = slow->next; }\n            Node* victim = slow->next;\n            slow->next = victim->next;\n            delete victim;\n        }\n    }\n    head = dummy.next;\n    printList(head);\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Defines invalid k as a no-op and safely frees the removed node."
+    },
+    "ll-delete-middle": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/15_deleteMiddleElementLL.cpp",
+      "statement": "Remove the middle node. For an even-length list remove the second middle; an empty list stays empty.",
+      "input": "Read n, followed by n integer node values.",
+      "output": "Print the resulting list in order, separated by spaces, or NONE for an empty list.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "4\n1 2 3 4\n",
+          "expected": "1 2 4",
+          "explanation": "Delete the second middle, 3."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "NONE",
+          "explanation": "The single node is the middle."
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "1 3",
+          "explanation": "Delete node 2."
+        }
+      ],
+      "hints": [
+        "Find the middle and keep its predecessor.",
+        "Use a dummy to handle a one-node list."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Slow and fast locate the middle while a previous pointer remembers its predecessor.",
+          "steps": [
+            "Create a dummy node before head.",
+            "Move slow and fast, updating prev before slow.",
+            "If slow exists, bypass and delete it, then use dummy.next as head."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For 1→2→3→4, slow and fast start at 1.",
+        "After two iterations, slow=3 and prev=2.",
+        "Link 2 to 4 and delete 3."
+      ],
+      "mistakes": [
+        "Do not lose the predecessor.",
+        "The second middle is index floor(n/2)."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    Node dummy(0); dummy.next = head;\n    Node* prev = &dummy;\n    Node* slow = head;\n    Node* fast = head;\n    while (fast && fast->next) {\n        prev = slow; slow = slow->next; fast = fast->next->next;\n    }\n    if (slow) { prev->next = slow->next; delete slow; }\n    head = dummy.next;\n    printList(head);\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Standardizes console I/O and adds safe empty-list handling."
+    },
+    "ll-sort": {
+      "module": "linked-lists",
+      "sourcePath": "10_Linked_List/1_singlyLinkedList/16_sortLL.cpp",
+      "statement": "Sort the list in nondecreasing order by relinking the existing nodes.",
+      "input": "Read n, followed by n integer node values.",
+      "output": "Print the resulting list in order, separated by spaces, or NONE for an empty list.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000, 1000000].",
+      "prerequisites": [
+        "C++ pointers and structs",
+        "Singly linked-list traversal"
+      ],
+      "examples": [
+        {
+          "input": "4\n4 2 1 3\n",
+          "expected": "1 2 3 4",
+          "explanation": "Sort both halves and merge."
+        },
+        {
+          "input": "4\n3 -1 3 0\n",
+          "expected": "-1 0 3 3",
+          "explanation": "Duplicates remain and negative values sort correctly."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE",
+          "explanation": "The empty list is already sorted."
+        }
+      ],
+      "hints": [
+        "Split with slow/fast using fast=head->next.",
+        "Disconnect the two halves before recursing."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Top-down merge sort recursively splits and merges lists by rewiring next pointers.",
+          "steps": [
+            "Return lists of length zero or one immediately.",
+            "Find the left-half tail, split, and recursively sort both halves.",
+            "Merge by choosing the smaller head node and appending the remainder."
+          ],
+          "time": "O(n log n)",
+          "space": "O(log n) recursion stack; no auxiliary nodes proportional to n"
+        }
+      ],
+      "dryRun": [
+        "For 4→2→1→3, split into 4→2 and 1→3.",
+        "Recursively sort to 2→4 and 1→3.",
+        "Merge by selecting 1, 2, 3, 4."
+      ],
+      "mistakes": [
+        "Do not forget to break the original link between halves.",
+        "For a two-node list use fast=head->next so both halves shrink."
+      ],
+      "solution": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Node {\n    int data;\n    Node* next = nullptr;\n    explicit Node(int value) : data(value) {}\n};\n\nNode* readList(int n) {\n    Node* head = nullptr;\n    Node** link = &head;\n    for (int i = 0; i < n; ++i) {\n        int x; cin >> x;\n        *link = new Node(x);\n        link = &((*link)->next);\n    }\n    return head;\n}\n\nvoid printList(Node* head) {\n    if (!head) { cout << \"NONE\"; return; }\n    for (Node* p = head; p; p = p->next) {\n        if (p != head) cout << ' ';\n        cout << p->data;\n    }\n}\n\nvoid destroy(Node* head) {\n    while (head) {\n        Node* next = head->next;\n        delete head;\n        head = next;\n    }\n}\n\nNode* mergeLists(Node* a, Node* b) {\n    Node dummy(0);\n    Node* tail = &dummy;\n    while (a && b) {\n        if (a->data <= b->data) { tail->next = a; a = a->next; }\n        else { tail->next = b; b = b->next; }\n        tail = tail->next;\n    }\n    tail->next = a ? a : b;\n    return dummy.next;\n}\n\nNode* sortList(Node* head) {\n    if (!head || !head->next) return head;\n    Node* slow = head;\n    Node* fast = head->next;\n    while (fast && fast->next) { slow = slow->next; fast = fast->next->next; }\n    Node* right = slow->next;\n    slow->next = nullptr;\n    Node* left = sortList(head);\n    right = sortList(right);\n    return mergeLists(left, right);\n}\n\nint main() {\n    int n; cin >> n;\n    Node* head = readList(n);\n    head = sortList(head);\n    printList(head);\n    destroy(head);\n    return 0;\n}\n",
+      "sourceCaution": "Uses a stack dummy during merge and accounts for O(log n) recursive stack space."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "path": "19_DP/6_DP_LIS/43_LongestIncreasingSubsequence.cpp",
+    "sha": "e99cc660ef53a613f9afb538dbd06e52de77b8a7"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/44_LongestIncreasingSubsequenceMethod2.cpp",
+    "sha": "776bd63a27986b521a3fa1ef2857e88837026eb7"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/45_LongestIncreasingSubsequenceMethod3.cpp",
+    "sha": "832a471b6d3ac7dbc55b21d22494dc61f2de9ddf"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/46_PrintLIS.cpp",
+    "sha": "b93f32945384cc54792d1b02eed30d3c0baeb876"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/47_LargestDivisibleSubset.cpp",
+    "sha": "ed47cbff02297ed2720444224ef041b47fdf93f8"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/48_LongestStringChain.cpp",
+    "sha": "5549e6ef5bcad3f6247e369d9655042d31071597"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/49_LongestBitonicSubsequence.cpp",
+    "sha": "22d40e466c0d23c8104fcb1f35ed8ba97930acd8"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/50_NumberOfLongestIncreasingSubsequence.cpp",
+    "sha": "9f1d51648c944415d977e141620ce49f1521fe6e"
+  }
+]

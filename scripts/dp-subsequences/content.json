@@ -1,0 +1,1138 @@
+{
+  "problems": [
+    {
+      "id": "dp-subset-sum",
+      "title": "Subset sum — pick or skip",
+      "level": "Intermediate",
+      "description": "Determine whether some subset of array indices sums exactly to k. Each index may be chosen at most once. The empty subset is allowed.",
+      "contract": "Read n followed by n nonnegative integers. Then read integer k. Print YES if possible, otherwise NO. 0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000. 0 ≤ k ≤ 20,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    // TODO: Determine whether some subset of array indices sums exactly to k. Each index may be chosen at most once. The empty subset is allowed.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n3 34 4 12 5 2\n9\n",
+          "expected": "YES"
+        },
+        {
+          "input": "2\n2 4\n3\n",
+          "expected": "NO"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "dp-partition-equal-subset",
+      "title": "Partition equal subset sum",
+      "level": "Intermediate",
+      "description": "Split all array indices into two labeled complementary subsets with equal sums. Either subset may be empty.",
+      "contract": "Read n followed by n nonnegative integers. Print YES if possible, otherwise NO. 0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    // TODO: Split all array indices into two labeled complementary subsets with equal sums. Either subset may be empty.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n1 5 11 5\n",
+          "expected": "YES"
+        },
+        {
+          "input": "3\n1 2 5\n",
+          "expected": "NO"
+        },
+        {
+          "input": "2\n0 0\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "dp-minimum-sum-partition",
+      "title": "Minimum subset sum difference",
+      "level": "Intermediate",
+      "description": "Partition all indices into two complementary subsets minimizing the absolute difference of their sums. Empty subsets are allowed.",
+      "contract": "Read n followed by n nonnegative integers. Print the minimum absolute difference. 0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    // TODO: Partition all indices into two complementary subsets minimizing the absolute difference of their sums. Empty subsets are allowed.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n1 6 11 5\n",
+          "expected": "1"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-count-subsets-sum",
+      "title": "Count subsets with sum K",
+      "level": "Intermediate",
+      "description": "Count index subsets whose selected values sum exactly to k. Equal values at different indices are distinguishable; an empty subset is allowed.",
+      "contract": "Read n followed by n nonnegative integers. Then read integer k. Print the count modulo 1,000,000,007. 0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000. 0 ≤ k ≤ 20,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    // TODO: Count index subsets whose selected values sum exactly to k. Equal values at different indices are distinguishable; an empty subset is allowed.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n1 2 2 3\n3\n",
+          "expected": "3"
+        },
+        {
+          "input": "3\n0 0 1\n1\n",
+          "expected": "4"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "dp-partitions-difference",
+      "title": "Count partitions with given difference",
+      "level": "Intermediate",
+      "description": "Assign every index to exactly one of two labeled sets A and B, counting assignments with sum(A)−sum(B)=k. Exchanging A and B counts as a different assignment when both satisfy the condition.",
+      "contract": "Read n followed by n nonnegative integers. Then read integer k. Print the count modulo 1,000,000,007. 0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000. 0 ≤ k ≤ 20,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    // TODO: Assign every index to exactly one of two labeled sets A and B, counting assignments with sum(A)−sum(B)=k. Exchanging A and B counts as a different assignment when both satisfy the condition.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n5 2 6 4\n3\n",
+          "expected": "1"
+        },
+        {
+          "input": "2\n1 1\n0\n",
+          "expected": "2"
+        },
+        {
+          "input": "2\n0 0\n0\n",
+          "expected": "4"
+        }
+      ]
+    },
+    {
+      "id": "dp-target-sum",
+      "title": "Target sum — sign assignments",
+      "level": "Intermediate",
+      "description": "Assign a plus or minus sign to every nonnegative array value so the resulting signed sum equals k. Count distinct assignments of signs to indices, including both signs for zero.",
+      "contract": "Read n followed by n nonnegative integers. Then read integer k. Print the count modulo 1,000,000,007. 0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000. −20,000 ≤ k ≤ 20,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    // TODO: Assign a plus or minus sign to every nonnegative array value so the resulting signed sum equals k. Count distinct assignments of signs to indices, including both signs for zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 1 1 1 1\n3\n",
+          "expected": "5"
+        },
+        {
+          "input": "3\n1 2 3\n-2\n",
+          "expected": "1"
+        },
+        {
+          "input": "2\n0 0\n0\n",
+          "expected": "4"
+        }
+      ]
+    },
+    {
+      "id": "dp-knapsack-01",
+      "title": "0/1 knapsack",
+      "level": "Intermediate",
+      "description": "Choose a subset of items of maximum total value with total weight at most W. Each item index may be used at most once; selecting nothing is allowed.",
+      "contract": "Read n and capacity W, followed by n positive integer weights, then n signed integer values. Print the maximum total value. 0 ≤ n ≤ 200; 0 ≤ W ≤ 20,000; 1 ≤ weight[i] ≤ 20,000; −10^9 ≤ value[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n,w;cin >> n >> w;\n    vector<int> weights(n);\n    vector<ll> values(n);\n    for(int& x:weights)cin >> x;\n    for(ll& x:values)cin >> x;\n    // TODO: Choose a subset of items of maximum total value with total weight at most W. Each item index may be used at most once; selecting nothing is allowed.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 6\n3 2 5\n30 40 60\n",
+          "expected": "70"
+        },
+        {
+          "input": "1 6\n2\n5\n",
+          "expected": "5"
+        },
+        {
+          "input": "2 2\n1 1\n-1 -3\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-coin-change-min",
+      "title": "Coin change — minimum coins",
+      "level": "Intermediate",
+      "description": "Using unlimited copies of each denomination, find the minimum number of coins whose total value is exactly k.",
+      "contract": "Read n followed by n distinct positive coin denominations, then the integer amount k. Print the minimum number of coins, or −1 if impossible. 0 ≤ n ≤ 100; 1 ≤ denomination[i] ≤ 20,000; denominations are distinct; 0 ≤ k ≤ 20,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    // TODO: Using unlimited copies of each denomination, find the minimum number of coins whose total value is exactly k.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 2 5\n11\n",
+          "expected": "3"
+        },
+        {
+          "input": "1\n2\n3\n",
+          "expected": "-1"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-coin-change-combinations",
+      "title": "Coin change II — combinations",
+      "level": "Intermediate",
+      "description": "Count unordered combinations of unlimited coins with total amount exactly k. Different orders of the same multiset of denominations are not distinct.",
+      "contract": "Read n followed by n distinct positive coin denominations, then the integer amount k. Print the count modulo 1,000,000,007. 0 ≤ n ≤ 100; 1 ≤ denomination[i] ≤ 20,000; denominations are distinct; 0 ≤ k ≤ 20,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    // TODO: Count unordered combinations of unlimited coins with total amount exactly k. Different orders of the same multiset of denominations are not distinct.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 2 5\n5\n",
+          "expected": "4"
+        },
+        {
+          "input": "2\n2 4\n3\n",
+          "expected": "0"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "dp-knapsack-unbounded",
+      "title": "Unbounded knapsack",
+      "level": "Intermediate",
+      "description": "Choose any nonnegative number of copies of each item type, maximizing total value with total weight at most W. Selecting nothing is allowed.",
+      "contract": "Read n and capacity W, followed by n positive integer weights, then n signed integer values. Print the maximum total value. 0 ≤ n ≤ 200; 0 ≤ W ≤ 20,000; 1 ≤ weight[i] ≤ 20,000; −10^9 ≤ value[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n,w;cin >> n >> w;\n    vector<int> weights(n);\n    vector<ll> values(n);\n    for(int& x:weights)cin >> x;\n    for(ll& x:values)cin >> x;\n    // TODO: Choose any nonnegative number of copies of each item type, maximizing total value with total weight at most W. Selecting nothing is allowed.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 8\n1 3 4 5\n10 40 50 70\n",
+          "expected": "110"
+        },
+        {
+          "input": "1 6\n2\n5\n",
+          "expected": "15"
+        },
+        {
+          "input": "1 5\n1\n-5\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-rod-cutting",
+      "title": "Rod cutting — maximum revenue",
+      "level": "Intermediate",
+      "description": "A rod has integer length n. A piece of length j sells for price[j−1]. Cut into any positive integer lengths totaling exactly n, maximizing revenue. All of the rod must be sold, including when prices are negative.",
+      "contract": "Read n followed by n signed prices for lengths 1 through n. Print the maximum obtainable revenue. 0 ≤ n ≤ 2,000; −10^9 ≤ price[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: A rod has integer length n. A piece of length j sells for price[j−1]. Cut into any positive integer lengths totaling exactly n, maximizing revenue. All of the rod must be sold, including when prices are negative.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n2 5 7 8 10\n",
+          "expected": "12"
+        },
+        {
+          "input": "2\n-5 -20\n",
+          "expected": "-10"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "dp-subset-sum": {
+      "module": "dp",
+      "sourcePath": "19_DP/3_DP_Subsequences/14_SubsetSumProblem.cpp",
+      "statement": "Determine whether some subset of array indices sums exactly to k. Each index may be chosen at most once. The empty subset is allowed.",
+      "input": "Read n followed by n nonnegative integers. Then read integer k.",
+      "output": "Print YES if possible, otherwise NO.",
+      "constraints": "0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000. 0 ≤ k ≤ 20,000.",
+      "examples": [
+        {
+          "input": "6\n3 34 4 12 5 2\n9\n",
+          "expected": "YES",
+          "explanation": "Indices with values 4 and 5 give 9."
+        },
+        {
+          "input": "2\n2 4\n3\n",
+          "expected": "NO",
+          "explanation": "Neither 2, 4, nor their sum equals 3."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "YES",
+          "explanation": "The empty subset has sum zero."
+        }
+      ],
+      "hints": [
+        "Use a Boolean state: existence, not number of choices.",
+        "For one array, iterate s from k down to the current value."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "R(i,s) is true if a subset of the first i indices has sum s",
+          "steps": [
+            "Start with R(0,0)=true and R(0,s>0)=false.",
+            "For each unseen state, combine R(i−1,s) OR R(i−1,s−a[i−1]) when the element fits.",
+            "Cache each result and report reachability at k."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(n·(k+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "R(i,s) is true if a subset of the first i indices has sum s",
+          "steps": [
+            "Initialize the empty-prefix row: R(0,0)=true and R(0,s>0)=false.",
+            "Fill one item/type row at a time; combine R(i−1,s) OR R(i−1,s−a[i−1]) when the element fits.",
+            "Use the final row to report reachability at k."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(n·(k+1))"
+        },
+        {
+          "name": "One-array DP",
+          "idea": "Keep one row; scan sums downward so an index is never reused.",
+          "steps": [
+            "Initialize the empty-prefix array.",
+            "Process each item/type once in the stated loop direction.",
+            "Use the recurrence to update the array, then report reachability at k."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(k+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Start with only sum 0 reachable.",
+        "For [3,4,5] and k=9, after 3 and 4 reach {0,3,4,7}.",
+        "After 5, sum 9 is reachable by 4+5, so print YES."
+      ],
+      "mistakes": [
+        "Do not scan sums upward for a 0/1 choice.",
+        "Do not initialize every sum as reachable.",
+        "Do not treat equal-valued indices as a single index."
+      ],
+      "prerequisites": [
+        "Recursion",
+        "Boolean DP",
+        "0/1 choices"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nvector<char> subsetReach(const vector<int>& a,int k){\n    vector<char> dp(k+1,0);\n    dp[0]=1;\n    for(int x:a)\n        for(int s=k;s>=x;--s)dp[s]=dp[s]||dp[s-x];\n    return dp;\n}\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    cout << (subsetReach(a,k)[k]?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "Uses an empty-prefix base to support n=0. Nonnegative values make the bounded-sum DP valid."
+    },
+    "dp-partition-equal-subset": {
+      "module": "dp",
+      "sourcePath": "19_DP/3_DP_Subsequences/15_PartitionEqualSubsetSum.cpp",
+      "statement": "Split all array indices into two labeled complementary subsets with equal sums. Either subset may be empty.",
+      "input": "Read n followed by n nonnegative integers.",
+      "output": "Print YES if possible, otherwise NO.",
+      "constraints": "0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000.",
+      "examples": [
+        {
+          "input": "4\n1 5 11 5\n",
+          "expected": "YES",
+          "explanation": "{11} and {1,5,5} both sum to 11."
+        },
+        {
+          "input": "3\n1 2 5\n",
+          "expected": "NO",
+          "explanation": "Total is 8, but no subset sums to 4."
+        },
+        {
+          "input": "2\n0 0\n",
+          "expected": "YES",
+          "explanation": "Every partition has sum zero on both sides."
+        }
+      ],
+      "hints": [
+        "An odd total cannot be split equally.",
+        "If total is even, test subset reachability at total/2."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "R(i,s) is true if a subset of the first i indices has sum s",
+          "steps": [
+            "Start with R(0,0)=true and R(0,s>0)=false.",
+            "For each unseen state, combine R(i−1,s) OR R(i−1,s−a[i−1]) when the element fits.",
+            "Cache each result and report reachability at total/2 after checking parity."
+          ],
+          "time": "O(n·(total/2+1))",
+          "space": "O(n·(total/2+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "R(i,s) is true if a subset of the first i indices has sum s",
+          "steps": [
+            "Initialize the empty-prefix row: R(0,0)=true and R(0,s>0)=false.",
+            "Fill one item/type row at a time; combine R(i−1,s) OR R(i−1,s−a[i−1]) when the element fits.",
+            "Use the final row to report reachability at total/2 after checking parity."
+          ],
+          "time": "O(n·(total/2+1))",
+          "space": "O(n·(total/2+1))"
+        },
+        {
+          "name": "One-array DP",
+          "idea": "Keep one row; scan sums downward so an index is never reused.",
+          "steps": [
+            "Initialize the empty-prefix array.",
+            "Process each item/type once in the stated loop direction.",
+            "Use the recurrence to update the array, then report reachability at total/2 after checking parity."
+          ],
+          "time": "O(n·(total/2+1))",
+          "space": "O(total/2+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,5,11,5], total is 22.",
+        "The desired subset sum is 11.",
+        "The index with value 11 alone reaches the target; its complement also sums to 11."
+      ],
+      "mistakes": [
+        "Check parity before division.",
+        "Partition every index, not just two arbitrary subsequences.",
+        "Do not require both subsets to be nonempty under this contract."
+      ],
+      "prerequisites": [
+        "Subset sum",
+        "Parity",
+        "Complementary subsets"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nvector<char> subsetReach(const vector<int>& a,int k){\n    vector<char> dp(k+1,0);\n    dp[0]=1;\n    for(int x:a)\n        for(int s=k;s>=x;--s)dp[s]=dp[s]||dp[s-x];\n    return dp;\n}\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int total=0;\n    for(int x:a)total+=x;\n    if(total%2){cout << \"NO\";return 0;}\n    int k=total/2;\n    cout << (subsetReach(a,k)[k]?\"YES\":\"NO\");\n    return 0;\n}\n"
+    },
+    "dp-minimum-sum-partition": {
+      "module": "dp",
+      "sourcePath": "19_DP/3_DP_Subsequences/16_MinimumSumPartition.cpp",
+      "statement": "Partition all indices into two complementary subsets minimizing the absolute difference of their sums. Empty subsets are allowed.",
+      "input": "Read n followed by n nonnegative integers.",
+      "output": "Print the minimum absolute difference.",
+      "constraints": "0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000.",
+      "examples": [
+        {
+          "input": "4\n1 6 11 5\n",
+          "expected": "1",
+          "explanation": "One side is {11}, the other {1,6,5} with sum 12."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7",
+          "explanation": "The only partition has sums 7 and 0."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "Both sides have sum zero."
+        }
+      ],
+      "hints": [
+        "If one subset sums to s, its complement sums to total−s.",
+        "It suffices to find the largest reachable s≤floor(total/2)."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "R(i,s) is true if a subset of the first i indices has sum s",
+          "steps": [
+            "Start with R(0,0)=true and R(0,s>0)=false.",
+            "For each unseen state, combine R(i−1,s) OR R(i−1,s−a[i−1]) when the element fits.",
+            "Cache each result and scan reachable sums down from floor(total/2) and return total−2s."
+          ],
+          "time": "O(n·(total/2+1))",
+          "space": "O(n·(total/2+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "R(i,s) is true if a subset of the first i indices has sum s",
+          "steps": [
+            "Initialize the empty-prefix row: R(0,0)=true and R(0,s>0)=false.",
+            "Fill one item/type row at a time; combine R(i−1,s) OR R(i−1,s−a[i−1]) when the element fits.",
+            "Use the final row to scan reachable sums down from floor(total/2) and return total−2s."
+          ],
+          "time": "O(n·(total/2+1))",
+          "space": "O(n·(total/2+1))"
+        },
+        {
+          "name": "One-array DP",
+          "idea": "Keep one row; scan sums downward so an index is never reused.",
+          "steps": [
+            "Initialize the empty-prefix array.",
+            "Process each item/type once in the stated loop direction.",
+            "Use the recurrence to update the array, then scan reachable sums down from floor(total/2) and return total−2s."
+          ],
+          "time": "O(n·(total/2+1))",
+          "space": "O(total/2+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,6,11,5], total=23 and the search bound is 11.",
+        "The value 11 makes sum 11 reachable.",
+        "The complement sums to 12, so the optimum is 23−22=1."
+      ],
+      "mistakes": [
+        "Do not minimize one subset’s sum alone.",
+        "Do not assume floor(total/2) is always reachable.",
+        "Do not scan sums upward in the one-array 0/1 update."
+      ],
+      "prerequisites": [
+        "Subset sum",
+        "Complement symmetry",
+        "Optimization"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nvector<char> subsetReach(const vector<int>& a,int k){\n    vector<char> dp(k+1,0);\n    dp[0]=1;\n    for(int x:a)\n        for(int s=k;s>=x;--s)dp[s]=dp[s]||dp[s-x];\n    return dp;\n}\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int total=0;\n    for(int x:a)total+=x;\n    auto dp=subsetReach(a,total/2);\n    for(int s=total/2;s>=0;--s){\n        if(dp[s]){cout << total-2*s;return 0;}\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Only sums through total/2 are needed, rather than all sums; empty input gives zero."
+    },
+    "dp-count-subsets-sum": {
+      "module": "dp",
+      "sourcePath": "19_DP/3_DP_Subsequences/17_CountsSubsetswWthSumK.cpp",
+      "statement": "Count index subsets whose selected values sum exactly to k. Equal values at different indices are distinguishable; an empty subset is allowed.",
+      "input": "Read n followed by n nonnegative integers. Then read integer k.",
+      "output": "Print the count modulo 1,000,000,007.",
+      "constraints": "0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000. 0 ≤ k ≤ 20,000.",
+      "examples": [
+        {
+          "input": "4\n1 2 2 3\n3\n",
+          "expected": "3",
+          "explanation": "Choose the 3 alone or the 1 with either index containing 2."
+        },
+        {
+          "input": "3\n0 0 1\n1\n",
+          "expected": "4",
+          "explanation": "The 1 is forced and each zero may be included or skipped."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "1",
+          "explanation": "The empty subset is one valid choice."
+        }
+      ],
+      "hints": [
+        "Replace the Boolean OR by addition of disjoint choice counts.",
+        "Do not stop when the target becomes zero; remaining zero-valued indices can still be chosen."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "C(i,s) counts subsets of the first i indices summing to s",
+          "steps": [
+            "Start with C(0,0)=1 and C(0,s>0)=0.",
+            "For each unseen state, add skip C(i−1,s) and valid pick C(i−1,s−a[i−1]) modulo M.",
+            "Cache each result and return C(n,k)."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(n·(k+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "C(i,s) counts subsets of the first i indices summing to s",
+          "steps": [
+            "Initialize the empty-prefix row: C(0,0)=1 and C(0,s>0)=0.",
+            "Fill one item/type row at a time; add skip C(i−1,s) and valid pick C(i−1,s−a[i−1]) modulo M.",
+            "Use the final row to return C(n,k)."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(n·(k+1))"
+        },
+        {
+          "name": "One-array DP",
+          "idea": "Keep one row; scan sums downward, including 0; a zero doubles all current counts.",
+          "steps": [
+            "Initialize the empty-prefix array.",
+            "Process each item/type once in the stated loop direction.",
+            "Use the recurrence to update the array, then return C(n,k)."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(k+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [0,0,1] and k=1, start dp=[1,0].",
+        "Each zero doubles dp[0], producing 2 then 4.",
+        "When processing 1, dp[1] gains 4; answer 4."
+      ],
+      "mistakes": [
+        "Do not discard zero-valued elements.",
+        "Do not return 1 early just because the remaining sum is zero.",
+        "Use modulo at each addition and descending sums."
+      ],
+      "prerequisites": [
+        "Subset sum",
+        "Counting DP",
+        "Modulo arithmetic"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nll subsetCount(const vector<int>& a,int k){\n    constexpr ll M=1000000007;\n    vector<ll> dp(k+1,0);\n    dp[0]=1;\n    for(int x:a)\n        for(int s=k;s>=x;--s)dp[s]=(dp[s]+dp[s-x])%M;\n    return dp[k];\n}\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    cout << subsetCount(a,k);\n    return 0;\n}\n",
+      "sourceCaution": "Count modulo M avoids source int overflow; empty-prefix base handles zeros and n=0."
+    },
+    "dp-partitions-difference": {
+      "module": "dp",
+      "sourcePath": "19_DP/3_DP_Subsequences/18_CountPartitionsWithGivenDifference.cpp",
+      "statement": "Assign every index to exactly one of two labeled sets A and B, counting assignments with sum(A)−sum(B)=k. Exchanging A and B counts as a different assignment when both satisfy the condition.",
+      "input": "Read n followed by n nonnegative integers. Then read integer k.",
+      "output": "Print the count modulo 1,000,000,007.",
+      "constraints": "0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000. 0 ≤ k ≤ 20,000.",
+      "examples": [
+        {
+          "input": "4\n5 2 6 4\n3\n",
+          "expected": "1",
+          "explanation": "A contains 6 and 4 (sum 10), B contains 5 and 2 (sum 7)."
+        },
+        {
+          "input": "2\n1 1\n0\n",
+          "expected": "2",
+          "explanation": "Either index may be assigned to A; the other belongs to B."
+        },
+        {
+          "input": "2\n0 0\n0\n",
+          "expected": "4",
+          "explanation": "Each zero index has two labeled assignments."
+        }
+      ],
+      "hints": [
+        "Let total=S. Then 2·sum(A)=S+k.",
+        "If k>S or S+k is odd, no assignment is possible."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "C(i,s) counts subsets of the first i indices summing to s",
+          "steps": [
+            "Start with C(0,0)=1 and C(0,s>0)=0.",
+            "For each unseen state, add skip C(i−1,s) and valid pick C(i−1,s−a[i−1]) modulo M.",
+            "Cache each result and count subsets at (total+k)/2 after feasibility checks."
+          ],
+          "time": "O(n·((total+k)/2+1))",
+          "space": "O(n·((total+k)/2+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "C(i,s) counts subsets of the first i indices summing to s",
+          "steps": [
+            "Initialize the empty-prefix row: C(0,0)=1 and C(0,s>0)=0.",
+            "Fill one item/type row at a time; add skip C(i−1,s) and valid pick C(i−1,s−a[i−1]) modulo M.",
+            "Use the final row to count subsets at (total+k)/2 after feasibility checks."
+          ],
+          "time": "O(n·((total+k)/2+1))",
+          "space": "O(n·((total+k)/2+1))"
+        },
+        {
+          "name": "One-array DP",
+          "idea": "Keep one row; scan sums downward, including 0; a zero doubles all current counts.",
+          "steps": [
+            "Initialize the empty-prefix array.",
+            "Process each item/type once in the stated loop direction.",
+            "Use the recurrence to update the array, then count subsets at (total+k)/2 after feasibility checks."
+          ],
+          "time": "O(n·((total+k)/2+1))",
+          "space": "O((total+k)/2+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [5,2,6,4], S=17 and k=3.",
+        "The required A sum is 10; B must then sum to 7.",
+        "Only indices with values 6 and 4 make 10, giving one assignment."
+      ],
+      "mistakes": [
+        "Do not divide an odd numerator with integer truncation.",
+        "Do not divide the result by two: the two sets are labeled.",
+        "Count separate assignments of zero-valued indices."
+      ],
+      "prerequisites": [
+        "Count subsets",
+        "Algebraic reduction",
+        "Parity"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nll subsetCount(const vector<int>& a,int k){\n    constexpr ll M=1000000007;\n    vector<ll> dp(k+1,0);\n    dp[0]=1;\n    for(int x:a)\n        for(int s=k;s>=x;--s)dp[s]=(dp[s]+dp[s-x])%M;\n    return dp[k];\n}\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    int total=0;\n    for(int x:a)total+=x;\n    if(k>total||(total+k)%2){cout << 0;return 0;}\n    cout << subsetCount(a,(total+k)/2);\n    return 0;\n}\n",
+      "sourceCaution": "Clarifies labeled orientation for k=0 and uses modulo instead of overflowing int."
+    },
+    "dp-target-sum": {
+      "module": "dp",
+      "sourcePath": "19_DP/3_DP_Subsequences/19_TargetSum.cpp",
+      "statement": "Assign a plus or minus sign to every nonnegative array value so the resulting signed sum equals k. Count distinct assignments of signs to indices, including both signs for zero.",
+      "input": "Read n followed by n nonnegative integers. Then read integer k.",
+      "output": "Print the count modulo 1,000,000,007.",
+      "constraints": "0 ≤ n ≤ 200; 0 ≤ a[i] ≤ 20,000; sum(a) ≤ 20,000. −20,000 ≤ k ≤ 20,000.",
+      "examples": [
+        {
+          "input": "5\n1 1 1 1 1\n3\n",
+          "expected": "5",
+          "explanation": "Choose exactly one index to have a minus sign."
+        },
+        {
+          "input": "3\n1 2 3\n-2\n",
+          "expected": "1",
+          "explanation": "Assign minus to 1, plus to 2, and minus to 3: −1+2−3=−2. This is the unique assignment."
+        },
+        {
+          "input": "2\n0 0\n0\n",
+          "expected": "4",
+          "explanation": "All four sign assignments give zero."
+        }
+      ],
+      "hints": [
+        "Let the plus-signed indices form A; its sum must be (total+k)/2.",
+        "Check −total≤k≤total and parity before allocating the table."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "C(i,s) counts subsets of the first i indices summing to s",
+          "steps": [
+            "Start with C(0,0)=1 and C(0,s>0)=0.",
+            "For each unseen state, add skip C(i−1,s) and valid pick C(i−1,s−a[i−1]) modulo M.",
+            "Cache each result and count plus-signed subsets at (total+k)/2 after feasibility checks."
+          ],
+          "time": "O(n·((total+k)/2+1))",
+          "space": "O(n·((total+k)/2+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "C(i,s) counts subsets of the first i indices summing to s",
+          "steps": [
+            "Initialize the empty-prefix row: C(0,0)=1 and C(0,s>0)=0.",
+            "Fill one item/type row at a time; add skip C(i−1,s) and valid pick C(i−1,s−a[i−1]) modulo M.",
+            "Use the final row to count plus-signed subsets at (total+k)/2 after feasibility checks."
+          ],
+          "time": "O(n·((total+k)/2+1))",
+          "space": "O(n·((total+k)/2+1))"
+        },
+        {
+          "name": "One-array DP",
+          "idea": "Keep one row; scan sums downward, including 0; a zero doubles all current counts.",
+          "steps": [
+            "Initialize the empty-prefix array.",
+            "Process each item/type once in the stated loop direction.",
+            "Use the recurrence to update the array, then count plus-signed subsets at (total+k)/2 after feasibility checks."
+          ],
+          "time": "O(n·((total+k)/2+1))",
+          "space": "O((total+k)/2+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For five ones and k=3, total=5.",
+        "Plus-signed elements must sum to 4, meaning four distinct indices are positive.",
+        "There are five choices for the remaining negative index."
+      ],
+      "mistakes": [
+        "Do not reject negative targets automatically.",
+        "Zeros have two distinct signs.",
+        "Do not use an invalid or negative subset target."
+      ],
+      "prerequisites": [
+        "Count partitions",
+        "Sign assignments",
+        "Counting DP"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nll subsetCount(const vector<int>& a,int k){\n    constexpr ll M=1000000007;\n    vector<ll> dp(k+1,0);\n    dp[0]=1;\n    for(int x:a)\n        for(int s=k;s>=x;--s)dp[s]=(dp[s]+dp[s-x])%M;\n    return dp[k];\n}\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    int total=0;\n    for(int x:a)total+=x;\n    if(k < -total || k>total || (total+k)%2){cout << 0;return 0;}\n    cout << subsetCount(a,(total+k)/2);\n    return 0;\n}\n",
+      "sourceCaution": "Explicit modulo, nonnegative magnitudes and signed target; zero has two distinct signs."
+    },
+    "dp-knapsack-01": {
+      "module": "dp",
+      "sourcePath": "19_DP/3_DP_Subsequences/20_01Knapsack.cpp",
+      "statement": "Choose a subset of items of maximum total value with total weight at most W. Each item index may be used at most once; selecting nothing is allowed.",
+      "input": "Read n and capacity W, followed by n positive integer weights, then n signed integer values.",
+      "output": "Print the maximum total value.",
+      "constraints": "0 ≤ n ≤ 200; 0 ≤ W ≤ 20,000; 1 ≤ weight[i] ≤ 20,000; −10^9 ≤ value[i] ≤ 10^9.",
+      "examples": [
+        {
+          "input": "3 6\n3 2 5\n30 40 60\n",
+          "expected": "70",
+          "explanation": "Choose the first two items; weight 5 and value 70."
+        },
+        {
+          "input": "1 6\n2\n5\n",
+          "expected": "5",
+          "explanation": "A single item cannot be reused even when extra capacity remains."
+        },
+        {
+          "input": "2 2\n1 1\n-1 -3\n",
+          "expected": "0",
+          "explanation": "Selecting no items gives the highest value."
+        }
+      ],
+      "hints": [
+        "Use capacity at most w, not exactly w; the empty choice has value zero.",
+        "Descending capacity updates prevent selecting the current index more than once."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "V(i,w) is the maximum value using the first i item types with capacity at most w",
+          "steps": [
+            "Start with V(0,w)=0 for every capacity w.",
+            "For each unseen state, take max of skip V(i−1,w) and valid pick value[i−1]+V(i−1,w−weight[i−1]).",
+            "Cache each result and return V(n,W)."
+          ],
+          "time": "O(n·(W+1))",
+          "space": "O(n·(W+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "V(i,w) is the maximum value using the first i item types with capacity at most w",
+          "steps": [
+            "Initialize the empty-prefix row: V(0,w)=0 for every capacity w.",
+            "Fill one item/type row at a time; take max of skip V(i−1,w) and valid pick value[i−1]+V(i−1,w−weight[i−1]).",
+            "Use the final row to return V(n,W)."
+          ],
+          "time": "O(n·(W+1))",
+          "space": "O(n·(W+1))"
+        },
+        {
+          "name": "One-array DP",
+          "idea": "Keep one row; scan capacities downward.",
+          "steps": [
+            "Initialize the empty-prefix array.",
+            "Process each item/type once in the stated loop direction.",
+            "Use the recurrence to update the array, then return V(n,W)."
+          ],
+          "time": "O(n·(W+1))",
+          "space": "O(W+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For weights [3,2,5], values [30,40,60], capacity 6, start all dp values at 0.",
+        "After the first two items dp[6]=70.",
+        "The third item alone gives 60 and cannot combine with either earlier item within capacity 6; keep 70."
+      ],
+      "mistakes": [
+        "Do not sort greedily by value/weight for indivisible items.",
+        "Do not iterate capacities upward.",
+        "Negative values never force a negative result when empty choice is allowed."
+      ],
+      "prerequisites": [
+        "Subset pick/skip",
+        "Capacity DP",
+        "64-bit totals"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n,w;cin >> n >> w;\n    vector<int> weights(n);\n    vector<ll> values(n);\n    for(int& x:weights)cin >> x;\n    for(ll& x:values)cin >> x;\n    vector<ll> dp(w+1,0);\n    for(int i=0;i<n;++i)\n        for(int c=w;c>=weights[i];--c)\n            dp[c]=max(dp[c],values[i]+dp[c-weights[i]]);\n    cout << dp[w];\n    return 0;\n}\n",
+      "sourceCaution": "Uses positive weights, allows signed values and selecting nothing; 64-bit result prevents overflow."
+    },
+    "dp-coin-change-min": {
+      "module": "dp",
+      "sourcePath": "19_DP/3_DP_Subsequences/21_CoinChange.cpp",
+      "statement": "Using unlimited copies of each denomination, find the minimum number of coins whose total value is exactly k.",
+      "input": "Read n followed by n distinct positive coin denominations, then the integer amount k.",
+      "output": "Print the minimum number of coins, or −1 if impossible.",
+      "constraints": "0 ≤ n ≤ 100; 1 ≤ denomination[i] ≤ 20,000; denominations are distinct; 0 ≤ k ≤ 20,000.",
+      "examples": [
+        {
+          "input": "3\n1 2 5\n11\n",
+          "expected": "3",
+          "explanation": "5+5+1 uses three coins."
+        },
+        {
+          "input": "1\n2\n3\n",
+          "expected": "-1",
+          "explanation": "All possible sums are even."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "0",
+          "explanation": "The empty collection makes zero."
+        }
+      ],
+      "hints": [
+        "Positive denominations ensure every picked coin decreases the remaining amount.",
+        "A same-row pick transition allows unlimited reuse; impossible states need a distinct marker."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "D(i,s) is the fewest coins making exact sum s using the first i denominations",
+          "steps": [
+            "Start with D(0,0)=0 and D(0,s>0)=infinity.",
+            "For each unseen state, take min of skip D(i−1,s) and 1+D(i,s−coin) if the latter is reachable.",
+            "Cache each result and return D(n,k) or −1 if unreachable."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(n·(k+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "D(i,s) is the fewest coins making exact sum s using the first i denominations",
+          "steps": [
+            "Initialize the empty-prefix row: D(0,0)=0 and D(0,s>0)=infinity.",
+            "Fill one item/type row at a time; take min of skip D(i−1,s) and 1+D(i,s−coin) if the latter is reachable.",
+            "Use the final row to return D(n,k) or −1 if unreachable."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(n·(k+1))"
+        },
+        {
+          "name": "One-array DP",
+          "idea": "Keep one row; scan amounts upward for reuse.",
+          "steps": [
+            "Initialize the empty-prefix array.",
+            "Process each item/type once in the stated loop direction.",
+            "Use the recurrence to update the array, then return D(n,k) or −1 if unreachable."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(k+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "With [1,2,5], amount 11, using only 1 gives cost 11.",
+        "After denomination 2, dp[11]=6.",
+        "After denomination 5, dp[10]=2 and dp[11]=3."
+      ],
+      "mistakes": [
+        "Do not assume a greedy largest-coin approach works.",
+        "Do not use zero as the impossible-state value.",
+        "Do not use descending amounts when reusing coins."
+      ],
+      "prerequisites": [
+        "Unbounded choices",
+        "Minimization",
+        "Exact-sum DP"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    vector<int> dp(k+1,k+1);\n    dp[0]=0;\n    for(int x:a)\n        for(int s=x;s<=k;++s)\n            if(dp[s-x]!=k+1)dp[s]=min(dp[s],1+dp[s-x]);\n    cout << (dp[k]==k+1?-1:dp[k]);\n    return 0;\n}\n",
+      "sourceCaution": "With positive denominations every representable amount k uses at most k coins, so k+1 is a safe unreachable sentinel."
+    },
+    "dp-coin-change-combinations": {
+      "module": "dp",
+      "sourcePath": "19_DP/3_DP_Subsequences/22_CoinChange2.cpp",
+      "statement": "Count unordered combinations of unlimited coins with total amount exactly k. Different orders of the same multiset of denominations are not distinct.",
+      "input": "Read n followed by n distinct positive coin denominations, then the integer amount k.",
+      "output": "Print the count modulo 1,000,000,007.",
+      "constraints": "0 ≤ n ≤ 100; 1 ≤ denomination[i] ≤ 20,000; denominations are distinct; 0 ≤ k ≤ 20,000.",
+      "examples": [
+        {
+          "input": "3\n1 2 5\n5\n",
+          "expected": "4",
+          "explanation": "The combinations are five 1s, three 1s and one 2, one 1 and two 2s, or one 5."
+        },
+        {
+          "input": "2\n2 4\n3\n",
+          "expected": "0",
+          "explanation": "Odd amounts cannot be made with even coins."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "1",
+          "explanation": "One empty combination makes zero."
+        }
+      ],
+      "hints": [
+        "Process coin types on the outside, amount on the inside.",
+        "Scan amounts upward to reuse the same denomination."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "C(i,s) counts unordered combinations using the first i distinct denominations",
+          "steps": [
+            "Start with C(0,0)=1 and C(0,s>0)=0.",
+            "For each unseen state, add skip C(i−1,s) and same-row pick C(i,s−coin) modulo M.",
+            "Cache each result and return C(n,k)."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(n·(k+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "C(i,s) counts unordered combinations using the first i distinct denominations",
+          "steps": [
+            "Initialize the empty-prefix row: C(0,0)=1 and C(0,s>0)=0.",
+            "Fill one item/type row at a time; add skip C(i−1,s) and same-row pick C(i,s−coin) modulo M.",
+            "Use the final row to return C(n,k)."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(n·(k+1))"
+        },
+        {
+          "name": "One-array DP",
+          "idea": "Keep one row; scan amounts upward within each denomination.",
+          "steps": [
+            "Initialize the empty-prefix array.",
+            "Process each item/type once in the stated loop direction.",
+            "Use the recurrence to update the array, then return C(n,k)."
+          ],
+          "time": "O(n·(k+1))",
+          "space": "O(k+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,5], amount 5, denomination 1 produces one way for each amount 0 through 5.",
+        "Denomination 2 gives counts [1,1,2,2,3,3].",
+        "Denomination 5 adds dp[0] to dp[5], yielding 4."
+      ],
+      "mistakes": [
+        "Do not place amount in the outer loop: that counts ordered sequences.",
+        "Do not accept duplicate denominations as separate types in this contract.",
+        "Use modulo on addition; dp[0]=1."
+      ],
+      "prerequisites": [
+        "Counting DP",
+        "Unbounded choices",
+        "Modulo arithmetic"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<int> a(n);\n    for(int& x:a)cin >> x;\n    int k;cin >> k;\n    constexpr ll M=1000000007;\n    vector<ll> dp(k+1,0);\n    dp[0]=1;\n    for(int x:a)\n        for(int s=x;s<=k;++s)dp[s]=(dp[s]+dp[s-x])%M;\n    cout << dp[k];\n    return 0;\n}\n",
+      "sourceCaution": "Distinct positive denominations avoid double-counting identical coin types; uses modulo M rather than int overflow."
+    },
+    "dp-knapsack-unbounded": {
+      "module": "dp",
+      "sourcePath": "19_DP/3_DP_Subsequences/23_UnboundedKnapsack.cpp",
+      "statement": "Choose any nonnegative number of copies of each item type, maximizing total value with total weight at most W. Selecting nothing is allowed.",
+      "input": "Read n and capacity W, followed by n positive integer weights, then n signed integer values.",
+      "output": "Print the maximum total value.",
+      "constraints": "0 ≤ n ≤ 200; 0 ≤ W ≤ 20,000; 1 ≤ weight[i] ≤ 20,000; −10^9 ≤ value[i] ≤ 10^9.",
+      "examples": [
+        {
+          "input": "4 8\n1 3 4 5\n10 40 50 70\n",
+          "expected": "110",
+          "explanation": "Take weights 5 and 3 with values 70 and 40."
+        },
+        {
+          "input": "1 6\n2\n5\n",
+          "expected": "15",
+          "explanation": "Three copies of the item fit."
+        },
+        {
+          "input": "1 5\n1\n-5\n",
+          "expected": "0",
+          "explanation": "The empty choice beats all negative-valued selections."
+        }
+      ],
+      "hints": [
+        "A chosen type remains available, so the pick uses the current item row.",
+        "Positive weights prevent infinitely many copies fitting into finite capacity."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "V(i,w) is the maximum value using the first i item types with capacity at most w",
+          "steps": [
+            "Start with V(0,w)=0 for every capacity w.",
+            "For each unseen state, take max of skip V(i−1,w) and valid same-row pick value[i−1]+V(i,w−weight[i−1]).",
+            "Cache each result and return V(n,W)."
+          ],
+          "time": "O(n·(W+1))",
+          "space": "O(n·(W+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "V(i,w) is the maximum value using the first i item types with capacity at most w",
+          "steps": [
+            "Initialize the empty-prefix row: V(0,w)=0 for every capacity w.",
+            "Fill one item/type row at a time; take max of skip V(i−1,w) and valid same-row pick value[i−1]+V(i,w−weight[i−1]).",
+            "Use the final row to return V(n,W)."
+          ],
+          "time": "O(n·(W+1))",
+          "space": "O(n·(W+1))"
+        },
+        {
+          "name": "One-array DP",
+          "idea": "Keep one row; scan capacities upward for unlimited reuse.",
+          "steps": [
+            "Initialize the empty-prefix array.",
+            "Process each item/type once in the stated loop direction.",
+            "Use the recurrence to update the array, then return V(n,W)."
+          ],
+          "time": "O(n·(W+1))",
+          "space": "O(W+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For a single type with weight 2 and value 5, W=6, initialize all dp states to zero.",
+        "Capacity 2 gets 5, and capacity 4 reuses the updated state to get 10.",
+        "Capacity 6 gets 5+10=15."
+      ],
+      "mistakes": [
+        "Do not scan capacities downward in a one-array unbounded solution.",
+        "Do not force the bag to be full.",
+        "Use 64-bit values for repeated copies."
+      ],
+      "prerequisites": [
+        "0/1 knapsack",
+        "Unbounded choices",
+        "Capacity DP"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n,w;cin >> n >> w;\n    vector<int> weights(n);\n    vector<ll> values(n);\n    for(int& x:weights)cin >> x;\n    for(ll& x:values)cin >> x;\n    vector<ll> dp(w+1,0);\n    for(int i=0;i<n;++i)\n        for(int c=weights[i];c<=w;++c)\n            dp[c]=max(dp[c],values[i]+dp[c-weights[i]]);\n    cout << dp[w];\n    return 0;\n}\n",
+      "sourceCaution": "Positive weights avoid unlimited zero-weight profit; signed values and no mandatory fill are supported."
+    },
+    "dp-rod-cutting": {
+      "module": "dp",
+      "sourcePath": "19_DP/3_DP_Subsequences/24_RodCuttingProblem.cpp",
+      "statement": "A rod has integer length n. A piece of length j sells for price[j−1]. Cut into any positive integer lengths totaling exactly n, maximizing revenue. All of the rod must be sold, including when prices are negative.",
+      "input": "Read n followed by n signed prices for lengths 1 through n.",
+      "output": "Print the maximum obtainable revenue.",
+      "constraints": "0 ≤ n ≤ 2,000; −10^9 ≤ price[i] ≤ 10^9.",
+      "examples": [
+        {
+          "input": "5\n2 5 7 8 10\n",
+          "expected": "12",
+          "explanation": "Cut into lengths 2 and 3 for 5+7=12 (or 1+2+2 for 12)."
+        },
+        {
+          "input": "2\n-5 -20\n",
+          "expected": "-10",
+          "explanation": "Two length-1 pieces yield −10, better than one length-2 piece selling for −20."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "No rod means no revenue."
+        }
+      ],
+      "hints": [
+        "This is exact-fill unbounded knapsack: do not allow discarding leftover length.",
+        "Length 1 is always available, so each positive length has a finite optimum."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "R(s) = maximum revenue from exactly length s.",
+          "steps": [
+            "Set R(0)=0.",
+            "For s>0 try every first-piece length j≤s and compute price[j−1]+R(s−j).",
+            "Cache the maximum and return R(n)."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) cache + O(n) stack"
+        },
+        {
+          "name": "Two-dimensional tabulation",
+          "idea": "V(i,s) is the best exact-fill revenue using lengths 1 through i.",
+          "steps": [
+            "Initialize V(0,0)=0 and other states unreachable.",
+            "Compare skipping length i with taking price[i−1]+V(i,s−i) from a reachable same-row state.",
+            "Return V(n,n)."
+          ],
+          "time": "O(n²)",
+          "space": "O(n²)"
+        },
+        {
+          "name": "One-dimensional length DP",
+          "idea": "Compute maximum revenue for each exact total length.",
+          "steps": [
+            "Initialize dp[0]=0.",
+            "For increasing s, start with the length-1 option and compare every other first piece.",
+            "Return dp[n]; all s−j are smaller and already solved."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [2,5,7,8,10], dp[0]=0, dp[1]=2, dp[2]=5.",
+        "dp[3]=7 and dp[4]=10 (two length-2 pieces).",
+        "dp[5]=12, for example length 2 plus length 3."
+      ],
+      "mistakes": [
+        "Do not initialize positive lengths to zero with negative prices.",
+        "Do not permit leftover rod or count a length twice without consuming it.",
+        "Use price[j−1] for length j."
+      ],
+      "prerequisites": [
+        "Unbounded knapsack",
+        "Exact-fill DP",
+        "Maximum recurrence"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    vector<ll> dp(n+1,0);\n    for(int s=1;s<=n;++s){\n        ll best=a[0]+dp[s-1];\n        for(int j=2;j<=s;++j)best=max(best,a[j-1]+dp[s-j]);\n        dp[s]=best;\n    }\n    cout << dp[n];\n    return 0;\n}\n",
+      "sourceCaution": "Handles signed prices and empty rods; the reference fills exact lengths and therefore cannot discard a negatively priced piece."
+    }
+  }
+}

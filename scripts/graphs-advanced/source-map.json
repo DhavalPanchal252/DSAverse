@@ -1,0 +1,46 @@
+[
+  {
+    "path": "18_Graphs/1_BFS_DFS/12_CycleDetectioninUndirectedGraphDFS.cpp",
+    "sha": "1fe413660d638ec9e861d7712f39075c9c8316c7"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/13_01Matrix.cpp",
+    "sha": "0afd4580f013d933d767986a5031fb6a54c535fb"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/14_SurroundedRegions.cpp",
+    "sha": "46b8bbd74bac21cb20f176d5f1bceb7785287183"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/15_NumberOfEnclaves.cpp",
+    "sha": "f95043fe6702e0f42a3349deb9af97c423e1b11e"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/16_NumberOfDistinctIsland.cpp",
+    "sha": "a954fe13c1e4a3c7540ba9a9abbc325f3da9af97"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/17_BipartiteGraph.cpp",
+    "sha": "4fdb4d1250f2b17915cf09733b240c51c4216d28"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/18_CycleDetectionInDIrectedGraphDFS.cpp",
+    "sha": "00ca4a8d17f97b0db5c31cf1adbef638e2369402"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/19_CourseSchedule.cpp",
+    "sha": "c9cef3b837525ab1e41530e45638d224cc589af2"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/20_SafeStatesDFS.cpp",
+    "sha": "7686e46a8ec86c19bb001c78f8a45ae12efb228e"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/21_WordladderI.cpp",
+    "sha": "2d7949a1c7a1cd53644b61bc01036ce338f8b874"
+  },
+  {
+    "path": "18_Graphs/1_BFS_DFS/22_Wordladder2.cpp",
+    "sha": "46f8f74f932acc40bdf7032d50a5bdb81f87cc52"
+  }
+]

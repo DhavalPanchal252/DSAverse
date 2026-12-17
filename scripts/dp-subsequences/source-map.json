@@ -1,0 +1,46 @@
+[
+  {
+    "path": "19_DP/3_DP_Subsequences/14_SubsetSumProblem.cpp",
+    "sha": "c98696f886f4d2e36f37ab26a0d522cc18863011"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/15_PartitionEqualSubsetSum.cpp",
+    "sha": "e999ddf7d543a029bc9fcce27e76557721c46204"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/16_MinimumSumPartition.cpp",
+    "sha": "4d083f23b1d70197e1c3fdf9cec11acabbcb59d9"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/17_CountsSubsetswWthSumK.cpp",
+    "sha": "528cd9f89577ae5f33bbec827d302b6d0c01a775"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/18_CountPartitionsWithGivenDifference.cpp",
+    "sha": "8f483f0d08ebf6061efbc5e7573bc69ade590e24"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/19_TargetSum.cpp",
+    "sha": "f9c18a67285481a90b8650f12d46471eb4011956"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/20_01Knapsack.cpp",
+    "sha": "de108406a63046c38e05356b704d3c7a77ee2f91"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/21_CoinChange.cpp",
+    "sha": "06435d87e071a8405fd56769602edf243b3a2442"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/22_CoinChange2.cpp",
+    "sha": "62d6b6ac5dcd3bded5777bdb14acabe4c02f120e"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/23_UnboundedKnapsack.cpp",
+    "sha": "0833b27d80e0ac0d8ef273b92b30611da69e921e"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/24_RodCuttingProblem.cpp",
+    "sha": "f12d579281c527557125ee24a278069e6aa09427"
+  }
+]

@@ -1,0 +1,829 @@
+{
+  "problems": [
+    {
+      "id": "dp-lis-pick-skip",
+      "title": "Longest increasing subsequence — pick/skip DP",
+      "level": "Intermediate",
+      "description": "Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero.",
+      "contract": "Read integer n followed by n integers a[i] in their original order. Print the maximum length as an integer. 0 ≤ n ≤ 2,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "8\n10 9 2 5 3 7 101 18\n",
+          "expected": "4"
+        },
+        {
+          "input": "3\n2 2 2\n",
+          "expected": "1"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-lis-ending-index",
+      "title": "Longest increasing subsequence — ending-index DP",
+      "level": "Intermediate",
+      "description": "Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero.",
+      "contract": "Read integer n followed by n integers a[i] in their original order. Print the maximum length as an integer. 0 ≤ n ≤ 2,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n0 1 0 3 2 3\n",
+          "expected": "4"
+        },
+        {
+          "input": "4\n5 4 3 2\n",
+          "expected": "1"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-lis-binary-search",
+      "title": "Longest increasing subsequence — binary-search optimization",
+      "level": "Advanced",
+      "description": "Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero.",
+      "contract": "Read integer n followed by n integers a[i] in their original order. Print the maximum length as an integer. 0 ≤ n ≤ 100,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "8\n10 9 2 5 3 7 101 18\n",
+          "expected": "4"
+        },
+        {
+          "input": "5\n3 4 5 1 2\n",
+          "expected": "3"
+        },
+        {
+          "input": "4\n-2 -2 -1 0\n",
+          "expected": "3"
+        }
+      ]
+    },
+    {
+      "id": "dp-print-lis",
+      "title": "Print longest increasing subsequence",
+      "level": "Advanced",
+      "description": "Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero. Output the sequence itself. For deterministic output, use ending-index DP: choose the earliest index achieving the maximum length, and at each step choose the earliest earlier valid predecessor whose optimal ending length is exactly one smaller. Print values in forward order.",
+      "contract": "Read integer n followed by n integers a[i] in their original order. Print the canonical sequence values separated by spaces, or EMPTY for an empty result. 0 ≤ n ≤ 2,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero. Output the sequence itself. For deterministic output, use ending-index DP: choose the earliest index achieving the maximum length, and at each step choose the earliest earlier valid predecessor whose optimal ending length is exactly one smaller. Print values in forward order.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n5 4 11 1 16 8\n",
+          "expected": "5 11 16"
+        },
+        {
+          "input": "4\n3 1 2 4\n",
+          "expected": "1 2 4"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "dp-largest-divisible-subset",
+      "title": "Largest divisible subset",
+      "level": "Advanced",
+      "description": "Find a maximum-cardinality subset of distinct positive input integers such that every pair of chosen integers is comparable by divisibility: one evenly divides the other. Sort the input ascending first. For deterministic output, use ending-index DP: choose the earliest index achieving the maximum length, and at each step choose the earliest earlier valid predecessor whose optimal ending length is exactly one smaller. Print values in forward order.",
+      "contract": "Read integer n followed by n integers a[i] in their original order. Print canonical subset values in ascending order separated by spaces, or EMPTY. 0 ≤ n ≤ 2,000; 1 ≤ a[i] ≤ 10^9; all values are distinct.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: Find a maximum-cardinality subset of distinct positive input integers such that every pair of chosen integers is comparable by divisibility: one evenly divides the other. Sort the input ascending first. For deterministic output, use ending-index DP: choose the earliest index achieving the maximum length, and at each step choose the earliest earlier valid predecessor whose optimal ending length is exactly one smaller. Print values in forward order.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 16 7 8 4\n",
+          "expected": "1 4 8 16"
+        },
+        {
+          "input": "3\n3 1 2\n",
+          "expected": "1 2"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "dp-longest-string-chain",
+      "title": "Longest string chain",
+      "level": "Intermediate",
+      "description": "Find the longest chain of input words such that each next word is formed by inserting exactly one lowercase letter anywhere into its predecessor without rearranging existing letters. The input order does not constrain the chain.",
+      "contract": "Read n followed by n whitespace-separated nonempty lowercase English words. Print the maximum length as an integer. 0 ≤ n ≤ 1,000; 1 ≤ word length ≤ 32; duplicate words may appear.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<string> a(n);\n    for(string& s:a)cin >> s;\n    // TODO: Find the longest chain of input words such that each next word is formed by inserting exactly one lowercase letter anywhere into its predecessor without rearranging existing letters. The input order does not constrain the chain.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\na b ba bca bda bdca\n",
+          "expected": "4"
+        },
+        {
+          "input": "3\nabc a ab\n",
+          "expected": "3"
+        },
+        {
+          "input": "3\nab cd ab\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "dp-longest-bitonic-subsequence",
+      "title": "Longest bitonic subsequence — true peak",
+      "level": "Advanced",
+      "description": "Find the maximum length of a subsequence that first strictly increases and then strictly decreases. A valid peak must have at least one selected smaller value on each side. A wholly increasing or wholly decreasing subsequence is not valid. Print 0 if no true peak exists.",
+      "contract": "Read integer n followed by n integers a[i] in their original order. Print the maximum length as an integer. 0 ≤ n ≤ 2,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: Find the maximum length of a subsequence that first strictly increases and then strictly decreases. A valid peak must have at least one selected smaller value on each side. A wholly increasing or wholly decreasing subsequence is not valid. Print 0 if no true peak exists.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 2 5 3 2\n",
+          "expected": "5"
+        },
+        {
+          "input": "4\n1 2 3 4\n",
+          "expected": "0"
+        },
+        {
+          "input": "8\n1 11 2 10 4 5 2 1\n",
+          "expected": "6"
+        }
+      ]
+    },
+    {
+      "id": "dp-number-of-lis",
+      "title": "Number of longest increasing subsequences",
+      "level": "Advanced",
+      "description": "Count the distinct increasing index sequences whose values form a longest strictly increasing subsequence of a. Equal-valued indices can represent different choices. For an empty array return zero.",
+      "contract": "Read integer n followed by n integers a[i] in their original order. Print the count modulo 1,000,000,007. 0 ≤ n ≤ 2,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: Count the distinct increasing index sequences whose values form a longest strictly increasing subsequence of a. Equal-valued indices can represent different choices. For an empty array return zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 3 5 4 7\n",
+          "expected": "2"
+        },
+        {
+          "input": "5\n2 2 2 2 2\n",
+          "expected": "5"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "dp-lis-pick-skip": {
+      "module": "dp",
+      "sourcePath": "19_DP/6_DP_LIS/43_LongestIncreasingSubsequence.cpp",
+      "statement": "Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero.",
+      "input": "Read integer n followed by n integers a[i] in their original order.",
+      "output": "Print the maximum length as an integer.",
+      "constraints": "0 ≤ n ≤ 2,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "examples": [
+        {
+          "input": "8\n10 9 2 5 3 7 101 18\n",
+          "expected": "4",
+          "explanation": "One increasing subsequence is 2,3,7,18."
+        },
+        {
+          "input": "3\n2 2 2\n",
+          "expected": "1",
+          "explanation": "Equal values cannot extend a strictly increasing sequence."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "An empty array has LIS length zero."
+        }
+      ],
+      "hints": [
+        "Use previous selected index, not only the current index.",
+        "Map the no-previous-index state −1 to column 0."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized pick/skip",
+          "idea": "F(i,p) is the best additional length from i onward, given previous chosen index p (or −1).",
+          "steps": [
+            "For i=n return 0.",
+            "Skip i with F(i+1,p); when p=−1 or a[p]<a[i], compare taking it with 1+F(i+1,i).",
+            "Store F(i,p) at shifted column p+1 and return F(0,−1)."
+          ],
+          "time": "O(n²)",
+          "space": "O(n²) cache + O(n) stack"
+        },
+        {
+          "name": "Bottom-up pick/skip",
+          "idea": "Use a table indexed by i and p+1.",
+          "steps": [
+            "Set all terminal-row values to 0.",
+            "Iterate i from n−1 down to 0 and valid p from i−1 down to −1.",
+            "Apply the take/skip recurrence and return dp[0][0]."
+          ],
+          "time": "O(n²)",
+          "space": "O(n²) auxiliary"
+        },
+        {
+          "name": "Rolling pick/skip DP",
+          "idea": "Only the next suffix row is required.",
+          "steps": [
+            "Initialize two rows of n+1 zeroes.",
+            "For each i in reverse order, compute every valid column p+1 from the next row only.",
+            "Swap the rows; the result after i=0 is the entry for p=−1."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [2,5,3], the suffix at index 2 gives length 1 after previous 2, but 0 after previous 5.",
+        "At index 1, after previous 2, either choose 5 or skip to 3; both give one additional element.",
+        "At index 0, choose 2 and a later greater value, giving length 2."
+      ],
+      "mistakes": [
+        "Never index an array at −1.",
+        "Use <, not ≤, for a valid predecessor.",
+        "In rolling suffix DP, only read the old next row."
+      ],
+      "prerequisites": [
+        "Subsequence DP",
+        "Coordinate shift",
+        "Rolling rows"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    vector<int> next(n+1,0),cur(n+1,0);\n    for(int i=n-1;i>=0;--i){\n        for(int p=i-1;p>=-1;--p){\n            int take=0;\n            if(p==-1||a[p]<a[i])take=1+next[i+1];\n            cur[p+1]=max(next[p+1],take);\n        }\n        next.swap(cur);\n    }\n    cout << next[0];\n    return 0;\n}\n",
+      "sourceCaution": "Bounded n keeps the source quadratic state-space suitable for practice."
+    },
+    "dp-lis-ending-index": {
+      "module": "dp",
+      "sourcePath": "19_DP/6_DP_LIS/44_LongestIncreasingSubsequenceMethod2.cpp",
+      "statement": "Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero.",
+      "input": "Read integer n followed by n integers a[i] in their original order.",
+      "output": "Print the maximum length as an integer.",
+      "constraints": "0 ≤ n ≤ 2,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "examples": [
+        {
+          "input": "6\n0 1 0 3 2 3\n",
+          "expected": "4",
+          "explanation": "A longest sequence is 0,1,2,3."
+        },
+        {
+          "input": "4\n5 4 3 2\n",
+          "expected": "1",
+          "explanation": "Only a single element can be chosen."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "There is no ending index."
+        }
+      ],
+      "hints": [
+        "Every nonempty increasing subsequence has a final selected index.",
+        "For index i, only smaller values at earlier indices can precede a[i]."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized ending-index DP",
+          "idea": "E(i) is the longest increasing subsequence ending exactly at index i.",
+          "steps": [
+            "Each index alone has length 1.",
+            "Recursively inspect earlier smaller indices j and maximize 1+E(j), caching results.",
+            "Take the maximum over all ending indices, or 0 when empty."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) cache + O(n) stack"
+        },
+        {
+          "name": "Bottom-up ending-index DP",
+          "idea": "Compute the same E(i) in forward index order.",
+          "steps": [
+            "Initialize all length states to 1.",
+            "For each i, scan j<i with a[j]<a[i] and update E(i)=max(E(i),E(j)+1).",
+            "Return the maximum of all lengths (0 on empty input)."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        },
+        {
+          "name": "Binary-search tails",
+          "idea": "Only minimum ending values per achievable length are necessary for length, not reconstruction.",
+          "steps": [
+            "Maintain sorted tails initially empty.",
+            "For each x, replace the first tail ≥x, or append if all tails are smaller.",
+            "Return the number of tails."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [3,1,2,5], initialize lengths [1,1,1,1].",
+        "At index 2 (2), extend the earlier 1; length becomes 2.",
+        "At index 3 (5), extend the best length-2 chain to 3."
+      ],
+      "mistakes": [
+        "Do not return only the final element’s length.",
+        "Do not sort the original array; indices matter.",
+        "Initialize each nonempty endpoint to length one."
+      ],
+      "prerequisites": [
+        "Pick/skip LIS",
+        "Prefix states",
+        "Optimization"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    vector<int> len(n,1);\n    int best=0;\n    for(int i=0;i<n;++i){\n        for(int j=0;j<i;++j)\n            if(a[j]<a[i])len[i]=max(len[i],len[j]+1);\n        best=max(best,len[i]);\n    }\n    cout << best;\n    return 0;\n}\n",
+      "sourceCaution": "The original initializes max length to 1 even on empty input; this reference returns 0."
+    },
+    "dp-lis-binary-search": {
+      "module": "dp",
+      "sourcePath": "19_DP/6_DP_LIS/45_LongestIncreasingSubsequenceMethod3.cpp",
+      "statement": "Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero.",
+      "input": "Read integer n followed by n integers a[i] in their original order.",
+      "output": "Print the maximum length as an integer.",
+      "constraints": "0 ≤ n ≤ 100,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "examples": [
+        {
+          "input": "8\n10 9 2 5 3 7 101 18\n",
+          "expected": "4",
+          "explanation": "Minimum possible ending values give four achievable lengths."
+        },
+        {
+          "input": "5\n3 4 5 1 2\n",
+          "expected": "3",
+          "explanation": "The sequence 3,4,5 has length 3; later smaller tails do not reduce the maximum length."
+        },
+        {
+          "input": "4\n-2 -2 -1 0\n",
+          "expected": "3",
+          "explanation": "Choose one −2, then −1 and 0."
+        }
+      ],
+      "hints": [
+        "tails[k] is the smallest final value of some increasing subsequence of length k+1 seen so far.",
+        "Use lower_bound (first value ≥x), not upper_bound. The tails list need not be an actual subsequence."
+      ],
+      "approaches": [
+        {
+          "name": "Bottom-up ending-index DP",
+          "idea": "Compute the same E(i) in forward index order.",
+          "steps": [
+            "Initialize all length states to 1.",
+            "For each i, scan j<i with a[j]<a[i] and update E(i)=max(E(i),E(j)+1).",
+            "Return the maximum of all lengths (0 on empty input)."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        },
+        {
+          "name": "Linear-search tails",
+          "idea": "Maintain minimum endings for each achievable length.",
+          "steps": [
+            "Start with an empty tails vector.",
+            "Scan for the first tail ≥x and replace it; if not found, append x.",
+            "Return the number of entries."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        },
+        {
+          "name": "Binary-search tails",
+          "idea": "Only minimum ending values per achievable length are necessary for length, not reconstruction.",
+          "steps": [
+            "Maintain sorted tails initially empty.",
+            "For each x, replace the first tail ≥x, or append if all tails are smaller.",
+            "Return the number of tails."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [3,4,5], tails=[3,4,5].",
+        "Process 1 then 2, replacing the first two positions: [1,2,5].",
+        "The length is 3 even though [1,2,5] is not in original index order."
+      ],
+      "mistakes": [
+        "Do not use upper_bound for strict increase.",
+        "Do not print tails as a reconstructed LIS.",
+        "Handle the empty sequence without accessing its first value."
+      ],
+      "prerequisites": [
+        "Ending-index DP",
+        "Binary search",
+        "Greedy invariants"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    vector<ll> tails;\n    for(ll x:a){\n        auto it=lower_bound(tails.begin(),tails.end(),x);\n        if(it==tails.end())tails.push_back(x);\n        else *it=x;\n    }\n    cout << tails.size();\n    return 0;\n}\n"
+    },
+    "dp-print-lis": {
+      "module": "dp",
+      "sourcePath": "19_DP/6_DP_LIS/46_PrintLIS.cpp",
+      "statement": "Find the maximum length of a strictly increasing subsequence of a. Chosen indices must be in their original order and consecutive chosen values must strictly increase. The empty sequence has length zero. Output the sequence itself. For deterministic output, use ending-index DP: choose the earliest index achieving the maximum length, and at each step choose the earliest earlier valid predecessor whose optimal ending length is exactly one smaller. Print values in forward order.",
+      "input": "Read integer n followed by n integers a[i] in their original order.",
+      "output": "Print the canonical sequence values separated by spaces, or EMPTY for an empty result.",
+      "constraints": "0 ≤ n ≤ 2,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "examples": [
+        {
+          "input": "6\n5 4 11 1 16 8\n",
+          "expected": "5 11 16",
+          "explanation": "Earliest optimal endpoint is 16 at index 4; its chosen predecessor is 11, which chooses 5 before 4."
+        },
+        {
+          "input": "4\n3 1 2 4\n",
+          "expected": "1 2 4",
+          "explanation": "The earliest maximum endpoint has a length-three chain through indices 1,2,3."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "EMPTY",
+          "explanation": "There are no values to print."
+        }
+      ],
+      "hints": [
+        "Save an earlier index only when it strictly improves the endpoint length.",
+        "When lengths tie, the first scanned predecessor remains selected."
+      ],
+      "approaches": [
+        {
+          "name": "Enumerate all valid choices",
+          "idea": "Choose or skip each element; retain the best canonical index sequence.",
+          "steps": [
+            "Prepare the array: keep the original order.",
+            "Enumerate valid subsets in index order, checking strict increase.",
+            "Maximize length, breaking ties by lexicographically smallest reversed index sequence."
+          ],
+          "time": "O(n·2^n)",
+          "space": "O(n) stack + result"
+        },
+        {
+          "name": "Ending-index DP with backward scan",
+          "idea": "Compute lengths, then reconstruct without saving parent pointers.",
+          "steps": [
+            "Prepare the array: keep the original order.",
+            "Compute longest valid chain ending at each index.",
+            "Select earliest maximum endpoint and repeatedly find the earliest valid predecessor with exactly one less length; reverse the result."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        },
+        {
+          "name": "Ending-index DP with parent pointers",
+          "idea": "Store the chosen earliest predecessor whenever a strictly longer chain is found.",
+          "steps": [
+            "Prepare the array: keep the original order.",
+            "Visit indices and predecessors in ascending order, updating only on strictly longer chains.",
+            "Trace back from the earliest maximum endpoint, then reverse the chain."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [5,4,11,1,16,8], lengths at indices 0 and 1 are 1.",
+        "Index 2 (11) first achieves length 2 via index 0. Index 4 (16) gets length 3 via index 2.",
+        "Trace 16→11→5, then reverse to 5 11 16."
+      ],
+      "mistakes": [
+        "Do not output the contents of the tails array; it may not represent a valid subsequence.",
+        "Do not update parent pointers on equal-length candidates under the canonical tie rule.",
+        "Reverse the backward path and handle empty input."
+      ],
+      "prerequisites": [
+        "Ending-index LIS",
+        "Parent pointers",
+        "Canonical ties"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    if(n==0){cout << \"EMPTY\";return 0;}\n    vector<int> len(n,1),parent(n,-1);\n    int end=0;\n    for(int i=0;i<n;++i){\n        for(int j=0;j<i;++j){\n            if(a[j]<a[i] && len[j]+1>len[i]){\n                len[i]=len[j]+1;\n                parent[i]=j;\n            }\n        }\n        if(len[i]>len[end])end=i;\n    }\n    vector<ll> answer;\n    for(int i=end;i!=-1;i=parent[i])answer.push_back(a[i]);\n    reverse(answer.begin(),answer.end());\n    for(size_t i=0;i<answer.size();++i){\n        if(i)cout << ' ';\n        cout << answer[i];\n    }\n    return 0;\n}\n",
+      "sourceCaution": "The source says any LIS is acceptable but its implementation preserves earliest predecessors/endpoints. Canonical tie rule and EMPTY token make exact-output grading deterministic."
+    },
+    "dp-largest-divisible-subset": {
+      "module": "dp",
+      "sourcePath": "19_DP/6_DP_LIS/47_LargestDivisibleSubset.cpp",
+      "statement": "Find a maximum-cardinality subset of distinct positive input integers such that every pair of chosen integers is comparable by divisibility: one evenly divides the other. Sort the input ascending first. For deterministic output, use ending-index DP: choose the earliest index achieving the maximum length, and at each step choose the earliest earlier valid predecessor whose optimal ending length is exactly one smaller. Print values in forward order.",
+      "input": "Read integer n followed by n integers a[i] in their original order.",
+      "output": "Print canonical subset values in ascending order separated by spaces, or EMPTY.",
+      "constraints": "0 ≤ n ≤ 2,000; 1 ≤ a[i] ≤ 10^9; all values are distinct.",
+      "examples": [
+        {
+          "input": "5\n1 16 7 8 4\n",
+          "expected": "1 4 8 16",
+          "explanation": "The four values form a chain of divisibility."
+        },
+        {
+          "input": "3\n3 1 2\n",
+          "expected": "1 2",
+          "explanation": "Sorted order [1,2,3] gives two length-two candidates; endpoint 2 appears first."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "EMPTY",
+          "explanation": "No elements are available."
+        }
+      ],
+      "hints": [
+        "Divisibility of positive integers is transitive, so adjacent divisibility in sorted order implies all-pairs divisibility.",
+        "Use the same parent-pointer logic as print LIS with a[i] divisible by a[j]."
+      ],
+      "approaches": [
+        {
+          "name": "Enumerate all valid choices",
+          "idea": "Choose or skip each element; retain the best canonical index sequence.",
+          "steps": [
+            "Prepare the array: sort ascending.",
+            "Enumerate valid subsets in index order, checking a[i] % a[j] == 0 for adjacent chosen values.",
+            "Maximize length, breaking ties by lexicographically smallest reversed index sequence."
+          ],
+          "time": "O(n·2^n)",
+          "space": "O(n) stack + result"
+        },
+        {
+          "name": "Ending-index DP with backward scan",
+          "idea": "Compute lengths, then reconstruct without saving parent pointers.",
+          "steps": [
+            "Prepare the array: sort ascending.",
+            "Compute longest valid chain ending at each index.",
+            "Select earliest maximum endpoint and repeatedly find the earliest valid predecessor with exactly one less length; reverse the result."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        },
+        {
+          "name": "Ending-index DP with parent pointers",
+          "idea": "Store the chosen earliest predecessor whenever a strictly longer chain is found.",
+          "steps": [
+            "Prepare the array: sort ascending.",
+            "Visit indices and predecessors in ascending order, updating only on strictly longer chains.",
+            "Trace back from the earliest maximum endpoint, then reverse the chain."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Sort [1,16,7,8,4] into [1,4,7,8,16].",
+        "Length states at 1,4,7,8 are 1,2,2,3.",
+        "16 extends 8 to length 4; trace 16,8,4,1 and reverse."
+      ],
+      "mistakes": [
+        "Do not use strict increase alone as the extension condition.",
+        "Do not divide by zero; this contract requires positive values.",
+        "Do not forget canonical sorted-order tie-breaking."
+      ],
+      "prerequisites": [
+        "Print LIS",
+        "Divisibility",
+        "Transitivity"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    sort(a.begin(),a.end());\n    if(n==0){cout << \"EMPTY\";return 0;}\n    vector<int> len(n,1),parent(n,-1);\n    int end=0;\n    for(int i=0;i<n;++i){\n        for(int j=0;j<i;++j){\n            if(a[i]%a[j]==0 && len[j]+1>len[i]){\n                len[i]=len[j]+1;\n                parent[i]=j;\n            }\n        }\n        if(len[i]>len[end])end=i;\n    }\n    vector<ll> answer;\n    for(int i=end;i!=-1;i=parent[i])answer.push_back(a[i]);\n    reverse(answer.begin(),answer.end());\n    for(size_t i=0;i<answer.size();++i){\n        if(i)cout << ' ';\n        cout << answer[i];\n    }\n    return 0;\n}\n",
+      "sourceCaution": "The source allows arbitrary optimum; this exact-output arena specifies its ascending earliest-predecessor policy."
+    },
+    "dp-longest-string-chain": {
+      "module": "dp",
+      "sourcePath": "19_DP/6_DP_LIS/48_LongestStringChain.cpp",
+      "statement": "Find the longest chain of input words such that each next word is formed by inserting exactly one lowercase letter anywhere into its predecessor without rearranging existing letters. The input order does not constrain the chain.",
+      "input": "Read n followed by n whitespace-separated nonempty lowercase English words.",
+      "output": "Print the maximum length as an integer.",
+      "constraints": "0 ≤ n ≤ 1,000; 1 ≤ word length ≤ 32; duplicate words may appear.",
+      "examples": [
+        {
+          "input": "6\na b ba bca bda bdca\n",
+          "expected": "4",
+          "explanation": "a→ba→bda→bdca is a valid chain."
+        },
+        {
+          "input": "3\nabc a ab\n",
+          "expected": "3",
+          "explanation": "Input order does not matter: a→ab→abc."
+        },
+        {
+          "input": "3\nab cd ab\n",
+          "expected": "1",
+          "explanation": "No word has length one more than another."
+        }
+      ],
+      "hints": [
+        "Sort by length before applying ending-index DP.",
+        "Use two pointers to check one-letter insertion, not an anagram test."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized predecessor graph",
+          "idea": "A word is a graph node; edges connect exact one-letter insertions.",
+          "steps": [
+            "For each word, start with chain length 1.",
+            "Try every shorter word that can become it by one insertion; recurse and cache.",
+            "Return the maximum chain length, or zero for no words."
+          ],
+          "time": "O(n²L)",
+          "space": "O(n) cache + O(min(n,L)) depth"
+        },
+        {
+          "name": "Sorted ending-index DP",
+          "idea": "Sorting by word length provides a topological ordering.",
+          "steps": [
+            "Sort words by length.",
+            "For each word, compare earlier words using a two-pointer predecessor check and extend valid chains.",
+            "Take the maximum length across every endpoint."
+          ],
+          "time": "O(n log(n+1)+n²L)",
+          "space": "O(n) auxiliary"
+        },
+        {
+          "name": "Deletion keys and hash map",
+          "idea": "Generate possible immediate predecessors directly.",
+          "steps": [
+            "Sort words by increasing length.",
+            "For each word, delete one position at a time and look up the resulting string; take the largest known chain plus one.",
+            "Store the maximum per word and return the global maximum."
+          ],
+          "time": "Expected O(n log(n+1)+nL²)",
+          "space": "O(nL) key storage"
+        }
+      ],
+      "dryRun": [
+        "Sort [abc,a,ab] to [a,ab,abc].",
+        "a has chain length 1; ab extends a to length 2.",
+        "abc extends ab to 3; return 3."
+      ],
+      "mistakes": [
+        "Do not allow equal-length duplicate words to extend the chain.",
+        "Do not allow two insertions in one step.",
+        "Do not require input ordering or sorted characters inside words."
+      ],
+      "prerequisites": [
+        "Ending-index DP",
+        "Sorting",
+        "Two-pointer matching"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nbool predecessor(const string& shorter,const string& longer){\n    if(longer.size()!=shorter.size()+1)return false;\n    size_t i=0;\n    for(char c:longer)\n        if(i<shorter.size()&&c==shorter[i])++i;\n    return i==shorter.size();\n}\n\nint main(){\n    int n;cin >> n;\n    vector<string> a(n);\n    for(string& s:a)cin >> s;\n    sort(a.begin(),a.end(),[](const string& x,const string& y){return x.size()<y.size();});\n    vector<int> len(n,1);\n    int best=0;\n    for(int i=0;i<n;++i){\n        for(int j=0;j<i;++j)\n            if(predecessor(a[j],a[i]))len[i]=max(len[i],len[j]+1);\n        best=max(best,len[i]);\n    }\n    cout << best;\n    return 0;\n}\n",
+      "sourceCaution": "Empty word list returns 0 instead of the source initial maximum 1; duplicates are allowed but cannot create same-length edges."
+    },
+    "dp-longest-bitonic-subsequence": {
+      "module": "dp",
+      "sourcePath": "19_DP/6_DP_LIS/49_LongestBitonicSubsequence.cpp",
+      "statement": "Find the maximum length of a subsequence that first strictly increases and then strictly decreases. A valid peak must have at least one selected smaller value on each side. A wholly increasing or wholly decreasing subsequence is not valid. Print 0 if no true peak exists.",
+      "input": "Read integer n followed by n integers a[i] in their original order.",
+      "output": "Print the maximum length as an integer.",
+      "constraints": "0 ≤ n ≤ 2,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "examples": [
+        {
+          "input": "5\n1 2 5 3 2\n",
+          "expected": "5",
+          "explanation": "All five values form a true peak at 5."
+        },
+        {
+          "input": "4\n1 2 3 4\n",
+          "expected": "0",
+          "explanation": "There is no decreasing side."
+        },
+        {
+          "input": "8\n1 11 2 10 4 5 2 1\n",
+          "expected": "6",
+          "explanation": "For example, 1,11,10,5,2,1 has length 6."
+        }
+      ],
+      "hints": [
+        "Compute longest strictly increasing sequence ending at i and longest strictly decreasing sequence starting at i.",
+        "Combine only peaks whose two lengths both exceed 1."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized peak states",
+          "idea": "Cache longest increasing-left and decreasing-right lengths.",
+          "steps": [
+            "Initialize each singleton side length to 1.",
+            "Recursively extend toward earlier smaller values for the left state and later smaller values for the right state.",
+            "For each i with both lengths >1, maximize their sum minus one."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) cache + O(n) stack"
+        },
+        {
+          "name": "Two directional tables",
+          "idea": "The peak decomposes into two independent chains.",
+          "steps": [
+            "Compute increasing lengths left to right.",
+            "Compute decreasing-start lengths right to left, with smaller later values as successors.",
+            "Return max(up[i]+down[i]−1) over true peaks, or zero."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        },
+        {
+          "name": "Fenwick prefix maximum",
+          "idea": "Coordinate compress values and query strictly smaller ranks.",
+          "steps": [
+            "Scan left to right, querying smaller ranks then updating the current rank with increasing length.",
+            "Clear the tree and scan right to left for decreasing-start lengths.",
+            "Combine both per-index lengths at true peaks."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,5,3,2], up=[1,2,3,3,2].",
+        "Right-to-left down=[1,1,3,2,1].",
+        "At peak 5, both sides have length 3; 3+3−1=5."
+      ],
+      "mistakes": [
+        "Do not allow equal adjacent values on either side.",
+        "Do not accept a pure increasing or decreasing sequence.",
+        "Subtract one because the peak is counted twice."
+      ],
+      "prerequisites": [
+        "LIS ending-index DP",
+        "Reverse traversal",
+        "Peak decomposition"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    vector<int> up(n,1),down(n,1);\n    for(int i=0;i<n;++i)\n        for(int j=0;j<i;++j)\n            if(a[j]<a[i])up[i]=max(up[i],up[j]+1);\n    for(int i=n-1;i>=0;--i)\n        for(int j=i+1;j<n;++j)\n            if(a[j]<a[i])down[i]=max(down[i],down[j]+1);\n    int best=0;\n    for(int i=0;i<n;++i)\n        if(up[i]>1&&down[i]>1)best=max(best,up[i]+down[i]-1);\n    cout << best;\n    return 0;\n}\n",
+      "sourceCaution": "Preserves the source requirement for both nonempty strict sides; purely monotone sequences return zero."
+    },
+    "dp-number-of-lis": {
+      "module": "dp",
+      "sourcePath": "19_DP/6_DP_LIS/50_NumberOfLongestIncreasingSubsequence.cpp",
+      "statement": "Count the distinct increasing index sequences whose values form a longest strictly increasing subsequence of a. Equal-valued indices can represent different choices. For an empty array return zero.",
+      "input": "Read integer n followed by n integers a[i] in their original order.",
+      "output": "Print the count modulo 1,000,000,007.",
+      "constraints": "0 ≤ n ≤ 2,000; −10^9 ≤ a[i] ≤ 10^9.",
+      "examples": [
+        {
+          "input": "5\n1 3 5 4 7\n",
+          "expected": "2",
+          "explanation": "The two maximum-length sequences are 1,3,5,7 and 1,3,4,7."
+        },
+        {
+          "input": "5\n2 2 2 2 2\n",
+          "expected": "5",
+          "explanation": "Every index forms a separate length-one LIS."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "No nonempty subsequences."
+        }
+      ],
+      "hints": [
+        "Track both the best length ending at i and the number of ways attaining that length.",
+        "When a longer chain appears, replace its count; when the same best length appears, add counts."
+      ],
+      "approaches": [
+        {
+          "name": "Enumerate increasing subsequences",
+          "idea": "Search by including or excluding each index.",
+          "steps": [
+            "Keep previous selected index and current length.",
+            "At each leaf, discard empty selections and track maximum length.",
+            "Replace count at a new maximum; add one for equal maxima modulo M."
+          ],
+          "time": "O(2^n)",
+          "space": "O(n) recursion stack"
+        },
+        {
+          "name": "Ending-index length/count DP",
+          "idea": "Maintain a best length and its count at each endpoint.",
+          "steps": [
+            "Initialize len[i]=count[i]=1.",
+            "For each valid j<i, let candidate=len[j]+1; copy count[j] if longer or add it if equal.",
+            "Sum counts over all endpoints of global maximum length modulo M."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        },
+        {
+          "name": "Coordinate-compressed Fenwick tree",
+          "idea": "Each tree node stores a best-length and count pair; merge larger lengths, sum counts on ties.",
+          "steps": [
+            "Compress values and query the ranks strictly smaller than the current rank.",
+            "If no predecessor exists, use (1,1); otherwise increment queried length and reuse count. Update current rank by merging.",
+            "Query all ranks and return its count modulo M; return 0 for empty input."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,3,5,4,7], endpoint lengths become [1,2,3,3,4].",
+        "At 7, extending 5 yields length 4 and count 1; extending 4 yields the same length and adds another count.",
+        "Only the final index has maximum length, so answer is 2."
+      ],
+      "mistakes": [
+        "Do not count shorter increasing subsequences.",
+        "Do not add the earlier count when a strictly longer chain replaces it.",
+        "Use strict comparison and apply modulo to every count addition."
+      ],
+      "prerequisites": [
+        "LIS ending-index DP",
+        "Counting optimal solutions",
+        "Modulo arithmetic"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    constexpr ll M=1000000007;\n    vector<int> len(n,1);\n    vector<ll> count(n,1);\n    int best=0;\n    for(int i=0;i<n;++i){\n        for(int j=0;j<i;++j){\n            if(a[j]>=a[i])continue;\n            if(len[j]+1>len[i]){\n                len[i]=len[j]+1;count[i]=count[j];\n            }else if(len[j]+1==len[i])count[i]=(count[i]+count[j])%M;\n        }\n        best=max(best,len[i]);\n    }\n    ll result=0;\n    for(int i=0;i<n;++i)if(len[i]==best)result=(result+count[i])%M;\n    cout << result;\n    return 0;\n}\n",
+      "sourceCaution": "Source int counts can overflow; uses modulo M for large counts and explicitly returns zero for empty arrays."
+    }
+  }
+}

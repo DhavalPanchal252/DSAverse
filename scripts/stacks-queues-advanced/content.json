@@ -1,0 +1,1270 @@
+{
+  "problems": [
+    {
+      "id": "sq2-prefix-postfix",
+      "title": "Convert prefix expression to postfix",
+      "level": "Intermediate",
+      "description": "Convert a valid prefix expression to postfix while preserving the operator and operand order.",
+      "contract": "Read one prefix token. Print its postfix expression without spaces. 1 ≤ length ≤ 1000; single ASCII letters or digits as operands; binary operators +, -, *, /, ^; valid syntax without whitespace.",
+      "starter": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <cctype>\nusing namespace std;\nstruct Expr { char token; int left=-1, right=-1; };\nstring convert(const string& s) {\n    (void)s;\n    // TODO: build an expression tree and emit postfix.\n    return \"\";\n}\nint main() {\n    string s;cin>>s;\n    cout<<convert(s);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "+a*b-cd\n",
+          "expected": "abcd-*+"
+        },
+        {
+          "input": "-ab\n",
+          "expected": "ab-"
+        },
+        {
+          "input": "Z\n",
+          "expected": "Z"
+        }
+      ]
+    },
+    {
+      "id": "sq2-nge-subset",
+      "title": "Next greater element for queried values",
+      "level": "Intermediate",
+      "description": "For each query value in A, find the first strictly greater value to its right in reference array B. Return NONE if no such value or if the query value is absent.",
+      "contract": "Read n and n query values, then m and m reference values. Print one value or NONE for each query, separated by spaces; n=0 prints NONE. 0 ≤ n,m ≤ 1000; B has distinct values; A may repeat or query absent values; values in [-1000000000,1000000000].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    int m;cin>>m;vector<int> b(m);for(int& x:b) cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n4 1 2\n4\n1 3 4 2\n",
+          "expected": "NONE 3 NONE"
+        },
+        {
+          "input": "3\n7 1 1\n3\n1 -1 2\n",
+          "expected": "NONE 2 2"
+        },
+        {
+          "input": "1\n-3\n2\n-3 -1\n",
+          "expected": "-1"
+        }
+      ]
+    },
+    {
+      "id": "sq2-nge-circular",
+      "title": "Next greater element in a circular array",
+      "level": "Intermediate",
+      "description": "For each element, find the first strictly greater value encountered by moving forward cyclically at most n-1 steps.",
+      "contract": "Read n, followed by n integer values. Print one value or NONE per element separated by spaces; empty array prints NONE. 0 ≤ n ≤ 1000; values are integers in [-1000000000,1000000000].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 2 1\n",
+          "expected": "2 NONE 2"
+        },
+        {
+          "input": "2\n3 3\n",
+          "expected": "NONE NONE"
+        },
+        {
+          "input": "2\n-3 -1\n",
+          "expected": "-1 NONE"
+        }
+      ]
+    },
+    {
+      "id": "sq2-next-smaller",
+      "title": "Next smaller element to the right",
+      "level": "Intermediate",
+      "description": "For each element find the first strictly smaller value at a later index.",
+      "contract": "Read n, followed by n integer values. Print a value or NONE at each index, separated by spaces; empty array prints NONE. 0 ≤ n ≤ 1000; values are integers in [-1000000000,1000000000].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n4 8 5 2 25\n",
+          "expected": "2 5 2 NONE NONE"
+        },
+        {
+          "input": "3\n2 2 1\n",
+          "expected": "1 1 NONE"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "sq2-count-greater",
+      "title": "Count greater elements to the right for queries",
+      "level": "Intermediate",
+      "description": "For each zero-based query index count all strictly greater elements at later indices, not only the nearest greater.",
+      "contract": "Read n and n values, then q and q zero-based query indices. Print the output values in order separated by spaces, or NONE if the output sequence is empty. 0 ≤ n,q ≤ 1000; values in [-1000000000,1000000000]; all indices valid (q=0 for n=0).",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    int q;cin>>q;vector<int> queries(q);for(int& x:queries)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n3 1 4 2 5\n3\n0 1 4\n",
+          "expected": "2 3 0"
+        },
+        {
+          "input": "3\n2 2 2\n3\n0 1 2\n",
+          "expected": "0 0 0"
+        },
+        {
+          "input": "2\n1 2\n0\n\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "sq2-rainwater",
+      "title": "Trapping rainwater",
+      "level": "Advanced",
+      "description": "Compute the total water trapped between unit-width bars after rain.",
+      "contract": "Read n, followed by n integer values. Print total trapped units as one integer. 0 ≤ n ≤ 1000; 0 ≤ height ≤ 1000000000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n4 2 0 3 2 5\n",
+          "expected": "9"
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "0"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "sq2-subarray-minimums",
+      "title": "Sum of subarray minimums",
+      "level": "Advanced",
+      "description": "Find the sum of the minimum value of every nonempty contiguous subarray. Return the exact sum, not modulo.",
+      "contract": "Read n, followed by n integer values. Print one signed 64-bit integer. 0 ≤ n ≤ 1000; values are integers in [-1000000000,1000000000].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n3 1 2 4\n",
+          "expected": "17"
+        },
+        {
+          "input": "2\n2 2\n",
+          "expected": "6"
+        },
+        {
+          "input": "2\n-1 -2\n",
+          "expected": "-5"
+        }
+      ]
+    },
+    {
+      "id": "sq2-asteroids",
+      "title": "Asteroid collision",
+      "level": "Intermediate",
+      "description": "Simulate asteroids ordered left to right. Positive values move right, negative values move left; when opposite-moving asteroids meet, the smaller magnitude disappears, or both disappear when equal.",
+      "contract": "Read n, followed by n integer values. Print the output values in order separated by spaces, or NONE if the output sequence is empty. 0 ≤ n ≤ 1000; each value is a nonzero signed 32-bit integer.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n5 10 -5\n",
+          "expected": "5 10"
+        },
+        {
+          "input": "2\n8 -8\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "3\n10 2 -5\n",
+          "expected": "10"
+        }
+      ]
+    },
+    {
+      "id": "sq2-subarray-ranges",
+      "title": "Sum of subarray ranges",
+      "level": "Advanced",
+      "description": "Sum maximum minus minimum over every nonempty contiguous subarray.",
+      "contract": "Read n, followed by n integer values. Print the exact nonnegative 64-bit sum. 0 ≤ n ≤ 1000; values are integers in [-1000000000,1000000000].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "4"
+        },
+        {
+          "input": "2\n2 2\n",
+          "expected": "0"
+        },
+        {
+          "input": "2\n-2 1\n",
+          "expected": "3"
+        }
+      ]
+    },
+    {
+      "id": "sq2-remove-k-digits",
+      "title": "Remove k digits for the smallest number",
+      "level": "Advanced",
+      "description": "Remove exactly k digits without reordering the remaining digits, making the numeric value as small as possible. Strip leading zeros from the final result.",
+      "contract": "Read one decimal digit token s and then integer k. Print the smallest resulting decimal number, with no leading zeros except single 0. 1 ≤ length(s) ≤ 1000; digits 0–9; 0 ≤ k ≤ length(s).",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s;int k;cin>>s>>k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "1432219\n3\n",
+          "expected": "1219"
+        },
+        {
+          "input": "10200\n1\n",
+          "expected": "200"
+        },
+        {
+          "input": "10\n2\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "sq2-histogram",
+      "title": "Largest rectangle in a histogram",
+      "level": "Advanced",
+      "description": "Find the largest rectangle formed by contiguous unit-width histogram bars. Rectangle height is the minimum bar height in its chosen span.",
+      "contract": "Read n, followed by n integer values. Print the largest area as one 64-bit integer. 0 ≤ n ≤ 1000; 0 ≤ height ≤ 1000000000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n2 1 5 6 2 3\n",
+          "expected": "10"
+        },
+        {
+          "input": "2\n2 2\n",
+          "expected": "4"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "sq2-maximal-rectangle",
+      "title": "Maximal rectangle of ones in a binary matrix",
+      "level": "Advanced",
+      "description": "Find the maximum area axis-aligned rectangle containing only 1s in a binary matrix.",
+      "contract": "Read rows r and columns c, then r*c binary digits in row-major order (space-separated or contiguous within rows). Print the largest area as one integer. 0 ≤ r,c ≤ 100; every matrix entry is 0 or 1.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int r,c;cin>>r>>c;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 5\n1 0 1 0 0\n1 0 1 1 1\n1 1 1 1 1\n1 0 0 1 0\n",
+          "expected": "6"
+        },
+        {
+          "input": "2 2\n0 0\n0 0\n",
+          "expected": "0"
+        },
+        {
+          "input": "0 3\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "sq2-window-max",
+      "title": "Sliding window maximum",
+      "level": "Advanced",
+      "description": "Return the maximum value of every contiguous window of length k, moving one index at a time.",
+      "contract": "Read n, followed by n integer values. Then read k. Print the output values in order separated by spaces, or NONE if the output sequence is empty. 0 ≤ n ≤ 1000; values in [-1000000000,1000000000]; 1 ≤ k ≤ n when n>0; k=0 when n=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    int k;cin>>k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "8\n1 3 -1 -3 5 3 6 7\n3\n",
+          "expected": "3 3 5 5 6 7"
+        },
+        {
+          "input": "3\n2 2 1\n1\n",
+          "expected": "2 2 1"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "sq2-stock-span",
+      "title": "Stock span (previous greater element)",
+      "level": "Intermediate",
+      "description": "Given a sequence of nonnegative daily prices, compute for each index the count of consecutive days ending there whose values are at most today’s value. This is a sequence algorithm exercise.",
+      "contract": "Read n, followed by n integer values. Print the output values in order separated by spaces, or NONE if the output sequence is empty. 0 ≤ n ≤ 1000; prices are integers in [0,1000000000].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n100 80 60 70 60 75 85\n",
+          "expected": "1 1 1 2 1 4 6"
+        },
+        {
+          "input": "3\n5 5 5\n",
+          "expected": "1 2 3"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "sq2-celebrity",
+      "title": "Find the celebrity in a group",
+      "level": "Intermediate",
+      "description": "Find an index p such that p knows nobody else and everyone else knows p, using a binary relation matrix M. Ignore the diagonal.",
+      "contract": "Read n then n*n binary entries in row-major order. M[i][j]=1 means i knows j. Print the zero-based celebrity index, or -1 if there is none. 0 ≤ n ≤ 100; entries 0 or 1; diagonal ignored.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n;cin>>n;vector<vector<int>> m(n,vector<int>(n));\n    for(auto& row:m) for(int& x:row) cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n0 1 1 0\n0 0 0 0\n1 1 0 0\n0 1 1 0\n",
+          "expected": "1"
+        },
+        {
+          "input": "2\n0 1\n1 0\n",
+          "expected": "-1"
+        },
+        {
+          "input": "1\n1\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "sq2-lru-cache",
+      "title": "Implement an LRU cache",
+      "level": "Advanced",
+      "description": "Implement least-recently-used eviction. Successful GET and every retained PUT refresh a key; capacity zero retains nothing. A missing GET does not change recency.",
+      "contract": "Read capacity c and q, then q commands: PUT key value, GET key, or SIZE. Print one result per command: OK for PUT; stored value or MISS for GET; entry count for SIZE. 0 ≤ c ≤ 1000; 1 ≤ q ≤ 1000; keys and values are signed 32-bit integers.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nclass LRUCache {\npublic:\n    explicit LRUCache(int capacity){(void)capacity;}\n    // TODO: implement hash map + doubly linked recency list.\n    void put(int key,int value){(void)key;(void)value;}\n    optional<int> get(int key){(void)key;return nullopt;}\n    int size() const{return 0;}\n};\nvoid show(optional<int> v) {\n    if(v) cout<<*v<<'\\n';else cout<<\"MISS\\n\";\n}\nint main(){\n    int cap,q;cin>>cap>>q;LRUCache cache(cap);\n    while(q--){\n        string op;cin>>op;\n        if(op==\"PUT\"){int key,value;cin>>key>>value;cache.put(key,value);cout<<\"OK\\n\";}\n        else if(op==\"GET\"){int key;cin>>key;show(cache.get(key));}\n        else if(op==\"SIZE\")cout<<cache.size()<<'\\n';\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 6\nPUT 1 10\nPUT 2 20\nGET 1\nPUT 3 30\nGET 2\nGET 3\n",
+          "expected": "OK\nOK\n10\nOK\nMISS\n30"
+        },
+        {
+          "input": "1 5\nPUT 5 -1\nGET 5\nPUT 5 9\nSIZE\nGET 5\n",
+          "expected": "OK\n-1\nOK\n1\n9"
+        },
+        {
+          "input": "0 3\nPUT 1 7\nGET 1\nSIZE\n",
+          "expected": "OK\nMISS\n0"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "sq2-prefix-postfix": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/17_prefixToPostfix.cpp",
+      "statement": "Convert a valid prefix expression to postfix while preserving the operator and operand order.",
+      "input": "Read one prefix token.",
+      "output": "Print its postfix expression without spaces.",
+      "constraints": "1 ≤ length ≤ 1000; single ASCII letters or digits as operands; binary operators +, -, *, /, ^; valid syntax without whitespace.",
+      "prerequisites": [
+        "C++ containers",
+        "Stack and queue fundamentals"
+      ],
+      "examples": [
+        {
+          "input": "+a*b-cd\n",
+          "expected": "abcd-*+",
+          "explanation": "Addition is emitted last after both subexpressions."
+        },
+        {
+          "input": "-ab\n",
+          "expected": "ab-",
+          "explanation": "Keep a before b for subtraction."
+        },
+        {
+          "input": "Z\n",
+          "expected": "Z",
+          "explanation": "A single operand stays the same."
+        }
+      ],
+      "hints": [
+        "Read prefix right to left.",
+        "For an operator, first pop is left operand; second pop is right."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Build a small expression tree using a stack of node indices, then emit postorder.",
+          "steps": [
+            "Scan right to left and push operand indices.",
+            "For each operator pop left then right, build a parent and push it.",
+            "Traverse left, right, root and append characters once."
+          ],
+          "time": "O(n)",
+          "space": "O(n) tree, stack and traversal"
+        }
+      ],
+      "dryRun": [
+        "Prefix -ab: push b then a.",
+        "Read -, pop a as left and b as right.",
+        "Postorder emits a, b, then -: ab-."
+      ],
+      "mistakes": [
+        "Do not reverse operands for noncommutative operators.",
+        "Avoid repeated copying of long intermediate strings."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <cctype>\nusing namespace std;\nstruct Expr { char token; int left=-1, right=-1; };\nvoid emit(const vector<Expr>& nodes,int i,string& out) {\n    const Expr& x=nodes[i];\n    if (x.left>=0) { emit(nodes,x.left,out); emit(nodes,x.right,out); }\n    out+=x.token;\n}\nstring convert(const string& s) {\n    vector<Expr> nodes;\n    nodes.reserve(s.size());\n    stack<int> st;\n    for (int i=static_cast<int>(s.size())-1;i>=0;--i) {\n        char c=s[i];int left=-1,right=-1;\n        if (!isalnum(static_cast<unsigned char>(c))) {\n            left=st.top();st.pop();right=st.top();st.pop();\n        }\n        nodes.push_back({c,left,right});\n        st.push(static_cast<int>(nodes.size())-1);\n    }\n    string out;out.reserve(s.size());\n    emit(nodes,st.top(),out);\n    return out;\n}\nint main() {\n    string s;cin>>s;\n    cout<<convert(s);\n    return 0;\n}\n",
+      "sourceCaution": "Uses a tree to avoid worst-case quadratic repeated string concatenation in the source stack<string> method."
+    },
+    "sq2-nge-subset": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/18_nextGreatestElement.cpp",
+      "statement": "For each query value in A, find the first strictly greater value to its right in reference array B. Return NONE if no such value or if the query value is absent.",
+      "input": "Read n and n query values, then m and m reference values.",
+      "output": "Print one value or NONE for each query, separated by spaces; n=0 prints NONE.",
+      "constraints": "0 ≤ n,m ≤ 1000; B has distinct values; A may repeat or query absent values; values in [-1000000000,1000000000].",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "3\n4 1 2\n4\n1 3 4 2\n",
+          "expected": "NONE 3 NONE",
+          "explanation": "4 and 2 have no greater value to their right; 1 is followed by 3."
+        },
+        {
+          "input": "3\n7 1 1\n3\n1 -1 2\n",
+          "expected": "NONE 2 2",
+          "explanation": "7 is absent; both queries of 1 find 2."
+        },
+        {
+          "input": "1\n-3\n2\n-3 -1\n",
+          "expected": "-1",
+          "explanation": "A real next-greater value of -1 is not the missing sentinel."
+        }
+      ],
+      "hints": [
+        "Scan B from right to left, discarding stack values ≤ current.",
+        "Store each B value’s result in a map for fast query lookup."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A decreasing monotonic stack exposes the nearest greater value and a hash map stores the answer.",
+          "steps": [
+            "Walk B right to left while maintaining greater candidates.",
+            "Pop smaller/equal values; record top or NONE then push current value.",
+            "Look up queries without inserting defaults for absent values."
+          ],
+          "time": "O(n+m) expected with hash map",
+          "space": "O(m) auxiliary plus output"
+        }
+      ],
+      "dryRun": [
+        "B=1,3,4,2; from right 2 has no greater.",
+        "4 pops 2 and has no greater; 3 finds 4; 1 finds 3.",
+        "A=4,1,2 maps to NONE,3,NONE."
+      ],
+      "mistakes": [
+        "Require distinct reference values for unambiguous value queries.",
+        "Map absence must not be confused with a real -1 result."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nvoid printTokens(const vector<string>& ans) {\n    if (ans.empty()) { cout<<\"NONE\"; return; }\n    for (size_t i=0;i<ans.size();++i) { if (i) cout<<' ';cout<<ans[i]; }\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    int m;cin>>m;vector<int> b(m);for(int& x:b) cin>>x;\n    stack<int> st;\n    unordered_map<int,string> result;\n    for (int i=m-1;i>=0;--i) {\n        while (!st.empty() && st.top()<=b[i]) st.pop();\n        result[b[i]]=st.empty()?\"NONE\":to_string(st.top());\n        st.push(b[i]);\n    }\n    vector<string> ans;\n    for (int x:a) {\n        auto it=result.find(x);\n        ans.push_back(it==result.end()?\"NONE\":it->second);\n    }\n    printTokens(ans);\n    return 0;\n}\n",
+      "sourceCaution": "Adds explicit behavior for absent queries and uses NONE rather than ambiguous -1; reference array values are distinct."
+    },
+    "sq2-nge-circular": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/19_nextGreatestElementCirclular.cpp",
+      "statement": "For each element, find the first strictly greater value encountered by moving forward cyclically at most n-1 steps.",
+      "input": "Read n, followed by n integer values.",
+      "output": "Print one value or NONE per element separated by spaces; empty array prints NONE.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000000,1000000000].",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 2 1\n",
+          "expected": "2 NONE 2",
+          "explanation": "Last 1 wraps to the first 1 and then finds 2."
+        },
+        {
+          "input": "2\n3 3\n",
+          "expected": "NONE NONE",
+          "explanation": "Equal values are not greater."
+        },
+        {
+          "input": "2\n-3 -1\n",
+          "expected": "-1 NONE",
+          "explanation": "-1 is a real result for -3."
+        }
+      ],
+      "hints": [
+        "Scan two virtual copies of the array right to left.",
+        "Use i%n to access values and write output only on the first copy."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A monotonic stack over two virtual traversals provides wrap-around candidates.",
+          "steps": [
+            "Initialize n output tokens to NONE.",
+            "Loop i=2n-1 down to 0; pop values ≤ a[i%n].",
+            "For i<n store the top if present, then push current."
+          ],
+          "time": "O(n)",
+          "space": "O(n) stack plus output"
+        }
+      ],
+      "dryRun": [
+        "For 1,2,1, process the duplicated traversal.",
+        "At final original 1, top greater candidate is 2 via wrap.",
+        "2 removes all values ≤2 and has no greater; answer 2 NONE 2."
+      ],
+      "mistakes": [
+        "Do not count equality as greater.",
+        "Do not perform modulo n when n=0; the loop should be skipped."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nvoid printTokens(const vector<string>& ans) {\n    if (ans.empty()) { cout<<\"NONE\"; return; }\n    for (size_t i=0;i<ans.size();++i) { if (i) cout<<' ';cout<<ans[i]; }\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    vector<string> ans(n,\"NONE\");stack<int> st;\n    for (int i=2*n-1;i>=0;--i) {\n        int j=i%n;\n        while(!st.empty() && st.top()<=a[j]) st.pop();\n        if(i<n && !st.empty()) ans[j]=to_string(st.top());\n        st.push(a[j]);\n    }\n    printTokens(ans);\n    return 0;\n}\n",
+      "sourceCaution": "Uses NONE for missing candidates, including empty output."
+    },
+    "sq2-next-smaller": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/20_nextSmallerElement.cpp",
+      "statement": "For each element find the first strictly smaller value at a later index.",
+      "input": "Read n, followed by n integer values.",
+      "output": "Print a value or NONE at each index, separated by spaces; empty array prints NONE.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000000,1000000000].",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "5\n4 8 5 2 25\n",
+          "expected": "2 5 2 NONE NONE",
+          "explanation": "First later smaller candidates are 2,5,2; the other values have none."
+        },
+        {
+          "input": "3\n2 2 1\n",
+          "expected": "1 1 NONE",
+          "explanation": "Equal values are skipped."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE",
+          "explanation": "There are no elements."
+        }
+      ],
+      "hints": [
+        "Scan from right to left.",
+        "Pop stack values greater than or equal to the current value."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Keep a monotonic stack of possible smaller candidates.",
+          "steps": [
+            "Initialize an empty stack.",
+            "For each index from right to left, discard values ≥ current.",
+            "Record top or NONE and push current."
+          ],
+          "time": "O(n)",
+          "space": "O(n) stack plus output"
+        }
+      ],
+      "dryRun": [
+        "For 4,8,5,2,25, start from 25 (no smaller).",
+        "2 pops 25; 5 finds 2; 8 finds 5.",
+        "4 pops 8 and 5; finds 2."
+      ],
+      "mistakes": [
+        "Equal values do not qualify.",
+        "Do not select the globally smallest suffix value instead of the nearest."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nvoid printTokens(const vector<string>& ans) {\n    if (ans.empty()) { cout<<\"NONE\"; return; }\n    for (size_t i=0;i<ans.size();++i) { if (i) cout<<' ';cout<<ans[i]; }\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    vector<string> ans(n,\"NONE\");stack<int> st;\n    for(int i=n-1;i>=0;--i) {\n        while(!st.empty() && st.top()>=a[i]) st.pop();\n        if(!st.empty()) ans[i]=to_string(st.top());\n        st.push(a[i]);\n    }\n    printTokens(ans);\n    return 0;\n}\n",
+      "sourceCaution": "NONE distinguishes absence from legitimate negative values."
+    },
+    "sq2-count-greater": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/21_noOfNGE.cpp",
+      "statement": "For each zero-based query index count all strictly greater elements at later indices, not only the nearest greater.",
+      "input": "Read n and n values, then q and q zero-based query indices.",
+      "output": "Print the output values in order separated by spaces, or NONE if the output sequence is empty.",
+      "constraints": "0 ≤ n,q ≤ 1000; values in [-1000000000,1000000000]; all indices valid (q=0 for n=0).",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "5\n3 1 4 2 5\n3\n0 1 4\n",
+          "expected": "2 3 0",
+          "explanation": "Right of 3 are 4 and 5; right of 1 are 4,2,5."
+        },
+        {
+          "input": "3\n2 2 2\n3\n0 1 2\n",
+          "expected": "0 0 0",
+          "explanation": "Equal values are not greater."
+        },
+        {
+          "input": "2\n1 2\n0\n\n",
+          "expected": "NONE",
+          "explanation": "No queries."
+        }
+      ],
+      "hints": [
+        "Coordinate-compress values to sorted ranks.",
+        "Scan right to left and query how many seen values have rank ≤ current."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A Fenwick tree maintains suffix frequencies and answers strict greater counts using prefix sums.",
+          "steps": [
+            "Sort unique values and map each value to a 1-based rank.",
+            "From right to left calculate seen - prefix(rank), then increment that rank.",
+            "Answer each query from precomputed counts."
+          ],
+          "time": "O(n log(n+1)+q)",
+          "space": "O(n) auxiliary plus output"
+        }
+      ],
+      "dryRun": [
+        "For 3,1,4,2,5, scanning right first sees 5.",
+        "At 4, seen suffix 2,5 has one larger value.",
+        "At 3, right-side greater values are 4,5; store 2."
+      ],
+      "mistakes": [
+        "A next-greater stack alone cannot count all greater suffix values.",
+        "Exclude equals using prefix through current rank, not rank-1."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nvoid printValues(const vector<int>& ans) {\n    if (ans.empty()) { cout<<\"NONE\"; return; }\n    for (size_t i=0;i<ans.size();++i) { if(i) cout<<' ';cout<<ans[i]; }\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    int q;cin>>q;vector<int> queries(q);for(int& x:queries)cin>>x;\n    vector<int> sorted=a;\n    sort(sorted.begin(),sorted.end());sorted.erase(unique(sorted.begin(),sorted.end()),sorted.end());\n    int m=static_cast<int>(sorted.size());\n    vector<int> bit(m+1,0),ans(n);\n    for(int i=n-1;i>=0;--i) {\n        int rank=static_cast<int>(lower_bound(sorted.begin(),sorted.end(),a[i])-sorted.begin())+1;\n        int le=0;for(int j=rank;j>0;j-=j&-j) le+=bit[j];\n        ans[i]=n-1-i-le;\n        for(int j=rank;j<=m;j+=j&-j) ++bit[j];\n    }\n    vector<int> result;for(int x:queries) result.push_back(ans[x]);\n    printValues(result);\n    return 0;\n}\n",
+      "sourceCaution": "Improves source O(nq) scan with coordinate compression and Fenwick tree; query indices are zero-based."
+    },
+    "sq2-rainwater": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/22_trappingWater.cpp",
+      "statement": "Compute the total water trapped between unit-width bars after rain.",
+      "input": "Read n, followed by n integer values.",
+      "output": "Print total trapped units as one integer.",
+      "constraints": "0 ≤ n ≤ 1000; 0 ≤ height ≤ 1000000000.",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "6\n4 2 0 3 2 5\n",
+          "expected": "9",
+          "explanation": "Water above inner bars is 2+4+1+2."
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "0",
+          "explanation": "A rising sequence traps no water."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "No bars means no trapped water."
+        }
+      ],
+      "hints": [
+        "Use left and right maxima.",
+        "Process the side with the lower current height first."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Two pointers maintain the limiting boundary and compute each processed index’s trapped water.",
+          "steps": [
+            "Start pointers at both ends and maxima at zero.",
+            "Process the lower side, update its maximum and add max-height.",
+            "Move that pointer until all indices are processed."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "At 4 and 5, process left 4; leftMax=4.",
+        "Above 2,0,3,2 add 2,4,1,2.",
+        "Total 9."
+      ],
+      "mistakes": [
+        "Do not add negative water.",
+        "Use 64-bit sum; tall bars and many gaps can exceed int."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    int l=0,r=n-1,lowL=0,lowR=0;\n    long long total=0;\n    while(l<=r) {\n        if(a[l]<=a[r]) { lowL=max(lowL,a[l]);total+=lowL-a[l];++l; }\n        else { lowR=max(lowR,a[r]);total+=lowR-a[r];--r; }\n    }\n    cout<<total;\n    return 0;\n}\n",
+      "sourceCaution": "Uses source two-pointer optimal idea, with 64-bit totals and n=0 support."
+    },
+    "sq2-subarray-minimums": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/23_sumofSubarrayMinimums.cpp",
+      "statement": "Find the sum of the minimum value of every nonempty contiguous subarray. Return the exact sum, not modulo.",
+      "input": "Read n, followed by n integer values.",
+      "output": "Print one signed 64-bit integer.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000000,1000000000].",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "4\n3 1 2 4\n",
+          "expected": "17",
+          "explanation": "All 10 subarray minima sum to 17."
+        },
+        {
+          "input": "2\n2 2\n",
+          "expected": "6",
+          "explanation": "Three nonempty subarrays each have minimum 2."
+        },
+        {
+          "input": "2\n-1 -2\n",
+          "expected": "-5",
+          "explanation": "Minima are -1, -2, and -2."
+        }
+      ],
+      "hints": [
+        "Count subarrays in which each element supplies the minimum.",
+        "Use strict smaller on one side and smaller-or-equal on the other to handle duplicates."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A monotonic index stack identifies boundaries and counts each minimum contribution once.",
+          "steps": [
+            "Scan indices including a final sentinel iteration.",
+            "When popping p, let l be new stack top or -1, r current boundary.",
+            "Add a[p]*(p-l)*(r-p), then continue; flush at n."
+          ],
+          "time": "O(n)",
+          "space": "O(n) stack"
+        }
+      ],
+      "dryRun": [
+        "For [2,2], r=1 pops index 0 with one contribution of 2.",
+        "At sentinel r=2, index 1 has 2 left choices and 1 right choice.",
+        "Add 2+4=6 without double-counting."
+      ],
+      "mistakes": [
+        "Do not use strict comparisons on both sides with duplicates.",
+        "Multiply in 64-bit arithmetic before summing."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nlong long contributions(const vector<int>& a,bool minimum) {\n    int n=static_cast<int>(a.size());\n    stack<int> st;\n    long long sum=0;\n    for(int r=0;r<=n;++r) {\n        while(!st.empty() && (r==n || (minimum?a[st.top()]>=a[r]:a[st.top()]<=a[r]))) {\n            int p=st.top();st.pop();\n            int l=st.empty()?-1:st.top();\n            sum+=1LL*a[p]*(p-l)*(r-p);\n        }\n        if(r<n) st.push(r);\n    }\n    return sum;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    cout<<contributions(a,true);\n    return 0;\n}\n",
+      "sourceCaution": "Uses exact signed sum, consistent with source (no modulo), and tie ownership by rightmost minimum."
+    },
+    "sq2-asteroids": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/24_asteroidCollision.cpp",
+      "statement": "Simulate asteroids ordered left to right. Positive values move right, negative values move left; when opposite-moving asteroids meet, the smaller magnitude disappears, or both disappear when equal.",
+      "input": "Read n, followed by n integer values.",
+      "output": "Print the output values in order separated by spaces, or NONE if the output sequence is empty.",
+      "constraints": "0 ≤ n ≤ 1000; each value is a nonzero signed 32-bit integer.",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "3\n5 10 -5\n",
+          "expected": "5 10",
+          "explanation": "10 survives the incoming asteroid of magnitude 5."
+        },
+        {
+          "input": "2\n8 -8\n",
+          "expected": "NONE",
+          "explanation": "Equal opposing magnitudes annihilate both."
+        },
+        {
+          "input": "3\n10 2 -5\n",
+          "expected": "10",
+          "explanation": "The incoming -5 removes 2 but loses to 10."
+        }
+      ],
+      "hints": [
+        "Only a positive survivor followed by a negative incoming value can collide.",
+        "A surviving negative asteroid may collide repeatedly."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A stack stores surviving asteroids; resolve new opposing collisions against its top.",
+          "steps": [
+            "For each incoming asteroid, repeatedly compare with positive top when incoming is negative.",
+            "Pop smaller magnitudes; remove both for equality; discard incoming when top is bigger.",
+            "If incoming survives, push it; output survivors in original order."
+          ],
+          "time": "O(n)",
+          "space": "O(n) stack and output"
+        }
+      ],
+      "dryRun": [
+        "For 10,2,-5, push 10 then 2.",
+        "-5 removes 2, then encounters 10.",
+        "10 is larger, so discard -5; output 10."
+      ],
+      "mistakes": [
+        "Do not collide same-direction or moving-apart asteroids.",
+        "Use 64-bit magnitude for INT_MIN."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nvoid printValues(const vector<int>& ans) {\n    if (ans.empty()) { cout<<\"NONE\"; return; }\n    for (size_t i=0;i<ans.size();++i) { if(i) cout<<' ';cout<<ans[i]; }\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    vector<int> st;\n    for(int x:a) {\n        bool alive=true;\n        while(alive && x<0 && !st.empty() && st.back()>0) {\n            long long magnitude=-static_cast<long long>(x);\n            if(st.back()<magnitude) st.pop_back();\n            else if(st.back()==magnitude) { st.pop_back();alive=false; }\n            else alive=false;\n        }\n        if(alive) st.push_back(x);\n    }\n    printValues(st);\n    return 0;\n}\n",
+      "sourceCaution": "Supports signed 32-bit extremes safely and prints NONE if all asteroids disappear."
+    },
+    "sq2-subarray-ranges": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/25_sumOfSubarrayRanges.cpp",
+      "statement": "Sum maximum minus minimum over every nonempty contiguous subarray.",
+      "input": "Read n, followed by n integer values.",
+      "output": "Print the exact nonnegative 64-bit sum.",
+      "constraints": "0 ≤ n ≤ 1000; values are integers in [-1000000000,1000000000].",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "4",
+          "explanation": "Ranges of length-two subarrays are 1 and 1; length-three range is 2."
+        },
+        {
+          "input": "2\n2 2\n",
+          "expected": "0",
+          "explanation": "Every subarray is constant."
+        },
+        {
+          "input": "2\n-2 1\n",
+          "expected": "3",
+          "explanation": "The two-element subarray contributes 3."
+        }
+      ],
+      "hints": [
+        "Compute total maxima and total minima separately.",
+        "Use asymmetric tie boundaries for duplicate extrema."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Count each element’s contribution as maximum and minimum with monotonic index stacks; subtract sums.",
+          "steps": [
+            "Compute minimum contribution by popping larger/equal values.",
+            "Compute maximum contribution by popping smaller/equal values.",
+            "Subtract total minima from total maxima."
+          ],
+          "time": "O(n)",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,3], singleton ranges are zero.",
+        "Pairs [1,2] and [2,3] contribute 1 each.",
+        "Whole array contributes 2; total 4."
+      ],
+      "mistakes": [
+        "Do not take the range of only the full array.",
+        "Do not double-count equal extrema; calculate products in 64-bit."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nlong long contributions(const vector<int>& a,bool minimum) {\n    int n=static_cast<int>(a.size());\n    stack<int> st;\n    long long sum=0;\n    for(int r=0;r<=n;++r) {\n        while(!st.empty() && (r==n || (minimum?a[st.top()]>=a[r]:a[st.top()]<=a[r]))) {\n            int p=st.top();st.pop();\n            int l=st.empty()?-1:st.top();\n            sum+=1LL*a[p]*(p-l)*(r-p);\n        }\n        if(r<n) st.push(r);\n    }\n    return sum;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    cout<<contributions(a,false)-contributions(a,true);\n    return 0;\n}\n",
+      "sourceCaution": "Corrects source auxiliary-space comment to O(n), since monotonic stacks require storage."
+    },
+    "sq2-remove-k-digits": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/26_removeKdigitToMakeMinimumNum.cpp",
+      "statement": "Remove exactly k digits without reordering the remaining digits, making the numeric value as small as possible. Strip leading zeros from the final result.",
+      "input": "Read one decimal digit token s and then integer k.",
+      "output": "Print the smallest resulting decimal number, with no leading zeros except single 0.",
+      "constraints": "1 ≤ length(s) ≤ 1000; digits 0–9; 0 ≤ k ≤ length(s).",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "1432219\n3\n",
+          "expected": "1219",
+          "explanation": "Remove 4,3 and one 2 to obtain 1219."
+        },
+        {
+          "input": "10200\n1\n",
+          "expected": "200",
+          "explanation": "Remove 1; normalize 0200 to 200."
+        },
+        {
+          "input": "10\n2\n",
+          "expected": "0",
+          "explanation": "No remaining digits means zero."
+        }
+      ],
+      "hints": [
+        "If a new digit is smaller than stack top, remove the larger preceding digit while budget permits.",
+        "Trim zeros only after deleting exactly k digits."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A greedy monotonic digit stack produces the lexicographically smallest retained sequence of fixed length.",
+          "steps": [
+            "Scan digits and pop larger last digits while k>0.",
+            "Append current digit. After scanning, remove any remaining budget from the suffix.",
+            "Strip leading zeros; if nothing remains print 0."
+          ],
+          "time": "O(n)",
+          "space": "O(n) retained digits"
+        }
+      ],
+      "dryRun": [
+        "1432219: push 1,4, then 3 pops 4.",
+        "2 pops 3; later 1 pops one 2.",
+        "Budget exhausted; retained sequence 1219."
+      ],
+      "mistakes": [
+        "Do not discard leading zeros before counting exact deletions.",
+        "If no smaller digit arrives, remove remaining digits from the end."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s;int k;cin>>s>>k;\n    string st;\n    for(char c:s) {\n        while(k>0 && !st.empty() && st.back()>c){st.pop_back();--k;}\n        st.push_back(c);\n    }\n    while(k>0){st.pop_back();--k;}\n    size_t first=st.find_first_not_of('0');\n    cout<<(first==string::npos?\"0\":st.substr(first));\n    return 0;\n}\n",
+      "sourceCaution": "Normalizes empty result to 0 and postpones zero trimming until after exact deletions."
+    },
+    "sq2-histogram": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/27_largestRectangleInHistogram.cpp",
+      "statement": "Find the largest rectangle formed by contiguous unit-width histogram bars. Rectangle height is the minimum bar height in its chosen span.",
+      "input": "Read n, followed by n integer values.",
+      "output": "Print the largest area as one 64-bit integer.",
+      "constraints": "0 ≤ n ≤ 1000; 0 ≤ height ≤ 1000000000.",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "6\n2 1 5 6 2 3\n",
+          "expected": "10",
+          "explanation": "Bars of heights 5 and 6 form area 5*2=10."
+        },
+        {
+          "input": "2\n2 2\n",
+          "expected": "4",
+          "explanation": "Both equal bars form width 2."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "Empty histogram has area zero."
+        }
+      ],
+      "hints": [
+        "Use a stack of increasing height indices.",
+        "When a shorter bar arrives, finalize areas of taller bars."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Popping a bar identifies its right boundary and the remaining stack gives its left boundary.",
+          "steps": [
+            "Scan bars plus a virtual final boundary.",
+            "Pop heights ≥ current; compute width r-left-1 and area.",
+            "Track maximum, push current index, and flush at end."
+          ],
+          "time": "O(n)",
+          "space": "O(n) stack"
+        }
+      ],
+      "dryRun": [
+        "For [2,1,5,6,2,3], 2 after 6 causes pops.",
+        "Height 6 spans width 1; height 5 spans width 2.",
+        "Best is 10; remaining bars do not improve it."
+      ],
+      "mistakes": [
+        "Width excludes boundary indices.",
+        "Handle equal bars and empty input; use 64-bit area."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nlong long largestHistogram(const vector<int>& h) {\n    int n=static_cast<int>(h.size());stack<int> st;long long best=0;\n    for(int r=0;r<=n;++r) {\n        while(!st.empty() && (r==n || h[st.top()]>=h[r])) {\n            int p=st.top();st.pop();\n            int l=st.empty()?-1:st.top();\n            best=max(best,1LL*h[p]*(r-l-1));\n        }\n        if(r<n) st.push(r);\n    }\n    return best;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    cout<<largestHistogram(a);\n    return 0;\n}\n",
+      "sourceCaution": "Empty histogram returns zero instead of an uninitialized extrema sentinel."
+    },
+    "sq2-maximal-rectangle": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/28_maximumRectangle.cpp",
+      "statement": "Find the maximum area axis-aligned rectangle containing only 1s in a binary matrix.",
+      "input": "Read rows r and columns c, then r*c binary digits in row-major order (space-separated or contiguous within rows).",
+      "output": "Print the largest area as one integer.",
+      "constraints": "0 ≤ r,c ≤ 100; every matrix entry is 0 or 1.",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "4 5\n1 0 1 0 0\n1 0 1 1 1\n1 1 1 1 1\n1 0 0 1 0\n",
+          "expected": "6",
+          "explanation": "Middle two rows contain a 2×3 rectangle of ones."
+        },
+        {
+          "input": "2 2\n0 0\n0 0\n",
+          "expected": "0",
+          "explanation": "No rectangle of ones exists."
+        },
+        {
+          "input": "0 3\n",
+          "expected": "0",
+          "explanation": "Zero rows means zero area."
+        }
+      ],
+      "hints": [
+        "Each row updates column heights of consecutive ones above it.",
+        "Solve the largest histogram rectangle for each updated row."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Treat each matrix row as the bottom of a histogram rectangle, reusing a monotonic stack.",
+          "steps": [
+            "Initialize all column heights to zero.",
+            "Read each row and increment height on 1, reset on 0.",
+            "Apply histogram solver and keep the maximum."
+          ],
+          "time": "O(r*c+r)",
+          "space": "O(c) auxiliary; rows are streamed"
+        }
+      ],
+      "dryRun": [
+        "For two rows [1,1,0] and [1,1,1], heights after row one are 1,1,0.",
+        "After row two heights are 2,2,1.",
+        "Histogram area 2*2=4 is maximal."
+      ],
+      "mistakes": [
+        "Reset height to zero on a zero cell.",
+        "Do not treat all ones in a column as consecutive if interrupted."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nlong long largestHistogram(const vector<int>& h) {\n    int n=static_cast<int>(h.size());stack<int> st;long long best=0;\n    for(int r=0;r<=n;++r) {\n        while(!st.empty() && (r==n || h[st.top()]>=h[r])) {\n            int p=st.top();st.pop();\n            int l=st.empty()?-1:st.top();\n            best=max(best,1LL*h[p]*(r-l-1));\n        }\n        if(r<n) st.push(r);\n    }\n    return best;\n}\n\nint main() {\n    int r,c;cin>>r>>c;\n    vector<int> heights(c,0);long long best=0;\n    for(int i=0;i<r;++i) {\n        for(int j=0;j<c;++j) {\n            char bit;cin>>bit;\n            heights[j]=bit=='1'?heights[j]+1:0;\n        }\n        best=max(best,largestHistogram(heights));\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "Generalizes source fixed sample to user-provided dimensions and streams rows instead of storing whole matrix."
+    },
+    "sq2-window-max": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/29_slidingWindowMaximum.cpp",
+      "statement": "Return the maximum value of every contiguous window of length k, moving one index at a time.",
+      "input": "Read n, followed by n integer values. Then read k.",
+      "output": "Print the output values in order separated by spaces, or NONE if the output sequence is empty.",
+      "constraints": "0 ≤ n ≤ 1000; values in [-1000000000,1000000000]; 1 ≤ k ≤ n when n>0; k=0 when n=0.",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "8\n1 3 -1 -3 5 3 6 7\n3\n",
+          "expected": "3 3 5 5 6 7",
+          "explanation": "Each length-3 window contributes its maximum."
+        },
+        {
+          "input": "3\n2 2 1\n1\n",
+          "expected": "2 2 1",
+          "explanation": "Window size one returns each element."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "NONE",
+          "explanation": "No windows in empty input."
+        }
+      ],
+      "hints": [
+        "Store candidate indices in a decreasing deque.",
+        "Remove expired indices from the front."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "The deque front is the maximum of the current window; dominated candidates can be discarded.",
+          "steps": [
+            "For each i remove indices ≤ i-k.",
+            "Pop back while new value is at least the back value; push i.",
+            "For i≥k-1 append a[deque.front()]."
+          ],
+          "time": "O(n)",
+          "space": "O(k) auxiliary plus output"
+        }
+      ],
+      "dryRun": [
+        "For 1,3,-1 with k=3, 3 removes 1 from candidates.",
+        "Deque front is 3 so first output is 3.",
+        "When a maximum expires, front advances to the next candidate."
+      ],
+      "mistakes": [
+        "Keep indices, not just values, to detect expiration.",
+        "Guard n=0 before processing k=0."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nvoid printValues(const vector<int>& ans) {\n    if (ans.empty()) { cout<<\"NONE\"; return; }\n    for (size_t i=0;i<ans.size();++i) { if(i) cout<<' ';cout<<ans[i]; }\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    int k;cin>>k;\n    vector<int> ans;deque<int> dq;\n    for(int i=0;i<n;++i) {\n        while(!dq.empty() && dq.front()<=i-k) dq.pop_front();\n        while(!dq.empty() && a[dq.back()]<=a[i]) dq.pop_back();\n        dq.push_back(i);\n        if(i>=k-1) ans.push_back(a[dq.front()]);\n    }\n    printValues(ans);\n    return 0;\n}\n",
+      "sourceCaution": "Handles empty input and clearly specifies valid k. Uses a monotonic deque."
+    },
+    "sq2-stock-span": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/30_stockSpanProblem.cpp",
+      "statement": "Given a sequence of nonnegative daily prices, compute for each index the count of consecutive days ending there whose values are at most today’s value. This is a sequence algorithm exercise.",
+      "input": "Read n, followed by n integer values.",
+      "output": "Print the output values in order separated by spaces, or NONE if the output sequence is empty.",
+      "constraints": "0 ≤ n ≤ 1000; prices are integers in [0,1000000000].",
+      "prerequisites": [
+        "Stack operations",
+        "Monotonic stack or deque"
+      ],
+      "examples": [
+        {
+          "input": "7\n100 80 60 70 60 75 85\n",
+          "expected": "1 1 1 2 1 4 6",
+          "explanation": "Each span stops immediately after the previous strictly larger price."
+        },
+        {
+          "input": "3\n5 5 5\n",
+          "expected": "1 2 3",
+          "explanation": "Equal values can extend the span."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "NONE",
+          "explanation": "No days."
+        }
+      ],
+      "hints": [
+        "Find the nearest previous strictly greater value.",
+        "Pop previous prices ≤ current before computing span."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A decreasing stack of indices gives the previous strictly greater boundary.",
+          "steps": [
+            "Scan left to right.",
+            "Pop while stack top price is ≤ current.",
+            "Span = i-previousGreaterIndex (or i+1 if no greater); push i."
+          ],
+          "time": "O(n)",
+          "space": "O(n) stack plus output"
+        }
+      ],
+      "dryRun": [
+        "Prices 80,60,70: 80 span 1, 60 span 1.",
+        "70 pops 60 but stops at 80.",
+        "70 span=2."
+      ],
+      "mistakes": [
+        "Do not count arbitrary earlier smaller prices after a larger interruption.",
+        "Equal prices must be popped so equal values extend span."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nvoid printValues(const vector<int>& ans) {\n    if (ans.empty()) { cout<<\"NONE\"; return; }\n    for (size_t i=0;i<ans.size();++i) { if(i) cout<<' ';cout<<ans[i]; }\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    vector<int> ans;stack<int> st;\n    for(int i=0;i<n;++i) {\n        while(!st.empty() && a[st.top()]<=a[i]) st.pop();\n        ans.push_back(i-(st.empty()?-1:st.top()));\n        st.push(i);\n    }\n    printValues(ans);\n    return 0;\n}\n",
+      "sourceCaution": "Computes spans only from the supplied sequence; this is not an investment model."
+    },
+    "sq2-celebrity": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/31_celebrityProblem.cpp",
+      "statement": "Find an index p such that p knows nobody else and everyone else knows p, using a binary relation matrix M. Ignore the diagonal.",
+      "input": "Read n then n*n binary entries in row-major order. M[i][j]=1 means i knows j.",
+      "output": "Print the zero-based celebrity index, or -1 if there is none.",
+      "constraints": "0 ≤ n ≤ 100; entries 0 or 1; diagonal ignored.",
+      "prerequisites": [
+        "C++ containers",
+        "Stack and queue fundamentals"
+      ],
+      "examples": [
+        {
+          "input": "4\n0 1 1 0\n0 0 0 0\n1 1 0 0\n0 1 1 0\n",
+          "expected": "1",
+          "explanation": "Everyone knows index 1, who knows nobody else."
+        },
+        {
+          "input": "2\n0 1\n1 0\n",
+          "expected": "-1",
+          "explanation": "Each person knows the other; neither qualifies."
+        },
+        {
+          "input": "1\n1\n",
+          "expected": "0",
+          "explanation": "Only one person exists, so conditions hold vacuously."
+        }
+      ],
+      "hints": [
+        "Compare two candidates: if a knows b, a cannot be celebrity; otherwise b cannot be celebrity.",
+        "Verify the remaining candidate against everyone."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A linear elimination pass selects the only possible candidate; a separate pass verifies both properties.",
+          "steps": [
+            "If n=0 output -1. Start candidate=0.",
+            "For each other i, replace candidate by i if candidate knows i.",
+            "Check outgoing row is all zero and incoming column all one except diagonal."
+          ],
+          "time": "O(n) candidate search after O(n²) input read",
+          "space": "O(1) search auxiliary plus O(n²) stored input"
+        }
+      ],
+      "dryRun": [
+        "For the sample, candidate 0 knows 1, so choose 1.",
+        "1 knows neither 2 nor 3, so remains candidate.",
+        "Verify incoming all one and outgoing all zero; output 1."
+      ],
+      "mistakes": [
+        "Candidate elimination alone does not prove existence.",
+        "Ignore self-relations and handle empty group."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    int n;cin>>n;vector<vector<int>> m(n,vector<int>(n));\n    for(auto& row:m) for(int& x:row) cin>>x;\n    if(n==0){cout<<-1;return 0;}\n    int p=0;\n    for(int i=1;i<n;++i) if(m[p][i]) p=i;\n    for(int i=0;i<n;++i) if(i!=p && (m[p][i]!=0 || m[i][p]!=1)){cout<<-1;return 0;}\n    cout<<p;\n    return 0;\n}\n",
+      "sourceCaution": "Reads the actual relation matrix instead of source hardcoded demo. Distinguishes search complexity from input cost."
+    },
+    "sq2-lru-cache": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/32_lruCache.cpp",
+      "statement": "Implement least-recently-used eviction. Successful GET and every retained PUT refresh a key; capacity zero retains nothing. A missing GET does not change recency.",
+      "input": "Read capacity c and q, then q commands: PUT key value, GET key, or SIZE.",
+      "output": "Print one result per command: OK for PUT; stored value or MISS for GET; entry count for SIZE.",
+      "constraints": "0 ≤ c ≤ 1000; 1 ≤ q ≤ 1000; keys and values are signed 32-bit integers.",
+      "prerequisites": [
+        "C++ containers",
+        "Stack and queue fundamentals"
+      ],
+      "examples": [
+        {
+          "input": "2 6\nPUT 1 10\nPUT 2 20\nGET 1\nPUT 3 30\nGET 2\nGET 3\n",
+          "expected": "OK\nOK\n10\nOK\nMISS\n30",
+          "explanation": "GET 1 refreshes key 1, so inserting key 3 evicts key 2."
+        },
+        {
+          "input": "1 5\nPUT 5 -1\nGET 5\nPUT 5 9\nSIZE\nGET 5\n",
+          "expected": "OK\n-1\nOK\n1\n9",
+          "explanation": "Negative values differ from MISS; overwriting does not grow size."
+        },
+        {
+          "input": "0 3\nPUT 1 7\nGET 1\nSIZE\n",
+          "expected": "OK\nMISS\n0",
+          "explanation": "Capacity zero never retains a key."
+        }
+      ],
+      "hints": [
+        "Use a doubly linked list in most-recent-first order.",
+        "Map keys to list iterators; splice accessed nodes to the front."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Combine a hash map for expected constant-time lookup with a recency list for constant-time refresh and eviction.",
+          "steps": [
+            "On GET lookup key; on hit splice its node to list front.",
+            "On PUT update/refresh existing key, or evict back if capacity full.",
+            "Insert new key at front and record its iterator; capacity zero is a no-op."
+          ],
+          "time": "O(1) expected per operation",
+          "space": "O(c) list and map storage"
+        }
+      ],
+      "dryRun": [
+        "Capacity 2: PUT 1 then 2 gives recency [2,1].",
+        "GET 1 moves it to front: [1,2].",
+        "PUT 3 evicts key 2; order becomes [3,1]."
+      ],
+      "mistakes": [
+        "Do not evict when overwriting an existing key.",
+        "Remove evicted map entries and handle zero capacity."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stack>\n#include <deque>\n#include <algorithm>\n#include <unordered_map>\n#include <list>\n#include <numeric>\n#include <optional>\n#include <utility>\n#include <cctype>\nusing namespace std;\n\nclass LRUCache {\n    size_t capacity;\n    list<pair<int,int>> order;\n    unordered_map<int,list<pair<int,int>>::iterator> index;\npublic:\n    explicit LRUCache(int n):capacity(static_cast<size_t>(n)){}\n    void put(int key,int value){\n        if(capacity==0)return;\n        auto it=index.find(key);\n        if(it!=index.end()){\n            it->second->second=value;\n            order.splice(order.begin(),order,it->second);\n            return;\n        }\n        if(order.size()==capacity){\n            index.erase(order.back().first);order.pop_back();\n        }\n        order.emplace_front(key,value);index[key]=order.begin();\n    }\n    optional<int> get(int key){\n        auto it=index.find(key);\n        if(it==index.end())return nullopt;\n        order.splice(order.begin(),order,it->second);\n        return it->second->second;\n    }\n    int size() const{return static_cast<int>(order.size());}\n};\nvoid show(optional<int> v) {\n    if(v) cout<<*v<<'\\n';else cout<<\"MISS\\n\";\n}\nint main(){\n    int cap,q;cin>>cap>>q;LRUCache cache(cap);\n    while(q--){\n        string op;cin>>op;\n        if(op==\"PUT\"){int key,value;cin>>key>>value;cache.put(key,value);cout<<\"OK\\n\";}\n        else if(op==\"GET\"){int key;cin>>key;show(cache.get(key));}\n        else if(op==\"SIZE\")cout<<cache.size()<<'\\n';\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Uses standard list and hash-map iterators rather than manual pointer ownership; handles zero capacity and negative values with MISS."
+    }
+  }
+}

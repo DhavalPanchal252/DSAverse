@@ -1,0 +1,26 @@
+[
+  {
+    "path": "19_DP/7_DP_MCM_Partition/51_MatrixChainMultiplication.cpp",
+    "sha": "2d08fb6c9f07d49d52edbcdf43092bf8c460cb14"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/52_MinimumCostToCutStick.cpp",
+    "sha": "9b9b68131c0f85a97eab519ece622f1feb63af28"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/53_BurstBalloons.cpp",
+    "sha": "abc640064de66bc52277bf63e375d3944e8dfa10"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/54_EvaluateBooleanExpressionTrue.cpp",
+    "sha": "563d7bd03ba98d0088bf60ef2358649a12e249d6"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/55_PalindromePartitioningII.cpp",
+    "sha": "42e4992ae58e8bcf6c556861238688616406022f"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/56_PartitionArrayForMaximumSum.cpp",
+    "sha": "ad3a6a88a26efd76e0fe9dc11718d018e0d35a2b"
+  }
+]

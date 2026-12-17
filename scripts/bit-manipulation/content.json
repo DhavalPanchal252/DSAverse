@@ -1,0 +1,1191 @@
+{
+  "problems": [
+    {
+      "id": "bit-decimal-binary",
+      "title": "Convert decimal to binary",
+      "level": "Foundation",
+      "description": "Convert a nonnegative decimal integer into its base-2 representation without leading zeros.",
+      "contract": "Read n. Print the binary digit string (print 0 for zero). 0 ≤ n ≤ 4294967295 (unsigned 32-bit integer).",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;cin>>n;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "12\n",
+          "expected": "1100"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        },
+        {
+          "input": "4294967295\n",
+          "expected": "11111111111111111111111111111111"
+        }
+      ]
+    },
+    {
+      "id": "bit-binary-decimal",
+      "title": "Convert binary to decimal",
+      "level": "Foundation",
+      "description": "Convert an unsigned binary token to its numerical decimal value, allowing leading zeros.",
+      "contract": "Read a binary digit string s. Print the decimal value. 1 ≤ length(s) ≤ 32; each character is 0 or 1.",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    string s;cin>>s;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "1100\n",
+          "expected": "12"
+        },
+        {
+          "input": "000101\n",
+          "expected": "5"
+        },
+        {
+          "input": "11111111111111111111111111111111\n",
+          "expected": "4294967295"
+        }
+      ]
+    },
+    {
+      "id": "bit-complements",
+      "title": "One’s and two’s complement in 32 bits",
+      "level": "Foundation",
+      "description": "Compute the bitwise one’s complement and the two’s complement bit pattern of an unsigned 32-bit value. Two’s complement means add one to the inverted bits, discarding carry beyond bit 31.",
+      "contract": "Read n. Print unsigned decimal encodings of one’s complement then two’s complement separated by one space. 0 ≤ n ≤ 4294967295 (unsigned 32-bit integer).",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;cin>>n;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n",
+          "expected": "4294967290 4294967291"
+        },
+        {
+          "input": "0\n",
+          "expected": "4294967295 0"
+        },
+        {
+          "input": "2147483648\n",
+          "expected": "2147483647 2147483648"
+        }
+      ]
+    },
+    {
+      "id": "bit-operators",
+      "title": "Apply AND, OR, XOR, NOT and shifts",
+      "level": "Foundation",
+      "description": "Evaluate all six bitwise operations on unsigned 32-bit words, using a supplied shift count. Shift operations affect a only; left shift discards bits beyond position 31.",
+      "contract": "Read a, b and k. Print a AND b, a OR b, a XOR b, NOT a, a left-shift k, and a right-shift k, in that order as unsigned decimals. 0 ≤ a,b ≤ 4294967295 (unsigned 32-bit integers). 0 ≤ k ≤ 31.",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t a,b;int k;cin>>a>>b>>k;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 3 1\n",
+          "expected": "1 7 6 4294967290 10 2"
+        },
+        {
+          "input": "2147483648 1 1\n",
+          "expected": "0 2147483649 2147483649 2147483647 0 1073741824"
+        },
+        {
+          "input": "0 4294967295 31\n",
+          "expected": "0 4294967295 4294967295 4294967295 0 0"
+        }
+      ]
+    },
+    {
+      "id": "bit-xor-swap",
+      "title": "Swap two numbers using XOR",
+      "level": "Foundation",
+      "description": "Swap two distinct variables storing unsigned 32-bit values, using three XOR operations rather than an auxiliary variable.",
+      "contract": "Read a and b. Print swapped values b then a separated by a space. 0 ≤ a,b ≤ 4294967295 (unsigned 32-bit integers).",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t a,b;cin>>a>>b;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 6\n",
+          "expected": "6 5"
+        },
+        {
+          "input": "9 9\n",
+          "expected": "9 9"
+        },
+        {
+          "input": "0 4294967295\n",
+          "expected": "4294967295 0"
+        }
+      ]
+    },
+    {
+      "id": "bit-check-bit",
+      "title": "Check whether the kth bit is set",
+      "level": "Foundation",
+      "description": "Determine whether a zero-based bit position in an unsigned 32-bit word contains 1.",
+      "contract": "Read n and k. Print YES if bit k is 1; otherwise print NO. 0 ≤ n ≤ 4294967295; 0 ≤ k ≤ 31, with bit 0 denoting the least significant bit.",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;int k;cin>>n>>k;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 0\n",
+          "expected": "YES"
+        },
+        {
+          "input": "5 1\n",
+          "expected": "NO"
+        },
+        {
+          "input": "2147483648 31\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "bit-even-odd",
+      "title": "Check whether an integer is even or odd",
+      "level": "Foundation",
+      "description": "Determine parity of a signed integer using its least significant bit.",
+      "contract": "Read signed n. Print EVEN if divisible by 2; otherwise ODD. -2147483648 ≤ n ≤ 2147483647.",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    int32_t n;cin>>n;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "12\n",
+          "expected": "EVEN"
+        },
+        {
+          "input": "-3\n",
+          "expected": "ODD"
+        },
+        {
+          "input": "0\n",
+          "expected": "EVEN"
+        }
+      ]
+    },
+    {
+      "id": "bit-power-of-two",
+      "title": "Check whether a number is a power of two",
+      "level": "Foundation",
+      "description": "Determine whether n is a positive integral power of 2, including 2^0=1.",
+      "contract": "Read integer n. Print YES or NO. -2147483648 ≤ n ≤ 4294967295.",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    int64_t n;cin>>n;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "256\n",
+          "expected": "YES"
+        },
+        {
+          "input": "0\n",
+          "expected": "NO"
+        },
+        {
+          "input": "2147483648\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "bit-set-bit",
+      "title": "Set the kth bit",
+      "level": "Foundation",
+      "description": "Set exactly the specified bit to 1, leaving all other bits unchanged.",
+      "contract": "Read n and k. Print the resulting unsigned 32-bit value in decimal. 0 ≤ n ≤ 4294967295; 0 ≤ k ≤ 31, with bit 0 denoting the least significant bit.",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;int k;cin>>n>>k;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "9 2\n",
+          "expected": "13"
+        },
+        {
+          "input": "0 31\n",
+          "expected": "2147483648"
+        },
+        {
+          "input": "7 1\n",
+          "expected": "7"
+        }
+      ]
+    },
+    {
+      "id": "bit-clear-bit",
+      "title": "Clear the kth bit",
+      "level": "Foundation",
+      "description": "Set exactly the specified bit to 0; leave others unchanged.",
+      "contract": "Read n and k. Print the resulting unsigned 32-bit value in decimal. 0 ≤ n ≤ 4294967295; 0 ≤ k ≤ 31, with bit 0 denoting the least significant bit.",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;int k;cin>>n>>k;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "13 2\n",
+          "expected": "9"
+        },
+        {
+          "input": "4294967295 31\n",
+          "expected": "2147483647"
+        },
+        {
+          "input": "0 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bit-toggle-bit",
+      "title": "Toggle the kth bit",
+      "level": "Foundation",
+      "description": "Flip the specified bit from 0 to 1 or from 1 to 0, leaving all other bits unchanged.",
+      "contract": "Read n and k. Print the resulting unsigned 32-bit value in decimal. 0 ≤ n ≤ 4294967295; 0 ≤ k ≤ 31, with bit 0 denoting the least significant bit.",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;int k;cin>>n>>k;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "9 2\n",
+          "expected": "13"
+        },
+        {
+          "input": "13 2\n",
+          "expected": "9"
+        },
+        {
+          "input": "0 31\n",
+          "expected": "2147483648"
+        }
+      ]
+    },
+    {
+      "id": "bit-set-rightmost-unset",
+      "title": "Set the rightmost unset bit",
+      "level": "Intermediate",
+      "description": "Set the least significant zero bit to 1, leaving all other 32-bit positions unchanged. If every bit is already 1, leave the word unchanged.",
+      "contract": "Read n. Print the resulting unsigned 32-bit value in decimal. 0 ≤ n ≤ 4294967295 (unsigned 32-bit integer).",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;cin>>n;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "9\n",
+          "expected": "11"
+        },
+        {
+          "input": "7\n",
+          "expected": "15"
+        },
+        {
+          "input": "4294967295\n",
+          "expected": "4294967295"
+        }
+      ]
+    },
+    {
+      "id": "bit-clear-rightmost-set",
+      "title": "Clear the rightmost set bit",
+      "level": "Intermediate",
+      "description": "Clear only the least significant 1 bit of n. Zero remains zero.",
+      "contract": "Read n. Print the resulting unsigned 32-bit value in decimal. 0 ≤ n ≤ 4294967295 (unsigned 32-bit integer).",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;cin>>n;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "9\n",
+          "expected": "8"
+        },
+        {
+          "input": "12\n",
+          "expected": "8"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bit-popcount",
+      "title": "Count the number of set bits",
+      "level": "Foundation",
+      "description": "Count the number of 1 bits in an unsigned 32-bit word using the Brian Kernighan bit-clearing technique.",
+      "contract": "Read n. Print a number from 0 to 32. 0 ≤ n ≤ 4294967295 (unsigned 32-bit integer).",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;cin>>n;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n",
+          "expected": "3"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        },
+        {
+          "input": "4294967295\n",
+          "expected": "32"
+        }
+      ]
+    },
+    {
+      "id": "bit-min-bit-flips",
+      "title": "Minimum bit flips to convert one number to another",
+      "level": "Foundation",
+      "description": "Find the minimum number of single-bit flips needed to turn initial unsigned word a into target word b; both have width 32.",
+      "contract": "Read a and b. Print the number of differing bit positions (0 to 32). 0 ≤ a,b ≤ 4294967295 (unsigned 32-bit integers).",
+      "starter": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t a,b;cin>>a>>b;\n    // TODO: implement the bit manipulation and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7 8\n",
+          "expected": "4"
+        },
+        {
+          "input": "5 5\n",
+          "expected": "0"
+        },
+        {
+          "input": "0 4294967295\n",
+          "expected": "32"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "bit-decimal-binary": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/1_decimalToBinary.cpp",
+      "statement": "Convert a nonnegative decimal integer into its base-2 representation without leading zeros.",
+      "input": "Read n.",
+      "output": "Print the binary digit string (print 0 for zero).",
+      "constraints": "0 ≤ n ≤ 4294967295 (unsigned 32-bit integer).",
+      "prerequisites": [
+        "C++ loops and strings",
+        "Place value"
+      ],
+      "examples": [
+        {
+          "input": "12\n",
+          "expected": "1100",
+          "explanation": "12 = 8+4."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "Zero is represented by one zero digit."
+        },
+        {
+          "input": "4294967295\n",
+          "expected": "11111111111111111111111111111111",
+          "explanation": "All 32 bits are set."
+        }
+      ],
+      "hints": [
+        "The least significant bit is n & 1.",
+        "Shift right by one to process the next bit; reverse collected digits."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Read binary digits from right to left using a bit mask and logical shifts.",
+          "steps": [
+            "Handle zero separately.",
+            "While n is nonzero append its lowest bit and shift n right.",
+            "Reverse the collected digits and print."
+          ],
+          "time": "O(w), w ≤ 32",
+          "space": "O(w) output, O(1) additional"
+        }
+      ],
+      "dryRun": [
+        "n=12 (1100): lowest bit 0, then shift to 6.",
+        "Collect 0,0,1,1 while repeatedly shifting.",
+        "Reverse 0011 to 1100."
+      ],
+      "mistakes": [
+        "Do not forget to reverse the generated digits.",
+        "Zero must not produce an empty output."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;cin>>n;\n    if(!n){cout<<\"0\";return 0;}\n    string s;\n    while(n){s+=char('0'+(n&uint32_t{1}));n>>=1;}\n    reverse(s.begin(),s.end());\n    cout<<s;\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit portable 32-bit unsigned semantics and stdin rather than fixed demo values."
+    },
+    "bit-binary-decimal": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/2_binaryToDecimal.cpp",
+      "statement": "Convert an unsigned binary token to its numerical decimal value, allowing leading zeros.",
+      "input": "Read a binary digit string s.",
+      "output": "Print the decimal value.",
+      "constraints": "1 ≤ length(s) ≤ 32; each character is 0 or 1.",
+      "prerequisites": [
+        "C++ loops and strings",
+        "Place value"
+      ],
+      "examples": [
+        {
+          "input": "1100\n",
+          "expected": "12",
+          "explanation": "The digits represent 8+4."
+        },
+        {
+          "input": "000101\n",
+          "expected": "5",
+          "explanation": "Leading zeros do not change value."
+        },
+        {
+          "input": "11111111111111111111111111111111\n",
+          "expected": "4294967295",
+          "explanation": "The maximum unsigned 32-bit value."
+        }
+      ],
+      "hints": [
+        "From left to right each new digit doubles the previous value.",
+        "Accumulate with an unsigned type to fit all 32 bits."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Evaluate base-2 place values with repeated multiply-by-two and addition.",
+          "steps": [
+            "Initialize result to zero.",
+            "For each digit, shift result left once and add 0 or 1.",
+            "Print the result in decimal."
+          ],
+          "time": "O(w), w ≤ 32",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Read 1 → result 1.",
+        "Read 1 → 3, then 0 → 6.",
+        "Read final 0 → 12."
+      ],
+      "mistakes": [
+        "Do not interpret the string as a decimal number.",
+        "A signed 32-bit accumulator cannot hold 32 ones."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    string s;cin>>s;\n    uint32_t value=0;\n    for(char c:s)value=(value<<1)+static_cast<uint32_t>(c-'0');\n    cout<<value;\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit portable 32-bit unsigned semantics and stdin rather than fixed demo values."
+    },
+    "bit-complements": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/3_complements.cpp",
+      "statement": "Compute the bitwise one’s complement and the two’s complement bit pattern of an unsigned 32-bit value. Two’s complement means add one to the inverted bits, discarding carry beyond bit 31.",
+      "input": "Read n.",
+      "output": "Print unsigned decimal encodings of one’s complement then two’s complement separated by one space.",
+      "constraints": "0 ≤ n ≤ 4294967295 (unsigned 32-bit integer).",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "5\n",
+          "expected": "4294967290 4294967291",
+          "explanation": "Invert all 32 bits; adding one gives the encoding of -5."
+        },
+        {
+          "input": "0\n",
+          "expected": "4294967295 0",
+          "explanation": "One’s complement is all ones; adding one wraps to zero."
+        },
+        {
+          "input": "2147483648\n",
+          "expected": "2147483647 2147483648",
+          "explanation": "The top-bit-only word is its own two’s complement."
+        }
+      ],
+      "hints": [
+        "The complement flips all 32 positions, not only the displayed nonzero digits.",
+        "Unsigned addition wraps modulo 2^32."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Invert the word, then add one in the fixed-width unsigned representation.",
+          "steps": [
+            "Compute ones=~n in uint32_t.",
+            "Compute twos=ones+1 in the same width.",
+            "Print both bit patterns as unsigned decimal."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "For n=5 (…0101), flip every bit to …1010.",
+        "The resulting unsigned encoding is 4294967290.",
+        "Add 1 to get 4294967291."
+      ],
+      "mistakes": [
+        "Do not use an unbounded-width textual complement.",
+        "Do not assume unsigned decimal output is the signed interpretation."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;cin>>n;\n    uint32_t ones=~n;\n    uint32_t twos=ones+uint32_t{1};\n    cout<<ones<<' '<<twos;\n    return 0;\n}\n",
+      "sourceCaution": "Source prints signed interpretations (-6, -5 for 5). Arena explicitly prints unsigned 32-bit patterns to avoid signed overflow and ambiguity."
+    },
+    "bit-operators": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/4_operators.cpp",
+      "statement": "Evaluate all six bitwise operations on unsigned 32-bit words, using a supplied shift count. Shift operations affect a only; left shift discards bits beyond position 31.",
+      "input": "Read a, b and k.",
+      "output": "Print a AND b, a OR b, a XOR b, NOT a, a left-shift k, and a right-shift k, in that order as unsigned decimals.",
+      "constraints": "0 ≤ a,b ≤ 4294967295 (unsigned 32-bit integers). 0 ≤ k ≤ 31.",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "5 3 1\n",
+          "expected": "1 7 6 4294967290 10 2",
+          "explanation": "5 and 3 combine as 1,7,6; shifts use a."
+        },
+        {
+          "input": "2147483648 1 1\n",
+          "expected": "0 2147483649 2147483649 2147483647 0 1073741824",
+          "explanation": "Left shift discards the old highest bit."
+        },
+        {
+          "input": "0 4294967295 31\n",
+          "expected": "0 4294967295 4294967295 4294967295 0 0",
+          "explanation": "All operations retain the 32-bit width."
+        }
+      ],
+      "hints": [
+        "AND retains common ones; OR retains any one; XOR retains differing bits.",
+        "Use unsigned operands for logical shifts; shift count must be below 32."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Apply each operator directly in uint32_t arithmetic.",
+          "steps": [
+            "Read two words and shift count.",
+            "Evaluate AND, OR, XOR and complement.",
+            "Compute left and logical right shifts in 32 bits, then print in specified order."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "a=0101, b=0011: AND=0001.",
+        "OR=0111 and XOR=0110.",
+        "For k=1, shift a to 1010 and 0010."
+      ],
+      "mistakes": [
+        "Do not confuse && or || with bitwise operators.",
+        "Do not shift by 32 or more or print signed results."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t a,b;int k;cin>>a>>b>>k;\n    uint32_t andv=a&b,orv=a|b,xorv=a^b,notv=~a;\n    uint32_t left=a<<k,right=a>>k;\n    cout<<andv<<' '<<orv<<' '<<xorv<<' '<<notv<<' '<<left<<' '<<right;\n    return 0;\n}\n",
+      "sourceCaution": "Replaces the hardcoded shifts of 1 and 2 with a supplied k, and specifies 32-bit unsigned wraparound."
+    },
+    "bit-xor-swap": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/5_swapTwoNumbers.cpp",
+      "statement": "Swap two distinct variables storing unsigned 32-bit values, using three XOR operations rather than an auxiliary variable.",
+      "input": "Read a and b.",
+      "output": "Print swapped values b then a separated by a space.",
+      "constraints": "0 ≤ a,b ≤ 4294967295 (unsigned 32-bit integers).",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "5 6\n",
+          "expected": "6 5",
+          "explanation": "The values exchange places."
+        },
+        {
+          "input": "9 9\n",
+          "expected": "9 9",
+          "explanation": "Identical values in distinct variables still swap correctly."
+        },
+        {
+          "input": "0 4294967295\n",
+          "expected": "4294967295 0",
+          "explanation": "No arithmetic overflow occurs."
+        }
+      ],
+      "hints": [
+        "x XOR x is zero and x XOR 0 is x.",
+        "Store the XOR of both values in the first variable before recovering the originals."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Use the cancellation property of XOR with three assignments.",
+          "steps": [
+            "Set a=a XOR b.",
+            "Set b=a XOR b, recovering original a.",
+            "Set a=a XOR b, recovering original b."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "a=5, b=6; a becomes 3.",
+        "b becomes 3 XOR 6 = 5.",
+        "a becomes 3 XOR 5 = 6."
+      ],
+      "mistakes": [
+        "The two variables must not alias the same storage.",
+        "Do not replace XOR with OR; OR cannot undo information."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t a,b;cin>>a>>b;\n    a^=b;b^=a;a^=b;\n    cout<<a<<' '<<b;\n    return 0;\n}\n",
+      "sourceCaution": "Demonstrates XOR cancellation; ordinary production code may prefer std::swap for readability."
+    },
+    "bit-check-bit": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/6_checkIthBitSet.cpp",
+      "statement": "Determine whether a zero-based bit position in an unsigned 32-bit word contains 1.",
+      "input": "Read n and k.",
+      "output": "Print YES if bit k is 1; otherwise print NO.",
+      "constraints": "0 ≤ n ≤ 4294967295; 0 ≤ k ≤ 31, with bit 0 denoting the least significant bit.",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "5 0\n",
+          "expected": "YES",
+          "explanation": "Binary 101 ends with a 1."
+        },
+        {
+          "input": "5 1\n",
+          "expected": "NO",
+          "explanation": "Bit 1 in 101 is 0."
+        },
+        {
+          "input": "2147483648 31\n",
+          "expected": "YES",
+          "explanation": "The high bit can be addressed safely."
+        }
+      ],
+      "hints": [
+        "Shift n right by k to move the selected bit to position zero.",
+        "Mask the result with 1."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A logical right shift followed by AND isolates one bit.",
+          "steps": [
+            "Read unsigned n and valid k.",
+            "Compute (n >> k) & 1.",
+            "Print YES for 1, otherwise NO."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "n=5 is 101.",
+        "For k=2, shift right twice → 1.",
+        "AND 1 yields 1; print YES."
+      ],
+      "mistakes": [
+        "Bit positions start at zero, not one.",
+        "Do not use a signed mask for bit 31."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;int k;cin>>n>>k;\n    cout<<(((n>>k)&uint32_t{1})?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit portable 32-bit unsigned semantics and stdin rather than fixed demo values."
+    },
+    "bit-even-odd": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/7_checkEvenOdd.cpp",
+      "statement": "Determine parity of a signed integer using its least significant bit.",
+      "input": "Read signed n.",
+      "output": "Print EVEN if divisible by 2; otherwise ODD.",
+      "constraints": "-2147483648 ≤ n ≤ 2147483647.",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "12\n",
+          "expected": "EVEN",
+          "explanation": "The least significant bit is zero."
+        },
+        {
+          "input": "-3\n",
+          "expected": "ODD",
+          "explanation": "Negative odd integers are still odd."
+        },
+        {
+          "input": "0\n",
+          "expected": "EVEN",
+          "explanation": "Zero is divisible by two."
+        }
+      ],
+      "hints": [
+        "An integer is even exactly when its low bit is zero.",
+        "Conversion to uint32_t preserves parity, including negative inputs."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Mask the low bit of the corresponding unsigned word.",
+          "steps": [
+            "Read signed 32-bit n.",
+            "Convert to uint32_t and test bit zero.",
+            "Print ODD if set, EVEN otherwise."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "Read -3.",
+        "Converted 32-bit representation ends in 1.",
+        "The low bit is 1, so print ODD."
+      ],
+      "mistakes": [
+        "Do not label negative odd numbers even.",
+        "Do not use absolute value on INT_MIN just to test parity."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    int32_t n;cin>>n;\n    cout<<((static_cast<uint32_t>(n)&uint32_t{1})?\"ODD\":\"EVEN\");\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit EVEN/ODD rather than a YES/NO response to the source’s selected helper function."
+    },
+    "bit-power-of-two": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/8_checkNumberIsPow2.cpp",
+      "statement": "Determine whether n is a positive integral power of 2, including 2^0=1.",
+      "input": "Read integer n.",
+      "output": "Print YES or NO.",
+      "constraints": "-2147483648 ≤ n ≤ 4294967295.",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "256\n",
+          "expected": "YES",
+          "explanation": "256 has exactly one set bit."
+        },
+        {
+          "input": "0\n",
+          "expected": "NO",
+          "explanation": "Zero is not a positive power of two."
+        },
+        {
+          "input": "2147483648\n",
+          "expected": "YES",
+          "explanation": "2^31 is supported."
+        }
+      ],
+      "hints": [
+        "Positive powers of two contain exactly one set bit.",
+        "n & (n-1) clears the rightmost one bit."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Check positivity and whether clearing the only bit produces zero.",
+          "steps": [
+            "If n≤0 print NO.",
+            "Otherwise represent n as uint32_t.",
+            "Return YES exactly when x & (x-1) is zero."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "8 = 1000; 7 = 0111.",
+        "1000 AND 0111 = 0000.",
+        "Since 8>0, print YES."
+      ],
+      "mistakes": [
+        "Zero also satisfies a raw bit expression and must be rejected.",
+        "Reject negative input before converting it to unsigned."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    int64_t n;cin>>n;\n    if(n<=0){cout<<\"NO\";return 0;}\n    uint32_t x=static_cast<uint32_t>(n);\n    cout<<((x&(x-uint32_t{1}))==0?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit portable 32-bit unsigned semantics and stdin rather than fixed demo values."
+    },
+    "bit-set-bit": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/9_setKthBit.cpp",
+      "statement": "Set exactly the specified bit to 1, leaving all other bits unchanged.",
+      "input": "Read n and k.",
+      "output": "Print the resulting unsigned 32-bit value in decimal.",
+      "constraints": "0 ≤ n ≤ 4294967295; 0 ≤ k ≤ 31, with bit 0 denoting the least significant bit.",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "9 2\n",
+          "expected": "13",
+          "explanation": "1001 OR 0100 is 1101."
+        },
+        {
+          "input": "0 31\n",
+          "expected": "2147483648",
+          "explanation": "Set the highest bit in zero."
+        },
+        {
+          "input": "7 1\n",
+          "expected": "7",
+          "explanation": "An already-set bit remains set."
+        }
+      ],
+      "hints": [
+        "Create an unsigned mask with one bit at position k.",
+        "Choose the operator that matches the requested behavior."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "OR with a one-hot bit mask sets only that position.",
+          "steps": [
+            "Start with uint32_t mask=1.",
+            "Shift mask left by k.",
+            "OR n with the mask and print."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "n=9 → 1001, k=2.",
+        "Mask 0100.",
+        "OR produces 1101 = 13."
+      ],
+      "mistakes": [
+        "Do not toggle an already-set bit via XOR.",
+        "Use an unsigned one-hot mask for the highest bit."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;int k;cin>>n>>k;\n    uint32_t result=n|(uint32_t{1}<<k);\n    cout<<result;\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit portable 32-bit unsigned semantics and stdin rather than fixed demo values."
+    },
+    "bit-clear-bit": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/10_clearKthBit.cpp",
+      "statement": "Set exactly the specified bit to 0; leave others unchanged.",
+      "input": "Read n and k.",
+      "output": "Print the resulting unsigned 32-bit value in decimal.",
+      "constraints": "0 ≤ n ≤ 4294967295; 0 ≤ k ≤ 31, with bit 0 denoting the least significant bit.",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "13 2\n",
+          "expected": "9",
+          "explanation": "1101 AND 1011 is 1001."
+        },
+        {
+          "input": "4294967295 31\n",
+          "expected": "2147483647",
+          "explanation": "Clear the highest set bit."
+        },
+        {
+          "input": "0 0\n",
+          "expected": "0",
+          "explanation": "Clearing an already-zero bit does not change it."
+        }
+      ],
+      "hints": [
+        "Create an unsigned mask with one bit at position k.",
+        "Choose the operator that matches the requested behavior."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "AND with an inverted one-hot mask clears only the target position.",
+          "steps": [
+            "Build a one-hot mask for k.",
+            "Invert the mask across 32 bits.",
+            "AND the inverted mask with n."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "n=13 → 1101; mask for k=2 is 0100.",
+        "Invert the mask to …1011.",
+        "AND yields 1001 = 9."
+      ],
+      "mistakes": [
+        "Do not use a raw AND with the one-hot mask; it clears other bits.",
+        "Do not use XOR for unconditional clearing."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;int k;cin>>n>>k;\n    uint32_t result=n&~(uint32_t{1}<<k);\n    cout<<result;\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit portable 32-bit unsigned semantics and stdin rather than fixed demo values."
+    },
+    "bit-toggle-bit": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/11_toggleKthBit.cpp",
+      "statement": "Flip the specified bit from 0 to 1 or from 1 to 0, leaving all other bits unchanged.",
+      "input": "Read n and k.",
+      "output": "Print the resulting unsigned 32-bit value in decimal.",
+      "constraints": "0 ≤ n ≤ 4294967295; 0 ≤ k ≤ 31, with bit 0 denoting the least significant bit.",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "9 2\n",
+          "expected": "13",
+          "explanation": "A zero at position 2 becomes one."
+        },
+        {
+          "input": "13 2\n",
+          "expected": "9",
+          "explanation": "A one at position 2 becomes zero."
+        },
+        {
+          "input": "0 31\n",
+          "expected": "2147483648",
+          "explanation": "Toggle the highest bit safely."
+        }
+      ],
+      "hints": [
+        "Create an unsigned mask with one bit at position k.",
+        "Choose the operator that matches the requested behavior."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "XOR with a one-hot mask changes exactly one bit.",
+          "steps": [
+            "Create uint32_t mask=1 shifted left by k.",
+            "XOR n with the mask.",
+            "Print the new unsigned word."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "n=13 → 1101; mask 0100.",
+        "XOR flips just bit 2.",
+        "1001 is decimal 9."
+      ],
+      "mistakes": [
+        "Do not use OR; it cannot flip 1 to 0.",
+        "Do not alter any other bit."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;int k;cin>>n>>k;\n    uint32_t result=n^(uint32_t{1}<<k);\n    cout<<result;\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit portable 32-bit unsigned semantics and stdin rather than fixed demo values."
+    },
+    "bit-set-rightmost-unset": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/12_setRightMostUnset.cpp",
+      "statement": "Set the least significant zero bit to 1, leaving all other 32-bit positions unchanged. If every bit is already 1, leave the word unchanged.",
+      "input": "Read n.",
+      "output": "Print the resulting unsigned 32-bit value in decimal.",
+      "constraints": "0 ≤ n ≤ 4294967295 (unsigned 32-bit integer).",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "9\n",
+          "expected": "11",
+          "explanation": "1001 becomes 1011."
+        },
+        {
+          "input": "7\n",
+          "expected": "15",
+          "explanation": "0111 becomes 1111."
+        },
+        {
+          "input": "4294967295\n",
+          "expected": "4294967295",
+          "explanation": "No unset bit exists in the word."
+        }
+      ],
+      "hints": [
+        "Adding one flips trailing ones to zeros and the preceding zero to one.",
+        "OR with the original restores the trailing ones."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Use n OR (n+1) with unsigned wraparound to set the rightmost zero.",
+          "steps": [
+            "Compute next=n+1 in uint32_t.",
+            "OR next with n.",
+            "Print the word; all-ones input remains all ones."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "n=7 → 0111.",
+        "n+1=1000.",
+        "OR 0111 and 1000 →1111 = 15."
+      ],
+      "mistakes": [
+        "Do not simply add one, which clears trailing ones.",
+        "Do not create a 33rd bit when input is all ones."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;cin>>n;\n    uint32_t next=n+uint32_t{1};\n    cout<<(n|next);\n    return 0;\n}\n",
+      "sourceCaution": "Defines all-ones case as unchanged within the fixed 32-bit word."
+    },
+    "bit-clear-rightmost-set": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/13_unsetRIghtMostSet.cpp",
+      "statement": "Clear only the least significant 1 bit of n. Zero remains zero.",
+      "input": "Read n.",
+      "output": "Print the resulting unsigned 32-bit value in decimal.",
+      "constraints": "0 ≤ n ≤ 4294967295 (unsigned 32-bit integer).",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "9\n",
+          "expected": "8",
+          "explanation": "1001 becomes 1000."
+        },
+        {
+          "input": "12\n",
+          "expected": "8",
+          "explanation": "1100 becomes 1000."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "No set bit exists."
+        }
+      ],
+      "hints": [
+        "Subtracting one changes the rightmost one to zero and lower zeros to ones.",
+        "AND with the original keeps higher bits and removes that one."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Use n AND (n-1) to clear the lowest set bit.",
+          "steps": [
+            "Return zero if n is zero (or rely on unsigned wrap).",
+            "Otherwise compute n-1.",
+            "AND it with n and print."
+          ],
+          "time": "O(1)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "n=12 → 1100.",
+        "n-1=1011.",
+        "AND yields 1000 = 8."
+      ],
+      "mistakes": [
+        "Do not subtract one as the final result.",
+        "Do not clear the lowest position when it is already zero."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;cin>>n;\n    uint32_t result=n&(n-uint32_t{1});\n    cout<<result;\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit portable 32-bit unsigned semantics and stdin rather than fixed demo values."
+    },
+    "bit-popcount": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/14_CountTheNumberofSetBits.cpp",
+      "statement": "Count the number of 1 bits in an unsigned 32-bit word using the Brian Kernighan bit-clearing technique.",
+      "input": "Read n.",
+      "output": "Print a number from 0 to 32.",
+      "constraints": "0 ≤ n ≤ 4294967295 (unsigned 32-bit integer).",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "7\n",
+          "expected": "3",
+          "explanation": "Binary 111 has three ones."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "No set bits."
+        },
+        {
+          "input": "4294967295\n",
+          "expected": "32",
+          "explanation": "All 32 bits are ones."
+        }
+      ],
+      "hints": [
+        "n & (n-1) removes one set bit per iteration.",
+        "Count iterations until n becomes zero."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Clear the rightmost set bit repeatedly rather than visiting each bit position.",
+          "steps": [
+            "Initialize count to zero.",
+            "While n!=0, clear lowest one using n & (n-1).",
+            "Increment count for each cleared bit and print."
+          ],
+          "time": "O(popcount(n)), at most 32 iterations",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "n=7 (111) → 110, count 1.",
+        "110 → 100, count 2.",
+        "100 → 000, count 3."
+      ],
+      "mistakes": [
+        "Do not count total binary length.",
+        "Do not update n with n-1 alone, which may clear multiple positions or set bits."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t n;cin>>n;\n    int count=0;\n    while(n){n&=n-uint32_t{1};++count;}\n    cout<<count;\n    return 0;\n}\n",
+      "sourceCaution": "Uses portable Kernighan method rather than compiler-specific built-in popcount; handles bit 31."
+    },
+    "bit-min-bit-flips": {
+      "module": "bit-manipulation",
+      "sourcePath": "12_bit_Manipulation/15_MinimumBitFlipstoConvertNumber.cpp",
+      "statement": "Find the minimum number of single-bit flips needed to turn initial unsigned word a into target word b; both have width 32.",
+      "input": "Read a and b.",
+      "output": "Print the number of differing bit positions (0 to 32).",
+      "constraints": "0 ≤ a,b ≤ 4294967295 (unsigned 32-bit integers).",
+      "prerequisites": [
+        "C++ integers",
+        "Binary representation and bit positions"
+      ],
+      "examples": [
+        {
+          "input": "7 8\n",
+          "expected": "4",
+          "explanation": "0111 XOR 1000 = 1111."
+        },
+        {
+          "input": "5 5\n",
+          "expected": "0",
+          "explanation": "The words are already identical."
+        },
+        {
+          "input": "0 4294967295\n",
+          "expected": "32",
+          "explanation": "Every bit must flip."
+        }
+      ],
+      "hints": [
+        "XOR is 1 exactly where corresponding input bits differ.",
+        "Count the set bits of the XOR result."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "The Hamming distance of two equal-width binary words is popcount(a XOR b).",
+          "steps": [
+            "Compute the XOR difference word.",
+            "Clear one set bit per iteration and count.",
+            "Print the count once all differing positions are handled."
+          ],
+          "time": "O(popcount(a XOR b)), at most 32 iterations",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "a=7 → 0111, b=8 → 1000.",
+        "XOR gives 1111.",
+        "Four differing positions must change, so print 4."
+      ],
+      "mistakes": [
+        "Do not count numerical difference or compare decimal digits.",
+        "Use the same fixed word width for both values."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <cstdint>\n#include <algorithm>\nusing namespace std;\n\nint main(){\n    uint32_t a,b;cin>>a>>b;\n    uint32_t x=a^b;int count=0;\n    while(x){x&=x-uint32_t{1};++count;}\n    cout<<count;\n    return 0;\n}\n",
+      "sourceCaution": "Uses explicit portable 32-bit unsigned semantics and stdin rather than fixed demo values."
+    }
+  }
+}

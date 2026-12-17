@@ -1,0 +1,1283 @@
+{
+  "problems": [
+    {
+      "id": "arrays-matrix-zeroes",
+      "title": "Set matrix zeroes",
+      "level": "Intermediate",
+      "description": "For every cell that was originally zero, set its entire row and column to zero. Do not cascade newly written zeroes.",
+      "contract": "Read m n followed by m rows of n integers. Print the resulting matrix, one row per line. 1 ≤ m,n ≤ 200; −10^9 ≤ entries ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int m,n; cin >> m >> n;\n    vector<vector<int>> a(m,vector<int>(n));\n    for(auto& row:a) for(int& x:row) cin>>x;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 3\n1 1 1\n1 0 1\n1 1 1\n",
+          "expected": "1 0 1\n0 0 0\n1 0 1"
+        },
+        {
+          "input": "2 2\n-1 2\n3 4\n",
+          "expected": "-1 2\n3 4"
+        },
+        {
+          "input": "1 3\n0 2 3\n",
+          "expected": "0 0 0"
+        }
+      ]
+    },
+    {
+      "id": "arrays-rotate-matrix",
+      "title": "Rotate a square matrix clockwise",
+      "level": "Intermediate",
+      "description": "Rotate an n by n matrix clockwise by 90 degrees in place.",
+      "contract": "Read n followed by n rows of n integers. Print the rotated matrix. 1 ≤ n ≤ 200; −10^9 ≤ entries ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin>>n; int m=n;\n    vector<vector<int>> a(m,vector<int>(n));\n    for(auto& row:a) for(int& x:row) cin>>x;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2\n1 2\n3 4\n",
+          "expected": "3 1\n4 2"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7"
+        },
+        {
+          "input": "3\n1 2 3\n4 5 6\n7 8 9\n",
+          "expected": "7 4 1\n8 5 2\n9 6 3"
+        }
+      ]
+    },
+    {
+      "id": "arrays-spiral-matrix",
+      "title": "Spiral matrix traversal",
+      "level": "Intermediate",
+      "description": "Visit every cell of a rectangular matrix in clockwise spiral order starting at its top-left corner.",
+      "contract": "Read m n, then m rows of n integers. Print the visited values in order. 1 ≤ m,n ≤ 200; −10^9 ≤ entries ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int m,n; cin >> m >> n;\n    vector<vector<int>> a(m,vector<int>(n));\n    for(auto& row:a) for(int& x:row) cin>>x;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+          "expected": "1 2 3 6 9 8 7 4 5"
+        },
+        {
+          "input": "1 3\n1 2 3\n",
+          "expected": "1 2 3"
+        },
+        {
+          "input": "3 1\n1\n2\n3\n",
+          "expected": "1 2 3"
+        }
+      ]
+    },
+    {
+      "id": "arrays-count-subarrays-sum",
+      "title": "Count subarrays with sum K",
+      "level": "Intermediate",
+      "description": "Count nonempty contiguous subarrays whose sum equals k. Count different index intervals separately.",
+      "contract": "Read n, n integers, then k. Print the number of qualifying subarrays. 1 ≤ n ≤ 100000; −10^9 ≤ a[i] ≤ 10^9. −10^14 ≤ k ≤ 10^14.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    long long k; cin>>k;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 1 1\n2\n",
+          "expected": "2"
+        },
+        {
+          "input": "3\n1 -1 0\n0\n",
+          "expected": "3"
+        },
+        {
+          "input": "2\n2 3\n1\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "arrays-count-xor-k",
+      "title": "Count subarrays with XOR K",
+      "level": "Intermediate",
+      "description": "Count nonempty contiguous subarrays whose XOR equals k. Count different index intervals separately.",
+      "contract": "Read n, n integers, then k. Print the number of qualifying subarrays. 1 ≤ n ≤ 100000; 0 ≤ a[i],k ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    long long k; cin>>k;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n4 2 2 6 4\n6\n",
+          "expected": "4"
+        },
+        {
+          "input": "3\n0 0 0\n0\n",
+          "expected": "6"
+        },
+        {
+          "input": "2\n1 2\n7\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "arrays-pascal-triangle",
+      "title": "Pascal's triangle",
+      "level": "Intermediate",
+      "description": "Generate the first n rows of Pascal’s triangle, starting with row 0 containing 1.",
+      "contract": "Read n. Print n rows; row i contains i+1 integers. 1 ≤ n ≤ 60. All coefficients fit signed 64-bit integers.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin>>n;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "1",
+          "expected": "1"
+        },
+        {
+          "input": "4",
+          "expected": "1\n1 1\n1 2 1\n1 3 3 1"
+        },
+        {
+          "input": "6",
+          "expected": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n1 5 10 10 5 1"
+        }
+      ]
+    },
+    {
+      "id": "arrays-majority-third",
+      "title": "Majority elements greater than n/3",
+      "level": "Intermediate",
+      "description": "Find every distinct value appearing strictly more than floor(n/3) times.",
+      "contract": "Read n then n integers. Print qualifying values in ascending order, or NONE. 1 ≤ n ≤ 100000; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 2 1 2 3 1 2\n",
+          "expected": "1 2"
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "arrays-three-sum",
+      "title": "Three sum",
+      "level": "Intermediate",
+      "description": "List all unique sorted triples of values from distinct indices with sum zero.",
+      "contract": "Read n, then n integers. Print each tuple in lexicographic order, one per line, or NONE. 1 ≤ n ≤ 300; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n-1 0 1 2 -1 -4\n",
+          "expected": "-1 -1 2\n-1 0 1"
+        },
+        {
+          "input": "4\n0 0 0 0\n",
+          "expected": "0 0 0"
+        },
+        {
+          "input": "2\n1 2\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "arrays-four-sum",
+      "title": "Four sum",
+      "level": "Advanced",
+      "description": "List all unique sorted quadruples of values from distinct indices with sum equal to target.",
+      "contract": "Read n, then n integers, then target. Print each tuple in lexicographic order, one per line, or NONE. 1 ≤ n ≤ 100; −10^9 ≤ a[i] ≤ 10^9. −4×10^9 ≤ target ≤ 4×10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    long long target; cin>>target;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n1 0 -1 0 -2 2\n0\n",
+          "expected": "-2 -1 1 2\n-2 0 0 2\n-1 0 0 1"
+        },
+        {
+          "input": "5\n2 2 2 2 2\n8\n",
+          "expected": "2 2 2 2"
+        },
+        {
+          "input": "4\n1000000000 1000000000 1000000000 1000000000\n4000000000\n",
+          "expected": "1000000000 1000000000 1000000000 1000000000"
+        }
+      ]
+    },
+    {
+      "id": "arrays-longest-zero-sum",
+      "title": "Longest zero-sum subarray",
+      "level": "Intermediate",
+      "description": "Find the maximum length of a nonempty contiguous subarray with sum zero. Return 0 if none exists.",
+      "contract": "Read n and n integers. Print the maximum length. 1 ≤ n ≤ 100000; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "8\n15 -2 2 -8 1 7 10 23\n",
+          "expected": "5"
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "0"
+        },
+        {
+          "input": "2\n0 0\n",
+          "expected": "2"
+        }
+      ]
+    },
+    {
+      "id": "arrays-merge-intervals",
+      "title": "Merge overlapping intervals",
+      "level": "Intermediate",
+      "description": "Merge overlapping closed intervals, including those sharing an endpoint, into disjoint intervals.",
+      "contract": "Read n, then n pairs l r. Print merged intervals in increasing start order. 1 ≤ n ≤ 100000; −10^9 ≤ l ≤ r ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin>>n;\n    vector<pair<int,int>> a(n); for(auto& p:a) cin>>p.first>>p.second;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n1 3\n2 6\n8 10\n15 18\n",
+          "expected": "1 6\n8 10\n15 18"
+        },
+        {
+          "input": "2\n1 4\n4 5\n",
+          "expected": "1 5"
+        },
+        {
+          "input": "2\n2 9\n3 4\n",
+          "expected": "2 9"
+        }
+      ]
+    },
+    {
+      "id": "arrays-merge-sorted-buffer",
+      "title": "Merge sorted arrays into reserved space",
+      "level": "Intermediate",
+      "description": "Merge two sorted arrays into the first array, which has reserved space for every element of the second. The first m entries are valid values; remaining n positions are capacity, not data.",
+      "contract": "Read m n, m sorted integers, then n sorted integers. Print the m+n merged integers in sorted order. 0 ≤ m,n ≤ 100000; m+n ≥ 1; −10^9 ≤ values ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int m,n; cin>>m>>n;\n    vector<int> a(m+n),b(n);\n    for(int i=0;i<m;++i) cin>>a[i];\n    for(int& x:b) cin>>x;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 3\n1 2 3\n2 5 6\n",
+          "expected": "1 2 2 3 5 6"
+        },
+        {
+          "input": "0 1\n\n1\n",
+          "expected": "1"
+        },
+        {
+          "input": "2 0\n0 0\n\n",
+          "expected": "0 0"
+        }
+      ]
+    },
+    {
+      "id": "arrays-repeating-missing",
+      "title": "Repeating and missing numbers",
+      "level": "Intermediate",
+      "description": "An array of n values from 1 to n has exactly one value repeated twice and exactly one absent. Find both.",
+      "contract": "Read n and n integers. Print repeating value followed by missing value. 2 ≤ n ≤ 100000; 1 ≤ a[i] ≤ n; exactly one duplicate and one missing.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n3 1 2 5 3\n",
+          "expected": "3 4"
+        },
+        {
+          "input": "2\n2 2\n",
+          "expected": "2 1"
+        },
+        {
+          "input": "3\n1 1 3\n",
+          "expected": "1 2"
+        }
+      ]
+    },
+    {
+      "id": "arrays-count-inversions",
+      "title": "Count inversions",
+      "level": "Advanced",
+      "description": "Count index pairs i<j such that a[i] > a[j].",
+      "contract": "Read n and n integers. Print the pair count. 1 ≤ n ≤ 100000; −2147483648 ≤ a[i] ≤ 2147483647.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n2 4 1 3 5\n",
+          "expected": "3"
+        },
+        {
+          "input": "3\n3 2 1\n",
+          "expected": "3"
+        },
+        {
+          "input": "2\n1 1\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "arrays-reverse-pairs",
+      "title": "Count reverse pairs",
+      "level": "Advanced",
+      "description": "Count index pairs i<j such that a[i] > 2×a[j].",
+      "contract": "Read n and n integers. Print the pair count. 1 ≤ n ≤ 100000; −2147483648 ≤ a[i] ≤ 2147483647.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 3 2 3 1\n",
+          "expected": "2"
+        },
+        {
+          "input": "2\n-5 -5\n",
+          "expected": "1"
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "arrays-max-product-subarray",
+      "title": "Maximum product subarray",
+      "level": "Intermediate",
+      "description": "Find the maximum product of any nonempty contiguous subarray. Negative values and zeroes are allowed.",
+      "contract": "Read n and n integers. Print the maximum product. 1 ≤ n ≤ 100000; −10 ≤ a[i] ≤ 10; every contiguous subarray product fits in signed 64-bit integers.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the requested algorithm and print the answer.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n2 3 -2 4\n",
+          "expected": "6"
+        },
+        {
+          "input": "3\n-2 0 -1\n",
+          "expected": "0"
+        },
+        {
+          "input": "3\n-2 3 -4\n",
+          "expected": "24"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "arrays-matrix-zeroes": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/25_setMatrixZeros.cpp",
+      "statement": "For every cell that was originally zero, set its entire row and column to zero. Do not cascade newly written zeroes.",
+      "input": "Read m n followed by m rows of n integers.",
+      "output": "Print the resulting matrix, one row per line.",
+      "constraints": "1 ≤ m,n ≤ 200; −10^9 ≤ entries ≤ 10^9.",
+      "prerequisites": [
+        "2D arrays",
+        "Boolean markers"
+      ],
+      "examples": [
+        {
+          "input": "3 3\n1 1 1\n1 0 1\n1 1 1\n",
+          "expected": "1 0 1\n0 0 0\n1 0 1",
+          "explanation": "Only the middle row and column are cleared."
+        },
+        {
+          "input": "2 2\n-1 2\n3 4\n",
+          "expected": "-1 2\n3 4",
+          "explanation": "No zeroes; negative one remains unchanged."
+        },
+        {
+          "input": "1 3\n0 2 3\n",
+          "expected": "0 0 0",
+          "explanation": "The single row becomes all zeroes."
+        }
+      ],
+      "hints": [
+        "Record which rows and columns originally contain zero.",
+        "Reuse the first row and column as markers; remember their original zero status."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Use two flags and the matrix border as marker storage.",
+          "steps": [
+            "Check the original first row and first column for zeroes.",
+            "For every interior zero, write a zero to its row and column markers.",
+            "Clear interior cells according to the markers.",
+            "Clear the first row and column only after using the markers."
+          ],
+          "time": "O(mn)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For the first sample, neither border initially contains zero.",
+        "Cell (1,1) marks (1,0) and (0,1).",
+        "Clear the interior using markers; retain unmarked corners."
+      ],
+      "mistakes": [
+        "Do not use −1 as a marker when −1 is a valid input.",
+        "Do not erase the border before using its markers."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int m,n; cin >> m >> n;\n    vector<vector<int>> a(m,vector<int>(n));\n    for(auto& row:a) for(int& x:row) cin>>x;\n    bool firstRow=false,firstCol=false;\n    for(int j=0;j<n;++j) if(a[0][j]==0) firstRow=true;\n    for(int i=0;i<m;++i) if(a[i][0]==0) firstCol=true;\n    for(int i=1;i<m;++i) for(int j=1;j<n;++j)\n        if(a[i][j]==0) a[i][0]=a[0][j]=0;\n    for(int i=1;i<m;++i) for(int j=1;j<n;++j)\n        if(a[i][0]==0 || a[0][j]==0) a[i][j]=0;\n    if(firstRow) for(int& x:a[0]) x=0;\n    if(firstCol) for(int i=0;i<m;++i) a[i][0]=0;\n    for(const auto& row:a){ for(int x:row) cout<<x<<\" \"; cout<<\"\\n\"; }\n    return 0;\n}\n",
+      "sourceCaution": "The source brute-force sentinel can corrupt genuine −1 entries; the border-marker method avoids that."
+    },
+    "arrays-rotate-matrix": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/26_rotateImageBy90degree.cpp",
+      "statement": "Rotate an n by n matrix clockwise by 90 degrees in place.",
+      "input": "Read n followed by n rows of n integers.",
+      "output": "Print the rotated matrix.",
+      "constraints": "1 ≤ n ≤ 200; −10^9 ≤ entries ≤ 10^9.",
+      "prerequisites": [
+        "Transpose",
+        "Reversal"
+      ],
+      "examples": [
+        {
+          "input": "2\n1 2\n3 4\n",
+          "expected": "3 1\n4 2",
+          "explanation": "First column becomes first row in reverse order."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7",
+          "explanation": "One cell is unchanged."
+        },
+        {
+          "input": "3\n1 2 3\n4 5 6\n7 8 9\n",
+          "expected": "7 4 1\n8 5 2\n9 6 3",
+          "explanation": "The last row also needs reversal."
+        }
+      ],
+      "hints": [
+        "Transpose across the main diagonal.",
+        "Reverse every row, not just the first n−1."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Transpose and reverse rows to map (i,j) to (j,n−1−i).",
+          "steps": [
+            "Swap each pair above the diagonal with its reflected cell.",
+            "Reverse each of the n rows.",
+            "Print all cells in row-major order."
+          ],
+          "time": "O(n²)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "[1 2; 3 4] transposes to [1 3; 2 4].",
+        "Reverse row 0: [3 1].",
+        "Reverse row 1: [4 2]."
+      ],
+      "mistakes": [
+        "The algorithm requires a square matrix.",
+        "Reversing only n−1 rows leaves the last row wrong."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin>>n; int m=n;\n    vector<vector<int>> a(m,vector<int>(n));\n    for(auto& row:a) for(int& x:row) cin>>x;\n    for(int i=0;i<n;++i) for(int j=i+1;j<n;++j) swap(a[i][j],a[j][i]);\n    for(auto& row:a) reverse(row.begin(),row.end());\n    for(const auto& row:a){ for(int x:row) cout<<x<<\" \"; cout<<\"\\n\"; }\n    return 0;\n}\n",
+      "sourceCaution": "The source skips reversing the final row and accepts rectangular dimensions. This exercise explicitly requires a square."
+    },
+    "arrays-spiral-matrix": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/27_matrixInSpiralManner.cpp",
+      "statement": "Visit every cell of a rectangular matrix in clockwise spiral order starting at its top-left corner.",
+      "input": "Read m n, then m rows of n integers.",
+      "output": "Print the visited values in order.",
+      "constraints": "1 ≤ m,n ≤ 200; −10^9 ≤ entries ≤ 10^9.",
+      "prerequisites": [
+        "Matrix boundaries",
+        "Loops"
+      ],
+      "examples": [
+        {
+          "input": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+          "expected": "1 2 3 6 9 8 7 4 5",
+          "explanation": "Visit the outer ring, then the center."
+        },
+        {
+          "input": "1 3\n1 2 3\n",
+          "expected": "1 2 3",
+          "explanation": "A single row is visited once."
+        },
+        {
+          "input": "3 1\n1\n2\n3\n",
+          "expected": "1 2 3",
+          "explanation": "A single column is visited once."
+        }
+      ],
+      "hints": [
+        "Maintain top, bottom, left and right boundaries.",
+        "After each edge, shrink the corresponding boundary and check whether cells remain."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Consume a shrinking rectangle without revisiting cells.",
+          "steps": [
+            "Traverse top row, then increment top.",
+            "Traverse right column, then decrement right.",
+            "If rows remain, traverse bottom row right to left and decrement bottom.",
+            "If columns remain, traverse left column bottom to top and increment left. Repeat while both ranges are valid."
+          ],
+          "time": "O(mn)",
+          "space": "O(1) auxiliary when streaming output"
+        }
+      ],
+      "dryRun": [
+        "For 3×3, print 1 2 3 then 6 9.",
+        "Print 8 7 then 4; the remaining rectangle is one cell.",
+        "Print 5 and stop."
+      ],
+      "mistakes": [
+        "Check boundaries before traversing the bottom and left edges.",
+        "Do not assume m equals n."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int m,n; cin >> m >> n;\n    vector<vector<int>> a(m,vector<int>(n));\n    for(auto& row:a) for(int& x:row) cin>>x;\n    int top=0,bottom=m-1,left=0,right=n-1;\n    while(top<=bottom && left<=right){\n        for(int j=left;j<=right;++j) cout<<a[top][j]<<\" \";\n        ++top;\n        for(int i=top;i<=bottom;++i) cout<<a[i][right]<<\" \";\n        --right;\n        if(top<=bottom){for(int j=right;j>=left;--j) cout<<a[bottom][j]<<\" \"; --bottom;}\n        if(left<=right){for(int i=bottom;i>=top;--i) cout<<a[i][left]<<\" \"; ++left;}\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Retains four boundaries; streams output without allocating another matrix."
+    },
+    "arrays-count-subarrays-sum": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/28_countSubarraysWthGivenSum.cpp",
+      "statement": "Count nonempty contiguous subarrays whose sum equals k. Count different index intervals separately.",
+      "input": "Read n, n integers, then k.",
+      "output": "Print the number of qualifying subarrays.",
+      "constraints": "1 ≤ n ≤ 100000; −10^9 ≤ a[i] ≤ 10^9. −10^14 ≤ k ≤ 10^14.",
+      "prerequisites": [
+        "Prefix sum",
+        "Hash maps"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 1 1\n2\n",
+          "expected": "2",
+          "explanation": "Two length-two intervals qualify."
+        },
+        {
+          "input": "3\n1 -1 0\n0\n",
+          "expected": "3",
+          "explanation": "The first two, last one, and entire array qualify."
+        },
+        {
+          "input": "2\n2 3\n1\n",
+          "expected": "0",
+          "explanation": "No matching interval."
+        }
+      ],
+      "hints": [
+        "Two prefix sum values determine the intervening interval.",
+        "For current prefix p, count prior prefixes equal to p - k."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Store frequencies of all earlier prefix values, including the empty prefix.",
+          "steps": [
+            "Seed frequency[0] = 1.",
+            "Accumulate the current prefix.",
+            "Add the frequency of the required earlier prefix to the answer.",
+            "Increment the frequency of the current prefix after querying."
+          ],
+          "time": "Expected O(n); O(n²) hash worst case",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,1,1], k=2, prefixes are 1,2,3.",
+        "Prefix 2 finds prior zero; prefix 3 finds prior 1.",
+        "Total is 2."
+      ],
+      "mistakes": [
+        "Query before inserting the current prefix, or empty intervals may be counted.",
+        "A 32-bit count overflows on 100000 zeroes."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    long long k; cin>>k;\n    unordered_map<long long,long long> freq;\n    freq[0]=1;\n    long long prefix=0,answer=0;\n    for(int x:a){\n        prefix += x;\n        auto it=freq.find(prefix - k);\n        if(it!=freq.end()) answer+=it->second;\n        ++freq[prefix];\n    }\n    cout<<answer;\n    return 0;\n}\n",
+      "sourceCaution": "Uses 64-bit counts; uses 64-bit prefix sums and avoids a shadowed target variable in the original brute-force example."
+    },
+    "arrays-count-xor-k": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/34_SubarraysWithXorK.cpp",
+      "statement": "Count nonempty contiguous subarrays whose XOR equals k. Count different index intervals separately.",
+      "input": "Read n, n integers, then k.",
+      "output": "Print the number of qualifying subarrays.",
+      "constraints": "1 ≤ n ≤ 100000; 0 ≤ a[i],k ≤ 10^9.",
+      "prerequisites": [
+        "Prefix XOR",
+        "Hash maps"
+      ],
+      "examples": [
+        {
+          "input": "5\n4 2 2 6 4\n6\n",
+          "expected": "4",
+          "explanation": "Four intervals have XOR 6."
+        },
+        {
+          "input": "3\n0 0 0\n0\n",
+          "expected": "6",
+          "explanation": "Every nonempty subarray qualifies."
+        },
+        {
+          "input": "2\n1 2\n7\n",
+          "expected": "0",
+          "explanation": "No matching interval."
+        }
+      ],
+      "hints": [
+        "Two prefix XOR values determine the intervening interval.",
+        "For current prefix p, count prior prefixes equal to p ^ k."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Store frequencies of all earlier prefix values, including the empty prefix.",
+          "steps": [
+            "Seed frequency[0] = 1.",
+            "Accumulate the current prefix.",
+            "Add the frequency of the required earlier prefix to the answer.",
+            "Increment the frequency of the current prefix after querying."
+          ],
+          "time": "Expected O(n); O(n²) hash worst case",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [4,2,2,6,4], k=6, prefixes are 4,6,4,2,6.",
+        "Prior-prefix matches contribute 0,1,0,2,1.",
+        "Total is 4."
+      ],
+      "mistakes": [
+        "Query before inserting the current prefix, or empty intervals may be counted.",
+        "A 32-bit count overflows on 100000 zeroes."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    long long k; cin>>k;\n    unordered_map<long long,long long> freq;\n    freq[0]=1;\n    long long prefix=0,answer=0;\n    for(int x:a){\n        prefix ^= x;\n        auto it=freq.find(prefix ^ k);\n        if(it!=freq.end()) answer+=it->second;\n        ++freq[prefix];\n    }\n    cout<<answer;\n    return 0;\n}\n",
+      "sourceCaution": "Uses 64-bit counts; XOR cancellation replaces subtraction."
+    },
+    "arrays-pascal-triangle": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/29_pascalsTriangle.cpp",
+      "statement": "Generate the first n rows of Pascal’s triangle, starting with row 0 containing 1.",
+      "input": "Read n.",
+      "output": "Print n rows; row i contains i+1 integers.",
+      "constraints": "1 ≤ n ≤ 60. All coefficients fit signed 64-bit integers.",
+      "prerequisites": [
+        "Binomial coefficients",
+        "Arrays"
+      ],
+      "examples": [
+        {
+          "input": "1",
+          "expected": "1",
+          "explanation": "Only row zero."
+        },
+        {
+          "input": "4",
+          "expected": "1\n1 1\n1 2 1\n1 3 3 1",
+          "explanation": "Each interior entry is the sum of its two parents."
+        },
+        {
+          "input": "6",
+          "expected": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n1 5 10 10 5 1",
+          "explanation": "The sixth row is 1 5 10 10 5 1."
+        }
+      ],
+      "hints": [
+        "Each row starts and ends with one.",
+        "Update one stored row right to left to avoid overwriting parents."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Use a rolling array and stream each finished row.",
+          "steps": [
+            "Start with a row of n zeroes and row[0]=1.",
+            "For each row i, update j from i down to 1 by adding row[j−1].",
+            "Print entries 0 through i before proceeding."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Row 0: 1.",
+        "Row 1: 1 1.",
+        "Row 2: update right to left to obtain 1 2 1."
+      ],
+      "mistakes": [
+        "Updating left to right reuses already changed values.",
+        "Use long long; central coefficients can exceed int."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin>>n;\n    vector<long long> row(n); row[0]=1;\n    for(int i=0;i<n;++i){\n        for(int j=i;j>=1;--j) row[j]+=row[j-1];\n        for(int j=0;j<=i;++j) cout<<row[j]<<\" \";\n        cout<<\"\\n\";\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Source covers several variants; this lesson chooses the full triangle and uses addition to avoid multiplication intermediate overflow."
+    },
+    "arrays-majority-third": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/30_majorityElementThird.cpp",
+      "statement": "Find every distinct value appearing strictly more than floor(n/3) times.",
+      "input": "Read n then n integers.",
+      "output": "Print qualifying values in ascending order, or NONE.",
+      "constraints": "1 ≤ n ≤ 100000; −10^9 ≤ a[i] ≤ 10^9.",
+      "prerequisites": [
+        "Boyer–Moore voting",
+        "Frequency counting"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 1 2 3 1 2\n",
+          "expected": "1 2",
+          "explanation": "1 and 2 both occur three times."
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "NONE",
+          "explanation": "Exactly one third does not qualify."
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "0",
+          "explanation": "A singleton qualifies."
+        }
+      ],
+      "hints": [
+        "At most two different values can each occupy more than one third.",
+        "Cancel triples of distinct values, then verify surviving candidates."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Maintain two candidates and two balances.",
+          "steps": [
+            "Match an active candidate first.",
+            "If no match, fill a zero-balance candidate slot; otherwise decrement both balances.",
+            "Count both candidates in a second pass and retain only those with count > n/3.",
+            "Sort up to two verified results and print NONE if empty."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,3,1,2,1,2], first three cancel.",
+        "The remaining entries leave candidates 1 and 2.",
+        "Both occur three times; print 1 2."
+      ],
+      "mistakes": [
+        "Never compare uninitialized candidate variables.",
+        "Verification is required even when balances are positive."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    int c1=0,c2=0,b1=0,b2=0;\n    for(int x:a){\n        if(b1 && x==c1) ++b1;\n        else if(b2 && x==c2) ++b2;\n        else if(!b1){c1=x;b1=1;}\n        else if(!b2){c2=x;b2=1;}\n        else{--b1;--b2;}\n    }\n    vector<int> result;\n    if(count(a.begin(),a.end(),c1)>n/3) result.push_back(c1);\n    if(c2!=c1 && count(a.begin(),a.end(),c2)>n/3) result.push_back(c2);\n    sort(result.begin(),result.end());\n    if(result.empty()) cout<<\"NONE\"; else for(int x:result) cout<<x<<\" \";\n    return 0;\n}\n",
+      "sourceCaution": "Fixes uninitialized candidates and defines ascending order and NONE."
+    },
+    "arrays-three-sum": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/31_threeSum.cpp",
+      "statement": "List all unique sorted triples of values from distinct indices with sum zero.",
+      "input": "Read n, then n integers.",
+      "output": "Print each tuple in lexicographic order, one per line, or NONE.",
+      "constraints": "1 ≤ n ≤ 300; −10^9 ≤ a[i] ≤ 10^9.",
+      "prerequisites": [
+        "Sorting",
+        "Two pointers"
+      ],
+      "examples": [
+        {
+          "input": "6\n-1 0 1 2 -1 -4\n",
+          "expected": "-1 -1 2\n-1 0 1",
+          "explanation": "Two unique triples sum to zero."
+        },
+        {
+          "input": "4\n0 0 0 0\n",
+          "expected": "0 0 0",
+          "explanation": "Only one distinct triple."
+        },
+        {
+          "input": "2\n1 2\n",
+          "expected": "NONE",
+          "explanation": "There are not enough elements."
+        }
+      ],
+      "hints": [
+        "Sort to make pointer movement monotonic.",
+        "Skip repeated fixed values and repeated matched endpoints."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Fix one index and solve the remaining two-sum using opposing pointers.",
+          "steps": [
+            "Sort the array.",
+            "Loop over fixed indices, skipping duplicates at the same level.",
+            "Move left rightward when sum is too small, or right leftward when too large.",
+            "On a match print the tuple and skip duplicate endpoint values."
+          ],
+          "time": "O(n²)",
+          "space": "O(log n) typical sorting stack; output streamed"
+        }
+      ],
+      "dryRun": [
+        "Sorted input −4,−1,−1,0,1,2.",
+        "Fix −1; endpoints −1 and 2 match.",
+        "Advance pointers to find −1,0,1. Skip repeated fixed −1."
+      ],
+      "mistakes": [
+        "Do not reuse one index twice.",
+        "Use long long before adding values, and skip duplicates only at the current loop depth."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    sort(a.begin(),a.end());\n    bool found=false;\n    for(int i=0;i<n-2;++i){\n        if(i>0 && a[i]==a[i-1]) continue;\n        int l=i+1,r=n-1;\n        while(l<r){\n            long long s=1LL*a[i]+a[l]+a[r];\n            if(s==0){\n                cout<<a[i]<<\" \"<<a[l]<<\" \"<<a[r]<<\"\\n\"; found=true;\n                int x=a[l],y=a[r];\n                while(l<r && a[l]==x) ++l;\n                while(l<r && a[r]==y) --r;\n            }else if(s<0) ++l; else --r;\n        }\n    }\n    if(!found) cout<<\"NONE\";\n    return 0;\n}\n",
+      "sourceCaution": "Deterministic tuple order and NONE; wide sums avoid overflow."
+    },
+    "arrays-four-sum": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/32_fourSum.cpp",
+      "statement": "List all unique sorted quadruples of values from distinct indices with sum equal to target.",
+      "input": "Read n, then n integers, then target.",
+      "output": "Print each tuple in lexicographic order, one per line, or NONE.",
+      "constraints": "1 ≤ n ≤ 100; −10^9 ≤ a[i] ≤ 10^9. −4×10^9 ≤ target ≤ 4×10^9.",
+      "prerequisites": [
+        "Sorting",
+        "Two pointers"
+      ],
+      "examples": [
+        {
+          "input": "6\n1 0 -1 0 -2 2\n0\n",
+          "expected": "-2 -1 1 2\n-2 0 0 2\n-1 0 0 1",
+          "explanation": "Three unique quadruples qualify."
+        },
+        {
+          "input": "5\n2 2 2 2 2\n8\n",
+          "expected": "2 2 2 2",
+          "explanation": "Repeated indices produce one distinct quadruple."
+        },
+        {
+          "input": "4\n1000000000 1000000000 1000000000 1000000000\n4000000000\n",
+          "expected": "1000000000 1000000000 1000000000 1000000000",
+          "explanation": "A 64-bit target is required."
+        }
+      ],
+      "hints": [
+        "Sort to make pointer movement monotonic.",
+        "Skip repeated fixed values and repeated matched endpoints."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Fix two indices and solve the remaining two-sum using opposing pointers.",
+          "steps": [
+            "Sort the array.",
+            "Loop over fixed indices, skipping duplicates at the same level.",
+            "Move left rightward when sum is too small, or right leftward when too large.",
+            "On a match print the tuple and skip duplicate endpoint values."
+          ],
+          "time": "O(n³)",
+          "space": "O(log n) typical sorting stack; output streamed"
+        }
+      ],
+      "dryRun": [
+        "Sorted input −2,−1,0,0,1,2.",
+        "Fix −2,−1: no pair totals 3 except 1,2.",
+        "Fix −2,0: pair 0,2 matches; then −1,0 with 0,1 matches."
+      ],
+      "mistakes": [
+        "Do not reuse one index twice.",
+        "Use long long before adding values, and skip duplicates only at the current loop depth."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    long long target; cin>>target;\n    sort(a.begin(),a.end());\n    bool found=false;\n    for(int i=0;i<n-3;++i){\n        if(i>0 && a[i]==a[i-1]) continue;\n        for(int j=i+1;j<n-2;++j){\n            if(j>i+1 && a[j]==a[j-1]) continue;\n            int l=j+1,r=n-1;\n            while(l<r){\n                long long s=1LL*a[i]+a[j]+a[l]+a[r];\n                if(s==target){\n                    cout<<a[i]<<\" \"<<a[j]<<\" \"<<a[l]<<\" \"<<a[r]<<\"\\n\"; found=true;\n                    int x=a[l],y=a[r];\n                    while(l<r && a[l]==x) ++l;\n                    while(l<r && a[r]==y) --r;\n                }else if(s<target) ++l; else --r;\n            }\n        }\n    }\n    if(!found) cout<<\"NONE\";\n    return 0;\n}\n",
+      "sourceCaution": "Deterministic tuple order and NONE; wide sums avoid overflow."
+    },
+    "arrays-longest-zero-sum": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/33_longestSubarrayWthZeroSum.cpp",
+      "statement": "Find the maximum length of a nonempty contiguous subarray with sum zero. Return 0 if none exists.",
+      "input": "Read n and n integers.",
+      "output": "Print the maximum length.",
+      "constraints": "1 ≤ n ≤ 100000; −10^9 ≤ a[i] ≤ 10^9.",
+      "prerequisites": [
+        "Prefix sums",
+        "Hash maps"
+      ],
+      "examples": [
+        {
+          "input": "8\n15 -2 2 -8 1 7 10 23\n",
+          "expected": "5",
+          "explanation": "The interval −2,2,−8,1,7 sums to zero."
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "0",
+          "explanation": "No zero-sum interval."
+        },
+        {
+          "input": "2\n0 0\n",
+          "expected": "2",
+          "explanation": "Both zeroes form a length-two interval."
+        }
+      ],
+      "hints": [
+        "Equal prefix sums identify a zero-sum interval.",
+        "Keep the earliest index for each sum."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Use a hash map of first prefix positions.",
+          "steps": [
+            "Seed prefix zero at index −1.",
+            "Compute each prefix sum using 64-bit arithmetic.",
+            "If already seen, update best using the earliest stored index; otherwise insert it."
+          ],
+          "time": "Expected O(n); O(n²) hash worst case",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,−1,0], prefix values are 1,0,0.",
+        "At index 1, the stored index −1 gives length 2.",
+        "At index 2, the same earliest position gives length 3."
+      ],
+      "mistakes": [
+        "Do not overwrite the first occurrence.",
+        "The hash map uses O(n) auxiliary memory, not O(1)."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    unordered_map<long long,int> first; first[0]=-1;\n    long long prefix=0; int best=0;\n    for(int i=0;i<n;++i){\n        prefix+=a[i]; auto [it,inserted]=first.emplace(prefix,i);\n        if(!inserted) best=max(best,i-it->second);\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "Corrects the source’s O(1) space claim and promotes prefix sums to 64 bits."
+    },
+    "arrays-merge-intervals": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/35_mergeOverlappingSubIntervals.cpp",
+      "statement": "Merge overlapping closed intervals, including those sharing an endpoint, into disjoint intervals.",
+      "input": "Read n, then n pairs l r.",
+      "output": "Print merged intervals in increasing start order.",
+      "constraints": "1 ≤ n ≤ 100000; −10^9 ≤ l ≤ r ≤ 10^9.",
+      "prerequisites": [
+        "Sorting",
+        "Intervals"
+      ],
+      "examples": [
+        {
+          "input": "4\n1 3\n2 6\n8 10\n15 18\n",
+          "expected": "1 6\n8 10\n15 18",
+          "explanation": "First two overlap."
+        },
+        {
+          "input": "2\n1 4\n4 5\n",
+          "expected": "1 5",
+          "explanation": "A shared endpoint counts as overlap."
+        },
+        {
+          "input": "2\n2 9\n3 4\n",
+          "expected": "2 9",
+          "explanation": "The contained interval does not extend the union."
+        }
+      ],
+      "hints": [
+        "Sort by start, then end.",
+        "Track the furthest end of the current connected group."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Sweep sorted intervals, emitting a group only when the next start exceeds its end.",
+          "steps": [
+            "Sort intervals lexicographically.",
+            "Initialize the current group with the first interval.",
+            "Extend the end if next start ≤ end; otherwise emit the previous group and start another.",
+            "Emit the final group."
+          ],
+          "time": "O(n log n)",
+          "space": "O(log n) typical sorting stack; output streamed"
+        }
+      ],
+      "dryRun": [
+        "[1,3] overlaps [2,6], giving [1,6].",
+        "Next start 8 exceeds 6; emit [1,6].",
+        "Emit [8,10] and [15,18] as separate groups."
+      ],
+      "mistakes": [
+        "Use ≤ for closed intervals with a shared endpoint.",
+        "Do not forget the final group."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin>>n;\n    vector<pair<int,int>> a(n); for(auto& p:a) cin>>p.first>>p.second;\n    sort(a.begin(),a.end());\n    auto [l,r]=a[0];\n    for(int i=1;i<n;++i){\n        if(a[i].first<=r) r=max(r,a[i].second);\n        else{cout<<l<<\" \"<<r<<\"\\n\"; l=a[i].first; r=a[i].second;}\n    }\n    cout<<l<<\" \"<<r;\n    return 0;\n}\n",
+      "sourceCaution": "Defines closed interval overlap explicitly and streams merged results."
+    },
+    "arrays-merge-sorted-buffer": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/36_mergeTwoSortedArraysWithoutExtraSpace.cpp",
+      "statement": "Merge two sorted arrays into the first array, which has reserved space for every element of the second. The first m entries are valid values; remaining n positions are capacity, not data.",
+      "input": "Read m n, m sorted integers, then n sorted integers.",
+      "output": "Print the m+n merged integers in sorted order.",
+      "constraints": "0 ≤ m,n ≤ 100000; m+n ≥ 1; −10^9 ≤ values ≤ 10^9.",
+      "prerequisites": [
+        "Two pointers",
+        "Array indexing"
+      ],
+      "examples": [
+        {
+          "input": "3 3\n1 2 3\n2 5 6\n",
+          "expected": "1 2 2 3 5 6",
+          "explanation": "Merge both ranges retaining duplicate 2."
+        },
+        {
+          "input": "0 1\n\n1\n",
+          "expected": "1",
+          "explanation": "Only the second array contributes."
+        },
+        {
+          "input": "2 0\n0 0\n\n",
+          "expected": "0 0",
+          "explanation": "Zeros are legitimate data; no second array."
+        }
+      ],
+      "hints": [
+        "Allocate the reserved slots once.",
+        "Write largest remaining values from right to left so unread data survives."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Fill the destination backwards using one pointer per input.",
+          "steps": [
+            "Read m valid elements into an array of length m+n.",
+            "Set i=m−1, j=n−1, k=m+n−1.",
+            "While j≥0, copy the greater remaining value into a[k] and decrement its input pointer and k.",
+            "Any remaining first-array values are already in position."
+          ],
+          "time": "O(m+n)",
+          "space": "O(1) auxiliary beyond the input and reserved destination"
+        }
+      ],
+      "dryRun": [
+        "[1,2,3] and [2,5,6]: place 6, then 5 at the end.",
+        "Place 3 next, then one of the two 2s.",
+        "Fill remaining slots; result 1 2 2 3 5 6."
+      ],
+      "mistakes": [
+        "Do not treat reserved zeroes as data or use zero as a sentinel.",
+        "Writing from the front can overwrite unread input."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int m,n; cin>>m>>n;\n    vector<int> a(m+n),b(n);\n    for(int i=0;i<m;++i) cin>>a[i];\n    for(int& x:b) cin>>x;\n    int i=m-1,j=n-1,k=m+n-1;\n    while(j>=0){\n        if(i>=0 && a[i]>b[j]) a[k--]=a[i--];\n        else a[k--]=b[j--];\n    }\n    for(int x:a) cout<<x<<\" \";\n    return 0;\n}\n",
+      "sourceCaution": "The original uses m as total capacity and requires placeholder values; the new contract uses m as valid length and allocates reserved space internally."
+    },
+    "arrays-repeating-missing": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/37_repeatingAndMissingNumbers.cpp",
+      "statement": "An array of n values from 1 to n has exactly one value repeated twice and exactly one absent. Find both.",
+      "input": "Read n and n integers.",
+      "output": "Print repeating value followed by missing value.",
+      "constraints": "2 ≤ n ≤ 100000; 1 ≤ a[i] ≤ n; exactly one duplicate and one missing.",
+      "prerequisites": [
+        "Arithmetic series",
+        "64-bit integers"
+      ],
+      "examples": [
+        {
+          "input": "5\n3 1 2 5 3\n",
+          "expected": "3 4",
+          "explanation": "3 repeats and 4 is missing."
+        },
+        {
+          "input": "2\n2 2\n",
+          "expected": "2 1",
+          "explanation": "2 repeats and 1 is missing."
+        },
+        {
+          "input": "3\n1 1 3\n",
+          "expected": "1 2",
+          "explanation": "1 repeats and 2 is missing."
+        }
+      ],
+      "hints": [
+        "Subtract expected sum from actual sum: D = R−M.",
+        "Subtract expected square sum from actual: Q = (R−M)(R+M)."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Solve the two equations for R and M using 64-bit arithmetic.",
+          "steps": [
+            "Compute actual sum and sum of squares.",
+            "Compute expected sum n(n+1)/2 and square sum n(n+1)(2n+1)/6.",
+            "Compute D and Q, then R=(D+Q/D)/2.",
+            "Print R and R−D."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "[3,1,2,5,3] has sum 14 versus 15, so D=−1.",
+        "Square sum is 48 versus 55, Q=−7, so R+M=7.",
+        "R=3 and M=4."
+      ],
+      "mistakes": [
+        "Promote before multiplication, not after it.",
+        "The exact duplicate/missing contract guarantees D is not zero."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    long long sum=0,squares=0,N=n;\n    for(long long x:a){sum+=x; squares+=x*x;}\n    long long d=sum-N*(N+1)/2;\n    long long q=squares-N*(N+1)*(2*N+1)/6;\n    long long r=(d+q/d)/2;\n    cout<<r<<\" \"<<r-d;\n    return 0;\n}\n",
+      "sourceCaution": "The original computes expected products in int before assignment; promote n before multiplying."
+    },
+    "arrays-count-inversions": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/38_countInversions.cpp",
+      "statement": "Count index pairs i<j such that a[i] > a[j].",
+      "input": "Read n and n integers.",
+      "output": "Print the pair count.",
+      "constraints": "1 ≤ n ≤ 100000; −2147483648 ≤ a[i] ≤ 2147483647.",
+      "prerequisites": [
+        "Merge sort",
+        "Two pointers"
+      ],
+      "examples": [
+        {
+          "input": "5\n2 4 1 3 5\n",
+          "expected": "3",
+          "explanation": "Three out-of-order pairs."
+        },
+        {
+          "input": "3\n3 2 1\n",
+          "expected": "3",
+          "explanation": "Every index pair is an inversion."
+        },
+        {
+          "input": "2\n1 1\n",
+          "expected": "0",
+          "explanation": "Equal values do not count."
+        }
+      ],
+      "hints": [
+        "Split into halves; count pairs within halves recursively.",
+        "After sorting each half, a monotone right pointer counts all qualifying cross pairs."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Count cross pairs before merging the halves.",
+          "steps": [
+            "Recursively solve both half-open ranges.",
+            "For each left value, advance the right pointer while the strict inequality holds; add the count of qualifying right values.",
+            "Merge the sorted halves into a reusable buffer and copy back.",
+            "Return the sum of within-half and cross-half counts."
+          ],
+          "time": "O(n log n)",
+          "space": "O(n) merge buffer plus O(log n) stack"
+        }
+      ],
+      "dryRun": [
+        "[2,4,1,3,5]: split into [2,4] and [1,3,5].",
+        "2 exceeds 1; 4 exceeds 1 and 3.",
+        "No inversions within halves; total 3."
+      ],
+      "mistakes": [
+        "The inequality is strict, so equality does not count.",
+        "Use 64-bit pair counts for large descending arrays."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nlong long solve(vector<int>& a,vector<int>& tmp,int l,int r){\n    if(r-l<=1) return 0;\n    int m=l+(r-l)/2;\n    long long answer=solve(a,tmp,l,m)+solve(a,tmp,m,r);\n    int j=m;\n    for(int i=l;i<m;++i){\n        while(j<r && a[i]>a[j]) ++j;\n        answer+=j-m;\n    }\n    int i=l,k=l; j=m;\n    while(i<m && j<r) tmp[k++]=a[i]<=a[j]?a[i++]:a[j++];\n    while(i<m) tmp[k++]=a[i++];\n    while(j<r) tmp[k++]=a[j++];\n    for(int p=l;p<r;++p) a[p]=tmp[p];\n    return answer;\n}\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    vector<int> tmp(n); cout<<solve(a,tmp,0,n);\n    return 0;\n}\n",
+      "sourceCaution": "Uses 64-bit counts and reusable buffer; counts cross pairs in a separate monotone pass."
+    },
+    "arrays-reverse-pairs": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/39_reversePair.cpp",
+      "statement": "Count index pairs i<j such that a[i] > 2×a[j].",
+      "input": "Read n and n integers.",
+      "output": "Print the pair count.",
+      "constraints": "1 ≤ n ≤ 100000; −2147483648 ≤ a[i] ≤ 2147483647.",
+      "prerequisites": [
+        "Merge sort",
+        "Two pointers"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 3 2 3 1\n",
+          "expected": "2",
+          "explanation": "Two pairs satisfy the doubled inequality."
+        },
+        {
+          "input": "2\n-5 -5\n",
+          "expected": "1",
+          "explanation": "−5 is greater than twice −5."
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "0",
+          "explanation": "No qualifying pair."
+        }
+      ],
+      "hints": [
+        "Split into halves; count pairs within halves recursively.",
+        "After sorting each half, a monotone right pointer counts all qualifying cross pairs."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Count cross pairs before merging the halves.",
+          "steps": [
+            "Recursively solve both half-open ranges.",
+            "For each left value, advance the right pointer while the strict inequality holds; add the count of qualifying right values.",
+            "Merge the sorted halves into a reusable buffer and copy back.",
+            "Return the sum of within-half and cross-half counts."
+          ],
+          "time": "O(n log n)",
+          "space": "O(n) merge buffer plus O(log n) stack"
+        }
+      ],
+      "dryRun": [
+        "[1,3,2,3,1] has qualifying pairs at indices (1,4) and (3,4).",
+        "Sort halves recursively; the last 1 qualifies against both 3s.",
+        "Return 2 without double-counting pairs."
+      ],
+      "mistakes": [
+        "The inequality is strict, so equality does not count.",
+        "Use 64-bit pair counts and 2LL*a[j] to avoid overflow."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nlong long solve(vector<int>& a,vector<int>& tmp,int l,int r){\n    if(r-l<=1) return 0;\n    int m=l+(r-l)/2;\n    long long answer=solve(a,tmp,l,m)+solve(a,tmp,m,r);\n    int j=m;\n    for(int i=l;i<m;++i){\n        while(j<r && a[i]>2LL*a[j]) ++j;\n        answer+=j-m;\n    }\n    int i=l,k=l; j=m;\n    while(i<m && j<r) tmp[k++]=a[i]<=a[j]?a[i++]:a[j++];\n    while(i<m) tmp[k++]=a[i++];\n    while(j<r) tmp[k++]=a[j++];\n    for(int p=l;p<r;++p) a[p]=tmp[p];\n    return answer;\n}\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    vector<int> tmp(n); cout<<solve(a,tmp,0,n);\n    return 0;\n}\n",
+      "sourceCaution": "Uses 64-bit counts and reusable buffer; promotes doubling before comparison."
+    },
+    "arrays-max-product-subarray": {
+      "module": "arrays",
+      "sourcePath": "07_Arrays/40_maximumProductSubarray.cpp",
+      "statement": "Find the maximum product of any nonempty contiguous subarray. Negative values and zeroes are allowed.",
+      "input": "Read n and n integers.",
+      "output": "Print the maximum product.",
+      "constraints": "1 ≤ n ≤ 100000; −10 ≤ a[i] ≤ 10; every contiguous subarray product fits in signed 64-bit integers.",
+      "prerequisites": [
+        "Dynamic state",
+        "Arrays"
+      ],
+      "examples": [
+        {
+          "input": "4\n2 3 -2 4\n",
+          "expected": "6",
+          "explanation": "The first two values give product 6."
+        },
+        {
+          "input": "3\n-2 0 -1\n",
+          "expected": "0",
+          "explanation": "Zero is greater than either negative singleton."
+        },
+        {
+          "input": "3\n-2 3 -4\n",
+          "expected": "24",
+          "explanation": "Two negatives yield product 24."
+        }
+      ],
+      "hints": [
+        "A negative value can turn the smallest product into the largest.",
+        "Track both maximum and minimum products ending at the previous index."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Update maximum and minimum ending products simultaneously.",
+          "steps": [
+            "Initialize both states and the answer to the first value.",
+            "For each next value x, compute x, x×previous maximum, and x×previous minimum.",
+            "Set the new maximum and minimum to extrema of those three possibilities.",
+            "Update the global maximum."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [−2,3,−4], start max=min=−2.",
+        "At 3, max=3 and min=−6.",
+        "At −4, max=24 and min=−12; answer 24."
+      ],
+      "mistakes": [
+        "Do not initialize answer to zero; a negative singleton is possible.",
+        "Compute both new states from the old states and use long long."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <unordered_map>\n#include <utility>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    long long high=a[0],low=a[0],best=a[0];\n    for(int i=1;i<n;++i){\n        long long x=a[i],p=x*high,q=x*low;\n        high=max({x,p,q}); low=min({x,p,q});\n        best=max(best,high);\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "Uses max/min ending products instead of the source prefix/suffix int products; the explicit product bound makes signed multiplication safe."
+    }
+  }
+}

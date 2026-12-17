@@ -1,0 +1,901 @@
+{
+  "problems": [
+    {
+      "id": "hashing-linear-frequency",
+      "title": "Integer frequency by scanning",
+      "level": "Foundation",
+      "description": "Answer frequency queries over a fixed integer array. Practice repeated linear scanning.",
+      "contract": "Read n, n integers, q, then q integer queries. Print one count per query, in input order. 1 ≤ n ≤ 1000; 1 ≤ q ≤ 1000; −10^9 ≤ each value and query ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: prepare counting method.\n    int q;\n    cin >> q;\n    while (q--) {\n        int key; cin >> key;\n        // TODO: answer this query.\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n2 1 2 4 2\n3\n2 4 7\n",
+          "expected": "3\n1\n0"
+        },
+        {
+          "input": "4\n-5 0 -5 7\n3\n0 -5 9\n",
+          "expected": "1\n2\n0"
+        },
+        {
+          "input": "1\n3\n3\n3 2 3\n",
+          "expected": "1\n0\n1"
+        }
+      ]
+    },
+    {
+      "id": "hashing-integer-table",
+      "title": "Integer frequency table",
+      "level": "Foundation",
+      "description": "Answer frequency queries over a fixed integer array. Precompute counts using a direct-address table.",
+      "contract": "Read n, n integers, q, then q integer queries. Print one count per query, in input order. 1 ≤ n ≤ 100000; 1 ≤ q ≤ 100000; All values and queries are integers in [0, 12].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: prepare counting method.\n    int q;\n    cin >> q;\n    while (q--) {\n        int key; cin >> key;\n        // TODO: answer this query.\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n2 1 2 4 2\n3\n2 4 7\n",
+          "expected": "3\n1\n0"
+        },
+        {
+          "input": "4\n0 12 0 12\n3\n0 12 1\n",
+          "expected": "2\n2\n0"
+        },
+        {
+          "input": "1\n3\n3\n3 2 3\n",
+          "expected": "1\n0\n1"
+        }
+      ]
+    },
+    {
+      "id": "hashing-character-scan",
+      "title": "Character frequency by scanning",
+      "level": "Foundation",
+      "description": "Count occurrences of each queried ASCII character in a line. The comparison is case-sensitive. Use a direct scan for each query.",
+      "contract": "Read the complete first line (possibly empty), then q, then q non-whitespace ASCII characters. Print one integer per query in input order. 0 ≤ line length ≤ 1000; 1 ≤ q ≤ 1000. Text contains printable ASCII characters, including spaces; queries cannot be whitespace.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n    // TODO: count characters.\n    int q; cin >> q;\n    while(q--) { char key; cin >> key; /* TODO */ }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "Aa banana\n4\nA a b z\n",
+          "expected": "1\n4\n1\n0"
+        },
+        {
+          "input": "\n2\na Z\n",
+          "expected": "0\n0"
+        },
+        {
+          "input": "aA!!a\n3\na A !\n",
+          "expected": "2\n1\n2"
+        }
+      ]
+    },
+    {
+      "id": "hashing-character-table",
+      "title": "Character frequency table",
+      "level": "Foundation",
+      "description": "Count occurrences of each queried ASCII character in a line. The comparison is case-sensitive. Build a frequency table first.",
+      "contract": "Read the complete first line (possibly empty), then q, then q non-whitespace ASCII characters. Print one integer per query in input order. 0 ≤ line length ≤ 100000; 1 ≤ q ≤ 100000. Text contains printable ASCII characters, including spaces; queries cannot be whitespace.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n    // TODO: count characters.\n    int q; cin >> q;\n    while(q--) { char key; cin >> key; /* TODO */ }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "Aa banana\n4\nA a b z\n",
+          "expected": "1\n4\n1\n0"
+        },
+        {
+          "input": "\n2\na Z\n",
+          "expected": "0\n0"
+        },
+        {
+          "input": "aA!!a\n3\na A !\n",
+          "expected": "2\n1\n2"
+        }
+      ]
+    },
+    {
+      "id": "hashing-map-frequency",
+      "title": "Frequency queries with unordered_map",
+      "level": "Foundation",
+      "description": "Answer frequency queries over a fixed integer array. Precompute counts using an unordered map.",
+      "contract": "Read n, n integers, q, then q integer queries. Print one count per query, in input order. 1 ≤ n ≤ 100000; 1 ≤ q ≤ 100000; −10^9 ≤ each value and query ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: prepare counting method.\n    int q;\n    cin >> q;\n    while (q--) {\n        int key; cin >> key;\n        // TODO: answer this query.\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n2 1 2 4 2\n3\n2 4 7\n",
+          "expected": "3\n1\n0"
+        },
+        {
+          "input": "4\n-1000000000 0 1000000000 -1000000000\n3\n-1000000000 1000000000 9\n",
+          "expected": "2\n1\n0"
+        },
+        {
+          "input": "1\n3\n3\n3 2 3\n",
+          "expected": "1\n0\n1"
+        }
+      ]
+    },
+    {
+      "id": "hashing-frequency-extrema",
+      "title": "Highest and lowest frequency",
+      "level": "Intermediate",
+      "description": "Find the most frequent and least frequent distinct values. Break both types of ties by choosing the smallest integer.",
+      "contract": "Read n, then n integers. Print most frequent value and count on the first line, least frequent value and count on the second line. 1 ≤ n ≤ 100000; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: count, select both extrema, and print.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n4 4 2 2 9\n",
+          "expected": "2 2\n9 1"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7 1\n7 1"
+        },
+        {
+          "input": "6\n-2 -2 0 0 5 5\n",
+          "expected": "-2 2\n-2 2"
+        }
+      ]
+    },
+    {
+      "id": "sorting-merge",
+      "title": "Merge sort",
+      "level": "Intermediate",
+      "description": "Sort the integer array in nondecreasing order using merge sort. Retain all duplicates.",
+      "contract": "Read n, then n integers. Print the sorted integers separated by spaces. 1 ≤ n ≤ 100000; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the named sorting algorithm.\n    for (int x : a) cout << x << \" \";\n    cout << \"\\n\";\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n4 1 3 2\n",
+          "expected": "1 2 3 4"
+        },
+        {
+          "input": "5\n0 -5 0 2 -5\n",
+          "expected": "-5 -5 0 0 2"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7"
+        }
+      ]
+    },
+    {
+      "id": "sorting-quick",
+      "title": "Quicksort with three-way partition",
+      "level": "Intermediate",
+      "description": "Sort the integer array in nondecreasing order using quicksort with three-way partition. Retain all duplicates.",
+      "contract": "Read n, then n integers. Print the sorted integers separated by spaces. 1 ≤ n ≤ 10000; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the named sorting algorithm.\n    for (int x : a) cout << x << \" \";\n    cout << \"\\n\";\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n4 1 3 2\n",
+          "expected": "1 2 3 4"
+        },
+        {
+          "input": "5\n0 -5 0 2 -5\n",
+          "expected": "-5 -5 0 0 2"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7"
+        }
+      ]
+    },
+    {
+      "id": "sorting-recursive-bubble",
+      "title": "Recursive bubble sort",
+      "level": "Intermediate",
+      "description": "Sort the integer array in nondecreasing order using recursive bubble sort. Retain all duplicates.",
+      "contract": "Read n, then n integers. Print the sorted integers separated by spaces. 1 ≤ n ≤ 500; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the named sorting algorithm.\n    for (int x : a) cout << x << \" \";\n    cout << \"\\n\";\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n4 1 3 2\n",
+          "expected": "1 2 3 4"
+        },
+        {
+          "input": "5\n0 -5 0 2 -5\n",
+          "expected": "-5 -5 0 0 2"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7"
+        }
+      ]
+    },
+    {
+      "id": "sorting-recursive-insertion",
+      "title": "Recursive insertion sort",
+      "level": "Intermediate",
+      "description": "Sort the integer array in nondecreasing order using recursive insertion sort. Retain all duplicates.",
+      "contract": "Read n, then n integers. Print the sorted integers separated by spaces. 1 ≤ n ≤ 500; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the named sorting algorithm.\n    for (int x : a) cout << x << \" \";\n    cout << \"\\n\";\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n4 1 3 2\n",
+          "expected": "1 2 3 4"
+        },
+        {
+          "input": "5\n0 -5 0 2 -5\n",
+          "expected": "-5 -5 0 0 2"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7"
+        }
+      ]
+    },
+    {
+      "id": "sorting-recursive-selection",
+      "title": "Recursive selection sort",
+      "level": "Intermediate",
+      "description": "Sort the integer array in nondecreasing order using recursive selection sort. Retain all duplicates.",
+      "contract": "Read n, then n integers. Print the sorted integers separated by spaces. 1 ≤ n ≤ 500; −10^9 ≤ a[i] ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    // TODO: implement the named sorting algorithm.\n    for (int x : a) cout << x << \" \";\n    cout << \"\\n\";\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n4 1 3 2\n",
+          "expected": "1 2 3 4"
+        },
+        {
+          "input": "5\n0 -5 0 2 -5\n",
+          "expected": "-5 -5 0 0 2"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "hashing-linear-frequency": {
+      "module": "hashing",
+      "sourcePath": "05_Hashing/1_brute_force.cpp",
+      "statement": "Answer frequency queries over a fixed integer array. Practice repeated linear scanning.",
+      "input": "Read n, n integers, q, then q integer queries.",
+      "output": "Print one count per query, in input order.",
+      "constraints": "1 ≤ n ≤ 1000; 1 ≤ q ≤ 1000; −10^9 ≤ each value and query ≤ 10^9.",
+      "prerequisites": [
+        "Arrays",
+        "Loops"
+      ],
+      "examples": [
+        {
+          "input": "5\n2 1 2 4 2\n3\n2 4 7\n",
+          "expected": "3\n1\n0",
+          "explanation": "Each query is counted independently in [2, 1, 2, 4, 2]; an absent value has count zero."
+        },
+        {
+          "input": "4\n-5 0 -5 7\n3\n0 -5 9\n",
+          "expected": "1\n2\n0",
+          "explanation": "Each query is counted independently in [-5, 0, -5, 7]; an absent value has count zero."
+        },
+        {
+          "input": "1\n3\n3\n3 2 3\n",
+          "expected": "1\n0\n1",
+          "explanation": "Each query is counted independently in [3]; an absent value has count zero."
+        }
+      ],
+      "hints": [
+        "A frequency is the number of equal entries, not the first matching index.",
+        "Reset the counter for each new query."
+      ],
+      "approaches": [
+        {
+          "name": "Repeated linear scan",
+          "idea": "Count matching positions independently for each query.",
+          "steps": [
+            "Read the array once.",
+            "For each query reset count to zero.",
+            "Visit every element and increment count only for equality.",
+            "Print count before processing the next query."
+          ],
+          "time": "O(nq)",
+          "space": "O(1) auxiliary, excluding input storage"
+        }
+      ],
+      "dryRun": [
+        "For [2,1,2,4,2], query 2: start at 0.",
+        "The matches at indices 0, 2 and 4 raise count to 3.",
+        "Query 4 starts at zero again and finishes at 1. Query 7 yields 0."
+      ],
+      "mistakes": [
+        "Stopping after the first match loses duplicates.",
+        "Keeping count from a previous query gives wrong results."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    int q; cin >> q;\n    while (q--) {\n        int key; cin >> key;\n        int count = 0;\n        for (int x : a) if (x == key) ++count;\n        cout << count << \"\\n\";\n    }\n    return 0;\n}\n",
+      "sourceCaution": "The original hard-coded key is replaced by explicit queries; standard vector replaces the nonstandard variable-length array."
+    },
+    "hashing-integer-table": {
+      "module": "hashing",
+      "sourcePath": "05_Hashing/2_optimized_approach.cpp",
+      "statement": "Answer frequency queries over a fixed integer array. Precompute counts using a direct-address table.",
+      "input": "Read n, n integers, q, then q integer queries.",
+      "output": "Print one count per query, in input order.",
+      "constraints": "1 ≤ n ≤ 100000; 1 ≤ q ≤ 100000; All values and queries are integers in [0, 12].",
+      "prerequisites": [
+        "Arrays",
+        "Loops"
+      ],
+      "examples": [
+        {
+          "input": "5\n2 1 2 4 2\n3\n2 4 7\n",
+          "expected": "3\n1\n0",
+          "explanation": "Each query is counted independently in [2, 1, 2, 4, 2]; an absent value has count zero."
+        },
+        {
+          "input": "4\n0 12 0 12\n3\n0 12 1\n",
+          "expected": "2\n2\n0",
+          "explanation": "Each query is counted independently in [0, 12, 0, 12]; an absent value has count zero."
+        },
+        {
+          "input": "1\n3\n3\n3 2 3\n",
+          "expected": "1\n0\n1",
+          "explanation": "Each query is counted independently in [3]; an absent value has count zero."
+        }
+      ],
+      "hints": [
+        "A table indexed by values 0 through 12 needs 13 slots.",
+        "Count once, then answer each query without scanning the input."
+      ],
+      "approaches": [
+        {
+          "name": "Direct-address frequency table",
+          "idea": "The bounded integer itself is a valid array index.",
+          "steps": [
+            "Initialize 13 counters to zero.",
+            "Scan the input, incrementing the counter at each value.",
+            "For each query read the corresponding counter directly."
+          ],
+          "time": "O(n + q + 13)",
+          "space": "O(13) = O(1) auxiliary, excluding input storage"
+        }
+      ],
+      "dryRun": [
+        "For [2,1,2,4,2], all 13 slots begin at zero.",
+        "Slots 1, 2 and 4 become 1, 3 and 1.",
+        "Queries 2, 4, 7 read 3, 1, 0 respectively."
+      ],
+      "mistakes": [
+        "A 12-slot table cannot hold index 12.",
+        "Do not use arbitrary negative or huge values as indices.",
+        "Initialize every counter to zero."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    array<int, 13> freq{};\n    for (int x : a) ++freq[x];\n    int q; cin >> q;\n    while (q--) {\n        int key; cin >> key;\n        cout << freq[key] << \"\\n\";\n    }\n    return 0;\n}\n",
+      "sourceCaution": "The original table size is preserved; the contract now explicitly restricts both input values and query values."
+    },
+    "hashing-map-frequency": {
+      "module": "hashing",
+      "sourcePath": "05_Hashing/5_using_map.cpp",
+      "statement": "Answer frequency queries over a fixed integer array. Precompute counts using an unordered map.",
+      "input": "Read n, n integers, q, then q integer queries.",
+      "output": "Print one count per query, in input order.",
+      "constraints": "1 ≤ n ≤ 100000; 1 ≤ q ≤ 100000; −10^9 ≤ each value and query ≤ 10^9.",
+      "prerequisites": [
+        "Arrays",
+        "Loops",
+        "STL maps"
+      ],
+      "examples": [
+        {
+          "input": "5\n2 1 2 4 2\n3\n2 4 7\n",
+          "expected": "3\n1\n0",
+          "explanation": "Each query is counted independently in [2, 1, 2, 4, 2]; an absent value has count zero."
+        },
+        {
+          "input": "4\n-1000000000 0 1000000000 -1000000000\n3\n-1000000000 1000000000 9\n",
+          "expected": "2\n1\n0",
+          "explanation": "Each query is counted independently in [-1000000000, 0, 1000000000, -1000000000]; an absent value has count zero."
+        },
+        {
+          "input": "1\n3\n3\n3 2 3\n",
+          "expected": "1\n0\n1",
+          "explanation": "Each query is counted independently in [3]; an absent value has count zero."
+        }
+      ],
+      "hints": [
+        "Sparse signed keys are better suited to a map than a huge direct-address array.",
+        "find checks existence without modifying the container."
+      ],
+      "approaches": [
+        {
+          "name": "Hash map precomputation",
+          "idea": "Store counters only for keys actually seen.",
+          "steps": [
+            "Build an unordered_map from value to count.",
+            "Use find for each query without inserting missing keys.",
+            "Print zero if find returns end; otherwise print the stored count."
+          ],
+          "time": "Expected O(n + q); worst O(n(n + q)) with pathological collisions",
+          "space": "O(u), u distinct input values"
+        }
+      ],
+      "dryRun": [
+        "For [-1000000000,0,1000000000,-1000000000], build counts 2,1,1.",
+        "The query -1000000000 finds count 2.",
+        "Query 1000000000 finds 1; query 9 is missing, so print 0."
+      ],
+      "mistakes": [
+        "unordered_map iteration order is unspecified.",
+        "operator[] inserts a missing key; find avoids growing the map for misses.",
+        "Average constant-time lookup is not a worst-case guarantee."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    unordered_map<int,int> freq;\n    for (int x : a) ++freq[x];\n    int q; cin >> q;\n    while (q--) {\n        int key; cin >> key;\n        auto it = freq.find(key);\n        cout << (it == freq.end() ? 0 : it->second) << \"\\n\";\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Unordered map iteration is not sorted, contrary to the original comment. Only query results are printed."
+    },
+    "hashing-character-scan": {
+      "module": "hashing",
+      "sourcePath": "05_Hashing/3_char_hashing.cpp",
+      "statement": "Count occurrences of each queried ASCII character in a line. The comparison is case-sensitive. Use a direct scan for each query.",
+      "input": "Read the complete first line (possibly empty), then q, then q non-whitespace ASCII characters.",
+      "output": "Print one integer per query in input order.",
+      "constraints": "0 ≤ line length ≤ 1000; 1 ≤ q ≤ 1000. Text contains printable ASCII characters, including spaces; queries cannot be whitespace.",
+      "prerequisites": [
+        "Strings",
+        "ASCII characters",
+        "Loops"
+      ],
+      "examples": [
+        {
+          "input": "Aa banana\n4\nA a b z\n",
+          "expected": "1\n4\n1\n0",
+          "explanation": "Count each character literally in 'Aa banana'; uppercase and lowercase are distinct."
+        },
+        {
+          "input": "\n2\na Z\n",
+          "expected": "0\n0",
+          "explanation": "Count each character literally in ''; uppercase and lowercase are distinct."
+        },
+        {
+          "input": "aA!!a\n3\na A !\n",
+          "expected": "2\n1\n2",
+          "explanation": "Count each character literally in 'aA!!a'; uppercase and lowercase are distinct."
+        }
+      ],
+      "hints": [
+        "Read the first line with getline, not cin >> s.",
+        "Case matters. Reset the count for each query."
+      ],
+      "approaches": [
+        {
+          "name": "Repeated character scan",
+          "idea": "Compare every character against the query.",
+          "steps": [
+            "Read the complete line with getline.",
+            "For each query initialize count to zero.",
+            "Scan the line and increment when a character equals the query.",
+            "Print the count."
+          ],
+          "time": "O(nq + q)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For \"Aa banana\", capital A appears once.",
+        "Lowercase a appears four times: once before the space and three times in banana.",
+        "b appears once and z never appears. Print 1, 4, 1, 0."
+      ],
+      "mistakes": [
+        "Do not merge uppercase and lowercase counts.",
+        "Do not discard text after the first space.",
+        "Do not count only the first occurrence."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n    int q; cin >> q;\n    while (q--) {\n        char key; cin >> key;\n        int count = 0;\n        for (char c : s) if (c == key) ++count;\n        cout << count << \"\\n\";\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Generalized to multiple queries. The contract is ASCII, not Unicode code-point counting."
+    },
+    "hashing-character-table": {
+      "module": "hashing",
+      "sourcePath": "05_Hashing/4_optimized_approach.cpp",
+      "statement": "Count occurrences of each queried ASCII character in a line. The comparison is case-sensitive. Build a frequency table first.",
+      "input": "Read the complete first line (possibly empty), then q, then q non-whitespace ASCII characters.",
+      "output": "Print one integer per query in input order.",
+      "constraints": "0 ≤ line length ≤ 100000; 1 ≤ q ≤ 100000. Text contains printable ASCII characters, including spaces; queries cannot be whitespace.",
+      "prerequisites": [
+        "Strings",
+        "ASCII characters",
+        "Loops"
+      ],
+      "examples": [
+        {
+          "input": "Aa banana\n4\nA a b z\n",
+          "expected": "1\n4\n1\n0",
+          "explanation": "Count each character literally in 'Aa banana'; uppercase and lowercase are distinct."
+        },
+        {
+          "input": "\n2\na Z\n",
+          "expected": "0\n0",
+          "explanation": "Count each character literally in ''; uppercase and lowercase are distinct."
+        },
+        {
+          "input": "aA!!a\n3\na A !\n",
+          "expected": "2\n1\n2",
+          "explanation": "Count each character literally in 'aA!!a'; uppercase and lowercase are distinct."
+        }
+      ],
+      "hints": [
+        "Read the first line with getline, not cin >> s.",
+        "Case matters. Convert char to unsigned char before indexing."
+      ],
+      "approaches": [
+        {
+          "name": "Byte frequency table",
+          "idea": "Each unsigned byte can address one counter.",
+          "steps": [
+            "Read the entire line with getline.",
+            "Zero-initialize 256 counters and increment by unsigned byte.",
+            "Use the query character as an unsigned index."
+          ],
+          "time": "O(n + q + 256)",
+          "space": "O(256) = O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For \"Aa banana\", capital A appears once.",
+        "Lowercase a appears four times: once before the space and three times in banana.",
+        "b appears once and z never appears. Print 1, 4, 1, 0."
+      ],
+      "mistakes": [
+        "Do not merge uppercase and lowercase counts.",
+        "Do not discard text after the first space.",
+        "A signed char may become a negative array index for extended bytes."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n    array<int, 256> freq{};\n    for (unsigned char c : s) ++freq[c];\n    int q; cin >> q;\n    while (q--) {\n        char key; cin >> key;\n        cout << freq[static_cast<unsigned char>(key)] << \"\\n\";\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Generalized to multiple queries. The contract is ASCII, not Unicode code-point counting. The table uses unsigned indexing."
+    },
+    "hashing-frequency-extrema": {
+      "module": "hashing",
+      "sourcePath": "05_Hashing/6_highestFreq.cpp",
+      "statement": "Find the most frequent and least frequent distinct values. Break both types of ties by choosing the smallest integer.",
+      "input": "Read n, then n integers.",
+      "output": "Print most frequent value and count on the first line, least frequent value and count on the second line.",
+      "constraints": "1 ≤ n ≤ 100000; −10^9 ≤ a[i] ≤ 10^9.",
+      "prerequisites": [
+        "Ordered maps",
+        "Frequency counting"
+      ],
+      "examples": [
+        {
+          "input": "5\n4 4 2 2 9\n",
+          "expected": "2 2\n9 1",
+          "explanation": "Count only values present; choose the smallest key among tied frequencies."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7 1\n7 1",
+          "explanation": "Count only values present; choose the smallest key among tied frequencies."
+        },
+        {
+          "input": "6\n-2 -2 0 0 5 5\n",
+          "expected": "-2 2\n-2 2",
+          "explanation": "Count only values present; choose the smallest key among tied frequencies."
+        }
+      ],
+      "hints": [
+        "Build a map from value to frequency.",
+        "Sorted keys and strict comparisons preserve the smallest tied key."
+      ],
+      "approaches": [
+        {
+          "name": "Ordered frequency map",
+          "idea": "Iterate keys in increasing order and update only on strictly better frequency.",
+          "steps": [
+            "Count each input value using map.",
+            "Initialize both best iterators to the first existing entry.",
+            "Scan the map and replace the high or low iterator only for strict improvements.",
+            "Output each chosen key and count."
+          ],
+          "time": "O(n log(u+1) + u)",
+          "space": "O(u) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [4,4,2,2,9], frequencies in sorted order are 2:2, 4:2, 9:1.",
+        "The high remains 2 because 4 ties and is larger.",
+        "The low changes to 9 because 1 is strictly smaller."
+      ],
+      "mistakes": [
+        "Do not choose an absent value with zero frequency.",
+        "Using >= or <= when iterating sorted keys would select the largest tied key.",
+        "Do not use -1 as a sentinel when it may be a valid input value."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    map<int,int> freq;\n    for (int x : a) ++freq[x];\n    auto hi = freq.begin(), lo = freq.begin();\n    for (auto it = freq.begin(); it != freq.end(); ++it) {\n        if (it->second > hi->second) hi = it;\n        if (it->second < lo->second) lo = it;\n    }\n    cout << hi->first << \" \" << hi->second << \"\\n\";\n    cout << lo->first << \" \" << lo->second << \"\\n\";\n    return 0;\n}\n",
+      "sourceCaution": "Tie policy is explicit, using the same ordered-map behavior as the original source."
+    },
+    "sorting-merge": {
+      "module": "sorting",
+      "sourcePath": "06_Sorting/4_merge.cpp",
+      "statement": "Sort the integer array in nondecreasing order using merge sort. Retain all duplicates.",
+      "input": "Read n, then n integers.",
+      "output": "Print the sorted integers separated by spaces.",
+      "constraints": "1 ≤ n ≤ 100000; −10^9 ≤ a[i] ≤ 10^9.",
+      "prerequisites": [
+        "Arrays",
+        "Recursion",
+        "Comparison and swap"
+      ],
+      "examples": [
+        {
+          "input": "4\n4 1 3 2\n",
+          "expected": "1 2 3 4",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        },
+        {
+          "input": "5\n0 -5 0 2 -5\n",
+          "expected": "-5 -5 0 0 2",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        }
+      ],
+      "hints": [
+        "Stop when the half-open range [l,r) has length at most one.",
+        "Split at l + (r-l)/2; recursively sort [l,m) and [m,r)."
+      ],
+      "approaches": [
+        {
+          "name": "Divide-and-conquer merge",
+          "idea": "Sort the two halves recursively and combine their smallest remaining elements.",
+          "steps": [
+            "Stop when the half-open range [l,r) has length at most one.",
+            "Split at l + (r-l)/2; recursively sort [l,m) and [m,r).",
+            "Merge using two pointers into a shared temporary vector, choosing the left value on ties.",
+            "Copy the merged range back into a."
+          ],
+          "time": "O(n log n) in best, average and worst cases",
+          "space": "O(n) buffer plus O(log n) call stack"
+        }
+      ],
+      "dryRun": [
+        "For [4,1,3,2], split into [4,1] and [3,2].",
+        "After merging singleton ranges, the halves are [1,4] and [2,3].",
+        "Compare 1 with 2, then 4 with 2, then 4 with 3; append 4 to finish [1,2,3,4]."
+      ],
+      "mistakes": [
+        "Do not forget remaining elements when one half is exhausted.",
+        "Use consistent half-open ranges; the endpoint r is excluded.",
+        "Taking from the left on ties preserves stability."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nvoid sortRange(vector<int>& a, vector<int>& tmp, int l, int r) {\n    if (r-l <= 1) return;\n    int m = l+(r-l)/2;\n    sortRange(a,tmp,l,m);\n    sortRange(a,tmp,m,r);\n    int i=l, j=m, k=l;\n    while(i<m && j<r) {\n        if(a[i]<=a[j]) tmp[k++]=a[i++];\n        else tmp[k++]=a[j++];\n    }\n    while(i<m) tmp[k++]=a[i++];\n    while(j<r) tmp[k++]=a[j++];\n    for(int p=l;p<r;++p) a[p]=tmp[p];\n}\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    vector<int> tmp(n);\n    sortRange(a,tmp,0,n);\n    for (int x : a) cout << x << \" \";\n    cout << \"\\n\";\n    return 0;\n}\n",
+      "sourceCaution": "Uses a reusable merge buffer instead of allocating a vector for each merge. Output tests establish correctness of sorted values, not which algorithm was used."
+    },
+    "sorting-quick": {
+      "module": "sorting",
+      "sourcePath": "06_Sorting/5_quick.cpp",
+      "statement": "Sort the integer array in nondecreasing order using quicksort with three-way partition. Retain all duplicates.",
+      "input": "Read n, then n integers.",
+      "output": "Print the sorted integers separated by spaces.",
+      "constraints": "1 ≤ n ≤ 10000; −10^9 ≤ a[i] ≤ 10^9.",
+      "prerequisites": [
+        "Arrays",
+        "Recursion",
+        "Comparison and swap"
+      ],
+      "examples": [
+        {
+          "input": "4\n4 1 3 2\n",
+          "expected": "1 2 3 4",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        },
+        {
+          "input": "5\n0 -5 0 2 -5\n",
+          "expected": "-5 -5 0 0 2",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        }
+      ],
+      "hints": [
+        "Select the value of the middle element as pivot.",
+        "Scan with lt, i, gt: move smaller values left, larger values right, and advance past equal values."
+      ],
+      "approaches": [
+        {
+          "name": "Three-way partition with smaller-side recursion",
+          "idea": "Maintain less-than, equal-to and greater-than regions around a copied middle pivot.",
+          "steps": [
+            "Select the value of the middle element as pivot.",
+            "Scan with lt, i, gt: move smaller values left, larger values right, and advance past equal values.",
+            "After partitioning, the equal region needs no sorting.",
+            "Recursively sort the smaller outer region and loop over the larger to bound stack depth."
+          ],
+          "time": "Typical O(n log n) for well-balanced partitions; worst O(n²); all equal O(n)",
+          "space": "O(log n) call stack; no extra array"
+        }
+      ],
+      "dryRun": [
+        "For [4,1,3,2], choose pivot 1 at index 1.",
+        "Partition produces [1,3,2,4] with the equal region at index 0 (order within the greater region can vary).",
+        "Sort the remaining greater region to obtain [1,2,3,4]."
+      ],
+      "mistakes": [
+        "When swapping a larger element with gt, do not advance i; the incoming value is unclassified.",
+        "Copy the pivot value rather than holding a reference to an element that may be swapped.",
+        "Middle-position pivot does not guarantee balanced partitions."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nvoid quick(vector<int>& a, int l, int r) {\n    while(l<r) {\n        int pivot=a[l+(r-l)/2];\n        int lt=l, i=l, gt=r;\n        while(i<=gt) {\n            if(a[i]<pivot) swap(a[lt++],a[i++]);\n            else if(a[i]>pivot) swap(a[i],a[gt--]);\n            else ++i;\n        }\n        if(lt-l<r-gt) {\n            quick(a,l,lt-1);\n            l=gt+1;\n        } else {\n            quick(a,gt+1,r);\n            r=lt-1;\n        }\n    }\n}\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    quick(a,0,n-1);\n    for (int x : a) cout << x << \" \";\n    cout << \"\\n\";\n    return 0;\n}\n",
+      "sourceCaution": "Original first-element partition is replaced with a three-way partition to handle duplicates and bound recursion stack depth. Output tests establish correctness of sorted values, not which algorithm was used."
+    },
+    "sorting-recursive-bubble": {
+      "module": "sorting",
+      "sourcePath": "06_Sorting/6_bubble_recursion.cpp",
+      "statement": "Sort the integer array in nondecreasing order using recursive bubble sort. Retain all duplicates.",
+      "input": "Read n, then n integers.",
+      "output": "Print the sorted integers separated by spaces.",
+      "constraints": "1 ≤ n ≤ 500; −10^9 ≤ a[i] ≤ 10^9.",
+      "prerequisites": [
+        "Arrays",
+        "Recursion",
+        "Comparison and swap"
+      ],
+      "examples": [
+        {
+          "input": "4\n4 1 3 2\n",
+          "expected": "1 2 3 4",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        },
+        {
+          "input": "5\n0 -5 0 2 -5\n",
+          "expected": "-5 -5 0 0 2",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        }
+      ],
+      "hints": [
+        "Return when the prefix contains at most one element.",
+        "Compare adjacent pairs and swap only when out of order."
+      ],
+      "approaches": [
+        {
+          "name": "Shrink the unsorted prefix",
+          "idea": "A pass moves the largest remaining value to the end of the prefix.",
+          "steps": [
+            "Return when the prefix contains at most one element.",
+            "Compare adjacent pairs and swap only when out of order.",
+            "Set changed only when a swap occurs; return if the pass makes none.",
+            "Otherwise recurse on the prefix of length n-1."
+          ],
+          "time": "Best O(n); average/worst O(n²)",
+          "space": "O(n) call stack worst case"
+        }
+      ],
+      "dryRun": [
+        "For [4,1,3,2], first pass moves 4 to the end: [1,3,2,4].",
+        "Second pass on length 3 moves 3 to index 2: [1,2,3,4].",
+        "Third pass has no swaps; recursion stops."
+      ],
+      "mistakes": [
+        "The changed flag must be inside the swap condition.",
+        "Do not recurse on the already fixed final element.",
+        "Swap only strict inversions to preserve stability."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nvoid bubble(vector<int>& a, int n) {\n    if(n<=1) return;\n    bool changed=false;\n    for(int i=0;i+1<n;++i) {\n        if(a[i]>a[i+1]) {\n            swap(a[i],a[i+1]);\n            changed=true;\n        }\n    }\n    if(changed) bubble(a,n-1);\n}\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    bubble(a,n);\n    for (int x : a) cout << x << \" \";\n    cout << \"\\n\";\n    return 0;\n}\n",
+      "sourceCaution": "Corrects the original unconditional swap flag and allows an empty-prefix base case. Output tests establish correctness of sorted values, not which algorithm was used."
+    },
+    "sorting-recursive-insertion": {
+      "module": "sorting",
+      "sourcePath": "06_Sorting/7_insertion_recursion.cpp",
+      "statement": "Sort the integer array in nondecreasing order using recursive insertion sort. Retain all duplicates.",
+      "input": "Read n, then n integers.",
+      "output": "Print the sorted integers separated by spaces.",
+      "constraints": "1 ≤ n ≤ 500; −10^9 ≤ a[i] ≤ 10^9.",
+      "prerequisites": [
+        "Arrays",
+        "Recursion",
+        "Comparison and swap"
+      ],
+      "examples": [
+        {
+          "input": "4\n4 1 3 2\n",
+          "expected": "1 2 3 4",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        },
+        {
+          "input": "5\n0 -5 0 2 -5\n",
+          "expected": "-5 -5 0 0 2",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        }
+      ],
+      "hints": [
+        "Start at i=1; a single element is already sorted.",
+        "Save a[i], shift larger prefix values one slot right."
+      ],
+      "approaches": [
+        {
+          "name": "Extend a sorted prefix",
+          "idea": "The prefix [0,i) is sorted before each recursive call.",
+          "steps": [
+            "Start at i=1; a single element is already sorted.",
+            "Save a[i], shift larger prefix values one slot right.",
+            "Place the saved value in the gap.",
+            "Recurse with i+1 until the whole array is sorted."
+          ],
+          "time": "Best O(n); average/worst O(n²)",
+          "space": "O(n) call stack worst case"
+        }
+      ],
+      "dryRun": [
+        "For [4,1,3,2], insert 1 before 4: [1,4,3,2].",
+        "Insert 3 between 1 and 4: [1,3,4,2].",
+        "Insert 2 after 1: [1,2,3,4]."
+      ],
+      "mistakes": [
+        "Save the key before shifting.",
+        "Check j>0 before reading a[j-1].",
+        "Shift strictly greater values only for stability."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nvoid insertion(vector<int>& a, int i) {\n    if(i>=static_cast<int>(a.size())) return;\n    int value=a[i], j=i;\n    while(j>0 && a[j-1]>value) {\n        a[j]=a[j-1];\n        --j;\n    }\n    a[j]=value;\n    insertion(a,i+1);\n}\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    insertion(a,1);\n    for (int x : a) cout << x << \" \";\n    cout << \"\\n\";\n    return 0;\n}\n",
+      "sourceCaution": "Uses shifts instead of adjacent swaps; retains the recursive sorted-prefix invariant. Output tests establish correctness of sorted values, not which algorithm was used."
+    },
+    "sorting-recursive-selection": {
+      "module": "sorting",
+      "sourcePath": "06_Sorting/8_selection_recursion.cpp",
+      "statement": "Sort the integer array in nondecreasing order using recursive selection sort. Retain all duplicates.",
+      "input": "Read n, then n integers.",
+      "output": "Print the sorted integers separated by spaces.",
+      "constraints": "1 ≤ n ≤ 500; −10^9 ≤ a[i] ≤ 10^9.",
+      "prerequisites": [
+        "Arrays",
+        "Recursion",
+        "Comparison and swap"
+      ],
+      "examples": [
+        {
+          "input": "4\n4 1 3 2\n",
+          "expected": "1 2 3 4",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        },
+        {
+          "input": "5\n0 -5 0 2 -5\n",
+          "expected": "-5 -5 0 0 2",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7",
+          "explanation": "Reorder values from smallest to largest, retaining every occurrence."
+        }
+      ],
+      "hints": [
+        "Stop once the suffix has at most one value.",
+        "Scan the suffix for its minimum index."
+      ],
+      "approaches": [
+        {
+          "name": "Fix one position per call",
+          "idea": "The minimum of the unsorted suffix belongs at its first position.",
+          "steps": [
+            "Stop once the suffix has at most one value.",
+            "Scan the suffix for its minimum index.",
+            "Swap the minimum into position i if needed.",
+            "Recurse on the suffix beginning at i+1."
+          ],
+          "time": "O(n²) in all cases",
+          "space": "O(n) call stack worst case"
+        }
+      ],
+      "dryRun": [
+        "For [4,1,3,2], select 1 into index 0: [1,4,3,2].",
+        "Select 2 into index 1: [1,2,3,4].",
+        "The suffix [3,4] already begins with its minimum; finish."
+      ],
+      "mistakes": [
+        "Reset the minimum index for each call.",
+        "Do not scan the already sorted prefix.",
+        "Ordinary selection sort is not stable."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <map>\n#include <unordered_map>\n#include <algorithm>\nusing namespace std;\n\nvoid selection(vector<int>& a, int i) {\n    int n=static_cast<int>(a.size());\n    if(i>=n-1) return;\n    int best=i;\n    for(int j=i+1;j<n;++j) if(a[j]<a[best]) best=j;\n    if(best!=i) swap(a[i],a[best]);\n    selection(a,i+1);\n}\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int& x : a) cin >> x;\n    selection(a,0);\n    for (int x : a) cout << x << \" \";\n    cout << \"\\n\";\n    return 0;\n}\n",
+      "sourceCaution": "Uses standard vector storage and keeps the original recursive selection strategy. Output tests establish correctness of sorted values, not which algorithm was used."
+    }
+  }
+}

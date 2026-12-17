@@ -1,0 +1,1270 @@
+{
+  "problems": [
+    {
+      "id": "sq-array-stack",
+      "title": "Implement a fixed-capacity stack using an array",
+      "level": "Foundation",
+      "description": "Implement LIFO stack operations using a fixed-capacity array. Overflow leaves the contents unchanged.",
+      "contract": "Read capacity and q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY, FULL. Print one result per operation. PUSH prints OK or FULL if at capacity; POP prints the removed value; PEEK prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY and FULL print YES or NO. 1 ≤ q ≤ 1000; inserted values are signed 32-bit integers. 1 ≤ capacity ≤ 1000.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    vector<int> a;\n    int used = 0;\n    explicit Structure(int capacity) { (void)capacity; }\n    // TODO: implement the requested data structure.\n    bool insert(int x) { (void)x; return false; }\n    optional<int> remove() { return nullopt; }\n    optional<int> peek() { return nullopt; }\n    int size() const { return 0; }\n    bool full() const { return false; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int capacity, q; cin >> capacity >> q;\n    Structure s(capacity);\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n        else if (op == \"FULL\") cout << (s.full() ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO"
+        },
+        {
+          "input": "2 8\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n2147483647\n-2147483648\nEMPTY"
+        },
+        {
+          "input": "2 11\nPUSH 3\nPUSH 1\nPUSH 2\nFULL\nPOP\nPUSH 8\nPEEK\nSIZE\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nFULL\nYES\n1\nOK\n8\n2\n8\n3\nYES"
+        }
+      ]
+    },
+    {
+      "id": "sq-circular-queue",
+      "title": "Implement a circular queue using an array",
+      "level": "Foundation",
+      "description": "Implement a fixed-capacity FIFO circular queue. Reuse vacated positions by wrapping around the array.",
+      "contract": "Read capacity and q on the first line. Then read q operations: ENQUEUE x, DEQUEUE, FRONT, SIZE, EMPTY, FULL, REAR. Print one result per operation. ENQUEUE prints OK or FULL if at capacity; DEQUEUE prints the removed value; FRONT prints the visible value; REAR prints last value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY and FULL print YES or NO. 1 ≤ q ≤ 1000; inserted values are signed 32-bit integers. 1 ≤ capacity ≤ 1000.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    vector<int> a;\n    int first = 0, used = 0;\n    explicit Structure(int capacity) { (void)capacity; }\n    // TODO: implement the requested data structure.\n    bool insert(int x) { (void)x; return false; }\n    optional<int> remove() { return nullopt; }\n    optional<int> peek() { return nullopt; }\n    int size() const { return 0; }\n    bool full() const { return false; }\n    optional<int> rear() { return nullopt; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int capacity, q; cin >> capacity >> q;\n    Structure s(capacity);\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"ENQUEUE\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"DEQUEUE\") show(s.remove());\n        else if (op == \"FRONT\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n        else if (op == \"FULL\") cout << (s.full() ? \"YES\" : \"NO\") << '\\n';\n        else if (op == \"REAR\") show(s.rear());\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 7\nENQUEUE 7\nENQUEUE -1\nFRONT\nSIZE\nDEQUEUE\nFRONT\nEMPTY\n",
+          "expected": "OK\nOK\n7\n2\n7\n-1\nNO"
+        },
+        {
+          "input": "2 8\nDEQUEUE\nFRONT\nEMPTY\nENQUEUE -2147483648\nENQUEUE 2147483647\nDEQUEUE\nDEQUEUE\nDEQUEUE\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\nEMPTY"
+        },
+        {
+          "input": "2 12\nENQUEUE 3\nENQUEUE 1\nENQUEUE 2\nFULL\nREAR\nDEQUEUE\nENQUEUE 8\nFRONT\nSIZE\nDEQUEUE\nDEQUEUE\nEMPTY\n",
+          "expected": "OK\nOK\nFULL\nYES\n1\n3\nOK\n1\n2\n1\n8\nYES"
+        }
+      ]
+    },
+    {
+      "id": "sq-queue-stacks-push",
+      "title": "Queue using two stacks — costly enqueue",
+      "level": "Intermediate",
+      "description": "Implement FIFO using exactly two stacks. Enqueue may be linear; dequeue and front must be constant time.",
+      "contract": "Read q on the first line. Then read q operations: ENQUEUE x, DEQUEUE, FRONT, SIZE, EMPTY. Print one result per operation. ENQUEUE prints OK; DEQUEUE prints the removed value; FRONT prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO. 1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    stack<int> primary, backup;\n    // TODO: implement the requested data structure.\n    bool insert(int x) { (void)x; return false; }\n    optional<int> remove() { return nullopt; }\n    optional<int> peek() { return nullopt; }\n    int size() const { return 0; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"ENQUEUE\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"DEQUEUE\") show(s.remove());\n        else if (op == \"FRONT\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\nENQUEUE 7\nENQUEUE -1\nFRONT\nSIZE\nDEQUEUE\nFRONT\nEMPTY\n",
+          "expected": "OK\nOK\n7\n2\n7\n-1\nNO"
+        },
+        {
+          "input": "8\nDEQUEUE\nFRONT\nEMPTY\nENQUEUE -2147483648\nENQUEUE 2147483647\nDEQUEUE\nDEQUEUE\nDEQUEUE\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\nEMPTY"
+        },
+        {
+          "input": "10\nENQUEUE 3\nENQUEUE 1\nENQUEUE 2\nDEQUEUE\nENQUEUE 8\nFRONT\nSIZE\nDEQUEUE\nDEQUEUE\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n3\nOK\n1\n3\n1\n2\nNO"
+        }
+      ]
+    },
+    {
+      "id": "sq-queue-stacks-lazy",
+      "title": "Queue using two stacks — efficient enqueue",
+      "level": "Intermediate",
+      "description": "Implement a FIFO queue with two stacks. Enqueue immediately into one stack; transfer to the output stack only when it is empty.",
+      "contract": "Read q on the first line. Then read q operations: ENQUEUE x, DEQUEUE, FRONT, SIZE, EMPTY. Print one result per operation. ENQUEUE prints OK; DEQUEUE prints the removed value; FRONT prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO. 1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    stack<int> incoming, outgoing;\n    // TODO: implement the requested data structure.\n    bool insert(int x) { (void)x; return false; }\n    optional<int> remove() { return nullopt; }\n    optional<int> peek() { return nullopt; }\n    int size() const { return 0; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"ENQUEUE\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"DEQUEUE\") show(s.remove());\n        else if (op == \"FRONT\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\nENQUEUE 7\nENQUEUE -1\nFRONT\nSIZE\nDEQUEUE\nFRONT\nEMPTY\n",
+          "expected": "OK\nOK\n7\n2\n7\n-1\nNO"
+        },
+        {
+          "input": "8\nDEQUEUE\nFRONT\nEMPTY\nENQUEUE -2147483648\nENQUEUE 2147483647\nDEQUEUE\nDEQUEUE\nDEQUEUE\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\nEMPTY"
+        },
+        {
+          "input": "10\nENQUEUE 3\nENQUEUE 1\nENQUEUE 2\nDEQUEUE\nENQUEUE 8\nFRONT\nSIZE\nDEQUEUE\nDEQUEUE\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n3\nOK\n1\n3\n1\n2\nNO"
+        }
+      ]
+    },
+    {
+      "id": "sq-stack-one-queue",
+      "title": "Implement a stack using one queue",
+      "level": "Intermediate",
+      "description": "Implement LIFO using a single FIFO queue by rotating older values behind a new insertion.",
+      "contract": "Read q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY. Print one result per operation. PUSH prints OK; POP prints the removed value; PEEK prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO. 1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    queue<int> q;\n    // TODO: implement the requested data structure.\n    bool insert(int x) { (void)x; return false; }\n    optional<int> remove() { return nullopt; }\n    optional<int> peek() { return nullopt; }\n    int size() const { return 0; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO"
+        },
+        {
+          "input": "8\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n2147483647\n-2147483648\nEMPTY"
+        },
+        {
+          "input": "10\nPUSH 3\nPUSH 1\nPUSH 2\nPOP\nPUSH 8\nPEEK\nSIZE\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n2\nOK\n8\n3\n8\n1\nNO"
+        }
+      ]
+    },
+    {
+      "id": "sq-stack-two-queues",
+      "title": "Implement a stack using two queues",
+      "level": "Intermediate",
+      "description": "Implement LIFO using two queues, keeping the newest element at the front of the active queue.",
+      "contract": "Read q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY. Print one result per operation. PUSH prints OK; POP prints the removed value; PEEK prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO. 1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    queue<int> active, spare;\n    // TODO: implement the requested data structure.\n    bool insert(int x) { (void)x; return false; }\n    optional<int> remove() { return nullopt; }\n    optional<int> peek() { return nullopt; }\n    int size() const { return 0; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO"
+        },
+        {
+          "input": "8\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n2147483647\n-2147483648\nEMPTY"
+        },
+        {
+          "input": "10\nPUSH 3\nPUSH 1\nPUSH 2\nPOP\nPUSH 8\nPEEK\nSIZE\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n2\nOK\n8\n3\n8\n1\nNO"
+        }
+      ]
+    },
+    {
+      "id": "sq-stack-linked",
+      "title": "Implement a stack using a linked list",
+      "level": "Foundation",
+      "description": "Implement an unbounded LIFO stack using nodes. Insert and remove at the head, releasing removed nodes.",
+      "contract": "Read q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY. Print one result per operation. PUSH prints OK; POP prints the removed value; PEEK prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO. 1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    struct Node { int value; Node* next; };\n    Node* top = nullptr;\n    int count = 0;\n    // TODO: implement the requested data structure.\n    bool insert(int x) { (void)x; return false; }\n    optional<int> remove() { return nullopt; }\n    optional<int> peek() { return nullopt; }\n    int size() const { return 0; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO"
+        },
+        {
+          "input": "8\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n2147483647\n-2147483648\nEMPTY"
+        },
+        {
+          "input": "10\nPUSH 3\nPUSH 1\nPUSH 2\nPOP\nPUSH 8\nPEEK\nSIZE\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n2\nOK\n8\n3\n8\n1\nNO"
+        }
+      ]
+    },
+    {
+      "id": "sq-queue-linked",
+      "title": "Implement a queue using a linked list",
+      "level": "Foundation",
+      "description": "Implement an unbounded FIFO queue with a linked list and front/rear pointers. Enqueue at rear, dequeue at front.",
+      "contract": "Read q on the first line. Then read q operations: ENQUEUE x, DEQUEUE, FRONT, SIZE, EMPTY. Print one result per operation. ENQUEUE prints OK; DEQUEUE prints the removed value; FRONT prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO. 1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    struct Node { int value; Node* next; };\n    Node* first = nullptr;\n    Node* last = nullptr;\n    int count = 0;\n    // TODO: implement the requested data structure.\n    bool insert(int x) { (void)x; return false; }\n    optional<int> remove() { return nullopt; }\n    optional<int> peek() { return nullopt; }\n    int size() const { return 0; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"ENQUEUE\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"DEQUEUE\") show(s.remove());\n        else if (op == \"FRONT\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\nENQUEUE 7\nENQUEUE -1\nFRONT\nSIZE\nDEQUEUE\nFRONT\nEMPTY\n",
+          "expected": "OK\nOK\n7\n2\n7\n-1\nNO"
+        },
+        {
+          "input": "8\nDEQUEUE\nFRONT\nEMPTY\nENQUEUE -2147483648\nENQUEUE 2147483647\nDEQUEUE\nDEQUEUE\nDEQUEUE\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\nEMPTY"
+        },
+        {
+          "input": "10\nENQUEUE 3\nENQUEUE 1\nENQUEUE 2\nDEQUEUE\nENQUEUE 8\nFRONT\nSIZE\nDEQUEUE\nDEQUEUE\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n3\nOK\n1\n3\n1\n2\nNO"
+        }
+      ]
+    },
+    {
+      "id": "sq-balanced",
+      "title": "Check balanced brackets",
+      "level": "Foundation",
+      "description": "Check whether every opening bracket has a matching closing bracket in the correct nested order.",
+      "contract": "Read one entire line. It may be empty. Print YES if balanced, otherwise NO. 0 ≤ length ≤ 1000; only the characters (), [], {} are allowed.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nbool balanced(const string& s) {\n    (void)s;\n    // TODO: process bracket pairs using a stack.\n    return false;\n}\nint main() {\n    string s; getline(cin,s);\n    cout << (balanced(s) ? \"YES\" : \"NO\");\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "([]{})\n",
+          "expected": "YES"
+        },
+        {
+          "input": "([)]\n",
+          "expected": "NO"
+        },
+        {
+          "input": "\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "sq-min-stack-pair",
+      "title": "Minimum stack using value/minimum pairs",
+      "level": "Intermediate",
+      "description": "Implement a stack that returns the current minimum in constant time, storing each value together with its minimum-so-far.",
+      "contract": "Read q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY, MIN. Print one result per operation. PUSH prints OK; POP prints the removed value; PEEK prints the visible value; MIN prints current minimum. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO. 1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    stack<pair<int,int>> st;\n    // TODO: implement the requested data structure.\n    bool insert(int x) { (void)x; return false; }\n    optional<int> remove() { return nullopt; }\n    optional<int> peek() { return nullopt; }\n    int size() const { return 0; }\n    optional<int> minimum() { return nullopt; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n        else if (op == \"MIN\") show(s.minimum());\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO"
+        },
+        {
+          "input": "9\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nMIN\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\n-2147483648\nEMPTY"
+        },
+        {
+          "input": "12\nPUSH 3\nPUSH 1\nPUSH 2\nMIN\nPOP\nPUSH 8\nPEEK\nSIZE\nMIN\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n1\n2\nOK\n8\n3\n1\n8\n1\nNO"
+        }
+      ]
+    },
+    {
+      "id": "sq-min-stack-encoded",
+      "title": "Minimum stack using encoded values",
+      "level": "Advanced",
+      "description": "Implement constant-time stack and minimum operations using only one stack of numeric values plus one minimum variable. Encode a new minimum rather than storing a pair at each level.",
+      "contract": "Read q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY, MIN. Print one result per operation. PUSH prints OK; POP prints the removed value; PEEK prints the visible value; MIN prints current minimum. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO. 1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    stack<long long> st;\n    long long low = 0;\n    // TODO: implement the requested data structure.\n    bool insert(int x) { (void)x; return false; }\n    optional<int> remove() { return nullopt; }\n    optional<int> peek() { return nullopt; }\n    int size() const { return 0; }\n    optional<int> minimum() { return nullopt; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n        else if (op == \"MIN\") show(s.minimum());\n    }\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO"
+        },
+        {
+          "input": "9\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nMIN\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\n-2147483648\nEMPTY"
+        },
+        {
+          "input": "12\nPUSH 3\nPUSH 1\nPUSH 2\nMIN\nPOP\nPUSH 8\nPEEK\nSIZE\nMIN\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n1\n2\nOK\n8\n3\n1\n8\n1\nNO"
+        }
+      ]
+    },
+    {
+      "id": "sq-infix-postfix",
+      "title": "Convert infix expression to postfix",
+      "level": "Intermediate",
+      "description": "Convert a valid infix expression to postfix notation using precedence, associativity and parentheses.",
+      "contract": "Read one infix token. Print the postfix expression with no spaces. 1 ≤ expression length ≤ 1000; operands are single ASCII letters or digits; operators are +, -, *, /, ^; only binary operators; valid expression with no spaces. ^ is right-associative; others are left-associative.",
+      "starter": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <algorithm>\n#include <cctype>\nusing namespace std;\nbool operand(char c) { return isalnum(static_cast<unsigned char>(c)) != 0; }\nint precedence(char c) {\n    if (c=='^') return 3;\n    if (c=='*' || c=='/') return 2;\n    if (c=='+' || c=='-') return 1;\n    return 0;\n}\nstring convert(const string& s) {\n    (void)s;\n    // TODO: convert expression using a stack.\n    return \"\";\n}\nint main() {\n    string s; cin >> s;\n    cout << convert(s);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "a+b*(c-d)\n",
+          "expected": "abcd-*+"
+        },
+        {
+          "input": "a^b^c\n",
+          "expected": "abc^^"
+        },
+        {
+          "input": "a-b-c\n",
+          "expected": "ab-c-"
+        }
+      ]
+    },
+    {
+      "id": "sq-infix-prefix",
+      "title": "Convert infix expression to prefix",
+      "level": "Intermediate",
+      "description": "Convert valid infix to prefix, preserving precedence and associativity.",
+      "contract": "Read one infix token. Print the prefix expression with no spaces. 1 ≤ expression length ≤ 1000; operands are single ASCII letters or digits; operators are +, -, *, /, ^; only binary operators; valid expression with no spaces. ^ is right-associative; others are left-associative.",
+      "starter": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <algorithm>\n#include <cctype>\nusing namespace std;\nbool operand(char c) { return isalnum(static_cast<unsigned char>(c)) != 0; }\nint precedence(char c) {\n    if (c=='^') return 3;\n    if (c=='*' || c=='/') return 2;\n    if (c=='+' || c=='-') return 1;\n    return 0;\n}\nstring convert(const string& s) {\n    (void)s;\n    // TODO: convert expression using a stack.\n    return \"\";\n}\nint main() {\n    string s; cin >> s;\n    cout << convert(s);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "a+b*(c-d)\n",
+          "expected": "+a*b-cd"
+        },
+        {
+          "input": "a^b^c\n",
+          "expected": "^a^bc"
+        },
+        {
+          "input": "a-b-c\n",
+          "expected": "--abc"
+        }
+      ]
+    },
+    {
+      "id": "sq-prefix-infix",
+      "title": "Convert prefix expression to infix",
+      "level": "Intermediate",
+      "description": "Convert a valid prefix expression to fully parenthesized infix notation.",
+      "contract": "Read one prefix token. Print fully parenthesized infix: surround every binary operation with parentheses, operands alone have none. 1 ≤ expression length ≤ 1000; operands are single ASCII letters or digits; operators are +, -, *, /, ^; only binary operators; valid prefix expression with no spaces. ^ is right-associative; others are left-associative.",
+      "starter": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <algorithm>\n#include <cctype>\nusing namespace std;\nbool operand(char c) { return isalnum(static_cast<unsigned char>(c)) != 0; }\nint precedence(char c) {\n    if (c=='^') return 3;\n    if (c=='*' || c=='/') return 2;\n    if (c=='+' || c=='-') return 1;\n    return 0;\n}\nstring convert(const string& s) {\n    (void)s;\n    // TODO: convert expression using a stack.\n    return \"\";\n}\nint main() {\n    string s; cin >> s;\n    cout << convert(s);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "+a*b-cd\n",
+          "expected": "(a+(b*(c-d)))"
+        },
+        {
+          "input": "-ab\n",
+          "expected": "(a-b)"
+        },
+        {
+          "input": "x\n",
+          "expected": "x"
+        }
+      ]
+    },
+    {
+      "id": "sq-postfix-infix",
+      "title": "Convert postfix expression to infix",
+      "level": "Intermediate",
+      "description": "Convert a valid postfix expression to fully parenthesized infix notation.",
+      "contract": "Read one postfix token. Print fully parenthesized infix: surround every binary operation with parentheses, operands alone have none. 1 ≤ expression length ≤ 1000; operands are single ASCII letters or digits; operators are +, -, *, /, ^; only binary operators; valid postfix expression with no spaces. ^ is right-associative; others are left-associative.",
+      "starter": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <algorithm>\n#include <cctype>\nusing namespace std;\nbool operand(char c) { return isalnum(static_cast<unsigned char>(c)) != 0; }\nint precedence(char c) {\n    if (c=='^') return 3;\n    if (c=='*' || c=='/') return 2;\n    if (c=='+' || c=='-') return 1;\n    return 0;\n}\nstring convert(const string& s) {\n    (void)s;\n    // TODO: convert expression using a stack.\n    return \"\";\n}\nint main() {\n    string s; cin >> s;\n    cout << convert(s);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abcd-*+\n",
+          "expected": "(a+(b*(c-d)))"
+        },
+        {
+          "input": "ab/\n",
+          "expected": "(a/b)"
+        },
+        {
+          "input": "x\n",
+          "expected": "x"
+        }
+      ]
+    },
+    {
+      "id": "sq-postfix-prefix",
+      "title": "Convert postfix expression to prefix",
+      "level": "Intermediate",
+      "description": "Convert a valid postfix expression to prefix notation.",
+      "contract": "Read one postfix token. Print prefix notation without spaces. 1 ≤ expression length ≤ 1000; operands are single ASCII letters or digits; operators are +, -, *, /, ^; only binary operators; valid postfix expression with no spaces. ^ is right-associative; others are left-associative.",
+      "starter": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <algorithm>\n#include <cctype>\nusing namespace std;\nbool operand(char c) { return isalnum(static_cast<unsigned char>(c)) != 0; }\nint precedence(char c) {\n    if (c=='^') return 3;\n    if (c=='*' || c=='/') return 2;\n    if (c=='+' || c=='-') return 1;\n    return 0;\n}\nstring convert(const string& s) {\n    (void)s;\n    // TODO: convert expression using a stack.\n    return \"\";\n}\nint main() {\n    string s; cin >> s;\n    cout << convert(s);\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abcd-*+\n",
+          "expected": "+a*b-cd"
+        },
+        {
+          "input": "ab-\n",
+          "expected": "-ab"
+        },
+        {
+          "input": "x\n",
+          "expected": "x"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "sq-array-stack": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/1_stackUsingArrays.cpp",
+      "statement": "Implement LIFO stack operations using a fixed-capacity array. Overflow leaves the contents unchanged.",
+      "input": "Read capacity and q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY, FULL.",
+      "output": "Print one result per operation. PUSH prints OK or FULL if at capacity; POP prints the removed value; PEEK prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY and FULL print YES or NO.",
+      "constraints": "1 ≤ q ≤ 1000; inserted values are signed 32-bit integers. 1 ≤ capacity ≤ 1000.",
+      "prerequisites": [
+        "C++ containers",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "2 7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO",
+          "explanation": "Two inserted values demonstrate LIFO removal from the top."
+        },
+        {
+          "input": "2 8\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n2147483647\n-2147483648\nEMPTY",
+          "explanation": "Empty operations are explicit and int extremes are valid values."
+        },
+        {
+          "input": "2 11\nPUSH 3\nPUSH 1\nPUSH 2\nFULL\nPOP\nPUSH 8\nPEEK\nSIZE\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nFULL\nYES\n1\nOK\n8\n2\n8\n3\nYES",
+          "explanation": "Interleaved operations check the full condition and reuse of capacity."
+        }
+      ],
+      "hints": [
+        "The top index equals size minus one.",
+        "Keep a separate count, not a sentinel value."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Track a count (the next free slot); the top is at used-1.",
+          "steps": [
+            "Allocate capacity slots and start used=0.",
+            "Push only when used<capacity, then increment.",
+            "Pop by decrementing used and return that slot; guard empty peek/pop."
+          ],
+          "time": "O(1) per operation",
+          "space": "O(capacity) allocated array"
+        }
+      ],
+      "dryRun": [
+        "Capacity 2: push 7 into index 0.",
+        "Push -1 into index 1; stack is full.",
+        "Pop -1; used becomes 1 and peek returns 7."
+      ],
+      "mistakes": [
+        "Do not access index -1 on empty.",
+        "A stored -1 is valid, not an underflow marker."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    vector<int> a;\n    int used = 0;\n    explicit Structure(int capacity) : a(capacity) {}\n    bool full() const { return used == static_cast<int>(a.size()); }\n    bool insert(int x) {\n        if (full()) return false;\n        a[used++] = x; return true;\n    }\n    optional<int> remove() {\n        if (!used) return nullopt;\n        return a[--used];\n    }\n    optional<int> peek() {\n        if (!used) return nullopt;\n        return a[used-1];\n    }\n    int size() const { return used; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int capacity, q; cin >> capacity >> q;\n    Structure s(capacity);\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n        else if (op == \"FULL\") cout << (s.full() ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Replaces fixed source demo with command-driven input. Explicit EMPTY/FULL outputs avoid confusing sentinel -1 with data."
+    },
+    "sq-circular-queue": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/2_queueUsingArrays.cpp",
+      "statement": "Implement a fixed-capacity FIFO circular queue. Reuse vacated positions by wrapping around the array.",
+      "input": "Read capacity and q on the first line. Then read q operations: ENQUEUE x, DEQUEUE, FRONT, SIZE, EMPTY, FULL, REAR.",
+      "output": "Print one result per operation. ENQUEUE prints OK or FULL if at capacity; DEQUEUE prints the removed value; FRONT prints the visible value; REAR prints last value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY and FULL print YES or NO.",
+      "constraints": "1 ≤ q ≤ 1000; inserted values are signed 32-bit integers. 1 ≤ capacity ≤ 1000.",
+      "prerequisites": [
+        "C++ containers",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "2 7\nENQUEUE 7\nENQUEUE -1\nFRONT\nSIZE\nDEQUEUE\nFRONT\nEMPTY\n",
+          "expected": "OK\nOK\n7\n2\n7\n-1\nNO",
+          "explanation": "Two inserted values demonstrate FIFO removal from the front."
+        },
+        {
+          "input": "2 8\nDEQUEUE\nFRONT\nEMPTY\nENQUEUE -2147483648\nENQUEUE 2147483647\nDEQUEUE\nDEQUEUE\nDEQUEUE\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\nEMPTY",
+          "explanation": "Empty operations are explicit and int extremes are valid values."
+        },
+        {
+          "input": "2 12\nENQUEUE 3\nENQUEUE 1\nENQUEUE 2\nFULL\nREAR\nDEQUEUE\nENQUEUE 8\nFRONT\nSIZE\nDEQUEUE\nDEQUEUE\nEMPTY\n",
+          "expected": "OK\nOK\nFULL\nYES\n1\n3\nOK\n1\n2\n1\n8\nYES",
+          "explanation": "Interleaved operations check the full condition and reuse of capacity."
+        }
+      ],
+      "hints": [
+        "Use modulo capacity for physical positions.",
+        "Use count rather than front==rear to distinguish full/empty."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Count elements and compute insertion slot by modular arithmetic.",
+          "steps": [
+            "Keep first index and used count.",
+            "Insert at (first+used)%capacity if space exists.",
+            "Remove from first, then advance first modulo capacity and decrement used."
+          ],
+          "time": "O(1) per operation",
+          "space": "O(capacity) allocated array"
+        }
+      ],
+      "dryRun": [
+        "Capacity 2: enqueue 3,1 at slots 0,1.",
+        "Dequeue 3; first becomes 1.",
+        "Enqueue 8 wraps to slot 0; front=1, rear=8."
+      ],
+      "mistakes": [
+        "Do not discard freed space at the start of the array.",
+        "Check full before writing and empty before reading."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    vector<int> a;\n    int first = 0, used = 0;\n    explicit Structure(int capacity) : a(capacity) {}\n    bool full() const { return used == static_cast<int>(a.size()); }\n    bool insert(int x) {\n        if (full()) return false;\n        int slot = (first + used) % static_cast<int>(a.size());\n        a[slot] = x; ++used; return true;\n    }\n    optional<int> remove() {\n        if (!used) return nullopt;\n        int x = a[first]; first = (first + 1) % static_cast<int>(a.size()); --used;\n        return x;\n    }\n    optional<int> peek() { if (!used) return nullopt; return a[first]; }\n    optional<int> rear() { if (!used) return nullopt; return a[(first+used-1)%static_cast<int>(a.size())]; }\n    int size() const { return used; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int capacity, q; cin >> capacity >> q;\n    Structure s(capacity);\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"ENQUEUE\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"DEQUEUE\") show(s.remove());\n        else if (op == \"FRONT\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n        else if (op == \"FULL\") cout << (s.full() ? \"YES\" : \"NO\") << '\\n';\n        else if (op == \"REAR\") show(s.rear());\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Circular queue returns the removed value, with explicit underflow/overflow and both endpoint queries."
+    },
+    "sq-queue-stacks-push": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/3_queueUsingTwoStacks.cpp",
+      "statement": "Implement FIFO using exactly two stacks. Enqueue may be linear; dequeue and front must be constant time.",
+      "input": "Read q on the first line. Then read q operations: ENQUEUE x, DEQUEUE, FRONT, SIZE, EMPTY.",
+      "output": "Print one result per operation. ENQUEUE prints OK; DEQUEUE prints the removed value; FRONT prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO.",
+      "constraints": "1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "prerequisites": [
+        "C++ containers",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "7\nENQUEUE 7\nENQUEUE -1\nFRONT\nSIZE\nDEQUEUE\nFRONT\nEMPTY\n",
+          "expected": "OK\nOK\n7\n2\n7\n-1\nNO",
+          "explanation": "Two inserted values demonstrate FIFO removal from the front."
+        },
+        {
+          "input": "8\nDEQUEUE\nFRONT\nEMPTY\nENQUEUE -2147483648\nENQUEUE 2147483647\nDEQUEUE\nDEQUEUE\nDEQUEUE\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\nEMPTY",
+          "explanation": "Empty operations are explicit and int extremes are valid values."
+        },
+        {
+          "input": "10\nENQUEUE 3\nENQUEUE 1\nENQUEUE 2\nDEQUEUE\nENQUEUE 8\nFRONT\nSIZE\nDEQUEUE\nDEQUEUE\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n3\nOK\n1\n3\n1\n2\nNO",
+          "explanation": "Interleaved operations check ordering after new insertions."
+        }
+      ],
+      "hints": [
+        "Reverse twice so the previous order returns.",
+        "The new item belongs below all earlier items."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Maintain the oldest queue value at the top of the primary stack.",
+          "steps": [
+            "Move primary stack entries into backup.",
+            "Push the new value into primary.",
+            "Move all backup entries back; dequeue/peek use primary top."
+          ],
+          "time": "Enqueue O(n); dequeue/front/size/empty O(1)",
+          "space": "O(n) total storage"
+        }
+      ],
+      "dryRun": [
+        "Enqueue 7 then 8: move 7 to backup before inserting 8.",
+        "Move 7 back onto 8; top is oldest 7.",
+        "Dequeue 7; now front is 8."
+      ],
+      "mistakes": [
+        "Do not leave items in backup after enqueue.",
+        "Never pop an empty stack."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    stack<int> primary, backup;\n    bool insert(int x) {\n        while (!primary.empty()) { backup.push(primary.top()); primary.pop(); }\n        primary.push(x);\n        while (!backup.empty()) { primary.push(backup.top()); backup.pop(); }\n        return true;\n    }\n    optional<int> remove() {\n        if (primary.empty()) return nullopt;\n        int x = primary.top(); primary.pop(); return x;\n    }\n    optional<int> peek() { if (primary.empty()) return nullopt; return primary.top(); }\n    int size() const { return static_cast<int>(primary.size()); }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"ENQUEUE\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"DEQUEUE\") show(s.remove());\n        else if (op == \"FRONT\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Follows source 3, which deliberately makes enqueue costly."
+    },
+    "sq-queue-stacks-lazy": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/4_queueUsingTwoStacks.cpp",
+      "statement": "Implement a FIFO queue with two stacks. Enqueue immediately into one stack; transfer to the output stack only when it is empty.",
+      "input": "Read q on the first line. Then read q operations: ENQUEUE x, DEQUEUE, FRONT, SIZE, EMPTY.",
+      "output": "Print one result per operation. ENQUEUE prints OK; DEQUEUE prints the removed value; FRONT prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO.",
+      "constraints": "1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "prerequisites": [
+        "C++ containers",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "7\nENQUEUE 7\nENQUEUE -1\nFRONT\nSIZE\nDEQUEUE\nFRONT\nEMPTY\n",
+          "expected": "OK\nOK\n7\n2\n7\n-1\nNO",
+          "explanation": "Two inserted values demonstrate FIFO removal from the front."
+        },
+        {
+          "input": "8\nDEQUEUE\nFRONT\nEMPTY\nENQUEUE -2147483648\nENQUEUE 2147483647\nDEQUEUE\nDEQUEUE\nDEQUEUE\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\nEMPTY",
+          "explanation": "Empty operations are explicit and int extremes are valid values."
+        },
+        {
+          "input": "10\nENQUEUE 3\nENQUEUE 1\nENQUEUE 2\nDEQUEUE\nENQUEUE 8\nFRONT\nSIZE\nDEQUEUE\nDEQUEUE\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n3\nOK\n1\n3\n1\n2\nNO",
+          "explanation": "Interleaved operations check ordering after new insertions."
+        }
+      ],
+      "hints": [
+        "Never refill while outgoing contains older values.",
+        "Each value moves from incoming to outgoing at most once."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Keep new arrivals in incoming and oldest ready values in outgoing. Transfer each value at most once.",
+          "steps": [
+            "Enqueue into incoming.",
+            "On front/dequeue, refill outgoing only if empty.",
+            "Read or pop outgoing top; size is the sum of both stack sizes."
+          ],
+          "time": "Enqueue O(1); dequeue/front O(n) worst-case, O(1) amortized; size/empty O(1)",
+          "space": "O(n) total storage"
+        }
+      ],
+      "dryRun": [
+        "Enqueue 1,2,3 to incoming.",
+        "First dequeue transfers all three and returns 1.",
+        "Enqueue 4 to incoming; next dequeue still returns 2 from outgoing."
+      ],
+      "mistakes": [
+        "Do not return new arrivals before older outgoing items.",
+        "Count both stacks in size."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    stack<int> incoming, outgoing;\n    void refill() {\n        if (outgoing.empty())\n            while (!incoming.empty()) { outgoing.push(incoming.top()); incoming.pop(); }\n    }\n    bool insert(int x) { incoming.push(x); return true; }\n    optional<int> remove() {\n        refill();\n        if (outgoing.empty()) return nullopt;\n        int x = outgoing.top(); outgoing.pop(); return x;\n    }\n    optional<int> peek() { refill(); if (outgoing.empty()) return nullopt; return outgoing.top(); }\n    int size() const { return static_cast<int>(incoming.size()+outgoing.size()); }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"ENQUEUE\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"DEQUEUE\") show(s.remove());\n        else if (op == \"FRONT\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Improves source 4: instead of moving every element back after each pop, uses lazy transfer for amortized constant-time dequeue."
+    },
+    "sq-stack-one-queue": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/5_stackUsingQueue.cpp",
+      "statement": "Implement LIFO using a single FIFO queue by rotating older values behind a new insertion.",
+      "input": "Read q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY.",
+      "output": "Print one result per operation. PUSH prints OK; POP prints the removed value; PEEK prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO.",
+      "constraints": "1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "prerequisites": [
+        "C++ containers",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO",
+          "explanation": "Two inserted values demonstrate LIFO removal from the top."
+        },
+        {
+          "input": "8\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n2147483647\n-2147483648\nEMPTY",
+          "explanation": "Empty operations are explicit and int extremes are valid values."
+        },
+        {
+          "input": "10\nPUSH 3\nPUSH 1\nPUSH 2\nPOP\nPUSH 8\nPEEK\nSIZE\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n2\nOK\n8\n3\n8\n1\nNO",
+          "explanation": "Interleaved operations check ordering after new insertions."
+        }
+      ],
+      "hints": [
+        "Rotate exactly the old size.",
+        "Queue front represents stack top."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Rotate the old queue length after each push so the newest element becomes front.",
+          "steps": [
+            "Record old size and enqueue x.",
+            "Move the old number of front elements to the rear.",
+            "Use queue front for peek and pop."
+          ],
+          "time": "Push O(n); pop/peek/size/empty O(1)",
+          "space": "O(n) queue storage"
+        }
+      ],
+      "dryRun": [
+        "Push 1: queue [1].",
+        "Push 2: [1,2], rotate old 1 → [2,1].",
+        "Pop returns 2 and leaves [1]."
+      ],
+      "mistakes": [
+        "Rotating the new size restores the wrong order.",
+        "Check emptiness before reading front."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    queue<int> q;\n    bool insert(int x) {\n        int old = static_cast<int>(q.size()); q.push(x);\n        for (int i = 0; i < old; ++i) { q.push(q.front()); q.pop(); }\n        return true;\n    }\n    optional<int> remove() {\n        if (q.empty()) return nullopt;\n        int x = q.front(); q.pop(); return x;\n    }\n    optional<int> peek() { if (q.empty()) return nullopt; return q.front(); }\n    int size() const { return static_cast<int>(q.size()); }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Uses the source single-queue rotation, with command input and size query."
+    },
+    "sq-stack-two-queues": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/6_stackUsingTwoQueue.cpp",
+      "statement": "Implement LIFO using two queues, keeping the newest element at the front of the active queue.",
+      "input": "Read q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY.",
+      "output": "Print one result per operation. PUSH prints OK; POP prints the removed value; PEEK prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO.",
+      "constraints": "1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "prerequisites": [
+        "C++ containers",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO",
+          "explanation": "Two inserted values demonstrate LIFO removal from the top."
+        },
+        {
+          "input": "8\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n2147483647\n-2147483648\nEMPTY",
+          "explanation": "Empty operations are explicit and int extremes are valid values."
+        },
+        {
+          "input": "10\nPUSH 3\nPUSH 1\nPUSH 2\nPOP\nPUSH 8\nPEEK\nSIZE\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n2\nOK\n8\n3\n8\n1\nNO",
+          "explanation": "Interleaved operations check ordering after new insertions."
+        }
+      ],
+      "hints": [
+        "Spare is empty before insertion.",
+        "Swap after all moves."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Place new value into spare before transferring all active items, then swap queues.",
+          "steps": [
+            "Put x into the empty spare queue.",
+            "Drain active into spare in FIFO order.",
+            "Swap active and spare; active front is stack top."
+          ],
+          "time": "Push O(n); pop/peek/size/empty O(1)",
+          "space": "O(n) total queue storage"
+        }
+      ],
+      "dryRun": [
+        "Active [2,1], push 3.",
+        "Spare becomes [3,2,1] after moving old values.",
+        "Swap; pop returns 3."
+      ],
+      "mistakes": [
+        "Do not move the new value behind old entries.",
+        "Do not forget to switch active queues."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    queue<int> active, spare;\n    bool insert(int x) {\n        spare.push(x);\n        while (!active.empty()) { spare.push(active.front()); active.pop(); }\n        active.swap(spare); return true;\n    }\n    optional<int> remove() {\n        if (active.empty()) return nullopt;\n        int x = active.front(); active.pop(); return x;\n    }\n    optional<int> peek() { if (active.empty()) return nullopt; return active.front(); }\n    int size() const { return static_cast<int>(active.size()); }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Matches the source two-queue approach."
+    },
+    "sq-stack-linked": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/7_stackUsingLL.cpp",
+      "statement": "Implement an unbounded LIFO stack using nodes. Insert and remove at the head, releasing removed nodes.",
+      "input": "Read q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY.",
+      "output": "Print one result per operation. PUSH prints OK; POP prints the removed value; PEEK prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO.",
+      "constraints": "1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "prerequisites": [
+        "C++ containers",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO",
+          "explanation": "Two inserted values demonstrate LIFO removal from the top."
+        },
+        {
+          "input": "8\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n2147483647\n-2147483648\nEMPTY",
+          "explanation": "Empty operations are explicit and int extremes are valid values."
+        },
+        {
+          "input": "10\nPUSH 3\nPUSH 1\nPUSH 2\nPOP\nPUSH 8\nPEEK\nSIZE\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n2\nOK\n8\n3\n8\n1\nNO",
+          "explanation": "Interleaved operations check ordering after new insertions."
+        }
+      ],
+      "hints": [
+        "Only the head pointer is needed.",
+        "Store the old top value before deletion."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Use the head as stack top, avoiding traversal.",
+          "steps": [
+            "Insert by allocating a node whose next is the old top.",
+            "Remove by saving data, moving top, then deleting the old node.",
+            "Maintain count and answer peek without mutation."
+          ],
+          "time": "O(1) per operation",
+          "space": "O(n) allocated nodes"
+        }
+      ],
+      "dryRun": [
+        "Push 5: top=5.",
+        "Push 9: top=9→5.",
+        "Pop 9 and free its node; top=5."
+      ],
+      "mistakes": [
+        "Do not access freed memory.",
+        "Handle null top and update count consistently."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    struct Node { int value; Node* next; };\n    Node* top = nullptr;\n    int count = 0;\n    ~Structure() { while (top) remove(); }\n    bool insert(int x) { top = new Node{x,top}; ++count; return true; }\n    optional<int> remove() {\n        if (!top) return nullopt;\n        Node* old = top; int x = old->value; top = old->next;\n        delete old; --count; return x;\n    }\n    optional<int> peek() { if (!top) return nullopt; return top->value; }\n    int size() const { return count; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "sourceCaution": "The reference destructor releases all remaining nodes."
+    },
+    "sq-queue-linked": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/8_queueUsingLL.cpp",
+      "statement": "Implement an unbounded FIFO queue with a linked list and front/rear pointers. Enqueue at rear, dequeue at front.",
+      "input": "Read q on the first line. Then read q operations: ENQUEUE x, DEQUEUE, FRONT, SIZE, EMPTY.",
+      "output": "Print one result per operation. ENQUEUE prints OK; DEQUEUE prints the removed value; FRONT prints the visible value. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO.",
+      "constraints": "1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "prerequisites": [
+        "C++ containers",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "7\nENQUEUE 7\nENQUEUE -1\nFRONT\nSIZE\nDEQUEUE\nFRONT\nEMPTY\n",
+          "expected": "OK\nOK\n7\n2\n7\n-1\nNO",
+          "explanation": "Two inserted values demonstrate FIFO removal from the front."
+        },
+        {
+          "input": "8\nDEQUEUE\nFRONT\nEMPTY\nENQUEUE -2147483648\nENQUEUE 2147483647\nDEQUEUE\nDEQUEUE\nDEQUEUE\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\nEMPTY",
+          "explanation": "Empty operations are explicit and int extremes are valid values."
+        },
+        {
+          "input": "10\nENQUEUE 3\nENQUEUE 1\nENQUEUE 2\nDEQUEUE\nENQUEUE 8\nFRONT\nSIZE\nDEQUEUE\nDEQUEUE\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n3\nOK\n1\n3\n1\n2\nNO",
+          "explanation": "Interleaved operations check ordering after new insertions."
+        }
+      ],
+      "hints": [
+        "Keep first and last synchronized on empty transitions.",
+        "Free nodes after updating links."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Use two pointers so neither insertion nor removal requires traversal.",
+          "steps": [
+            "Allocate and link a node after last, or initialize first if empty.",
+            "Remove first and update first to its successor.",
+            "When the last node is removed reset both endpoints; update count."
+          ],
+          "time": "O(1) per operation",
+          "space": "O(n) allocated nodes"
+        }
+      ],
+      "dryRun": [
+        "Enqueue 5 and 9: first=5, last=9.",
+        "Dequeue 5, then 9: both endpoints null.",
+        "Enqueue 7: first and last both point to 7."
+      ],
+      "mistakes": [
+        "A dangling last pointer after removing final node is dangerous.",
+        "Do not traverse to find the rear for each enqueue."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    struct Node { int value; Node* next; };\n    Node* first = nullptr;\n    Node* last = nullptr;\n    int count = 0;\n    ~Structure() { while (first) remove(); }\n    bool insert(int x) {\n        Node* p = new Node{x,nullptr};\n        if (last) last->next = p; else first = p;\n        last = p; ++count; return true;\n    }\n    optional<int> remove() {\n        if (!first) return nullopt;\n        Node* old = first; int x = old->value; first = first->next;\n        if (!first) last = nullptr;\n        delete old; --count; return x;\n    }\n    optional<int> peek() { if (!first) return nullopt; return first->value; }\n    int size() const { return count; }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"ENQUEUE\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"DEQUEUE\") show(s.remove());\n        else if (op == \"FRONT\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Releases removed and remaining nodes; explicitly resets rear when empty."
+    },
+    "sq-balanced": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/9_balancedParanthesis.cpp",
+      "statement": "Check whether every opening bracket has a matching closing bracket in the correct nested order.",
+      "input": "Read one entire line. It may be empty.",
+      "output": "Print YES if balanced, otherwise NO.",
+      "constraints": "0 ≤ length ≤ 1000; only the characters (), [], {} are allowed.",
+      "prerequisites": [
+        "C++ containers",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "([]{})\n",
+          "expected": "YES",
+          "explanation": "Nested and adjacent pairs both match."
+        },
+        {
+          "input": "([)]\n",
+          "expected": "NO",
+          "explanation": "The closing parenthesis conflicts with the latest opening bracket."
+        },
+        {
+          "input": "\n",
+          "expected": "YES",
+          "explanation": "The empty string is balanced."
+        }
+      ],
+      "hints": [
+        "Push opening brackets onto a stack.",
+        "A closing bracket must match the current top."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A stack remembers unmatched openings in nested order.",
+          "steps": [
+            "Scan characters from left to right.",
+            "Push openings; for closings reject empty/mismatched top, otherwise pop.",
+            "Accept only if stack ends empty."
+          ],
+          "time": "O(n)",
+          "space": "O(n) worst case"
+        }
+      ],
+      "dryRun": [
+        "Read ( then [: stack has (, [.",
+        "Read ]: pop [.",
+        "Read ): pop (; empty stack means balanced."
+      ],
+      "mistakes": [
+        "Do not compare only bracket counts; ordering matters.",
+        "Do not access an empty stack or ignore leftover openings."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nbool balanced(const string& s) {\n    stack<char> st;\n    for (char c : s) {\n        if (c=='(' || c=='[' || c=='{') st.push(c);\n        else {\n            if (st.empty()) return false;\n            char expected = c==')' ? '(' : c==']' ? '[' : '{';\n            if (st.top()!=expected) return false;\n            st.pop();\n        }\n    }\n    return st.empty();\n}\nint main() {\n    string s; getline(cin,s);\n    cout << (balanced(s) ? \"YES\" : \"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "Returns canonical YES/NO rather than the source prose; accepts an empty line."
+    },
+    "sq-min-stack-pair": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/10_minStackUsingPair.cpp",
+      "statement": "Implement a stack that returns the current minimum in constant time, storing each value together with its minimum-so-far.",
+      "input": "Read q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY, MIN.",
+      "output": "Print one result per operation. PUSH prints OK; POP prints the removed value; PEEK prints the visible value; MIN prints current minimum. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO.",
+      "constraints": "1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "prerequisites": [
+        "C++ containers",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO",
+          "explanation": "Two inserted values demonstrate LIFO removal from the top."
+        },
+        {
+          "input": "9\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nMIN\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\n-2147483648\nEMPTY",
+          "explanation": "Empty operations are explicit and int extremes are valid values."
+        },
+        {
+          "input": "12\nPUSH 3\nPUSH 1\nPUSH 2\nMIN\nPOP\nPUSH 8\nPEEK\nSIZE\nMIN\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n1\n2\nOK\n8\n3\n1\n8\n1\nNO",
+          "explanation": "Interleaved operations check minimum restoration."
+        }
+      ],
+      "hints": [
+        "Minimum information belongs to each stack level.",
+        "When empty, a minimum does not exist."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Each entry records the minimum of the stack up to its insertion.",
+          "steps": [
+            "On push compute min(x, previous minimum).",
+            "Store (value, minimum).",
+            "On pop remove both together; new top already knows previous minimum."
+          ],
+          "time": "O(1) per operation",
+          "space": "O(n) pairs"
+        }
+      ],
+      "dryRun": [
+        "Push 5 → (5,5).",
+        "Push 3 → (3,3), push 7 → (7,3).",
+        "Pop 7: min 3; pop 3: min 5."
+      ],
+      "mistakes": [
+        "Do not update a global minimum without restoring it after pop.",
+        "Handle duplicate minima."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    stack<pair<int,int>> st;\n    bool insert(int x) {\n        int smallest = st.empty() ? x : min(x,st.top().second);\n        st.push({x,smallest}); return true;\n    }\n    optional<int> remove() {\n        if (st.empty()) return nullopt;\n        int x = st.top().first; st.pop(); return x;\n    }\n    optional<int> peek() { if (st.empty()) return nullopt; return st.top().first; }\n    optional<int> minimum() { if (st.empty()) return nullopt; return st.top().second; }\n    int size() const { return static_cast<int>(st.size()); }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n        else if (op == \"MIN\") show(s.minimum());\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Source pair approach; POP returns the value rather than being void."
+    },
+    "sq-min-stack-encoded": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/11_minStackUsingFormula.cpp",
+      "statement": "Implement constant-time stack and minimum operations using only one stack of numeric values plus one minimum variable. Encode a new minimum rather than storing a pair at each level.",
+      "input": "Read q on the first line. Then read q operations: PUSH x, POP, PEEK, SIZE, EMPTY, MIN.",
+      "output": "Print one result per operation. PUSH prints OK; POP prints the removed value; PEEK prints the visible value; MIN prints current minimum. Value queries/removal on empty print EMPTY. SIZE prints count; EMPTY print YES or NO.",
+      "constraints": "1 ≤ q ≤ 1000; inserted values are signed 32-bit integers.",
+      "prerequisites": [
+        "C++ containers",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "7\nPUSH 7\nPUSH -1\nPEEK\nSIZE\nPOP\nPEEK\nEMPTY\n",
+          "expected": "OK\nOK\n-1\n2\n-1\n7\nNO",
+          "explanation": "Two inserted values demonstrate LIFO removal from the top."
+        },
+        {
+          "input": "9\nPOP\nPEEK\nEMPTY\nPUSH -2147483648\nPUSH 2147483647\nMIN\nPOP\nPOP\nPOP\n",
+          "expected": "EMPTY\nEMPTY\nYES\nOK\nOK\n-2147483648\n2147483647\n-2147483648\nEMPTY",
+          "explanation": "Empty operations are explicit and int extremes are valid values."
+        },
+        {
+          "input": "12\nPUSH 3\nPUSH 1\nPUSH 2\nMIN\nPOP\nPUSH 8\nPEEK\nSIZE\nMIN\nPOP\nPOP\nEMPTY\n",
+          "expected": "OK\nOK\nOK\n1\n2\nOK\n8\n3\n1\n8\n1\nNO",
+          "explanation": "Interleaved operations check minimum restoration."
+        }
+      ],
+      "hints": [
+        "Encoded entries are strictly below the current minimum when at top.",
+        "Use long long for arithmetic on 32-bit values."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "When pushing v below old minimum m, save 2v-m (strictly below v), then set minimum to v.",
+          "steps": [
+            "Push ordinary values unchanged.",
+            "For a new smaller value v, push 2v-oldMin and update min.",
+            "When popping a stored value below min, return min and restore oldMin=2*min-stored."
+          ],
+          "time": "O(1) per operation",
+          "space": "O(n) stack entries, O(1) metadata"
+        }
+      ],
+      "dryRun": [
+        "Push 5: min=5, stored 5.",
+        "Push 2: store -1, min=2; peek is 2.",
+        "Pop -1 encoding: return 2, restore min=2*2-(-1)=5."
+      ],
+      "mistakes": [
+        "Do not mistake an encoded entry for the actual stack value.",
+        "Use 64-bit arithmetic to avoid overflow at INT_MIN and INT_MAX."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <stack>\n#include <queue>\n#include <optional>\n#include <algorithm>\n#include <utility>\nusing namespace std;\n\nstruct Structure {\n    stack<long long> st;\n    long long low = 0;\n    bool insert(int x) {\n        long long v = x;\n        if (st.empty()) { low = v; st.push(v); }\n        else if (v >= low) st.push(v);\n        else { st.push(2*v-low); low = v; }\n        return true;\n    }\n    optional<int> remove() {\n        if (st.empty()) return nullopt;\n        long long stored = st.top(); st.pop();\n        if (stored >= low) return static_cast<int>(stored);\n        int actual = static_cast<int>(low);\n        low = 2*low-stored;\n        return actual;\n    }\n    optional<int> peek() {\n        if (st.empty()) return nullopt;\n        return static_cast<int>(st.top()<low ? low : st.top());\n    }\n    optional<int> minimum() { if (st.empty()) return nullopt; return static_cast<int>(low); }\n    int size() const { return static_cast<int>(st.size()); }\n};\nvoid show(optional<int> value) {\n    if (value) cout << *value << '\\n';\n    else cout << \"EMPTY\\n\";\n}\nint main() {\n    int q; cin >> q;\n    Structure s;\n    while (q--) {\n        string op; cin >> op;\n        if (op == \"PUSH\") {\n            int x; cin >> x;\n            cout << (s.insert(x) ? \"OK\" : \"FULL\") << '\\n';\n        } else if (op == \"POP\") show(s.remove());\n        else if (op == \"PEEK\") show(s.peek());\n        else if (op == \"SIZE\") cout << s.size() << '\\n';\n        else if (op == \"EMPTY\") cout << (s.size() == 0 ? \"YES\" : \"NO\") << '\\n';\n        else if (op == \"MIN\") show(s.minimum());\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Uses source arithmetic idea, extends command input to both int extremes and returns removed actual value."
+    },
+    "sq-infix-postfix": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/12_infixToPostfix.cpp",
+      "statement": "Convert a valid infix expression to postfix notation using precedence, associativity and parentheses.",
+      "input": "Read one infix token.",
+      "output": "Print the postfix expression with no spaces.",
+      "constraints": "1 ≤ expression length ≤ 1000; operands are single ASCII letters or digits; operators are +, -, *, /, ^; only binary operators; valid expression with no spaces. ^ is right-associative; others are left-associative.",
+      "prerequisites": [
+        "Stack operations",
+        "Operator precedence and associativity"
+      ],
+      "examples": [
+        {
+          "input": "a+b*(c-d)\n",
+          "expected": "abcd-*+",
+          "explanation": "Parenthesized subtraction and multiplication precede addition."
+        },
+        {
+          "input": "a^b^c\n",
+          "expected": "abc^^",
+          "explanation": "Exponentiation associates right: a^(b^c)."
+        },
+        {
+          "input": "a-b-c\n",
+          "expected": "ab-c-",
+          "explanation": "Subtraction associates left: (a-b)-c."
+        }
+      ],
+      "hints": [
+        "Output operands as they appear.",
+        "Pop higher precedence and equal precedence for left-associative operators only."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Use an operator stack (shunting-yard) to defer operators until their operands are complete.",
+          "steps": [
+            "Append operands; push opening parenthesis and pop until it at closing.",
+            "For an operator, pop stronger operators and same-strength left-associative operators.",
+            "Push the new operator, then flush stack at end."
+          ],
+          "time": "O(n)",
+          "space": "O(n) operator stack and output"
+        }
+      ],
+      "dryRun": [
+        "Scan a, append a; push +.",
+        "Read b, append b; push *; process (c-d) to cd-.",
+        "Flush * then +: abcd-*+."
+      ],
+      "mistakes": [
+        "Treat ^ as right-associative.",
+        "Never output parentheses in postfix."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <algorithm>\n#include <cctype>\nusing namespace std;\nbool operand(char c) { return isalnum(static_cast<unsigned char>(c)) != 0; }\nint precedence(char c) {\n    if (c=='^') return 3;\n    if (c=='*' || c=='/') return 2;\n    if (c=='+' || c=='-') return 1;\n    return 0;\n}\nstring postfix(const string& s, bool reversed) {\n    stack<char> operators;\n    string out;\n    for (char c : s) {\n        if (operand(c)) out += c;\n        else if (c=='(') operators.push(c);\n        else if (c==')') {\n            while (operators.top()!='(') { out += operators.top(); operators.pop(); }\n            operators.pop();\n        } else {\n            while (!operators.empty() && operators.top()!='(' &&\n                   (precedence(operators.top())>precedence(c) ||\n                   (precedence(operators.top())==precedence(c) && (reversed ? c=='^' : c!='^')))) {\n                out += operators.top(); operators.pop();\n            }\n            operators.push(c);\n        }\n    }\n    while (!operators.empty()) { out += operators.top(); operators.pop(); }\n    return out;\n}\nstring convert(const string& s) { return postfix(s,false); }\nint main() {\n    string s; cin >> s;\n    cout << convert(s);\n    return 0;\n}\n",
+      "sourceCaution": "Single-letter/digit operands and valid syntax make deterministic output; ^ is exponentiation notation, not C++ XOR."
+    },
+    "sq-infix-prefix": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/13_infixToPrefix.cpp",
+      "statement": "Convert valid infix to prefix, preserving precedence and associativity.",
+      "input": "Read one infix token.",
+      "output": "Print the prefix expression with no spaces.",
+      "constraints": "1 ≤ expression length ≤ 1000; operands are single ASCII letters or digits; operators are +, -, *, /, ^; only binary operators; valid expression with no spaces. ^ is right-associative; others are left-associative.",
+      "prerequisites": [
+        "Stack operations",
+        "Operator precedence and associativity"
+      ],
+      "examples": [
+        {
+          "input": "a+b*(c-d)\n",
+          "expected": "+a*b-cd",
+          "explanation": "Parenthesized subtraction is the right child of multiplication."
+        },
+        {
+          "input": "a^b^c\n",
+          "expected": "^a^bc",
+          "explanation": "Exponentiation is right-associative."
+        },
+        {
+          "input": "a-b-c\n",
+          "expected": "--abc",
+          "explanation": "Left-associative subtraction means (a-b)-c."
+        }
+      ],
+      "hints": [
+        "Reverse the string and swap parentheses.",
+        "On reversed scan flip the equal-precedence pop rule, then reverse the output."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Transform infix to postfix on a reversed expression using reversed associativity.",
+          "steps": [
+            "Reverse input; swap each ( and ).",
+            "Convert with modified equal-precedence rules: pop equals only for ^.",
+            "Reverse resulting postfix to obtain prefix."
+          ],
+          "time": "O(n)",
+          "space": "O(n)"
+        }
+      ],
+      "dryRun": [
+        "Reverse a-b-c to c-b-a.",
+        "Modified postfix keeps equal minus operators stacked: cba--.",
+        "Reverse output to --abc, representing (a-b)-c."
+      ],
+      "mistakes": [
+        "Do not reuse normal equal-precedence handling unchanged.",
+        "Swap both opening and closing parentheses."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <algorithm>\n#include <cctype>\nusing namespace std;\nbool operand(char c) { return isalnum(static_cast<unsigned char>(c)) != 0; }\nint precedence(char c) {\n    if (c=='^') return 3;\n    if (c=='*' || c=='/') return 2;\n    if (c=='+' || c=='-') return 1;\n    return 0;\n}\nstring postfix(const string& s, bool reversed) {\n    stack<char> operators;\n    string out;\n    for (char c : s) {\n        if (operand(c)) out += c;\n        else if (c=='(') operators.push(c);\n        else if (c==')') {\n            while (operators.top()!='(') { out += operators.top(); operators.pop(); }\n            operators.pop();\n        } else {\n            while (!operators.empty() && operators.top()!='(' &&\n                   (precedence(operators.top())>precedence(c) ||\n                   (precedence(operators.top())==precedence(c) && (reversed ? c=='^' : c!='^')))) {\n                out += operators.top(); operators.pop();\n            }\n            operators.push(c);\n        }\n    }\n    while (!operators.empty()) { out += operators.top(); operators.pop(); }\n    return out;\n}\nstring convert(const string& s) {\n    string r = s;\n    reverse(r.begin(),r.end());\n    for (char& c : r) { if (c=='(') c=')'; else if (c==')') c='('; }\n    string out=postfix(r,true);\n    reverse(out.begin(),out.end());\n    return out;\n}\nint main() {\n    string s; cin >> s;\n    cout << convert(s);\n    return 0;\n}\n",
+      "sourceCaution": "Explicitly reverses associativity while scanning backwards, as the source does."
+    },
+    "sq-prefix-infix": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/14_prefixToInfix.cpp",
+      "statement": "Convert a valid prefix expression to fully parenthesized infix notation.",
+      "input": "Read one prefix token.",
+      "output": "Print fully parenthesized infix: surround every binary operation with parentheses, operands alone have none.",
+      "constraints": "1 ≤ expression length ≤ 1000; operands are single ASCII letters or digits; operators are +, -, *, /, ^; only binary operators; valid prefix expression with no spaces. ^ is right-associative; others are left-associative.",
+      "prerequisites": [
+        "Stack operations",
+        "Operator precedence and associativity"
+      ],
+      "examples": [
+        {
+          "input": "+a*b-cd\n",
+          "expected": "(a+(b*(c-d)))",
+          "explanation": "Reconstruct the expression tree with explicit parentheses."
+        },
+        {
+          "input": "-ab\n",
+          "expected": "(a-b)",
+          "explanation": "The first popped operand is left when scanning prefix backward."
+        },
+        {
+          "input": "x\n",
+          "expected": "x",
+          "explanation": "A single operand needs no parentheses."
+        }
+      ],
+      "hints": [
+        "Scan right to left; push operand nodes.",
+        "For an operator, first pop is left, second is right."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Construct a small expression tree with a stack of node indices, then traverse it once to emit output.",
+          "steps": [
+            "Scan right to left and create operand nodes.",
+            "At an operator pop two entries in correct order and push the parent.",
+            "Emit fully parenthesized infix (left, operator, right with parentheses)."
+          ],
+          "time": "O(n)",
+          "space": "O(n) tree, stack and recursion"
+        }
+      ],
+      "dryRun": [
+        "Read -ab right to left: push b, then a.",
+        "On -, pop a as left and b as right.",
+        "Emit (a-b)."
+      ],
+      "mistakes": [
+        "Do not swap the operand order for subtraction or division.",
+        "Do not repeatedly concatenate long partial expressions if aiming for linear complexity."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <algorithm>\n#include <cctype>\nusing namespace std;\nbool operand(char c) { return isalnum(static_cast<unsigned char>(c)) != 0; }\nint precedence(char c) {\n    if (c=='^') return 3;\n    if (c=='*' || c=='/') return 2;\n    if (c=='+' || c=='-') return 1;\n    return 0;\n}\nstruct Expr { char ch; int left=-1, right=-1; };\nint build(const string& s, bool prefix, vector<Expr>& nodes) {\n    stack<int> st;\n    int n=static_cast<int>(s.size());\n    for (int i=0; i<n; ++i) {\n        char c=s[prefix?n-1-i:i];\n        int left=-1,right=-1;\n        if (!operand(c)) {\n            int first=st.top(); st.pop();\n            int second=st.top(); st.pop();\n            left=prefix?first:second;\n            right=prefix?second:first;\n        }\n        nodes.push_back({c,left,right});\n        st.push(static_cast<int>(nodes.size())-1);\n    }\n    return st.top();\n}\nvoid emit(const vector<Expr>& nodes, int i, string& out) {\n    const Expr& x=nodes[i];\n    if (x.left<0) { out+=x.ch; return; }\n    out+='('; emit(nodes,x.left,out); out+=x.ch;\n    emit(nodes,x.right,out); out+=')';\n}\nstring convert(const string& s) {\n    vector<Expr> nodes;\n    nodes.reserve(s.size());\n    int root=build(s, true, nodes);\n    string out; out.reserve(s.size()*2);\n    emit(nodes,root,out);\n    return out;\n}\nint main() {\n    string s; cin >> s;\n    cout << convert(s);\n    return 0;\n}\n",
+      "sourceCaution": "Reference uses indexed expression tree to avoid worst-case quadratic string copying in repeated stack<string> concatenation."
+    },
+    "sq-postfix-infix": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/15_postfixToInfix.cpp",
+      "statement": "Convert a valid postfix expression to fully parenthesized infix notation.",
+      "input": "Read one postfix token.",
+      "output": "Print fully parenthesized infix: surround every binary operation with parentheses, operands alone have none.",
+      "constraints": "1 ≤ expression length ≤ 1000; operands are single ASCII letters or digits; operators are +, -, *, /, ^; only binary operators; valid postfix expression with no spaces. ^ is right-associative; others are left-associative.",
+      "prerequisites": [
+        "Stack operations",
+        "Operator precedence and associativity"
+      ],
+      "examples": [
+        {
+          "input": "abcd-*+\n",
+          "expected": "(a+(b*(c-d)))",
+          "explanation": "Each binary operation receives its own parentheses."
+        },
+        {
+          "input": "ab/\n",
+          "expected": "(a/b)",
+          "explanation": "First pop b is right; second a is left."
+        },
+        {
+          "input": "x\n",
+          "expected": "x",
+          "explanation": "One operand stays unchanged."
+        }
+      ],
+      "hints": [
+        "Scan left to right; push operand nodes.",
+        "For an operator, first pop is right, second is left."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Construct a small expression tree with a stack of node indices, then traverse it once to emit output.",
+          "steps": [
+            "Scan left to right and create operand nodes.",
+            "At an operator pop two entries in correct order and push the parent.",
+            "Emit fully parenthesized infix (left, operator, right with parentheses)."
+          ],
+          "time": "O(n)",
+          "space": "O(n) tree, stack and recursion"
+        }
+      ],
+      "dryRun": [
+        "Read ab/: push a then b.",
+        "On /, pop b as right and a as left.",
+        "Emit (a/b)."
+      ],
+      "mistakes": [
+        "Do not swap the operand order for subtraction or division.",
+        "Do not repeatedly concatenate long partial expressions if aiming for linear complexity."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <algorithm>\n#include <cctype>\nusing namespace std;\nbool operand(char c) { return isalnum(static_cast<unsigned char>(c)) != 0; }\nint precedence(char c) {\n    if (c=='^') return 3;\n    if (c=='*' || c=='/') return 2;\n    if (c=='+' || c=='-') return 1;\n    return 0;\n}\nstruct Expr { char ch; int left=-1, right=-1; };\nint build(const string& s, bool prefix, vector<Expr>& nodes) {\n    stack<int> st;\n    int n=static_cast<int>(s.size());\n    for (int i=0; i<n; ++i) {\n        char c=s[prefix?n-1-i:i];\n        int left=-1,right=-1;\n        if (!operand(c)) {\n            int first=st.top(); st.pop();\n            int second=st.top(); st.pop();\n            left=prefix?first:second;\n            right=prefix?second:first;\n        }\n        nodes.push_back({c,left,right});\n        st.push(static_cast<int>(nodes.size())-1);\n    }\n    return st.top();\n}\nvoid emit(const vector<Expr>& nodes, int i, string& out) {\n    const Expr& x=nodes[i];\n    if (x.left<0) { out+=x.ch; return; }\n    out+='('; emit(nodes,x.left,out); out+=x.ch;\n    emit(nodes,x.right,out); out+=')';\n}\nstring convert(const string& s) {\n    vector<Expr> nodes;\n    nodes.reserve(s.size());\n    int root=build(s, false, nodes);\n    string out; out.reserve(s.size()*2);\n    emit(nodes,root,out);\n    return out;\n}\nint main() {\n    string s; cin >> s;\n    cout << convert(s);\n    return 0;\n}\n",
+      "sourceCaution": "Reference uses indexed expression tree to avoid worst-case quadratic string copying in repeated stack<string> concatenation."
+    },
+    "sq-postfix-prefix": {
+      "module": "stack-queue",
+      "sourcePath": "11_Stack_Queue/16_postfixToprefix.cpp",
+      "statement": "Convert a valid postfix expression to prefix notation.",
+      "input": "Read one postfix token.",
+      "output": "Print prefix notation without spaces.",
+      "constraints": "1 ≤ expression length ≤ 1000; operands are single ASCII letters or digits; operators are +, -, *, /, ^; only binary operators; valid postfix expression with no spaces. ^ is right-associative; others are left-associative.",
+      "prerequisites": [
+        "Stack operations",
+        "Operator precedence and associativity"
+      ],
+      "examples": [
+        {
+          "input": "abcd-*+\n",
+          "expected": "+a*b-cd",
+          "explanation": "Preorder traversal emits root operator before its children."
+        },
+        {
+          "input": "ab-\n",
+          "expected": "-ab",
+          "explanation": "Keep subtraction operand order."
+        },
+        {
+          "input": "x\n",
+          "expected": "x",
+          "explanation": "Single operand stays identical."
+        }
+      ],
+      "hints": [
+        "Scan left to right; push operand nodes.",
+        "For an operator, first pop is right, second is left."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Construct a small expression tree with a stack of node indices, then traverse it once to emit output.",
+          "steps": [
+            "Scan left to right and create operand nodes.",
+            "At an operator pop two entries in correct order and push the parent.",
+            "Emit preorder (operator, left, right)."
+          ],
+          "time": "O(n)",
+          "space": "O(n) tree, stack and recursion"
+        }
+      ],
+      "dryRun": [
+        "Push a and b while scanning ab-.",
+        "On -, form a node with left=a and right=b.",
+        "Emit preorder: -, a, b."
+      ],
+      "mistakes": [
+        "Do not swap the operand order for subtraction or division.",
+        "Do not repeatedly concatenate long partial expressions if aiming for linear complexity."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <stack>\n#include <vector>\n#include <algorithm>\n#include <cctype>\nusing namespace std;\nbool operand(char c) { return isalnum(static_cast<unsigned char>(c)) != 0; }\nint precedence(char c) {\n    if (c=='^') return 3;\n    if (c=='*' || c=='/') return 2;\n    if (c=='+' || c=='-') return 1;\n    return 0;\n}\nstruct Expr { char ch; int left=-1, right=-1; };\nint build(const string& s, bool prefix, vector<Expr>& nodes) {\n    stack<int> st;\n    int n=static_cast<int>(s.size());\n    for (int i=0; i<n; ++i) {\n        char c=s[prefix?n-1-i:i];\n        int left=-1,right=-1;\n        if (!operand(c)) {\n            int first=st.top(); st.pop();\n            int second=st.top(); st.pop();\n            left=prefix?first:second;\n            right=prefix?second:first;\n        }\n        nodes.push_back({c,left,right});\n        st.push(static_cast<int>(nodes.size())-1);\n    }\n    return st.top();\n}\nvoid emit(const vector<Expr>& nodes, int i, string& out) {\n    const Expr& x=nodes[i];\n    out+=x.ch;\n    if (x.left>=0) { emit(nodes,x.left,out); emit(nodes,x.right,out); }\n}\nstring convert(const string& s) {\n    vector<Expr> nodes;\n    nodes.reserve(s.size());\n    int root=build(s, false, nodes);\n    string out; out.reserve(s.size()*2);\n    emit(nodes,root,out);\n    return out;\n}\nint main() {\n    string s; cin >> s;\n    cout << convert(s);\n    return 0;\n}\n",
+      "sourceCaution": "Reference uses indexed expression tree to avoid worst-case quadratic string copying in repeated stack<string> concatenation."
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "problems": [
+    {
+      "id": "dp-maximal-rectangle",
+      "title": "Maximum rectangle of ones",
+      "level": "Advanced",
+      "description": "Given a binary matrix, find the largest area of an axis-aligned rectangular submatrix containing only ones. Empty dimensions or a matrix of all zeros gives zero.",
+      "contract": "Read r and c, then r rows of c space-separated binary entries. Print the maximum rectangle area as an integer. 0 ≤ r,c ≤ 1,000; r·c ≤ 1,000,000; each entry is 0 or 1.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    // TODO: Given a binary matrix, find the largest area of an axis-aligned rectangular submatrix containing only ones. Empty dimensions or a matrix of all zeros gives zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 5\n1 0 1 0 0\n1 0 1 1 1\n1 1 1 1 1\n1 0 0 1 0\n",
+          "expected": "6"
+        },
+        {
+          "input": "0 5\n",
+          "expected": "0"
+        },
+        {
+          "input": "2 3\n1 1 1\n1 1 1\n",
+          "expected": "6"
+        }
+      ]
+    },
+    {
+      "id": "dp-count-square-submatrices",
+      "title": "Count square submatrices with all ones",
+      "level": "Intermediate",
+      "description": "Given a binary matrix, count all axis-aligned square submatrices containing only ones, including 1×1 squares. Count different positions and sizes separately. Empty dimensions give zero.",
+      "contract": "Read r and c, then r rows of c space-separated binary entries. Print the number of all-one squares as an integer. 0 ≤ r,c ≤ 1,000; r·c ≤ 1,000,000; each entry is 0 or 1.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    // TODO: Given a binary matrix, count all axis-aligned square submatrices containing only ones, including 1×1 squares. Count different positions and sizes separately. Empty dimensions give zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 4\n0 1 1 1\n1 1 1 1\n0 1 1 1\n",
+          "expected": "15"
+        },
+        {
+          "input": "2 2\n1 1\n1 1\n",
+          "expected": "5"
+        },
+        {
+          "input": "1 3\n0 0 0\n",
+          "expected": "0"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "dp-maximal-rectangle": {
+      "module": "dp",
+      "sourcePath": "19_DP/8_DP_Squares/56_MaximumRectangle.cpp",
+      "statement": "Given a binary matrix, find the largest area of an axis-aligned rectangular submatrix containing only ones. Empty dimensions or a matrix of all zeros gives zero.",
+      "input": "Read r and c, then r rows of c space-separated binary entries.",
+      "output": "Print the maximum rectangle area as an integer.",
+      "constraints": "0 ≤ r,c ≤ 1,000; r·c ≤ 1,000,000; each entry is 0 or 1.",
+      "examples": [
+        {
+          "input": "4 5\n1 0 1 0 0\n1 0 1 1 1\n1 1 1 1 1\n1 0 0 1 0\n",
+          "expected": "6",
+          "explanation": "Rows 2–3 and columns 3–5 (one-based) form a 2 by 3 all-one rectangle."
+        },
+        {
+          "input": "0 5\n",
+          "expected": "0",
+          "explanation": "No rows means no rectangle."
+        },
+        {
+          "input": "2 3\n1 1 1\n1 1 1\n",
+          "expected": "6",
+          "explanation": "The whole 2 by 3 matrix is valid."
+        }
+      ],
+      "hints": [
+        "For a fixed bottom row, translate each column into the number of consecutive ones above it.",
+        "Any maximal all-one rectangle ends at some row and is a rectangle in that row’s histogram.",
+        "A monotonic stack finds the widest span available for each height."
+      ],
+      "approaches": [
+        {
+          "name": "Prefix-sum rectangle enumeration",
+          "idea": "Check every choice of top, bottom, left and right using sums.",
+          "steps": [
+            "Build a 2D prefix sum.",
+            "For every nonempty rectangle, compare its sum with area.",
+            "Keep the largest area whose sum equals its area."
+          ],
+          "time": "O(r²c²)",
+          "space": "O(rc) auxiliary"
+        },
+        {
+          "name": "Row bands and consecutive columns",
+          "idea": "Fix a top row and grow the bottom row, maintaining which columns have all ones.",
+          "steps": [
+            "Initialize all columns as valid.",
+            "AND each column with the next row.",
+            "Scan each band for its longest contiguous run of valid columns; multiply by band height."
+          ],
+          "time": "O(r²c)",
+          "space": "O(c) auxiliary, excluding stored input"
+        },
+        {
+          "name": "Rolling histogram + monotonic stack",
+          "idea": "Each row supplies histogram heights; process with a zero sentinel.",
+          "steps": [
+            "On reading a one increment its column height; on a zero reset it.",
+            "Scan heights with increasing stack indices, popping while the top height is at least the new height.",
+            "For each pop, width is current index minus surviving top minus one; use -1 when stack is empty.",
+            "Compare height × width with the best; process a terminal zero without pushing it."
+          ],
+          "time": "O(rc)",
+          "space": "O(c) auxiliary; input streamed"
+        }
+      ],
+      "dryRun": [
+        "Row 1 histogram is [1,0,1,0,0]; best area 1.",
+        "Row 2 becomes [2,0,2,1,1]; best area 3.",
+        "Row 3 becomes [3,1,3,2,2]; columns 3–5 have minimum height 2, giving area 6.",
+        "Row 4 cannot improve 6."
+      ],
+      "mistakes": [
+        "Reset heights on zeros.",
+        "Use strictly increasing stack heights after pops; equal heights must not narrow valid width.",
+        "Flush at the right edge and handle zero dimensions."
+      ],
+      "prerequisites": [
+        "2D arrays",
+        "Largest rectangle in histogram",
+        "Monotonic stack"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    vector<int> height(c,0),st;\n    ll best=0;\n    for(int i=0;i<r;++i){\n        for(int j=0;j<c;++j){int x;cin >> x;height[j]=x?height[j]+1:0;}\n        st.clear();\n        for(int j=0;j<=c;++j){\n            int h=j==c?0:height[j];\n            while(!st.empty()&&height[st.back()]>=h){\n                int v=height[st.back()];st.pop_back();\n                int width=j-(st.empty()?-1:st.back())-1;\n                best=max(best,1LL*v*width);\n            }\n            if(j<c)st.push_back(j);\n        }\n    }\n    cout << best;\n    return 0;\n}\n",
+      "sourceCaution": "The original example’s area is 6; the displayed valid rectangle is height 2 and width 3. Rolling input and a single-stack scan avoid storing the whole matrix."
+    },
+    "dp-count-square-submatrices": {
+      "module": "dp",
+      "sourcePath": "19_DP/8_DP_Squares/57_CountSquareSubmatricesWithAllOnes.cpp",
+      "statement": "Given a binary matrix, count all axis-aligned square submatrices containing only ones, including 1×1 squares. Count different positions and sizes separately. Empty dimensions give zero.",
+      "input": "Read r and c, then r rows of c space-separated binary entries.",
+      "output": "Print the number of all-one squares as an integer.",
+      "constraints": "0 ≤ r,c ≤ 1,000; r·c ≤ 1,000,000; each entry is 0 or 1.",
+      "examples": [
+        {
+          "input": "3 4\n0 1 1 1\n1 1 1 1\n0 1 1 1\n",
+          "expected": "15",
+          "explanation": "There are 10 unit squares, 4 squares of side 2 and 1 square of side 3."
+        },
+        {
+          "input": "2 2\n1 1\n1 1\n",
+          "expected": "5",
+          "explanation": "Four unit squares and one 2 by 2 square."
+        },
+        {
+          "input": "1 3\n0 0 0\n",
+          "expected": "0",
+          "explanation": "No all-one squares."
+        }
+      ],
+      "hints": [
+        "Define a state by a square’s bottom-right corner.",
+        "The largest side at a cell with one is 1 + minimum of top, left and top-left states.",
+        "A corner with largest side k determines exactly k valid squares."
+      ],
+      "approaches": [
+        {
+          "name": "Prefix-sum square enumeration",
+          "idea": "Examine each possible square using a 2D prefix sum.",
+          "steps": [
+            "Build a prefix sum.",
+            "For every top-left cell, try all square side lengths that fit.",
+            "Count a square when its sum equals side²."
+          ],
+          "time": "O(rc·min(r,c))",
+          "space": "O(rc) auxiliary"
+        },
+        {
+          "name": "Full 2D DP",
+          "idea": "Store the largest valid square side ending at every cell.",
+          "steps": [
+            "A zero cell has DP value 0.",
+            "A one cell on the first row or column has DP value 1.",
+            "For another one cell, set 1+min(top,left,top-left).",
+            "Add every DP value to the answer."
+          ],
+          "time": "O(rc)",
+          "space": "O(rc) auxiliary"
+        },
+        {
+          "name": "Rolling-row DP",
+          "idea": "Only the previous row and current row’s left state are needed.",
+          "steps": [
+            "Create two arrays of length c+1 with leading zero padding.",
+            "Read each row and fill the current states from left to right.",
+            "Add every state to a 64-bit total.",
+            "Swap rows, then overwrite every state on the next row."
+          ],
+          "time": "O(rc)",
+          "space": "O(c) auxiliary; input streamed"
+        }
+      ],
+      "dryRun": [
+        "For the example, first row states [0,1,1,1] contribute 3.",
+        "Second row states [1,1,2,2] contribute 6.",
+        "Third row states [0,1,2,3] contribute 6.",
+        "Total = 3+6+6=15."
+      ],
+      "mistakes": [
+        "Sum side lengths, not squared areas.",
+        "Every zero resets its state.",
+        "Use minimum rather than maximum, and do not forget the diagonal."
+      ],
+      "prerequisites": [
+        "2D DP",
+        "Overlapping subproblems",
+        "Rolling rows"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    vector<int> prev(c+1,0),cur(c+1,0);\n    ll total=0;\n    for(int i=0;i<r;++i){\n        cur[0]=0;\n        for(int j=1;j<=c;++j){\n            int x;cin >> x;\n            cur[j]=x?1+min({prev[j],cur[j-1],prev[j-1]}):0;\n            total+=cur[j];\n        }\n        prev.swap(cur);\n    }\n    cout << total;\n    return 0;\n}\n",
+      "sourceCaution": "Uses the original bottom-right recurrence with rolling rows and a 64-bit accumulator."
+    }
+  }
+}

@@ -1,0 +1,647 @@
+{
+  "problems": [
+    {
+      "id": "graph-topological-dfs",
+      "title": "Topological sort using DFS",
+      "level": "Intermediate",
+      "description": "Produce a deterministic topological ordering using reverse DFS finish order, or report a cycle.",
+      "contract": "Read n m, followed by m directed edge pairs u v, meaning u must precede v. Vertices are numbered 0 through n-1. Preserve edge input order. Print IMPOSSIBLE if the graph has a cycle, EMPTY if n=0, otherwise the n labels separated by spaces. Start DFS roots in ascending order and visit outgoing neighbors in input order. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        adj[u].push_back(v);\n    }\n    // TODO: Produce a deterministic topological ordering using reverse DFS finish order, or report a cycle.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 4\n0 2\n0 1\n2 3\n1 3\n",
+          "expected": "0 1 2 3"
+        },
+        {
+          "input": "3 2\n0 1\n1 0\n",
+          "expected": "IMPOSSIBLE"
+        },
+        {
+          "input": "3 0\n",
+          "expected": "2 1 0"
+        }
+      ]
+    },
+    {
+      "id": "graph-topological-kahn",
+      "title": "Topological sort using Kahn’s algorithm",
+      "level": "Intermediate",
+      "description": "Return the lexicographically smallest topological ordering of a directed graph, or report impossibility.",
+      "contract": "Read n m, followed by m directed edge pairs u v, meaning u must precede v. Vertices are numbered 0 through n-1. Preserve edge input order. Print IMPOSSIBLE if the graph has a cycle, EMPTY if n=0, otherwise the n labels separated by spaces. Choose the smallest available zero-indegree label at each step. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        adj[u].push_back(v);\n    }\n    // TODO: Return the lexicographically smallest topological ordering of a directed graph, or report impossibility.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 3\n0 2\n1 2\n2 3\n",
+          "expected": "0 1 2 3"
+        },
+        {
+          "input": "3 1\n2 0\n",
+          "expected": "1 2 0"
+        },
+        {
+          "input": "1 1\n0 0\n",
+          "expected": "IMPOSSIBLE"
+        }
+      ]
+    },
+    {
+      "id": "graph-directed-cycle-bfs",
+      "title": "Directed graph cycle detection using BFS",
+      "level": "Intermediate",
+      "description": "Determine whether any directed cycle exists using Kahn’s algorithm.",
+      "contract": "Read n m, followed by m directed edge pairs u v, meaning u must precede v. Vertices are numbered 0 through n-1. Preserve edge input order. Print YES if the graph has a directed cycle, otherwise NO. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        adj[u].push_back(v);\n    }\n    // TODO: Determine whether any directed cycle exists using Kahn’s algorithm.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 3\n0 1\n1 2\n2 1\n",
+          "expected": "YES"
+        },
+        {
+          "input": "3 3\n0 1\n0 2\n1 2\n",
+          "expected": "NO"
+        },
+        {
+          "input": "0 0\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "graph-course-schedule-bfs",
+      "title": "Course Schedule — Kahn’s algorithm",
+      "level": "Intermediate",
+      "description": "Determine whether every course can be completed with all prerequisites satisfied.",
+      "contract": "Read n m, followed by m prerequisite pairs a b. Course a requires course b first: the graph edge is b → a. Courses are numbered 0 through n-1. Print YES if all courses can be completed, otherwise NO. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        swap(u,v);\n        adj[u].push_back(v);\n    }\n    // TODO: Determine whether every course can be completed with all prerequisites satisfied.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 3\n1 0\n2 0\n3 2\n",
+          "expected": "YES"
+        },
+        {
+          "input": "3 2\n1 0\n0 1\n",
+          "expected": "NO"
+        },
+        {
+          "input": "0 0\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "graph-course-schedule-2",
+      "title": "Course Schedule II — course ordering",
+      "level": "Intermediate",
+      "description": "Find the lexicographically smallest feasible sequence of all courses.",
+      "contract": "Read n m, followed by m prerequisite pairs a b. Course a requires course b first: the graph edge is b → a. Courses are numbered 0 through n-1. Print IMPOSSIBLE if the graph has a cycle, EMPTY if n=0, otherwise the n labels separated by spaces. Choose the smallest currently available course. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        swap(u,v);\n        adj[u].push_back(v);\n    }\n    // TODO: Find the lexicographically smallest feasible sequence of all courses.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 4\n1 0\n2 0\n3 1\n3 2\n",
+          "expected": "0 1 2 3"
+        },
+        {
+          "input": "3 1\n0 2\n",
+          "expected": "1 2 0"
+        },
+        {
+          "input": "2 2\n1 0\n0 1\n",
+          "expected": "IMPOSSIBLE"
+        }
+      ]
+    },
+    {
+      "id": "graph-safe-states-bfs",
+      "title": "Eventual safe states — reverse topological sort",
+      "level": "Intermediate",
+      "description": "Find vertices from which every directed path eventually terminates.",
+      "contract": "Read n m, followed by m directed edge pairs u v, meaning a directed arc u→v. Vertices are numbered 0 through n-1. Preserve edge input order. Print safe vertex labels in ascending order, separated by spaces, or EMPTY when there are none. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        adj[u].push_back(v);\n    }\n    // TODO: Find vertices from which every directed path eventually terminates.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6 6\n0 1\n0 2\n1 2\n2 3\n4 5\n5 4\n",
+          "expected": "0 1 2 3"
+        },
+        {
+          "input": "4 3\n0 1\n0 2\n1 1\n",
+          "expected": "2 3"
+        },
+        {
+          "input": "1 1\n0 0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "graph-alien-dictionary",
+      "title": "Alien Dictionary",
+      "level": "Advanced",
+      "description": "Infer the lexicographically smallest ordering of the distinct letters appearing in a sorted alien-language dictionary, or detect inconsistent input.",
+      "contract": "Read n, followed by n nonempty lowercase English-letter words, already listed in the claimed alien dictionary order. Print the smallest valid permutation of all distinct appearing letters as a single string. Print IMPOSSIBLE for inconsistent ordering, or EMPTY if n=0. 0 ≤ n ≤ 10,000; each word contains 1–100 lowercase letters a–z; total characters S ≤ 100,000; k ≤ 26 distinct appearing letters; e ≤ k(k−1) unique precedence edges.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nint main(){\n    int n; cin >> n;\n    vector<string> words(n);\n    for(auto& word:words)cin >> word;\n    // TODO: Infer the lexicographically smallest ordering of the distinct letters appearing in a sorted alien-language dictionary, or detect inconsistent input.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\nbaa\nabcd\nabca\ncab\ncad\n",
+          "expected": "bdac"
+        },
+        {
+          "input": "2\nabc\nab\n",
+          "expected": "IMPOSSIBLE"
+        },
+        {
+          "input": "2\nza\nzb\n",
+          "expected": "abz"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "graph-topological-dfs": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/2_Toplogical_sort/21_TopologicalSortDFS.cpp",
+      "statement": "Produce a deterministic topological ordering using reverse DFS finish order, or report a cycle.",
+      "input": "Read n m, followed by m directed edge pairs u v, meaning u must precede v. Vertices are numbered 0 through n-1. Preserve edge input order.",
+      "output": "Print IMPOSSIBLE if the graph has a cycle, EMPTY if n=0, otherwise the n labels separated by spaces. Start DFS roots in ascending order and visit outgoing neighbors in input order.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "prerequisites": [
+        "Directed DFS",
+        "Active and finished states",
+        "Stack frames"
+      ],
+      "examples": [
+        {
+          "input": "4 4\n0 2\n0 1\n2 3\n1 3\n",
+          "expected": "0 1 2 3",
+          "explanation": "DFS finishes 3,2,1,0; reversing gives the required order."
+        },
+        {
+          "input": "3 2\n0 1\n1 0\n",
+          "expected": "IMPOSSIBLE",
+          "explanation": "The edge 1→0 reaches an active vertex."
+        },
+        {
+          "input": "3 0\n",
+          "expected": "2 1 0",
+          "explanation": "Isolated roots finish in ascending order; reverse the list."
+        }
+      ],
+      "hints": [
+        "Append a node after its entire DFS frame has completed.",
+        "A visited flag alone cannot distinguish an active ancestor from a finished node."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive three-color DFS",
+          "idea": "Recursion gives the same deterministic finish order.",
+          "steps": [
+            "Mark the current node active.",
+            "Visit unseen neighbors in their input sequence and reject active neighbors.",
+            "Mark finished and append; reverse after all ascending roots."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n) excluding graph and output"
+        },
+        {
+          "name": "DFS finish order",
+          "idea": "A vertex must finish after all descendants; an active edge detects a directed cycle.",
+          "steps": [
+            "Start each unseen vertex in ascending label order.",
+            "Follow outgoing edges in input order, marking active and finished vertices separately.",
+            "Reject an edge to an active vertex. Append on finish, then reverse the complete finish list."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n) excluding graph and output"
+        }
+      ],
+      "dryRun": [
+        "Root 0 visits 2, which visits 3; append 3 then 2.",
+        "Next visit 1; its edge to finished 3 is safe. Append 1 then 0.",
+        "Reverse [3,2,1,0] to obtain [0,1,2,3]."
+      ],
+      "mistakes": [
+        "Do not append on entry.",
+        "Do not output a partial order on cycles.",
+        "Do not sort neighbors: input order is part of the contract."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nvoid printOrder(const vector<int>& order){\n    if(order.empty()){cout << \"EMPTY\"; return;}\n    for(size_t i=0;i<order.size();++i){\n        if(i)cout << ' ';\n        cout << order[i];\n    }\n}\n\nbool topologicalDFS(const vector<vector<int>>& adj, vector<int>& order){\n    int n=static_cast<int>(adj.size());\n    vector<int> state(n);\n    // Frame stores the next outgoing edge to examine.\n    for(int root=0;root<n;++root){\n        if(state[root])continue;\n        vector<pair<int,size_t>> st{{root,0}};\n        state[root]=1;\n        while(!st.empty()){\n            int u=st.back().first;\n            size_t& next=st.back().second;\n            if(next==adj[u].size()){\n                state[u]=2;\n                order.push_back(u);\n                st.pop_back();\n                continue;\n            }\n            int v=adj[u][next++];\n            if(state[v]==1)return false;\n            if(state[v]==0){\n                state[v]=1;\n                st.push_back({v,0});\n            }\n        }\n    }\n    reverse(order.begin(),order.end());\n    return true;\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        adj[u].push_back(v);\n    }\n    vector<int> order;\n    if(!topologicalDFS(adj,order))cout << \"IMPOSSIBLE\";\n    else printOrder(order);\n    return 0;\n}\n",
+      "sourceCaution": "The original DFS assumes a DAG; this arena version rejects cycles explicitly and uses iterative frames for long chains."
+    },
+    "graph-topological-kahn": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/2_Toplogical_sort/22_TopologicalSortBSF_Kahns.cpp",
+      "statement": "Return the lexicographically smallest topological ordering of a directed graph, or report impossibility.",
+      "input": "Read n m, followed by m directed edge pairs u v, meaning u must precede v. Vertices are numbered 0 through n-1. Preserve edge input order.",
+      "output": "Print IMPOSSIBLE if the graph has a cycle, EMPTY if n=0, otherwise the n labels separated by spaces. Choose the smallest available zero-indegree label at each step.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "prerequisites": [
+        "Indegree",
+        "Priority queues",
+        "DAGs"
+      ],
+      "examples": [
+        {
+          "input": "4 3\n0 2\n1 2\n2 3\n",
+          "expected": "0 1 2 3",
+          "explanation": "Initially 0 and 1 are available; choose 0 before 1."
+        },
+        {
+          "input": "3 1\n2 0\n",
+          "expected": "1 2 0",
+          "explanation": "The initial candidates are 1 and 2; 0 unlocks only after 2."
+        },
+        {
+          "input": "1 1\n0 0\n",
+          "expected": "IMPOSSIBLE",
+          "explanation": "A self-loop prevents any zero-indegree candidate."
+        }
+      ],
+      "hints": [
+        "Indegree counts remaining unsatisfied incoming dependencies.",
+        "Use a min-heap rather than FIFO to satisfy the tie rule."
+      ],
+      "approaches": [
+        {
+          "name": "Repeated scan",
+          "idea": "Use a linear search for the smallest unprocessed vertex with no remaining prerequisites.",
+          "steps": [
+            "Compute all indegrees.",
+            "Scan labels ascending to select an unprocessed zero-indegree vertex.",
+            "Remove the vertex, decrement its neighbors, and repeat; reject if no vertex is available before completion."
+          ],
+          "time": "O(n²+m)",
+          "space": "O(n) excluding graph and output"
+        },
+        {
+          "name": "Min-heap Kahn algorithm",
+          "idea": "Always select the smallest currently available vertex.",
+          "steps": [
+            "Count incoming edges for each vertex.",
+            "Place every zero-indegree vertex in a min-heap.",
+            "Extract the smallest vertex, append it and reduce indegrees of its dependents.",
+            "If fewer than n vertices are processed, a cycle exists."
+          ],
+          "time": "O(n+m+n log(n+1))",
+          "space": "O(n) excluding graph and output"
+        }
+      ],
+      "dryRun": [
+        "Indegrees for the first example are [0,0,2,1]; heap contains 0 and 1.",
+        "Remove 0 then 1; vertex 2 reaches indegree zero.",
+        "Remove 2, which releases 3; order is 0 1 2 3."
+      ],
+      "mistakes": [
+        "Do not mark a vertex ready until all incoming edges are removed.",
+        "A FIFO queue can produce a valid order that is not lexicographically smallest."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nvoid printOrder(const vector<int>& order){\n    if(order.empty()){cout << \"EMPTY\"; return;}\n    for(size_t i=0;i<order.size();++i){\n        if(i)cout << ' ';\n        cout << order[i];\n    }\n}\n\nvector<int> topologicalKahn(const vector<vector<int>>& adj){\n    int n=static_cast<int>(adj.size());\n    vector<int> degree(n),order;\n    for(const auto& edges:adj)for(int v:edges)++degree[v];\n    priority_queue<int,vector<int>,greater<int>> ready;\n    for(int u=0;u<n;++u)if(degree[u]==0)ready.push(u);\n    while(!ready.empty()){\n        int u=ready.top();ready.pop();\n        order.push_back(u);\n        for(int v:adj[u])if(--degree[v]==0)ready.push(v);\n    }\n    return order;\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        adj[u].push_back(v);\n    }\n    auto order=topologicalKahn(adj);\n    if(static_cast<int>(order.size())!=n)cout << \"IMPOSSIBLE\";\n    else printOrder(order);\n    return 0;\n}\n",
+      "sourceCaution": "Original uses FIFO and assumes a DAG; the arena requires a min-heap tie rule and reports cycles."
+    },
+    "graph-directed-cycle-bfs": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/2_Toplogical_sort/23_CycleDetectionInDIrectedGraphBFS.cpp",
+      "statement": "Determine whether any directed cycle exists using Kahn’s algorithm.",
+      "input": "Read n m, followed by m directed edge pairs u v, meaning u must precede v. Vertices are numbered 0 through n-1. Preserve edge input order.",
+      "output": "Print YES if the graph has a directed cycle, otherwise NO.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "prerequisites": [
+        "Indegree",
+        "Queue",
+        "Directed cycles"
+      ],
+      "examples": [
+        {
+          "input": "4 3\n0 1\n1 2\n2 1\n",
+          "expected": "YES",
+          "explanation": "Vertices 1 and 2 cannot be removed, even after 0."
+        },
+        {
+          "input": "3 3\n0 1\n0 2\n1 2\n",
+          "expected": "NO",
+          "explanation": "All three vertices can be removed."
+        },
+        {
+          "input": "0 0\n",
+          "expected": "NO",
+          "explanation": "The empty graph has no cycle."
+        }
+      ],
+      "hints": [
+        "An acyclic graph can always remove another zero-indegree vertex while vertices remain.",
+        "An unprocessed vertex can be downstream of a cycle, not necessarily in it."
+      ],
+      "approaches": [
+        {
+          "name": "DFS finish order",
+          "idea": "A vertex must finish after all descendants; an active edge detects a directed cycle.",
+          "steps": [
+            "Start each unseen vertex in ascending label order.",
+            "Follow outgoing edges in input order, marking active and finished vertices separately.",
+            "Reject an edge to an active vertex. Append on finish, then reverse the complete finish list."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n) excluding graph and output"
+        },
+        {
+          "name": "Kahn cycle test",
+          "idea": "If a cycle remains, none of its vertices can reach indegree zero.",
+          "steps": [
+            "Compute indegree and enqueue all zero-indegree vertices.",
+            "Remove each ready vertex and decrement its outgoing neighbors.",
+            "Compare the number removed with n."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n) excluding graph and output"
+        }
+      ],
+      "dryRun": [
+        "Initial ready vertices are 0 and 3.",
+        "Remove both; vertex 1 still depends on 2, and vertex 2 on 1.",
+        "Only 2 of 4 vertices were processed, so print YES."
+      ],
+      "mistakes": [
+        "Do not assume every unprocessed vertex is itself cyclic.",
+        "Do not use undirected parent checking for directed arcs."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nint removedCount(const vector<vector<int>>& adj){\n    int n=static_cast<int>(adj.size()),processed=0;\n    vector<int> degree(n);\n    for(const auto& edges:adj)for(int v:edges)++degree[v];\n    queue<int> ready;\n    for(int u=0;u<n;++u)if(degree[u]==0)ready.push(u);\n    while(!ready.empty()){\n        int u=ready.front();ready.pop();++processed;\n        for(int v:adj[u])if(--degree[v]==0)ready.push(v);\n    }\n    return processed;\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        adj[u].push_back(v);\n    }\n    cout << (removedCount(adj)!=n ? \"YES\" : \"NO\");\n    return 0;\n}\n"
+    },
+    "graph-course-schedule-bfs": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/2_Toplogical_sort/24_CourseSchedule.cpp",
+      "statement": "Determine whether every course can be completed with all prerequisites satisfied.",
+      "input": "Read n m, followed by m prerequisite pairs a b. Course a requires course b first: the graph edge is b → a. Courses are numbered 0 through n-1.",
+      "output": "Print YES if all courses can be completed, otherwise NO.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "prerequisites": [
+        "Directed cycles",
+        "Course prerequisites",
+        "Kahn’s algorithm"
+      ],
+      "examples": [
+        {
+          "input": "4 3\n1 0\n2 0\n3 2\n",
+          "expected": "YES",
+          "explanation": "Course 0 unlocks 1 and 2, and 2 unlocks 3."
+        },
+        {
+          "input": "3 2\n1 0\n0 1\n",
+          "expected": "NO",
+          "explanation": "Courses 0 and 1 form a dependency cycle."
+        },
+        {
+          "input": "0 0\n",
+          "expected": "YES",
+          "explanation": "There are no courses to complete."
+        }
+      ],
+      "hints": [
+        "The pair a b creates edge b→a, not a→b.",
+        "A course is available only when all its prerequisites have been completed."
+      ],
+      "approaches": [
+        {
+          "name": "DFS finish order",
+          "idea": "A vertex must finish after all descendants; an active edge detects a directed cycle.",
+          "steps": [
+            "Start each unseen vertex in ascending label order.",
+            "Follow outgoing edges in input order, marking active and finished vertices separately.",
+            "Reject an edge to an active vertex. Append on finish, then reverse the complete finish list."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n) excluding graph and output"
+        },
+        {
+          "name": "Kahn cycle test",
+          "idea": "If a cycle remains, none of its vertices can reach indegree zero.",
+          "steps": [
+            "Compute indegree and enqueue all zero-indegree vertices.",
+            "Remove each ready vertex and decrement its outgoing neighbors.",
+            "Compare the number removed with n."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n) excluding graph and output"
+        }
+      ],
+      "dryRun": [
+        "Convert pairs to prerequisites 0→1, 0→2 and 2→3.",
+        "Start at course 0 and remove its edges; courses 1 and 2 become ready.",
+        "Removing 2 releases 3. All four courses are completed."
+      ],
+      "mistakes": [
+        "Do not stop after completing the first connected component.",
+        "A course with multiple prerequisites must wait for all of them."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nint removedCount(const vector<vector<int>>& adj){\n    int n=static_cast<int>(adj.size()),processed=0;\n    vector<int> degree(n);\n    for(const auto& edges:adj)for(int v:edges)++degree[v];\n    queue<int> ready;\n    for(int u=0;u<n;++u)if(degree[u]==0)ready.push(u);\n    while(!ready.empty()){\n        int u=ready.front();ready.pop();++processed;\n        for(int v:adj[u])if(--degree[v]==0)ready.push(v);\n    }\n    return processed;\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        swap(u,v);\n        adj[u].push_back(v);\n    }\n    cout << (removedCount(adj)==n ? \"YES\" : \"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "The original file includes a DFS alternative with an uncommented pseudocode expression (prereq -> course); this standalone solution implements the intended BFS method and does not modify the repository."
+    },
+    "graph-course-schedule-2": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/2_Toplogical_sort/25_CourseSchedule2.cpp",
+      "statement": "Find the lexicographically smallest feasible sequence of all courses.",
+      "input": "Read n m, followed by m prerequisite pairs a b. Course a requires course b first: the graph edge is b → a. Courses are numbered 0 through n-1.",
+      "output": "Print IMPOSSIBLE if the graph has a cycle, EMPTY if n=0, otherwise the n labels separated by spaces. Choose the smallest currently available course.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "prerequisites": [
+        "Course Schedule I",
+        "Indegree",
+        "Min-heap"
+      ],
+      "examples": [
+        {
+          "input": "4 4\n1 0\n2 0\n3 1\n3 2\n",
+          "expected": "0 1 2 3",
+          "explanation": "Complete 0, then 1 before 2, then 3."
+        },
+        {
+          "input": "3 1\n0 2\n",
+          "expected": "1 2 0",
+          "explanation": "Course 0 requires 2; course 1 is initially the smallest available."
+        },
+        {
+          "input": "2 2\n1 0\n0 1\n",
+          "expected": "IMPOSSIBLE",
+          "explanation": "Neither course can be taken first."
+        }
+      ],
+      "hints": [
+        "Build outgoing edges from a prerequisite to courses that need it.",
+        "Selecting the smallest available course at each step minimizes the current output position."
+      ],
+      "approaches": [
+        {
+          "name": "Repeated scan",
+          "idea": "Use a linear search for the smallest unprocessed vertex with no remaining prerequisites.",
+          "steps": [
+            "Compute all indegrees.",
+            "Scan labels ascending to select an unprocessed zero-indegree vertex.",
+            "Remove the vertex, decrement its neighbors, and repeat; reject if no vertex is available before completion."
+          ],
+          "time": "O(n²+m)",
+          "space": "O(n) excluding graph and output"
+        },
+        {
+          "name": "Min-heap Kahn algorithm",
+          "idea": "Always select the smallest currently available vertex.",
+          "steps": [
+            "Count incoming edges for each vertex.",
+            "Place every zero-indegree vertex in a min-heap.",
+            "Extract the smallest vertex, append it and reduce indegrees of its dependents.",
+            "If fewer than n vertices are processed, a cycle exists."
+          ],
+          "time": "O(n+m+n log(n+1))",
+          "space": "O(n) excluding graph and output"
+        }
+      ],
+      "dryRun": [
+        "Courses 1 and 2 each need 0, while 3 needs both 1 and 2.",
+        "Select 0, then 1; course 3 is not yet available.",
+        "Select 2, releasing 3; append 3 to finish."
+      ],
+      "mistakes": [
+        "Do not reverse the prerequisite direction.",
+        "Reject partial results when a cycle blocks courses."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nvoid printOrder(const vector<int>& order){\n    if(order.empty()){cout << \"EMPTY\"; return;}\n    for(size_t i=0;i<order.size();++i){\n        if(i)cout << ' ';\n        cout << order[i];\n    }\n}\n\nvector<int> topologicalKahn(const vector<vector<int>>& adj){\n    int n=static_cast<int>(adj.size());\n    vector<int> degree(n),order;\n    for(const auto& edges:adj)for(int v:edges)++degree[v];\n    priority_queue<int,vector<int>,greater<int>> ready;\n    for(int u=0;u<n;++u)if(degree[u]==0)ready.push(u);\n    while(!ready.empty()){\n        int u=ready.top();ready.pop();\n        order.push_back(u);\n        for(int v:adj[u])if(--degree[v]==0)ready.push(v);\n    }\n    return order;\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        swap(u,v);\n        adj[u].push_back(v);\n    }\n    auto order=topologicalKahn(adj);\n    if(static_cast<int>(order.size())!=n)cout << \"IMPOSSIBLE\";\n    else printOrder(order);\n    return 0;\n}\n",
+      "sourceCaution": "The source accepts any feasible sequence; the arena specifies the lexicographically smallest feasible sequence for deterministic judging."
+    },
+    "graph-safe-states-bfs": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/2_Toplogical_sort/26_SafeStatesToplogical.cpp",
+      "statement": "Find vertices from which every directed path eventually terminates.",
+      "input": "Read n m, followed by m directed edge pairs u v, meaning a directed arc u→v. Vertices are numbered 0 through n-1. Preserve edge input order.",
+      "output": "Print safe vertex labels in ascending order, separated by spaces, or EMPTY when there are none.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, and directed arcs are unique. n=0 implies m=0.",
+      "prerequisites": [
+        "Directed cycle detection",
+        "Reverse graph",
+        "Outdegree"
+      ],
+      "examples": [
+        {
+          "input": "6 6\n0 1\n0 2\n1 2\n2 3\n4 5\n5 4\n",
+          "expected": "0 1 2 3",
+          "explanation": "Paths from 0 through 3 terminate; 4 and 5 cycle."
+        },
+        {
+          "input": "4 3\n0 1\n0 2\n1 1\n",
+          "expected": "2 3",
+          "explanation": "Vertex 0 has a path to cycle 1 and is unsafe despite its other terminal neighbor."
+        },
+        {
+          "input": "1 1\n0 0\n",
+          "expected": "EMPTY",
+          "explanation": "A self-loop is unsafe."
+        }
+      ],
+      "hints": [
+        "Start from vertices with no outgoing edges, not no incoming edges.",
+        "A predecessor is proven safe only after all its outgoing neighbors are safe."
+      ],
+      "approaches": [
+        {
+          "name": "Four-state DFS",
+          "idea": "Classify nodes by whether they can reach a directed cycle.",
+          "steps": [
+            "Mark a searched node active.",
+            "Reject paths to active or already unsafe nodes.",
+            "Mark a vertex safe only after every outgoing neighbor is safe; report safe labels in order."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n) excluding graph and output"
+        },
+        {
+          "name": "Reverse Kahn elimination",
+          "idea": "Propagate terminal safety through reverse edges.",
+          "steps": [
+            "Build predecessor lists and original outdegrees.",
+            "Enqueue terminals and propagate removal to each predecessor.",
+            "When remaining outdegree reaches zero, enqueue that predecessor; scan zero-degree labels in ascending order."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n+m) for reverse graph and working data"
+        }
+      ],
+      "dryRun": [
+        "Vertex 3 is initially terminal; process 3, releasing 2.",
+        "Processing 2 releases 1 after its last dependency; processing 1 releases 0.",
+        "Vertices 4 and 5 retain positive outgoing counts, so output 0 1 2 3."
+      ],
+      "mistakes": [
+        "Do not use original indegrees to seed safety.",
+        "Reaching one terminal is insufficient if another path reaches a cycle."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nvoid printOrder(const vector<int>& order){\n    if(order.empty()){cout << \"EMPTY\"; return;}\n    for(size_t i=0;i<order.size();++i){\n        if(i)cout << ' ';\n        cout << order[i];\n    }\n}\n\nvector<int> safeVertices(const vector<vector<int>>& adj){\n    int n=static_cast<int>(adj.size());\n    vector<vector<int>> predecessors(n);\n    vector<int> remaining(n),answer;\n    queue<int> q;\n    for(int u=0;u<n;++u){\n        remaining[u]=static_cast<int>(adj[u].size());\n        for(int v:adj[u])predecessors[v].push_back(u);\n        if(remaining[u]==0)q.push(u);\n    }\n    while(!q.empty()){\n        int u=q.front();q.pop();\n        for(int v:predecessors[u])if(--remaining[v]==0)q.push(v);\n    }\n    // Scan labels rather than sort, preserving linear time.\n    for(int u=0;u<n;++u)if(remaining[u]==0)answer.push_back(u);\n    return answer;\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; cin >> u >> v;\n        adj[u].push_back(v);\n    }\n    printOrder(safeVertices(adj));\n    return 0;\n}\n"
+    },
+    "graph-alien-dictionary": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/2_Toplogical_sort/27_AlienDictionary.cpp",
+      "statement": "Infer the lexicographically smallest ordering of the distinct letters appearing in a sorted alien-language dictionary, or detect inconsistent input.",
+      "input": "Read n, followed by n nonempty lowercase English-letter words, already listed in the claimed alien dictionary order.",
+      "output": "Print the smallest valid permutation of all distinct appearing letters as a single string. Print IMPOSSIBLE for inconsistent ordering, or EMPTY if n=0.",
+      "constraints": "0 ≤ n ≤ 10,000; each word contains 1–100 lowercase letters a–z; total characters S ≤ 100,000; k ≤ 26 distinct appearing letters; e ≤ k(k−1) unique precedence edges.",
+      "prerequisites": [
+        "Lexicographic order",
+        "Directed graph",
+        "Kahn’s algorithm"
+      ],
+      "examples": [
+        {
+          "input": "5\nbaa\nabcd\nabca\ncab\ncad\n",
+          "expected": "bdac",
+          "explanation": "Adjacent differences imply b→a, d→a, a→c and b→d."
+        },
+        {
+          "input": "2\nabc\nab\n",
+          "expected": "IMPOSSIBLE",
+          "explanation": "A longer word cannot appear before its own strict prefix."
+        },
+        {
+          "input": "2\nza\nzb\n",
+          "expected": "abz",
+          "explanation": "The only constraint is a before b; z is unconstrained and appears last with the smallest-order rule."
+        }
+      ],
+      "hints": [
+        "Compare only the first differing character of consecutive words.",
+        "If one word is a prefix of another, the shorter must appear first.",
+        "Deduplicate letter edges and include every appearing character."
+      ],
+      "approaches": [
+        {
+          "name": "Backtracking enumeration",
+          "idea": "Try every permutation of appearing letters and check claimed dictionary order.",
+          "steps": [
+            "Collect all distinct appearing characters.",
+            "Enumerate permutations lexicographically and compare every adjacent word using rank.",
+            "Return the first valid permutation or report impossibility."
+          ],
+          "time": "O(k!·S)",
+          "space": "O(k) excluding input"
+        },
+        {
+          "name": "Letter DAG + min-heap Kahn",
+          "idea": "Turn adjacent first differences into precedence constraints.",
+          "steps": [
+            "Record appearing letters and compare neighboring words for the first mismatch.",
+            "Reject reversed strict prefixes; insert each directed letter constraint once.",
+            "Use a min-heap for zero-indegree appearing letters and append smallest first.",
+            "If the number emitted differs from k, report a contradiction."
+          ],
+          "time": "O(S+e+k log(k+1))",
+          "space": "O(k+e) for graph/heap with fixed 26-letter edge table"
+        }
+      ],
+      "dryRun": [
+        "baa vs abcd gives b→a; abcd vs abca gives d→a.",
+        "abca vs cab gives a→c; cab vs cad gives b→d.",
+        "Only b is initially available; then d, a and c, yielding bdac."
+      ],
+      "mistakes": [
+        "Do not add edges from subsequent differing characters.",
+        "Do not include unseen characters or increment indegree twice for one constraint.",
+        "Do not ignore a longer-before-prefix conflict."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <algorithm>\n#include <functional>\n#include <string>\n#include <utility>\nusing namespace std;\n\nstring alienOrder(const vector<string>& words){\n    vector<vector<int>> adj(26);\n    vector<int> degree(26);\n    vector<bool> present(26);\n    bool edge[26][26]{};\n    int total=0;\n    for(const auto& word:words)for(char ch:word){\n        int u=ch-'a';\n        if(!present[u]){present[u]=true;++total;}\n    }\n    for(size_t i=1;i<words.size();++i){\n        const string& a=words[i-1];\n        const string& b=words[i];\n        size_t j=0,limit=min(a.size(),b.size());\n        while(j<limit && a[j]==b[j])++j;\n        if(j==limit){\n            if(a.size()>b.size())return \"IMPOSSIBLE\";\n            continue;\n        }\n        int u=a[j]-'a',v=b[j]-'a';\n        if(!edge[u][v]){\n            edge[u][v]=true;\n            adj[u].push_back(v);\n            ++degree[v];\n        }\n    }\n    priority_queue<int,vector<int>,greater<int>> ready;\n    for(int u=0;u<26;++u)if(present[u]&&degree[u]==0)ready.push(u);\n    string order;\n    while(!ready.empty()){\n        int u=ready.top();ready.pop();\n        order.push_back(static_cast<char>('a'+u));\n        for(int v:adj[u])if(--degree[v]==0)ready.push(v);\n    }\n    if(static_cast<int>(order.size())!=total)return \"IMPOSSIBLE\";\n    return order.empty()?\"EMPTY\":order;\n}\n\nint main(){\n    int n; cin >> n;\n    vector<string> words(n);\n    for(auto& word:words)cin >> word;\n    cout << alienOrder(words);\n    return 0;\n}\n",
+      "sourceCaution": "The source restricts output to appearing letters; the arena preserves that choice, uses a min-heap for deterministic ties and explicitly distinguishes empty input from invalid input."
+    }
+  }
+}

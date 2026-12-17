@@ -1,0 +1,738 @@
+{
+  "problems": [
+    {
+      "id": "dp-stock-one",
+      "title": "Best time to buy and sell stock — one pair",
+      "level": "Foundation",
+      "description": "Given a fixed sequence p, choose at most one ordered pair of indices b<s to maximize p[s]−p[b]. Choosing no pair yields score zero.",
+      "contract": "Read n followed by n integer sequence values p[i], in index order. Print the maximum total score as an integer. 0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: Given a fixed sequence p, choose at most one ordered pair of indices b<s to maximize p[s]−p[b]. Choosing no pair yields score zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n7 1 5 3 6 4\n",
+          "expected": "5"
+        },
+        {
+          "input": "5\n7 6 4 3 1\n",
+          "expected": "0"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-stock-unlimited",
+      "title": "Best time to buy and sell stock II — unlimited pairs",
+      "level": "Intermediate",
+      "description": "A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. There is no bound on the number of completed pairs.",
+      "contract": "Read n followed by n integer sequence values p[i], in index order. Print the maximum total score as an integer. 0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. There is no bound on the number of completed pairs.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n7 1 5 3 6 4\n",
+          "expected": "7"
+        },
+        {
+          "input": "3\n4 4 4\n",
+          "expected": "0"
+        },
+        {
+          "input": "6\n0 1000000000 0 1000000000 0 1000000000\n",
+          "expected": "3000000000"
+        }
+      ]
+    },
+    {
+      "id": "dp-stock-two-capacity",
+      "title": "Best time to buy and sell stock III — capacity state",
+      "level": "Intermediate",
+      "description": "A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. At most two completed pairs are permitted.",
+      "contract": "Read n followed by n integer sequence values p[i], in index order. Print the maximum total score as an integer. 0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. At most two completed pairs are permitted.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "8\n3 3 5 0 0 3 1 4\n",
+          "expected": "6"
+        },
+        {
+          "input": "6\n1 4 1 4 1 4\n",
+          "expected": "6"
+        },
+        {
+          "input": "1\n9\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-stock-two-actions",
+      "title": "Best time to buy and sell stock III — four-action state",
+      "level": "Intermediate",
+      "description": "A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. At most two completed pairs are permitted. Practice flattening the free/open and capacity dimensions into four action states.",
+      "contract": "Read n followed by n integer sequence values p[i], in index order. Print the maximum total score as an integer. 0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. At most two completed pairs are permitted. Practice flattening the free/open and capacity dimensions into four action states.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "8\n3 3 5 0 0 3 1 4\n",
+          "expected": "6"
+        },
+        {
+          "input": "6\n2 5 1 6 0 4\n",
+          "expected": "9"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-stock-k-actions",
+      "title": "Best time to buy and sell stock IV — K pairs",
+      "level": "Advanced",
+      "description": "A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. At most k completed pairs are allowed.",
+      "contract": "Read n followed by n integer sequence values p[i], in index order. Then read integer k. Print the maximum total score as an integer. 0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence. 0 ≤ k ≤ 100,000; if k<floor(n/2), n·k ≤ 5,000,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    int k;cin >> k;\n    // TODO: A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. At most k completed pairs are allowed.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n3 2 6 5 0 3\n2\n",
+          "expected": "7"
+        },
+        {
+          "input": "4\n1 5 2 9\n1\n",
+          "expected": "8"
+        },
+        {
+          "input": "4\n1 5 2 9\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-stock-cooldown",
+      "title": "Best time to buy and sell stock — one-index cooldown",
+      "level": "Intermediate",
+      "description": "A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. Additionally, after a pair closes at s, the next pair may start no earlier than s+2. There is no cap on the number of pairs.",
+      "contract": "Read n followed by n integer sequence values p[i], in index order. Print the maximum total score as an integer. 0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. Additionally, after a pair closes at s, the next pair may start no earlier than s+2. There is no cap on the number of pairs.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 2 3 0 2\n",
+          "expected": "3"
+        },
+        {
+          "input": "4\n1 5 1 5\n",
+          "expected": "4"
+        },
+        {
+          "input": "5\n1 5 9 1 5\n",
+          "expected": "8"
+        }
+      ]
+    },
+    {
+      "id": "dp-stock-fee",
+      "title": "Best time to buy and sell stock — fixed pair penalty",
+      "level": "Intermediate",
+      "description": "Choose any number of disjoint ordered index pairs from a fixed sequence. A completed pair (b,s) contributes p[s]−p[b]−fee, where b<s. Each next start is strictly later than the preceding end. Choosing no pairs scores zero.",
+      "contract": "Read n followed by n integer sequence values p[i], in index order. Then read integer fee. Print the maximum total score as an integer. 0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence. 0 ≤ fee ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    ll fee;cin >> fee;\n    // TODO: Choose any number of disjoint ordered index pairs from a fixed sequence. A completed pair (b,s) contributes p[s]−p[b]−fee, where b<s. Each next start is strictly later than the preceding end. Choosing no pairs scores zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n1 3 2 8 4 9\n2\n",
+          "expected": "8"
+        },
+        {
+          "input": "3\n1 3 5\n10\n",
+          "expected": "0"
+        },
+        {
+          "input": "4\n1 5 2 7\n0\n",
+          "expected": "9"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "dp-stock-one": {
+      "module": "dp",
+      "sourcePath": "19_DP/5_DP_Stocks/36_BestTimetoBuyandSellStock.cpp",
+      "statement": "Given a fixed sequence p, choose at most one ordered pair of indices b<s to maximize p[s]−p[b]. Choosing no pair yields score zero.",
+      "input": "Read n followed by n integer sequence values p[i], in index order.",
+      "output": "Print the maximum total score as an integer.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence.",
+      "examples": [
+        {
+          "input": "6\n7 1 5 3 6 4\n",
+          "expected": "5",
+          "explanation": "For indices 1 and 4, the difference is 6−1=5."
+        },
+        {
+          "input": "5\n7 6 4 3 1\n",
+          "expected": "0",
+          "explanation": "All differences from earlier to later indices are negative."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "There are no pairs."
+        }
+      ],
+      "hints": [
+        "For every later index s, the best earlier index is the minimum value seen before s.",
+        "Keep the best nonnegative difference separately from the minimum prefix value."
+      ],
+      "approaches": [
+        {
+          "name": "Pair enumeration",
+          "idea": "Try all earlier/later index pairs.",
+          "steps": [
+            "Initialize best=0.",
+            "Enumerate b from 0 to n−1, and s from b+1 to n−1.",
+            "Maximize best using p[s]−p[b]."
+          ],
+          "time": "O(n²)",
+          "space": "O(1) auxiliary"
+        },
+        {
+          "name": "Prefix minima table",
+          "idea": "Precompute the minimum sequence value before every index.",
+          "steps": [
+            "Handle n<2 with zero.",
+            "Build m[i]=min(p[0..i]) for increasing i.",
+            "For every s≥1 compare p[s]−m[s−1] and return the largest nonnegative result."
+          ],
+          "time": "O(n)",
+          "space": "O(n) auxiliary"
+        },
+        {
+          "name": "Rolling prefix minimum",
+          "idea": "Maintain only the minimum of the processed prefix and maximum difference.",
+          "steps": [
+            "Handle the empty sequence.",
+            "For each index after the first, evaluate the difference against the previous minimum.",
+            "Update the minimum and output the best score."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Start with min=7,best=0.",
+        "At value 1, the candidate is −6; min becomes 1. After 5, best=4.",
+        "Later value 6 gives 6−1=5, the final maximum."
+      ],
+      "mistakes": [
+        "Do not choose a later minimum for an earlier endpoint.",
+        "Do not return a negative score when no pair is allowed.",
+        "Handle the empty sequence before accessing p[0]."
+      ],
+      "prerequisites": [
+        "Array traversal",
+        "Prefix minima",
+        "Maximum recurrence"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    if(n<2){cout << 0;return 0;}\n    ll low=a[0],best=0;\n    for(int i=1;i<n;++i){\n        best=max(best,a[i]-low);\n        low=min(low,a[i]);\n    }\n    cout << best;\n    return 0;\n}\n",
+      "sourceCaution": "Supports n=0 explicitly, unlike the source initialization at index 0."
+    },
+    "dp-stock-unlimited": {
+      "module": "dp",
+      "sourcePath": "19_DP/5_DP_Stocks/37_BestTimetoBuyandSellStock2.cpp",
+      "statement": "A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. There is no bound on the number of completed pairs.",
+      "input": "Read n followed by n integer sequence values p[i], in index order.",
+      "output": "Print the maximum total score as an integer.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence.",
+      "examples": [
+        {
+          "input": "6\n7 1 5 3 6 4\n",
+          "expected": "7",
+          "explanation": "Two disjoint pairs have scores 5−1=4 and 6−3=3."
+        },
+        {
+          "input": "3\n4 4 4\n",
+          "expected": "0",
+          "explanation": "All differences are zero."
+        },
+        {
+          "input": "6\n0 1000000000 0 1000000000 0 1000000000\n",
+          "expected": "3000000000",
+          "explanation": "Three disjoint pairs give 10^9 each; the sum exceeds 32-bit."
+        }
+      ],
+      "hints": [
+        "Track whether the current pair is open or closed.",
+        "Taking a start changes free to open; taking an end changes open to free. Every choice advances the index."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "F(i) is the best future score when no pair is open; H(i) is the best future score when one is open and must be closed.",
+          "steps": [
+            "Initialize the boundary states: F(n)=0 and H(n)=unreachable (−infinity).",
+            "For every unseen state: F(i)=max(F(i+1),−p[i]+H(i+1)); H(i)=max(H(i+1),p[i]+F(i+1)).",
+            "Cache the result and return F(0)."
+          ],
+          "time": "O(n)",
+          "space": "O(n) table + O(n) recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "F(i) is the best future score when no pair is open; H(i) is the best future score when one is open and must be closed.",
+          "steps": [
+            "Allocate terminal states and initialize F(n)=0 and H(n)=unreachable (−infinity).",
+            "Process indices from right to left: F(i)=max(F(i+1),−p[i]+H(i+1)); H(i)=max(H(i+1),p[i]+F(i+1)).",
+            "Return f(0)."
+          ],
+          "time": "O(n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Two future scores suffice; compute both from their old values before replacing either.",
+          "steps": [
+            "Initialize the terminal layer(s).",
+            "Calculate today’s states exclusively from the saved future layer(s), then shift.",
+            "After the last iteration, return F(0)."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        },
+        {
+          "name": "Sum positive adjacent differences",
+          "idea": "Without pair limits, fees or gaps, merge adjacent rises into maximal increasing runs.",
+          "steps": [
+            "Initialize score=0.",
+            "For i=1..n−1, add max(0,p[i]−p[i−1]).",
+            "Return that sum; consecutive rising differences telescope into one valid pair."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,5,3,6], terminal free=0, open=unreachable.",
+        "At the last 6, free=0, open=6; at 3, free=3, open=6.",
+        "At 5, free=3, open=8; at 1, free=7, open=8. Return 7."
+      ],
+      "mistakes": [
+        "Do not allow two overlapping pairs.",
+        "Do not add negative adjacent differences.",
+        "Use 64-bit score arithmetic for multiple pairs."
+      ],
+      "prerequisites": [
+        "1D DP",
+        "Two-state automata",
+        "Rolling states"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    constexpr ll NEG=-(1LL<<60);\n    ll free=0,open=NEG;\n    for(int i=n-1;i>=0;--i){\n        ll nf=max(free,open-a[i]);\n        ll nh=max(open,free+a[i]);\n        free=nf;open=nh;\n    }\n    cout << free;\n    return 0;\n}\n",
+      "sourceCaution": "With nonnegative sequence values, the source zero terminal open state gives the same optimum; an unreachable terminal open state makes the completed-pair requirement explicit."
+    },
+    "dp-stock-two-capacity": {
+      "module": "dp",
+      "sourcePath": "19_DP/5_DP_Stocks/38_BestTimetoBuyandSellStock3.cpp",
+      "statement": "A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. At most two completed pairs are permitted.",
+      "input": "Read n followed by n integer sequence values p[i], in index order.",
+      "output": "Print the maximum total score as an integer.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence.",
+      "examples": [
+        {
+          "input": "8\n3 3 5 0 0 3 1 4\n",
+          "expected": "6",
+          "explanation": "The score 3−0 plus 4−1 equals 6."
+        },
+        {
+          "input": "6\n1 4 1 4 1 4\n",
+          "expected": "6",
+          "explanation": "Only two of the three disjoint gain-3 pairs may be used."
+        },
+        {
+          "input": "1\n9\n",
+          "expected": "0",
+          "explanation": "No ordered pair is possible."
+        }
+      ],
+      "hints": [
+        "A completed pair consumes one capacity unit at its closing index, not when started.",
+        "Keep free/open state and the number of remaining pairs."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "F(i,c) and H(i,c) are the best future scores with c remaining completed pairs, respectively free or holding an open pair.",
+          "steps": [
+            "Initialize the boundary states: F(n,c)=0, H(n,c)=unreachable; F(i,0)=0, H(i,0)=unreachable.",
+            "For every unseen state: F(i,c)=max(F(i+1,c),−p[i]+H(i+1,c)); H(i,c)=max(H(i+1,c),p[i]+F(i+1,c−1)) for c≥1.",
+            "Cache the result and return F(0,2)."
+          ],
+          "time": "O(n)",
+          "space": "O(n) table + O(n) recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "F(i,c) and H(i,c) are the best future scores with c remaining completed pairs, respectively free or holding an open pair.",
+          "steps": [
+            "Allocate terminal states and initialize F(n,c)=0, H(n,c)=unreachable; F(i,0)=0, H(i,0)=unreachable.",
+            "Process indices from right to left: F(i,c)=max(F(i+1,c),−p[i]+H(i+1,c)); H(i,c)=max(H(i+1,c),p[i]+F(i+1,c−1)) for c≥1.",
+            "Return f(0,2)."
+          ],
+          "time": "O(n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Use two layers, each containing free/open states for capacities 0,1,2.",
+          "steps": [
+            "Initialize the terminal layer(s).",
+            "Calculate today’s states exclusively from the saved future layer(s), then shift.",
+            "After the last iteration, return F(0,2)."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Consider [1,4,1,4,1,4].",
+        "Each separated rise has score 3; with capacity 1, the optimum is 3.",
+        "With capacity 2, the best total is 6, even though there are three rises."
+      ],
+      "mistakes": [
+        "Do not decrement capacity on both actions.",
+        "Do not initialize zero-capacity open state as feasible.",
+        "Do not permit a third pair by forgetting the cap."
+      ],
+      "prerequisites": [
+        "Two-state DP",
+        "Capacity dimension",
+        "Rolling layers"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    constexpr ll NEG=-(1LL<<60);\n    vector<ll> f(3,0),h(3,NEG),nf(3,0),nh(3,NEG);\n    for(int i=n-1;i>=0;--i){\n        for(int c=1;c<=2;++c){\n            nf[c]=max(f[c],h[c]-a[i]);\n            nh[c]=max(h[c],a[i]+f[c-1]);\n        }\n        f.swap(nf);h.swap(nh);\n    }\n    cout << f[2];\n    return 0;\n}\n",
+      "sourceCaution": "Same objective as the next lesson, but this reference explicitly separates remaining capacity from free/open state."
+    },
+    "dp-stock-two-actions": {
+      "module": "dp",
+      "sourcePath": "19_DP/5_DP_Stocks/39_BestTimetoBuyandSellStock3Method2.cpp",
+      "statement": "A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. At most two completed pairs are permitted. Practice flattening the free/open and capacity dimensions into four action states.",
+      "input": "Read n followed by n integer sequence values p[i], in index order.",
+      "output": "Print the maximum total score as an integer.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence.",
+      "examples": [
+        {
+          "input": "8\n3 3 5 0 0 3 1 4\n",
+          "expected": "6",
+          "explanation": "The optimum is two completed pairs totaling 6."
+        },
+        {
+          "input": "6\n2 5 1 6 0 4\n",
+          "expected": "9",
+          "explanation": "Indices (2,3) and (4,5) are disjoint and contribute 6−1=5 and 4−0=4."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "The empty sequence has no actions."
+        }
+      ],
+      "hints": [
+        "The next action index t=0,2 opens a pair, and t=1,3 closes one.",
+        "Stopping is legal only after an even number of actions."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "D(i,t) is the optimal remaining score from index i, with t of the alternating start/end actions already completed. Even t is free, odd t is open.",
+          "steps": [
+            "Initialize the boundary states: D(n,t)=0 if t is even, otherwise unreachable; D(i,4)=0.",
+            "For every unseen state: D(i,t)=max(D(i+1,t), D(i+1,t+1) + delta), where delta=−p[i] for even t, +p[i] for odd t.",
+            "Cache the result and return D(0,0)."
+          ],
+          "time": "O(n)",
+          "space": "O(n) table + O(n) recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "D(i,t) is the optimal remaining score from index i, with t of the alternating start/end actions already completed. Even t is free, odd t is open.",
+          "steps": [
+            "Allocate terminal states and initialize D(n,t)=0 if t is even, otherwise unreachable; D(i,4)=0.",
+            "Process indices from right to left: D(i,t)=max(D(i+1,t), D(i+1,t+1) + delta), where delta=−p[i] for even t, +p[i] for odd t.",
+            "Return d(0,0)."
+          ],
+          "time": "O(n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Maintain five states t=0..4 in each of two constant-size arrays.",
+          "steps": [
+            "Initialize the terminal layer(s).",
+            "Calculate today’s states exclusively from the saved future layer(s), then shift.",
+            "After the last iteration, return D(0,0)."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,4,1,4] the four action deltas can be −1,+4,−1,+4.",
+        "The first completed pair yields 3; the second yields another 3.",
+        "t=4 is exhausted and adds zero future score; final optimum 6."
+      ],
+      "mistakes": [
+        "Do not interpret t as the number of completed pairs; t counts individual actions.",
+        "Do not mix today’s state with tomorrow’s when advancing t.",
+        "Do not reconstruct and output indices—the requested output is the score."
+      ],
+      "prerequisites": [
+        "Capacity-state DP",
+        "State flattening",
+        "Parity"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    constexpr ll NEG=-(1LL<<60);\n    vector<ll> next={0,NEG,0,NEG,0},cur(5,0);\n    for(int i=n-1;i>=0;--i){\n        for(int t=0;t<4;++t){\n            ll delta=t%2?a[i]:-a[i];\n            cur[t]=max(next[t],delta+next[t+1]);\n        }\n        cur[4]=0;\n        next.swap(cur);\n    }\n    cout << next[0];\n    return 0;\n}\n",
+      "sourceCaution": "A separate practice lesson deliberately preserves the source alternative state encoding while testing the identical two-pair objective."
+    },
+    "dp-stock-k-actions": {
+      "module": "dp",
+      "sourcePath": "19_DP/5_DP_Stocks/40_BestTimetoBuyandSellStock4.cpp",
+      "statement": "A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. At most k completed pairs are allowed.",
+      "input": "Read n followed by n integer sequence values p[i], in index order. Then read integer k.",
+      "output": "Print the maximum total score as an integer.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence. 0 ≤ k ≤ 100,000; if k<floor(n/2), n·k ≤ 5,000,000.",
+      "examples": [
+        {
+          "input": "6\n3 2 6 5 0 3\n2\n",
+          "expected": "7",
+          "explanation": "Pairs (1,2) and (4,5) have scores 4 and 3."
+        },
+        {
+          "input": "4\n1 5 2 9\n1\n",
+          "expected": "8",
+          "explanation": "One pair with difference 9−1 achieves 8."
+        },
+        {
+          "input": "4\n1 5 2 9\n0\n",
+          "expected": "0",
+          "explanation": "No completed pair is permitted."
+        }
+      ],
+      "hints": [
+        "Generalize the four-action state to 2k actions, with boundary t=2k.",
+        "If k≥floor(n/2), the constraint cannot bind, so sum positive adjacent differences."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "D(i,t) is the optimal remaining score from index i, with t of the alternating start/end actions already completed. Even t is free, odd t is open.",
+          "steps": [
+            "Initialize the boundary states: D(n,t)=0 if t is even, otherwise unreachable; D(i,2k)=0.",
+            "For every unseen state: D(i,t)=max(D(i+1,t), D(i+1,t+1) + delta), where delta=−p[i] for even t, +p[i] for odd t.",
+            "Cache the result and return D(0,0)."
+          ],
+          "time": "O(n·(k+1)) worst case, O(n) when cap cannot bind",
+          "space": "O((n+1)(k+1)) table + O(n) recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "D(i,t) is the optimal remaining score from index i, with t of the alternating start/end actions already completed. Even t is free, odd t is open.",
+          "steps": [
+            "Allocate terminal states and initialize D(n,t)=0 if t is even, otherwise unreachable; D(i,2k)=0.",
+            "Process indices from right to left: D(i,t)=max(D(i+1,t), D(i+1,t+1) + delta), where delta=−p[i] for even t, +p[i] for odd t.",
+            "Return d(0,0)."
+          ],
+          "time": "O(n·(k+1)) worst case, O(n) when cap cannot bind",
+          "space": "O((n+1)(k+1))"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Maintain two rows of 2k+1 states; shortcut to unlimited-pair scoring when k≥floor(n/2).",
+          "steps": [
+            "Initialize the terminal layer(s).",
+            "Calculate today’s states exclusively from the saved future layer(s), then shift.",
+            "After the last iteration, return D(0,0)."
+          ],
+          "time": "O(n·(k+1)) worst case, O(n) when cap cannot bind",
+          "space": "O(k+1) auxiliary; O(1) on shortcut"
+        }
+      ],
+      "dryRun": [
+        "With p=[3,2,6,5,0,3], k=2 yields action indices 0..4.",
+        "Two disjoint increments 6−2=4 and 3−0=3 are feasible.",
+        "All valid complete action sequences score at most 7; return 7."
+      ],
+      "mistakes": [
+        "Do not allocate 2k states without the terminal index.",
+        "Do not allocate the large-state table when k is nonbinding.",
+        "Do not return an open pair or exceed the work constraint."
+      ],
+      "prerequisites": [
+        "Four-action state",
+        "Capacity DP",
+        "Complexity bounds"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    int k;cin >> k;\n    constexpr ll NEG=-(1LL<<60);\n    if(k==0||n<2){cout << 0;return 0;}\n    if(k>=n/2){\n        ll best=0;\n        for(int i=1;i<n;++i)best+=max(0LL,a[i]-a[i-1]);\n        cout << best;return 0;\n    }\n    vector<ll> next(2*k+1,0),cur(2*k+1,0);\n    for(int t=1;t<2*k;t+=2)next[t]=NEG;\n    for(int i=n-1;i>=0;--i){\n        for(int t=0;t<2*k;++t){\n            ll delta=t%2?a[i]:-a[i];\n            cur[t]=max(next[t],delta+next[t+1]);\n        }\n        cur[2*k]=0;\n        next.swap(cur);\n    }\n    cout << next[0];\n    return 0;\n}\n",
+      "sourceCaution": "The reference applies a nonbinding-cap shortcut, explicitly bounds work, and uses 64-bit scores."
+    },
+    "dp-stock-cooldown": {
+      "module": "dp",
+      "sourcePath": "19_DP/5_DP_Stocks/41_BestTimeToBuyAndSellStockWithCooldown.cpp",
+      "statement": "A completed pair consists of indices b<s with score p[s]−p[b]. Pairs must be chronologically disjoint (each next b is strictly later than the preceding s). Choose no pairs if that gives the largest score. Additionally, after a pair closes at s, the next pair may start no earlier than s+2. There is no cap on the number of pairs.",
+      "input": "Read n followed by n integer sequence values p[i], in index order.",
+      "output": "Print the maximum total score as an integer.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence.",
+      "examples": [
+        {
+          "input": "5\n1 2 3 0 2\n",
+          "expected": "3",
+          "explanation": "Pairs (0,1) and (3,4) score 1+2; index 2 is the required gap."
+        },
+        {
+          "input": "4\n1 5 1 5\n",
+          "expected": "4",
+          "explanation": "The two score-4 pairs are too close together, so at most one can be chosen."
+        },
+        {
+          "input": "5\n1 5 9 1 5\n",
+          "expected": "8",
+          "explanation": "A single pair (0,2) gives 8; taking two pairs with a gap gives at most 8."
+        }
+      ],
+      "hints": [
+        "Closing at i is followed by a gap; the next free state lies at i+2.",
+        "Use the terminal free boundary at both n and n+1."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "F(i) is the best future score when no pair is open; H(i) is the best future score when one is open and must be closed.",
+          "steps": [
+            "Initialize the boundary states: F(n)=F(n+1)=0; H(n)=unreachable.",
+            "For every unseen state: F(i)=max(F(i+1),−p[i]+H(i+1)); H(i)=max(H(i+1),p[i]+F(i+2)).",
+            "Cache the result and return F(0)."
+          ],
+          "time": "O(n)",
+          "space": "O(n) table + O(n) recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "F(i) is the best future score when no pair is open; H(i) is the best future score when one is open and must be closed.",
+          "steps": [
+            "Allocate terminal states and initialize F(n)=F(n+1)=0; H(n)=unreachable.",
+            "Process indices from right to left: F(i)=max(F(i+1),−p[i]+H(i+1)); H(i)=max(H(i+1),p[i]+F(i+2)).",
+            "Return f(0)."
+          ],
+          "time": "O(n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Keep the free value two indices ahead as well as the two scores one index ahead.",
+          "steps": [
+            "Initialize the terminal layer(s).",
+            "Calculate today’s states exclusively from the saved future layer(s), then shift.",
+            "After the last iteration, return F(0)."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,3,0,2], at index 4 the free score is 0 and open score is 2.",
+        "At index 3, free=2; at index 2, open=3 and free=2.",
+        "At index 1, closing yields 2+F(3)=4; at index 0, opening yields −1+4=3."
+      ],
+      "mistakes": [
+        "Do not use i+1 free after closing.",
+        "Do not jump i+2 after a start or ordinary skip.",
+        "Do not read beyond the padded terminal states."
+      ],
+      "prerequisites": [
+        "Two-state automata",
+        "Delayed transitions",
+        "Rolling layers"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    constexpr ll NEG=-(1LL<<60);\n    ll f1=0,f2=0,h1=NEG;\n    for(int i=n-1;i>=0;--i){\n        ll f=max(f1,h1-a[i]);\n        ll h=max(h1,a[i]+f2);\n        f2=f1;f1=f;h1=h;\n    }\n    cout << f1;\n    return 0;\n}\n",
+      "sourceCaution": "Explicit unreachable open state and two terminal free values make the gap requirement precise."
+    },
+    "dp-stock-fee": {
+      "module": "dp",
+      "sourcePath": "19_DP/5_DP_Stocks/42_BestTimetoBuyAndSellStockWithTransactionFee.cpp",
+      "statement": "Choose any number of disjoint ordered index pairs from a fixed sequence. A completed pair (b,s) contributes p[s]−p[b]−fee, where b<s. Each next start is strictly later than the preceding end. Choosing no pairs scores zero.",
+      "input": "Read n followed by n integer sequence values p[i], in index order. Then read integer fee.",
+      "output": "Print the maximum total score as an integer.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ p[i] ≤ 10^9. The input is a fixed synthetic sequence. 0 ≤ fee ≤ 10^9.",
+      "examples": [
+        {
+          "input": "6\n1 3 2 8 4 9\n2\n",
+          "expected": "8",
+          "explanation": "Pairs (0,3) and (4,5) contribute 8−1−2=5 and 9−4−2=3."
+        },
+        {
+          "input": "3\n1 3 5\n10\n",
+          "expected": "0",
+          "explanation": "Every possible pair has nonpositive score."
+        },
+        {
+          "input": "4\n1 5 2 7\n0\n",
+          "expected": "9",
+          "explanation": "With zero penalty, scores 5−1 and 7−2 sum to 9."
+        }
+      ],
+      "hints": [
+        "Subtract the fixed penalty exactly once for every completed pair.",
+        "A two-state DP can charge at opening or closing, but must use one convention consistently."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "F(i) is the best future score when no pair is open; H(i) is the best future score when one is open and must be closed.",
+          "steps": [
+            "Initialize the boundary states: F(n)=0 and H(n)=unreachable (−infinity).",
+            "For every unseen state: F(i)=max(F(i+1),−p[i]−fee+H(i+1)); H(i)=max(H(i+1),p[i]+F(i+1)).",
+            "Cache the result and return F(0)."
+          ],
+          "time": "O(n)",
+          "space": "O(n) table + O(n) recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "F(i) is the best future score when no pair is open; H(i) is the best future score when one is open and must be closed.",
+          "steps": [
+            "Allocate terminal states and initialize F(n)=0 and H(n)=unreachable (−infinity).",
+            "Process indices from right to left: F(i)=max(F(i+1),−p[i]−fee+H(i+1)); H(i)=max(H(i+1),p[i]+F(i+1)).",
+            "Return f(0)."
+          ],
+          "time": "O(n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Keep future free and open scores; charge the penalty when opening, as in the original source.",
+          "steps": [
+            "Initialize the terminal layer(s).",
+            "Calculate today’s states exclusively from the saved future layer(s), then shift.",
+            "After the last iteration, return F(0)."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,3,2,8,4,9] and fee=2, start with terminal free=0,open=unreachable.",
+        "At 9, free=0 and open=9; at 4, free=3 and open=9.",
+        "Continuing to index 0 gives free=8; the two optimal pair contributions are 5 and 3."
+      ],
+      "mistakes": [
+        "Do not charge fee on both opening and closing.",
+        "Do not use the unlimited zero-fee adjacent-difference formula for positive penalty.",
+        "Use signed 64-bit states for deltas and totals."
+      ],
+      "prerequisites": [
+        "Two-state DP",
+        "Transition costs",
+        "64-bit arithmetic"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    ll fee;cin >> fee;\n    constexpr ll NEG=-(1LL<<60);\n    ll free=0,open=NEG;\n    for(int i=n-1;i>=0;--i){\n        ll nf=max(free,open-a[i]-fee);\n        ll nh=max(open,free+a[i]);\n        free=nf;open=nh;\n    }\n    cout << free;\n    return 0;\n}\n",
+      "sourceCaution": "Treats the fee as a fixed synthetic transition cost and charges once per pair; no external market data or execution."
+    }
+  }
+}

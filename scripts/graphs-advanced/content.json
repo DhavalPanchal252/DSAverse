@@ -1,0 +1,1007 @@
+{
+  "problems": [
+    {
+      "id": "graph-undirected-cycle-dfs",
+      "title": "Cycle detection in an undirected graph using DFS",
+      "level": "Intermediate",
+      "description": "Decide whether any component of a simple undirected graph contains a cycle.",
+      "contract": "Read n m, followed by m edge pairs u v. Vertices are numbered 0 through n-1. Edges are undirected. Print YES if a cycle exists, otherwise NO. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, no self-loops and no repeated unordered edges. n=0 implies m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nvector<vector<int>> readGraph(int n,int m,bool directed,bool reverse=false){\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v;cin>>u>>v;if(reverse)swap(u,v);\n        adj[u].push_back(v);if(!directed)adj[v].push_back(u);\n    }\n    return adj;\n}\n\nint main(){\n    int n,m;cin>>n>>m;auto adj=readGraph(n,m,false);\n    // TODO: Decide whether any component of a simple undirected graph contains a cycle.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6 4\n0 1\n2 3\n3 4\n4 2\n",
+          "expected": "YES"
+        },
+        {
+          "input": "4 3\n0 1\n1 2\n1 3\n",
+          "expected": "NO"
+        },
+        {
+          "input": "0 0\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "graph-zero-one-matrix",
+      "title": "01 matrix — nearest zero distance",
+      "level": "Intermediate",
+      "description": "For every cell of a binary matrix, compute the minimum number of orthogonal moves to any zero. All cells are traversable.",
+      "contract": "Read r c followed by r*c space-separated cells in row-major order. Print each row as space-separated cells, with literal | between rows. Print EMPTY for an empty grid. If there is no zero, every distance is -1. 0 ≤ r,c ≤ 20,000; r*c ≤ 40,000. Either zero dimension denotes empty. Each cell is 0 or 1.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\ntemplate<class T> vector<vector<T>> readGrid(int r,int c){\n    vector<vector<T>> a(r,vector<T>(c));\n    for(auto& row:a)for(T& v:row)cin>>v;\n    return a;\n}\nconst int dr[]={-1,0,1,0},dc[]={0,1,0,-1};\nbool inside(int x,int y,int r,int c){return x>=0&&x<r&&y>=0&&y<c;}\nbool boundary(int x,int y,int r,int c){return x==0||y==0||x==r-1||y==c-1;}\ntemplate<class T> void printGrid(const vector<vector<T>>& a,int r,int c){\n    if(!r||!c){cout<<\"EMPTY\";return;}\n    for(int i=0;i<r;++i){\n        if(i)cout<<\" | \";\n        for(int j=0;j<c;++j){if(j)cout<<' ';cout<<a[i][j];}\n    }\n}\n\nint main(){\n    int r,c;cin>>r>>c;auto a=readGrid<int>(r,c);\n    // TODO: For every cell of a binary matrix, compute the minimum number of orthogonal moves to any zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 3\n0 0 0\n0 1 0\n1 1 1\n",
+          "expected": "0 0 0 | 0 1 0 | 1 2 1"
+        },
+        {
+          "input": "1 3\n1 1 1\n",
+          "expected": "-1 -1 -1"
+        },
+        {
+          "input": "0 3\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "graph-surrounded-regions",
+      "title": "Surrounded regions",
+      "level": "Intermediate",
+      "description": "Replace every O that is not four-connected to any boundary O with X. Keep all other cells unchanged.",
+      "contract": "Read r c followed by r*c space-separated cells in row-major order. Print each row as space-separated cells, with literal | between rows. Print EMPTY for an empty grid. 0 ≤ r,c ≤ 20,000; r*c ≤ 40,000. Either zero dimension denotes empty. Each cell is uppercase X or O.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\ntemplate<class T> vector<vector<T>> readGrid(int r,int c){\n    vector<vector<T>> a(r,vector<T>(c));\n    for(auto& row:a)for(T& v:row)cin>>v;\n    return a;\n}\nconst int dr[]={-1,0,1,0},dc[]={0,1,0,-1};\nbool inside(int x,int y,int r,int c){return x>=0&&x<r&&y>=0&&y<c;}\nbool boundary(int x,int y,int r,int c){return x==0||y==0||x==r-1||y==c-1;}\ntemplate<class T> void printGrid(const vector<vector<T>>& a,int r,int c){\n    if(!r||!c){cout<<\"EMPTY\";return;}\n    for(int i=0;i<r;++i){\n        if(i)cout<<\" | \";\n        for(int j=0;j<c;++j){if(j)cout<<' ';cout<<a[i][j];}\n    }\n}\n\nint main(){\n    int r,c;cin>>r>>c;auto a=readGrid<char>(r,c);\n    // TODO: Replace every O that is not four-connected to any boundary O with X.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 4\nX X X X\nX O O X\nX X O X\nX O X X\n",
+          "expected": "X X X X | X X X X | X X X X | X O X X"
+        },
+        {
+          "input": "1 3\nO O X\n",
+          "expected": "O O X"
+        },
+        {
+          "input": "0 2\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "graph-enclaves",
+      "title": "Number of enclaves",
+      "level": "Intermediate",
+      "description": "Count individual land cells (1) that cannot reach any boundary cell by moving through four-connected land cells.",
+      "contract": "Read r c followed by r*c space-separated cells in row-major order. Print the number of enclave land cells, or 0 for empty. 0 ≤ r,c ≤ 20,000; r*c ≤ 40,000. Either zero dimension denotes empty. Each cell is 0 or 1.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\ntemplate<class T> vector<vector<T>> readGrid(int r,int c){\n    vector<vector<T>> a(r,vector<T>(c));\n    for(auto& row:a)for(T& v:row)cin>>v;\n    return a;\n}\nconst int dr[]={-1,0,1,0},dc[]={0,1,0,-1};\nbool inside(int x,int y,int r,int c){return x>=0&&x<r&&y>=0&&y<c;}\nbool boundary(int x,int y,int r,int c){return x==0||y==0||x==r-1||y==c-1;}\ntemplate<class T> void printGrid(const vector<vector<T>>& a,int r,int c){\n    if(!r||!c){cout<<\"EMPTY\";return;}\n    for(int i=0;i<r;++i){\n        if(i)cout<<\" | \";\n        for(int j=0;j<c;++j){if(j)cout<<' ';cout<<a[i][j];}\n    }\n}\n\nint main(){\n    int r,c;cin>>r>>c;auto a=readGrid<int>(r,c);\n    // TODO: Count individual land cells (1) that cannot reach any boundary cell by moving through four-connected land cells.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 4\n0 0 0 0\n1 0 1 0\n0 1 1 0\n0 0 0 0\n",
+          "expected": "3"
+        },
+        {
+          "input": "1 3\n1 0 1\n",
+          "expected": "0"
+        },
+        {
+          "input": "0 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-distinct-islands",
+      "title": "Number of distinct island shapes",
+      "level": "Intermediate",
+      "description": "Count distinct four-connected land (L) shapes. Translating an island does not change its shape, but rotations and reflections are not considered equivalent unless their coordinates already match.",
+      "contract": "Read r c followed by r*c space-separated cells in row-major order. Print the number of distinct shapes (0 for empty or all water). 0 ≤ r,c ≤ 20,000; r*c ≤ 40,000. Either zero dimension denotes empty. Each cell is uppercase L (land) or W (water).",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\ntemplate<class T> vector<vector<T>> readGrid(int r,int c){\n    vector<vector<T>> a(r,vector<T>(c));\n    for(auto& row:a)for(T& v:row)cin>>v;\n    return a;\n}\nconst int dr[]={-1,0,1,0},dc[]={0,1,0,-1};\nbool inside(int x,int y,int r,int c){return x>=0&&x<r&&y>=0&&y<c;}\nbool boundary(int x,int y,int r,int c){return x==0||y==0||x==r-1||y==c-1;}\ntemplate<class T> void printGrid(const vector<vector<T>>& a,int r,int c){\n    if(!r||!c){cout<<\"EMPTY\";return;}\n    for(int i=0;i<r;++i){\n        if(i)cout<<\" | \";\n        for(int j=0;j<c;++j){if(j)cout<<' ';cout<<a[i][j];}\n    }\n}\n\nint main(){\n    int r,c;cin>>r>>c;auto a=readGrid<char>(r,c);\n    // TODO: Count distinct four-connected land (L) shapes.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 5\nL L W W W\nL W W W W\nW W W L L\nW W W L W\n",
+          "expected": "1"
+        },
+        {
+          "input": "2 5\nL L W W W\nL W W L L\n",
+          "expected": "2"
+        },
+        {
+          "input": "1 2\nW W\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-bipartite",
+      "title": "Check whether a graph is bipartite",
+      "level": "Intermediate",
+      "description": "Determine whether the vertices of every component can be colored using two colors such that adjacent vertices have different colors.",
+      "contract": "Read n m, followed by m edge pairs u v. Vertices are numbered 0 through n-1. Edges are undirected. Print YES if true, otherwise NO. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, no self-loops and no repeated unordered edges. n=0 implies m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nvector<vector<int>> readGraph(int n,int m,bool directed,bool reverse=false){\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v;cin>>u>>v;if(reverse)swap(u,v);\n        adj[u].push_back(v);if(!directed)adj[v].push_back(u);\n    }\n    return adj;\n}\n\nint main(){\n    int n,m;cin>>n>>m;auto adj=readGraph(n,m,false);\n    // TODO: Determine whether the vertices of every component can be colored using two colors such that adjacent vertices have different colors.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 4\n0 1\n1 2\n2 3\n3 0\n",
+          "expected": "YES"
+        },
+        {
+          "input": "6 4\n0 1\n2 3\n3 4\n4 2\n",
+          "expected": "NO"
+        },
+        {
+          "input": "0 0\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "graph-directed-cycle-dfs",
+      "title": "Cycle detection in a directed graph using DFS",
+      "level": "Intermediate",
+      "description": "Determine whether the directed graph contains a directed cycle, including a self-loop.",
+      "contract": "Read n m, followed by m edge pairs u v. Vertices are numbered 0 through n-1. Each edge is directed from u to v. Print YES if a cycle exists, otherwise NO. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, but no repeated ordered edges. n=0 implies m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nvector<vector<int>> readGraph(int n,int m,bool directed,bool reverse=false){\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v;cin>>u>>v;if(reverse)swap(u,v);\n        adj[u].push_back(v);if(!directed)adj[v].push_back(u);\n    }\n    return adj;\n}\n\nint main(){\n    int n,m;cin>>n>>m;auto adj=readGraph(n,m,true);\n    // TODO: Determine whether the directed graph contains a directed cycle, including a self-loop.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 3\n0 1\n1 2\n2 1\n",
+          "expected": "YES"
+        },
+        {
+          "input": "4 4\n0 1\n0 2\n1 3\n2 3\n",
+          "expected": "NO"
+        },
+        {
+          "input": "1 1\n0 0\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "graph-course-schedule-dfs",
+      "title": "Course schedule using DFS",
+      "level": "Intermediate",
+      "description": "Determine whether all courses can be completed while satisfying all prerequisites.",
+      "contract": "Read n m (number of courses and prerequisite pairs), then m pairs a b. Course a requires course b first, so each directed edge is b → a. Courses are numbered 0 through n-1. Print YES if all courses can be completed, otherwise NO. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; course indices are valid, self-loops are allowed, but no repeated ordered edges. n=0 implies m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nvector<vector<int>> readGraph(int n,int m,bool directed,bool reverse=false){\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v;cin>>u>>v;if(reverse)swap(u,v);\n        adj[u].push_back(v);if(!directed)adj[v].push_back(u);\n    }\n    return adj;\n}\n\nint main(){\n    int n,m;cin>>n>>m;auto adj=readGraph(n,m,true,true);\n    // TODO: Determine whether all courses can be completed while satisfying all prerequisites.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 1\n1 0\n",
+          "expected": "YES"
+        },
+        {
+          "input": "2 2\n1 0\n0 1\n",
+          "expected": "NO"
+        },
+        {
+          "input": "0 0\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "graph-safe-states-dfs",
+      "title": "Eventual safe states using DFS",
+      "level": "Advanced",
+      "description": "Return every vertex from which every possible directed walk eventually reaches a terminal vertex with no outgoing edges. A vertex that can reach any cycle is unsafe.",
+      "contract": "Read n m, followed by m edge pairs u v. Vertices are numbered 0 through n-1. Each edge is directed from u to v. Print safe vertex labels in increasing order, or EMPTY if none. 0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, but no repeated ordered edges. n=0 implies m=0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nvector<vector<int>> readGraph(int n,int m,bool directed,bool reverse=false){\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v;cin>>u>>v;if(reverse)swap(u,v);\n        adj[u].push_back(v);if(!directed)adj[v].push_back(u);\n    }\n    return adj;\n}\n\nint main(){\n    int n,m;cin>>n>>m;auto adj=readGraph(n,m,true);\n    // TODO: Return every vertex from which every possible directed walk eventually reaches a terminal vertex with no outgoing edges.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7 7\n0 1\n0 2\n1 2\n1 3\n2 5\n3 0\n4 5\n",
+          "expected": "2 4 5 6"
+        },
+        {
+          "input": "2 2\n0 1\n1 0\n",
+          "expected": "EMPTY"
+        },
+        {
+          "input": "3 0\n",
+          "expected": "0 1 2"
+        }
+      ]
+    },
+    {
+      "id": "graph-word-ladder-1",
+      "title": "Word Ladder I — shortest transformation length",
+      "level": "Advanced",
+      "description": "Transform beginWord to endWord by replacing exactly one letter per step, with every new word in the dictionary. Find the number of words in a shortest valid sequence.",
+      "contract": "Read beginWord endWord, then integer n and n dictionary words. All words have the same length; tokens are lowercase a-z. Print the minimum sequence length counting both endpoints, or 0 if no transformation exists. 1 ≤ word length L ≤ 10; 0 ≤ n ≤ 2,000. Dictionary duplicates may occur and are treated as one word. Each step must change exactly one character and land on a dictionary word. The initial word need not be in the dictionary. If beginWord=endWord the single-word sequence is valid even if absent from the dictionary.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nint main(){\n    string beginWord,endWord;int n;cin>>beginWord>>endWord>>n;vector<string> dictionary(n);for(string& w:dictionary)cin>>w;\n    // TODO: Transform beginWord to endWord by replacing exactly one letter per step, with every new word in the dictionary.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "hit cog\n6\nhot dot dog lot log cog\n",
+          "expected": "5"
+        },
+        {
+          "input": "hit cog\n3\nhot dot dog\n",
+          "expected": "0"
+        },
+        {
+          "input": "same same\n0\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "graph-word-ladder-2",
+      "title": "Word Ladder II — all shortest transformations",
+      "level": "Advanced",
+      "description": "Find every shortest valid sequence transforming beginWord to endWord by one-letter substitutions through dictionary words, without duplicates.",
+      "contract": "Read beginWord endWord, then integer n and n dictionary words. All words have the same length; tokens are lowercase a-z. Print all shortest paths in lexicographic sequence order. Within a path separate words by spaces; separate paths by literal |. Print EMPTY if none. 1 ≤ word length L ≤ 8; 0 ≤ n ≤ 200. Dictionary duplicates may occur and are treated as one word. Each step must change exactly one character and land on a dictionary word. The initial word need not be in the dictionary. If beginWord=endWord the single-word sequence is valid even if absent from the dictionary. If paths exist, the total number of words across all shortest sequences is at most 50,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nint main(){\n    string beginWord,endWord;int n;cin>>beginWord>>endWord>>n;vector<string> dictionary(n);for(string& w:dictionary)cin>>w;\n    // TODO: Find every shortest valid sequence transforming beginWord to endWord by one-letter substitutions through dictionary words, without duplicates.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "hit cog\n6\nhot dot dog lot log cog\n",
+          "expected": "hit hot dot dog cog | hit hot lot log cog"
+        },
+        {
+          "input": "a c\n4\na b c c\n",
+          "expected": "a c"
+        },
+        {
+          "input": "same same\n0\n",
+          "expected": "same"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "graph-undirected-cycle-dfs": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/1_BFS_DFS/12_CycleDetectioninUndirectedGraphDFS.cpp",
+      "statement": "Decide whether any component of a simple undirected graph contains a cycle.",
+      "input": "Read n m, followed by m edge pairs u v. Vertices are numbered 0 through n-1. Edges are undirected.",
+      "output": "Print YES if a cycle exists, otherwise NO.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, no self-loops and no repeated unordered edges. n=0 implies m=0.",
+      "prerequisites": [
+        "DFS forest",
+        "Parent links",
+        "Visited states"
+      ],
+      "examples": [
+        {
+          "input": "6 4\n0 1\n2 3\n3 4\n4 2\n",
+          "expected": "YES",
+          "explanation": "The disconnected triangle 2–3–4 forms a cycle."
+        },
+        {
+          "input": "4 3\n0 1\n1 2\n1 3\n",
+          "expected": "NO",
+          "explanation": "A tree has no cycle."
+        },
+        {
+          "input": "0 0\n",
+          "expected": "NO",
+          "explanation": "Empty graph has no cycle."
+        }
+      ],
+      "hints": [
+        "Ignore only the edge returning to the current vertex’s DFS parent.",
+        "Restart DFS at every still-unvisited root."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Use BFS with parent tracking.",
+          "steps": [
+            "Start a BFS from each unseen component.",
+            "Store each popped vertex and its parent.",
+            "A visited nonparent neighbor proves a cycle."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Explicit DFS frames with a parent array.",
+          "steps": [
+            "Mark a root and push its neighbor cursor.",
+            "Advance the cursor; ignore parent, enter an unseen neighbor, or reject on another seen neighbor.",
+            "Pop finished frames and continue with unseen roots."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n)"
+        }
+      ],
+      "dryRun": [
+        "DFS at 0 reaches 1 without a cycle.",
+        "Restart at 2, then visit 3 and 4.",
+        "At 4, neighbor 2 is already visited and is not its parent."
+      ],
+      "mistakes": [
+        "Do not treat the reverse parent edge as a cycle.",
+        "Do not miss disconnected components."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nvector<vector<int>> readGraph(int n,int m,bool directed,bool reverse=false){\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v;cin>>u>>v;if(reverse)swap(u,v);\n        adj[u].push_back(v);if(!directed)adj[v].push_back(u);\n    }\n    return adj;\n}\n\n\nint main(){\n\n    int n,m;cin>>n>>m;auto adj=readGraph(n,m,false);\n    vector<char> seen(n);vector<int> parent(n,-1);\n    for(int s=0;s<n;++s)if(!seen[s]){\n        vector<pair<int,size_t>> st{{s,0}};seen[s]=1;\n        while(!st.empty()){\n            int u=st.back().first;size_t& i=st.back().second;\n            if(i==adj[u].size()){st.pop_back();continue;}\n            int v=adj[u][i++];\n            if(v==parent[u])continue;\n            if(seen[v]){cout<<\"YES\";return 0;}\n            seen[v]=1;parent[v]=u;st.push_back({v,0});\n        }\n    }\n    cout<<\"NO\";\n    return 0;\n}\n",
+      "sourceCaution": "The source uses recursive DFS and nonstandard variable-length arrays; explicit frames preserve DFS and support long chains."
+    },
+    "graph-zero-one-matrix": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/1_BFS_DFS/13_01Matrix.cpp",
+      "statement": "For every cell of a binary matrix, compute the minimum number of orthogonal moves to any zero. All cells are traversable.",
+      "input": "Read r c followed by r*c space-separated cells in row-major order.",
+      "output": "Print each row as space-separated cells, with literal | between rows. Print EMPTY for an empty grid. If there is no zero, every distance is -1.",
+      "constraints": "0 ≤ r,c ≤ 20,000; r*c ≤ 40,000. Either zero dimension denotes empty. Each cell is 0 or 1.",
+      "prerequisites": [
+        "Multi-source BFS",
+        "Manhattan distance",
+        "Grid neighbors"
+      ],
+      "examples": [
+        {
+          "input": "3 3\n0 0 0\n0 1 0\n1 1 1\n",
+          "expected": "0 0 0 | 0 1 0 | 1 2 1",
+          "explanation": "The center of the bottom row is two moves from a zero."
+        },
+        {
+          "input": "1 3\n1 1 1\n",
+          "expected": "-1 -1 -1",
+          "explanation": "No source zero exists."
+        },
+        {
+          "input": "0 3\n",
+          "expected": "EMPTY",
+          "explanation": "No cells."
+        }
+      ],
+      "hints": [
+        "Enqueue every zero at distance 0 before expansion.",
+        "The first visit to a cell gives its shortest distance."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Two-pass dynamic programming on an obstacle-free grid.",
+          "steps": [
+            "Initialize zeros to 0 and other cells to infinity.",
+            "Scan top-left to bottom-right using top/left neighbors.",
+            "Scan bottom-right to top-left using bottom/right neighbors; convert infinity to -1."
+          ],
+          "time": "O(r*c)",
+          "space": "O(r*c) distances"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Multi-source BFS.",
+          "steps": [
+            "Initialize distances to -1; set zeros to 0 and queue them.",
+            "Pop each cell, set unvisited adjacent distances to current+1 and enqueue.",
+            "Print the final distance grid."
+          ],
+          "time": "O(r*c)",
+          "space": "O(r*c) queue and distances"
+        }
+      ],
+      "dryRun": [
+        "All zeros begin at distance 0.",
+        "Their immediate nonzero neighbors get distance 1.",
+        "Bottom-middle is reached in the next layer at distance 2."
+      ],
+      "mistakes": [
+        "Do not run BFS separately for every cell.",
+        "Do not output zero for unreachable cells when all entries are one."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\ntemplate<class T> vector<vector<T>> readGrid(int r,int c){\n    vector<vector<T>> a(r,vector<T>(c));\n    for(auto& row:a)for(T& v:row)cin>>v;\n    return a;\n}\nconst int dr[]={-1,0,1,0},dc[]={0,1,0,-1};\nbool inside(int x,int y,int r,int c){return x>=0&&x<r&&y>=0&&y<c;}\nbool boundary(int x,int y,int r,int c){return x==0||y==0||x==r-1||y==c-1;}\ntemplate<class T> void printGrid(const vector<vector<T>>& a,int r,int c){\n    if(!r||!c){cout<<\"EMPTY\";return;}\n    for(int i=0;i<r;++i){\n        if(i)cout<<\" | \";\n        for(int j=0;j<c;++j){if(j)cout<<' ';cout<<a[i][j];}\n    }\n}\n\n\nint main(){\n\n    int r,c;cin>>r>>c;auto a=readGrid<int>(r,c);\n    vector<vector<int>> d(r,vector<int>(c,-1));queue<pair<int,int>> q;\n    for(int i=0;i<r;++i)for(int j=0;j<c;++j)if(!a[i][j]){d[i][j]=0;q.push({i,j});}\n    while(!q.empty()){\n        auto [x,y]=q.front();q.pop();\n        for(int k=0;k<4;++k){\n            int u=x+dr[k],v=y+dc[k];\n            if(inside(u,v,r,c)&&d[u][v]<0){d[u][v]=d[x][y]+1;q.push({u,v});}\n        }\n    }\n    printGrid(d,r,c);\n    return 0;\n}\n",
+      "sourceCaution": "Source initializes all distances to zero; the arena defines -1 for the no-zero case instead of returning misleading zero distances."
+    },
+    "graph-surrounded-regions": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/1_BFS_DFS/14_SurroundedRegions.cpp",
+      "statement": "Replace every O that is not four-connected to any boundary O with X. Keep all other cells unchanged.",
+      "input": "Read r c followed by r*c space-separated cells in row-major order.",
+      "output": "Print each row as space-separated cells, with literal | between rows. Print EMPTY for an empty grid.",
+      "constraints": "0 ≤ r,c ≤ 20,000; r*c ≤ 40,000. Either zero dimension denotes empty. Each cell is uppercase X or O.",
+      "prerequisites": [
+        "Grid DFS",
+        "Boundary reachability",
+        "Connected regions"
+      ],
+      "examples": [
+        {
+          "input": "4 4\nX X X X\nX O O X\nX X O X\nX O X X\n",
+          "expected": "X X X X | X X X X | X X X X | X O X X",
+          "explanation": "Only the bottom-edge O survives."
+        },
+        {
+          "input": "1 3\nO O X\n",
+          "expected": "O O X",
+          "explanation": "All cells are on a boundary."
+        },
+        {
+          "input": "0 2\n",
+          "expected": "EMPTY",
+          "explanation": "Empty board."
+        }
+      ],
+      "hints": [
+        "Start from boundary O cells, not from the surrounded cells.",
+        "A boundary connection may be indirect through many O cells."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Use a disjoint set with an extra boundary node.",
+          "steps": [
+            "Union adjacent O cells.",
+            "Union each boundary O with the extra node.",
+            "Flip O cells whose set is not connected to the boundary set."
+          ],
+          "time": "O(r*c α(r*c))",
+          "space": "O(r*c)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Iterative DFS of boundary-connected O cells.",
+          "steps": [
+            "Seed every boundary O and mark it safe.",
+            "Expand four-connected O cells using a stack.",
+            "Flip only unmarked O cells, then print the board."
+          ],
+          "time": "O(r*c)",
+          "space": "O(r*c) visited and stack"
+        }
+      ],
+      "dryRun": [
+        "Mark bottom row O at (3,1).",
+        "It has no side-connected route to the inner group.",
+        "Flip the three inner O cells to X; retain the bottom O."
+      ],
+      "mistakes": [
+        "Do not connect diagonally.",
+        "Do not incorrectly flip an interior O that has an indirect route to the boundary."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\ntemplate<class T> vector<vector<T>> readGrid(int r,int c){\n    vector<vector<T>> a(r,vector<T>(c));\n    for(auto& row:a)for(T& v:row)cin>>v;\n    return a;\n}\nconst int dr[]={-1,0,1,0},dc[]={0,1,0,-1};\nbool inside(int x,int y,int r,int c){return x>=0&&x<r&&y>=0&&y<c;}\nbool boundary(int x,int y,int r,int c){return x==0||y==0||x==r-1||y==c-1;}\ntemplate<class T> void printGrid(const vector<vector<T>>& a,int r,int c){\n    if(!r||!c){cout<<\"EMPTY\";return;}\n    for(int i=0;i<r;++i){\n        if(i)cout<<\" | \";\n        for(int j=0;j<c;++j){if(j)cout<<' ';cout<<a[i][j];}\n    }\n}\n\n\ntemplate<class T> vector<vector<char>> boundaryReach(const vector<vector<T>>& a,int r,int c,T land){\n    vector<vector<char>> seen(r,vector<char>(c));stack<pair<int,int>> st;\n    for(int i=0;i<r;++i)for(int j=0;j<c;++j)\n        if(boundary(i,j,r,c)&&a[i][j]==land){seen[i][j]=1;st.push({i,j});}\n    while(!st.empty()){\n        auto [x,y]=st.top();st.pop();\n        for(int k=0;k<4;++k){\n            int u=x+dr[k],v=y+dc[k];\n            if(inside(u,v,r,c)&&!seen[u][v]&&a[u][v]==land){\n                seen[u][v]=1;st.push({u,v});\n            }\n        }\n    }\n    return seen;\n}\n\nint main(){\n\n    int r,c;cin>>r>>c;auto a=readGrid<char>(r,c);auto safe=boundaryReach(a,r,c,'O');\n    for(int i=0;i<r;++i)for(int j=0;j<c;++j)if(a[i][j]=='O'&&!safe[i][j])a[i][j]='X';\n    printGrid(a,r,c);\n    return 0;\n}\n",
+      "sourceCaution": "Source uses uppercase X/O and recursive DFS; iterative stack preserves semantics and handles empty boards."
+    },
+    "graph-enclaves": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/1_BFS_DFS/15_NumberOfEnclaves.cpp",
+      "statement": "Count individual land cells (1) that cannot reach any boundary cell by moving through four-connected land cells.",
+      "input": "Read r c followed by r*c space-separated cells in row-major order.",
+      "output": "Print the number of enclave land cells, or 0 for empty.",
+      "constraints": "0 ≤ r,c ≤ 20,000; r*c ≤ 40,000. Either zero dimension denotes empty. Each cell is 0 or 1.",
+      "prerequisites": [
+        "Connected components",
+        "Boundary traversal",
+        "DFS"
+      ],
+      "examples": [
+        {
+          "input": "4 4\n0 0 0 0\n1 0 1 0\n0 1 1 0\n0 0 0 0\n",
+          "expected": "3",
+          "explanation": "Three interior land cells cannot reach the boundary."
+        },
+        {
+          "input": "1 3\n1 0 1\n",
+          "expected": "0",
+          "explanation": "All land is on the boundary."
+        },
+        {
+          "input": "0 0\n",
+          "expected": "0",
+          "explanation": "No land cells."
+        }
+      ],
+      "hints": [
+        "Count cells, not disconnected components.",
+        "Find all boundary-connected land first."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Use component traversal from each land cell.",
+          "steps": [
+            "Discover each unvisited land component.",
+            "Record its size and whether any member is on the boundary.",
+            "Add the size only if the component does not touch a boundary."
+          ],
+          "time": "O(r*c)",
+          "space": "O(r*c)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Boundary-first iterative DFS.",
+          "steps": [
+            "Push and mark every boundary land cell.",
+            "Expand to all four-connected land cells.",
+            "Count each remaining unmarked land cell."
+          ],
+          "time": "O(r*c)",
+          "space": "O(r*c) visited and stack"
+        }
+      ],
+      "dryRun": [
+        "The only boundary land is (1,0).",
+        "Its adjacent cells are water, so no other land is marked.",
+        "Three unmarked land cells remain; output 3."
+      ],
+      "mistakes": [
+        "Do not count components instead of cells.",
+        "Do not ignore an interior path to the boundary."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\ntemplate<class T> vector<vector<T>> readGrid(int r,int c){\n    vector<vector<T>> a(r,vector<T>(c));\n    for(auto& row:a)for(T& v:row)cin>>v;\n    return a;\n}\nconst int dr[]={-1,0,1,0},dc[]={0,1,0,-1};\nbool inside(int x,int y,int r,int c){return x>=0&&x<r&&y>=0&&y<c;}\nbool boundary(int x,int y,int r,int c){return x==0||y==0||x==r-1||y==c-1;}\ntemplate<class T> void printGrid(const vector<vector<T>>& a,int r,int c){\n    if(!r||!c){cout<<\"EMPTY\";return;}\n    for(int i=0;i<r;++i){\n        if(i)cout<<\" | \";\n        for(int j=0;j<c;++j){if(j)cout<<' ';cout<<a[i][j];}\n    }\n}\n\n\ntemplate<class T> vector<vector<char>> boundaryReach(const vector<vector<T>>& a,int r,int c,T land){\n    vector<vector<char>> seen(r,vector<char>(c));stack<pair<int,int>> st;\n    for(int i=0;i<r;++i)for(int j=0;j<c;++j)\n        if(boundary(i,j,r,c)&&a[i][j]==land){seen[i][j]=1;st.push({i,j});}\n    while(!st.empty()){\n        auto [x,y]=st.top();st.pop();\n        for(int k=0;k<4;++k){\n            int u=x+dr[k],v=y+dc[k];\n            if(inside(u,v,r,c)&&!seen[u][v]&&a[u][v]==land){\n                seen[u][v]=1;st.push({u,v});\n            }\n        }\n    }\n    return seen;\n}\n\nint main(){\n\n    int r,c;cin>>r>>c;auto a=readGrid<int>(r,c);auto safe=boundaryReach(a,r,c,1);int total=0;\n    for(int i=0;i<r;++i)for(int j=0;j<c;++j)if(a[i][j]==1&&!safe[i][j])++total;\n    cout<<total;\n    return 0;\n}\n",
+      "sourceCaution": "Preserves source land/water encoding and four-neighbor semantics; avoids recursive stack growth."
+    },
+    "graph-distinct-islands": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/1_BFS_DFS/16_NumberOfDistinctIsland.cpp",
+      "statement": "Count distinct four-connected land (L) shapes. Translating an island does not change its shape, but rotations and reflections are not considered equivalent unless their coordinates already match.",
+      "input": "Read r c followed by r*c space-separated cells in row-major order.",
+      "output": "Print the number of distinct shapes (0 for empty or all water).",
+      "constraints": "0 ≤ r,c ≤ 20,000; r*c ≤ 40,000. Either zero dimension denotes empty. Each cell is uppercase L (land) or W (water).",
+      "prerequisites": [
+        "Grid traversal",
+        "Canonical shapes",
+        "Sets"
+      ],
+      "examples": [
+        {
+          "input": "4 5\nL L W W W\nL W W W W\nW W W L L\nW W W L W\n",
+          "expected": "1",
+          "explanation": "Two translated L-shaped components have the same signature."
+        },
+        {
+          "input": "2 5\nL L W W W\nL W W L L\n",
+          "expected": "2",
+          "explanation": "A three-cell shape and a horizontal pair differ."
+        },
+        {
+          "input": "1 2\nW W\n",
+          "expected": "0",
+          "explanation": "There are no islands."
+        }
+      ],
+      "hints": [
+        "Choose the first row-major cell or independent minimum coordinates as a translation anchor.",
+        "Sort relative coordinate pairs so discovery order cannot affect equality."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Record a deterministic DFS path signature.",
+          "steps": [
+            "Visit each island in a fixed direction order.",
+            "Record moves and return markers to encode its geometry.",
+            "Insert each signature into a set."
+          ],
+          "time": "O(r*c log(r*c)) worst case for ordered comparisons",
+          "space": "O(r*c)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Collect sorted coordinate offsets per component.",
+          "steps": [
+            "Discover an island from its first row-major land cell with a stack.",
+            "Subtract the start row and column from every cell, then sort the offsets.",
+            "Insert the vector into an ordered set and count unique vectors."
+          ],
+          "time": "O(r*c log(r*c)) upper bound",
+          "space": "O(r*c) total signatures and traversal"
+        }
+      ],
+      "dryRun": [
+        "First island’s anchor is (0,0).",
+        "Its offsets are (0,0),(0,1),(1,0).",
+        "Translated second island yields the same offsets and does not increase the set size."
+      ],
+      "mistakes": [
+        "Do not equate shapes by size alone.",
+        "Do not normalize rotations or reflections unless requested."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\ntemplate<class T> vector<vector<T>> readGrid(int r,int c){\n    vector<vector<T>> a(r,vector<T>(c));\n    for(auto& row:a)for(T& v:row)cin>>v;\n    return a;\n}\nconst int dr[]={-1,0,1,0},dc[]={0,1,0,-1};\nbool inside(int x,int y,int r,int c){return x>=0&&x<r&&y>=0&&y<c;}\nbool boundary(int x,int y,int r,int c){return x==0||y==0||x==r-1||y==c-1;}\ntemplate<class T> void printGrid(const vector<vector<T>>& a,int r,int c){\n    if(!r||!c){cout<<\"EMPTY\";return;}\n    for(int i=0;i<r;++i){\n        if(i)cout<<\" | \";\n        for(int j=0;j<c;++j){if(j)cout<<' ';cout<<a[i][j];}\n    }\n}\n\n\nint main(){\n\n    int r,c;cin>>r>>c;auto a=readGrid<char>(r,c);set<vector<pair<int,int>>> shapes;\n    for(int i=0;i<r;++i)for(int j=0;j<c;++j)if(a[i][j]=='L'){\n        vector<pair<int,int>> shape;stack<pair<int,int>> st;st.push({i,j});a[i][j]='W';\n        while(!st.empty()){\n            auto [x,y]=st.top();st.pop();shape.push_back({x-i,y-j});\n            for(int k=0;k<4;++k){\n                int u=x+dr[k],v=y+dc[k];\n                if(inside(u,v,r,c)&&a[u][v]=='L'){a[u][v]='W';st.push({u,v});}\n            }\n        }\n        sort(shape.begin(),shape.end());shapes.insert(move(shape));\n    }\n    cout<<shapes.size();\n    return 0;\n}\n",
+      "sourceCaution": "Preserves L/W source encoding; sorting coordinate offsets makes the canonical signature independent of visitation order."
+    },
+    "graph-bipartite": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/1_BFS_DFS/17_BipartiteGraph.cpp",
+      "statement": "Determine whether the vertices of every component can be colored using two colors such that adjacent vertices have different colors.",
+      "input": "Read n m, followed by m edge pairs u v. Vertices are numbered 0 through n-1. Edges are undirected.",
+      "output": "Print YES if true, otherwise NO.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, no self-loops and no repeated unordered edges. n=0 implies m=0.",
+      "prerequisites": [
+        "DFS",
+        "Two-coloring",
+        "Odd cycles"
+      ],
+      "examples": [
+        {
+          "input": "4 4\n0 1\n1 2\n2 3\n3 0\n",
+          "expected": "YES",
+          "explanation": "An even cycle alternates colors."
+        },
+        {
+          "input": "6 4\n0 1\n2 3\n3 4\n4 2\n",
+          "expected": "NO",
+          "explanation": "The triangle in the second component cannot be two-colored."
+        },
+        {
+          "input": "0 0\n",
+          "expected": "YES",
+          "explanation": "Empty graph is vacuously bipartite."
+        }
+      ],
+      "hints": [
+        "Assign the opposite color to every newly discovered neighbor.",
+        "Already-colored neighbors must disagree across each edge."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "BFS coloring.",
+          "steps": [
+            "Start at each uncolored root with color 0.",
+            "Queue and color every new neighbor with 1 minus current color.",
+            "Reject if any edge links equal colors."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Iterative DFS with color assigned on push.",
+          "steps": [
+            "Initialize all colors to -1.",
+            "For each uncolored root set color 0 and push it.",
+            "Inspect neighbors, assign opposite color or reject an equal-color edge."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n) stack and colors"
+        }
+      ],
+      "dryRun": [
+        "Color 0 with color A.",
+        "Its neighbors 1 and 3 receive B.",
+        "Both neighbors require 2 to have A; all edge checks pass."
+      ],
+      "mistakes": [
+        "Do not color only one connected component.",
+        "Do not assume every cyclic graph is nonbipartite; even cycles can work."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nvector<vector<int>> readGraph(int n,int m,bool directed,bool reverse=false){\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v;cin>>u>>v;if(reverse)swap(u,v);\n        adj[u].push_back(v);if(!directed)adj[v].push_back(u);\n    }\n    return adj;\n}\n\n\nint main(){\n\n    int n,m;cin>>n>>m;auto adj=readGraph(n,m,false);vector<int> color(n,-1);\n    for(int s=0;s<n;++s)if(color[s]<0){\n        stack<int> st;st.push(s);color[s]=0;\n        while(!st.empty()){\n            int u=st.top();st.pop();\n            for(int v:adj[u]){\n                if(color[v]<0){color[v]=1-color[u];st.push(v);}\n                else if(color[v]==color[u]){cout<<\"NO\";return 0;}\n            }\n        }\n    }\n    cout<<\"YES\";\n    return 0;\n}\n",
+      "sourceCaution": "Source uses recursive DFS on a fixed example; the arena accepts general simple undirected edge lists and uses a stack."
+    },
+    "graph-directed-cycle-dfs": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/1_BFS_DFS/18_CycleDetectionInDIrectedGraphDFS.cpp",
+      "statement": "Determine whether the directed graph contains a directed cycle, including a self-loop.",
+      "input": "Read n m, followed by m edge pairs u v. Vertices are numbered 0 through n-1. Each edge is directed from u to v.",
+      "output": "Print YES if a cycle exists, otherwise NO.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, but no repeated ordered edges. n=0 implies m=0.",
+      "prerequisites": [
+        "Directed graphs",
+        "DFS recursion path",
+        "Three colors"
+      ],
+      "examples": [
+        {
+          "input": "3 3\n0 1\n1 2\n2 1\n",
+          "expected": "YES",
+          "explanation": "Edge 2→1 returns to an active ancestor."
+        },
+        {
+          "input": "4 4\n0 1\n0 2\n1 3\n2 3\n",
+          "expected": "NO",
+          "explanation": "Two paths join at vertex 3 without forming a cycle."
+        },
+        {
+          "input": "1 1\n0 0\n",
+          "expected": "YES",
+          "explanation": "A self-loop is a cycle."
+        }
+      ],
+      "hints": [
+        "A previously finished vertex is not evidence of a directed cycle.",
+        "Distinguish unseen, active, and finished vertices."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Kahn’s indegree elimination.",
+          "steps": [
+            "Compute indegrees and queue vertices with zero indegree.",
+            "Remove them and decrement neighbors’ indegrees.",
+            "A directed cycle exists iff fewer than n vertices are removed."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Three-state DFS with explicit frames.",
+          "steps": [
+            "Mark root active and push its neighbor cursor.",
+            "Reject an edge to an active vertex; push unseen neighbors and skip finished ones.",
+            "When its edges are exhausted, mark the vertex finished and pop."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n) frame stack and states"
+        }
+      ],
+      "dryRun": [
+        "Start 0, mark active.",
+        "Enter 1, then 2; both are active.",
+        "Edge 2→1 reaches an active ancestor, proving a cycle."
+      ],
+      "mistakes": [
+        "Do not reject all edges to visited vertices; only active ancestry matters.",
+        "Do not add reverse edges for a directed graph."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nvector<vector<int>> readGraph(int n,int m,bool directed,bool reverse=false){\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v;cin>>u>>v;if(reverse)swap(u,v);\n        adj[u].push_back(v);if(!directed)adj[v].push_back(u);\n    }\n    return adj;\n}\n\n\nbool hasCycle(const vector<vector<int>>& adj){\n    vector<char> state(adj.size());\n    for(int s=0;s<static_cast<int>(adj.size());++s)if(!state[s]){\n        vector<pair<int,size_t>> st{{s,0}};state[s]=1;\n        while(!st.empty()){\n            int u=st.back().first;size_t& j=st.back().second;\n            if(j==adj[u].size()){state[u]=2;st.pop_back();continue;}\n            int v=adj[u][j++];\n            if(state[v]==1)return true;\n            if(!state[v]){state[v]=1;st.push_back({v,0});}\n        }\n    }\n    return false;\n}\n\nint main(){\n\n    int n,m;cin>>n>>m;auto adj=readGraph(n,m,true);cout<<(hasCycle(adj)?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "Explicit active/finished states implement the source’s recursion-path logic without recursion or an undirected parent rule."
+    },
+    "graph-course-schedule-dfs": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/1_BFS_DFS/19_CourseSchedule.cpp",
+      "statement": "Determine whether all courses can be completed while satisfying all prerequisites.",
+      "input": "Read n m (number of courses and prerequisite pairs), then m pairs a b. Course a requires course b first, so each directed edge is b → a. Courses are numbered 0 through n-1.",
+      "output": "Print YES if all courses can be completed, otherwise NO.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; course indices are valid, self-loops are allowed, but no repeated ordered edges. n=0 implies m=0.",
+      "prerequisites": [
+        "Directed cycles",
+        "Prerequisites",
+        "DFS"
+      ],
+      "examples": [
+        {
+          "input": "2 1\n1 0\n",
+          "expected": "YES",
+          "explanation": "Complete 0, then 1."
+        },
+        {
+          "input": "2 2\n1 0\n0 1\n",
+          "expected": "NO",
+          "explanation": "Each course requires the other first."
+        },
+        {
+          "input": "0 0\n",
+          "expected": "YES",
+          "explanation": "There are no courses to complete."
+        }
+      ],
+      "hints": [
+        "A course-prerequisite pair a b means b precedes a.",
+        "All courses are feasible exactly when dependency graph is acyclic."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Topological sort using indegrees.",
+          "steps": [
+            "Build b→a edges.",
+            "Remove every available zero-indegree course and update its dependents.",
+            "Return YES only if all courses are removed."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Use active/finished states during directed DFS.",
+          "steps": [
+            "Build adjacency with prerequisite-to-course direction.",
+            "Inspect each component using explicit DFS frames.",
+            "Reject an active-back edge; otherwise finish all frames and report YES."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n)"
+        }
+      ],
+      "dryRun": [
+        "Pair (1,0) creates directed edge 0→1.",
+        "Start DFS at 0, enter 1 and finish it.",
+        "Finish 0 without back edges, so all courses can be completed."
+      ],
+      "mistakes": [
+        "Do not reject merely because more than one course shares a prerequisite.",
+        "Check every disconnected dependency component."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nvector<vector<int>> readGraph(int n,int m,bool directed,bool reverse=false){\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v;cin>>u>>v;if(reverse)swap(u,v);\n        adj[u].push_back(v);if(!directed)adj[v].push_back(u);\n    }\n    return adj;\n}\n\n\nbool hasCycle(const vector<vector<int>>& adj){\n    vector<char> state(adj.size());\n    for(int s=0;s<static_cast<int>(adj.size());++s)if(!state[s]){\n        vector<pair<int,size_t>> st{{s,0}};state[s]=1;\n        while(!st.empty()){\n            int u=st.back().first;size_t& j=st.back().second;\n            if(j==adj[u].size()){state[u]=2;st.pop_back();continue;}\n            int v=adj[u][j++];\n            if(state[v]==1)return true;\n            if(!state[v]){state[v]=1;st.push_back({v,0});}\n        }\n    }\n    return false;\n}\n\nint main(){\n\n    int n,m;cin>>n>>m;auto adj=readGraph(n,m,true,true);cout<<(!hasCycle(adj)?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "The source has an uncommented pseudocode line \"prereq -> course\". The arena implements the intended direction in compilable C++ and leaves the original source untouched."
+    },
+    "graph-safe-states-dfs": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/1_BFS_DFS/20_SafeStatesDFS.cpp",
+      "statement": "Return every vertex from which every possible directed walk eventually reaches a terminal vertex with no outgoing edges. A vertex that can reach any cycle is unsafe.",
+      "input": "Read n m, followed by m edge pairs u v. Vertices are numbered 0 through n-1. Each edge is directed from u to v.",
+      "output": "Print safe vertex labels in increasing order, or EMPTY if none.",
+      "constraints": "0 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; endpoints are valid, self-loops are allowed, but no repeated ordered edges. n=0 implies m=0.",
+      "prerequisites": [
+        "Directed cycles",
+        "DFS states",
+        "Terminal vertices"
+      ],
+      "examples": [
+        {
+          "input": "7 7\n0 1\n0 2\n1 2\n1 3\n2 5\n3 0\n4 5\n",
+          "expected": "2 4 5 6",
+          "explanation": "Vertices 0,1,3 can reach a cycle; 2,4,5,6 are safe."
+        },
+        {
+          "input": "2 2\n0 1\n1 0\n",
+          "expected": "EMPTY",
+          "explanation": "Both vertices lie in a cycle."
+        },
+        {
+          "input": "3 0\n",
+          "expected": "0 1 2",
+          "explanation": "Every isolated vertex is terminal."
+        }
+      ],
+      "hints": [
+        "A safe vertex needs all outgoing neighbors safe, not merely one.",
+        "Keep active and confirmed unsafe states separate and propagate unsafety to callers."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Reverse-edge terminal elimination.",
+          "steps": [
+            "Reverse the graph and compute outgoing degree in the original.",
+            "Start a queue with all terminals.",
+            "Mark each removed vertex safe and decrement predecessor outdegrees, adding any that become zero."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n+m) reverse graph"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Four-state iterative DFS.",
+          "steps": [
+            "Use 0 unseen, 1 active, 2 safe, 3 unsafe.",
+            "Hold the cursor at a newly entered child until it is resolved.",
+            "Advance past a safe child, mark and pop current on an active/unsafe child, or mark safe after all children are resolved."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n) states and frames"
+        }
+      ],
+      "dryRun": [
+        "Vertices 0→1→3→0 contain a back edge.",
+        "Unsafety propagates from 3 to 1 to 0.",
+        "2→5 and 4→5 end at terminals; 5 and 6 have no outgoing edges."
+      ],
+      "mistakes": [
+        "Do not mark a vertex safe after finding only one safe neighbor.",
+        "Do not leave active frames marked safe after discovering a cycle."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\nvector<vector<int>> readGraph(int n,int m,bool directed,bool reverse=false){\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){\n        int u,v;cin>>u>>v;if(reverse)swap(u,v);\n        adj[u].push_back(v);if(!directed)adj[v].push_back(u);\n    }\n    return adj;\n}\n\n\nint main(){\n\n    int n,m;cin>>n>>m;auto adj=readGraph(n,m,true);vector<char> state(n);\n    for(int s=0;s<n;++s)if(!state[s]){\n        vector<pair<int,size_t>> st{{s,0}};state[s]=1;\n        while(!st.empty()){\n            int u=st.back().first;size_t& j=st.back().second;\n            if(j==adj[u].size()){state[u]=2;st.pop_back();continue;}\n            int v=adj[u][j];\n            if(state[v]==2){++j;continue;}\n            if(state[v]==1||state[v]==3){state[u]=3;st.pop_back();continue;}\n            state[v]=1;st.push_back({v,0});\n        }\n    }\n    vector<int> out;\n    for(int u=0;u<n;++u)if(state[u]==2)out.push_back(u);\n    printValues(out);\n    return 0;\n}\n",
+      "sourceCaution": "The source keeps cyclic paths marked as unsafe indirectly. This implementation uses distinct explicit active/safe/unsafe states and avoids recursion."
+    },
+    "graph-word-ladder-1": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/1_BFS_DFS/21_WordladderI.cpp",
+      "statement": "Transform beginWord to endWord by replacing exactly one letter per step, with every new word in the dictionary. Find the number of words in a shortest valid sequence.",
+      "input": "Read beginWord endWord, then integer n and n dictionary words. All words have the same length; tokens are lowercase a-z.",
+      "output": "Print the minimum sequence length counting both endpoints, or 0 if no transformation exists.",
+      "constraints": "1 ≤ word length L ≤ 10; 0 ≤ n ≤ 2,000. Dictionary duplicates may occur and are treated as one word. Each step must change exactly one character and land on a dictionary word. The initial word need not be in the dictionary. If beginWord=endWord the single-word sequence is valid even if absent from the dictionary.",
+      "prerequisites": [
+        "Unweighted shortest paths",
+        "BFS",
+        "Hash sets"
+      ],
+      "examples": [
+        {
+          "input": "hit cog\n6\nhot dot dog lot log cog\n",
+          "expected": "5",
+          "explanation": "hit hot dot dog cog is one shortest sequence of five words."
+        },
+        {
+          "input": "hit cog\n3\nhot dot dog\n",
+          "expected": "0",
+          "explanation": "The end word is absent."
+        },
+        {
+          "input": "same same\n0\n",
+          "expected": "1",
+          "explanation": "The initial word already equals the target."
+        }
+      ],
+      "hints": [
+        "Vertices are words; edges join exactly one-letter differences.",
+        "Mark words visited when enqueued, and start at length 1."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Construct all pairwise one-letter word edges.",
+          "steps": [
+            "Deduplicate dictionary and add beginWord.",
+            "Compare each pair of words to find Hamming distance one.",
+            "Run BFS from beginWord and return distance+1."
+          ],
+          "time": "O(n² L)",
+          "space": "O(n²+nL) adjacency and words"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Generate neighbors on demand with a dictionary hash set.",
+          "steps": [
+            "Seed queue with beginWord at length 1 and erase it from the unvisited set.",
+            "For each position try all other letters; if a candidate is present, erase it and enqueue at length+1.",
+            "Return on first target pop, or 0 if the queue empties."
+          ],
+          "time": "O(26 n L²) expected including string hashing",
+          "space": "O(nL) dictionary and queue"
+        }
+      ],
+      "dryRun": [
+        "At hit, generate hot at length 2.",
+        "From hot discover dot and lot at length 3.",
+        "dog/log lead to cog at length 5."
+      ],
+      "mistakes": [
+        "Do not count substitutions instead of words.",
+        "Restore the original character before trying another position."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\n\nint main(){\n\n    string beginWord,endWord;int n;cin>>beginWord>>endWord>>n;unordered_set<string> unused;\n    for(int i=0;i<n;++i){string w;cin>>w;unused.insert(w);}\n    queue<pair<string,int>> q;q.push({beginWord,1});unused.erase(beginWord);\n    while(!q.empty()){\n        auto [w,len]=q.front();q.pop();\n        if(w==endWord){cout<<len;return 0;}\n        for(size_t i=0;i<w.size();++i){\n            char old=w[i];\n            for(char c='a';c<='z';++c)if(c!=old){\n                w[i]=c;\n                if(unused.erase(w))q.push({w,len+1});\n            }\n            w[i]=old;\n        }\n    }\n    cout<<0;\n    return 0;\n}\n",
+      "sourceCaution": "The source counts words (not edges). Complexity notes include the cost of hashing strings. Duplicate dictionary words are deduplicated."
+    },
+    "graph-word-ladder-2": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/1_BFS_DFS/22_Wordladder2.cpp",
+      "statement": "Find every shortest valid sequence transforming beginWord to endWord by one-letter substitutions through dictionary words, without duplicates.",
+      "input": "Read beginWord endWord, then integer n and n dictionary words. All words have the same length; tokens are lowercase a-z.",
+      "output": "Print all shortest paths in lexicographic sequence order. Within a path separate words by spaces; separate paths by literal |. Print EMPTY if none.",
+      "constraints": "1 ≤ word length L ≤ 8; 0 ≤ n ≤ 200. Dictionary duplicates may occur and are treated as one word. Each step must change exactly one character and land on a dictionary word. The initial word need not be in the dictionary. If beginWord=endWord the single-word sequence is valid even if absent from the dictionary. If paths exist, the total number of words across all shortest sequences is at most 50,000.",
+      "prerequisites": [
+        "Word Ladder I",
+        "BFS distance DAG",
+        "Backtracking"
+      ],
+      "examples": [
+        {
+          "input": "hit cog\n6\nhot dot dog lot log cog\n",
+          "expected": "hit hot dot dog cog | hit hot lot log cog",
+          "explanation": "Both five-word paths reach cog from different parents."
+        },
+        {
+          "input": "a c\n4\na b c c\n",
+          "expected": "a c",
+          "explanation": "Direct transformation is shortest; duplicate entries do not duplicate a path."
+        },
+        {
+          "input": "same same\n0\n",
+          "expected": "same",
+          "explanation": "Only the one-word path is needed."
+        }
+      ],
+      "hints": [
+        "Keep every predecessor that attains the same shortest distance, not just the first.",
+        "Do not explore beyond the first target distance; backtrack only along shortest edges."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Store whole paths in a BFS queue.",
+          "steps": [
+            "Begin with the one-word path.",
+            "Delay deletion of newly used dictionary words until the full layer is processed.",
+            "Gather all paths that reach the target at the first target layer and sort them."
+          ],
+          "time": "Potentially exponential intermediate paths",
+          "space": "Potentially exponential queue"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "BFS of words with a predecessor DAG and backtracking.",
+          "steps": [
+            "Assign distances from beginWord; record a predecessor edge only when it yields the shortest depth of a candidate.",
+            "After target distance is known, finish all earlier-layer expansions but never expand at or beyond target depth.",
+            "Backtrack from target to beginWord through predecessor edges, reverse each path and sort lexicographically."
+          ],
+          "time": "O(26 n L² + P·L + S log(S)·D·L) expected; P total words, S sequences, D maximum sequence length",
+          "space": "O(nL + E_short L + P L) including predecessor strings and output"
+        }
+      ],
+      "dryRun": [
+        "From hit visit hot.",
+        "At layer 3 visit dot and lot, then dog and log.",
+        "Both dog and log become predecessors of cog at the same shortest distance; backtracking returns both paths."
+      ],
+      "mistakes": [
+        "Erasing a word immediately after first discovery loses alternate shortest parents.",
+        "Do not enumerate longer paths or output duplicates."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <stack>\n#include <string>\n#include <utility>\n#include <algorithm>\n#include <tuple>\n#include <set>\n#include <unordered_set>\n#include <unordered_map>\n#include <functional>\nusing namespace std;\n\nvoid printValues(const vector<int>& values){\n    if(values.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<values.size();++i){\n        if(i)cout<<' ';\n        cout<<values[i];\n    }\n}\nvoid printGroups(const vector<vector<int>>& groups){\n    if(groups.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<groups.size();++i){\n        if(i)cout<<\" | \";\n        printValues(groups[i]);\n    }\n}\n\n\n\nint main(){\n\n    string beginWord,endWord;int n;cin>>beginWord>>endWord>>n;unordered_set<string> dict;\n    for(int i=0;i<n;++i){string w;cin>>w;dict.insert(w);}\n    if(beginWord==endWord){cout<<beginWord;return 0;}\n    if(!dict.count(endWord)){cout<<\"EMPTY\";return 0;}\n    unordered_map<string,int> d;unordered_map<string,vector<string>> parents;queue<string> q;\n    d[beginWord]=0;q.push(beginWord);int goal=-1;\n    while(!q.empty()){\n        string u=q.front();q.pop();int depth=d.at(u);\n        if(goal>=0&&depth>=goal)continue;\n        string v=u;\n        for(size_t i=0;i<v.size();++i){\n            char old=v[i];\n            for(char c='a';c<='z';++c)if(c!=old){\n                v[i]=c;\n                if(!dict.count(v))continue;\n                auto [it,newWord]=d.emplace(v,depth+1);\n                if(newWord){q.push(v);if(v==endWord)goal=depth+1;}\n                if(it->second==depth+1)parents[v].push_back(u);\n            }\n            v[i]=old;\n        }\n    }\n    if(goal<0){cout<<\"EMPTY\";return 0;}\n    vector<vector<string>> paths;vector<string> path{endWord};\n    function<void(const string&)> build=[&](const string& w){\n        if(w==beginWord){paths.emplace_back(path.rbegin(),path.rend());return;}\n        // Copy each parent into the stack; references to the path vector must not survive push_back.\n        for(const string& p:parents.at(w)){\n            path.push_back(p);build(p);path.pop_back();\n        }\n    };\n    build(endWord);sort(paths.begin(),paths.end());\n    for(size_t i=0;i<paths.size();++i){\n        if(i)cout<<\" | \";\n        for(size_t j=0;j<paths[i].size();++j){if(j)cout<<' ';cout<<paths[i][j];}\n    }\n    return 0;\n}\n",
+      "sourceCaution": "Source queues complete paths and can exhaust memory. This solution stores a shortest-predecessor DAG, backtracks only shortest sequences, and sorts output. Dictionary and output bounds keep enumeration manageable."
+    }
+  }
+}

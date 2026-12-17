@@ -1,0 +1,1273 @@
+{
+  "problems": [
+    {
+      "id": "bs-lower-bound",
+      "title": "Lower bound",
+      "level": "Intermediate",
+      "description": "Find the first index whose value is at least k.",
+      "contract": "Read n, then n integers in nondecreasing order, then target k. Print a zero-based index, or n if no such element exists. 0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 2 2 4 7\n2\n",
+          "expected": "1"
+        },
+        {
+          "input": "2\n2 4\n5\n",
+          "expected": "2"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bs-upper-bound",
+      "title": "Upper bound",
+      "level": "Intermediate",
+      "description": "Find the first index whose value is strictly greater than k.",
+      "contract": "Read n, then n integers in nondecreasing order, then target k. Print a zero-based index, or n if no such element exists. 0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 2 2 4 7\n2\n",
+          "expected": "3"
+        },
+        {
+          "input": "2\n2 4\n5\n",
+          "expected": "2"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bs-insert-position",
+      "title": "Search insert position",
+      "level": "Intermediate",
+      "description": "Find the earliest position where k can be inserted while keeping the array sorted.",
+      "contract": "Read n, then n integers in nondecreasing order, then target k. Print a zero-based index, or n if no such element exists. 0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 2 2 4 7\n2\n",
+          "expected": "1"
+        },
+        {
+          "input": "2\n2 4\n5\n",
+          "expected": "2"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bs-floor",
+      "title": "Floor in a sorted array",
+      "level": "Intermediate",
+      "description": "Find the largest value not exceeding k.",
+      "contract": "Read n, then n integers in nondecreasing order, then target k. Print the value, or NONE if absent. 0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 3 7\n4\n",
+          "expected": "3"
+        },
+        {
+          "input": "1\n-1\n-1\n",
+          "expected": "-1"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "bs-ceil",
+      "title": "Ceiling in a sorted array",
+      "level": "Intermediate",
+      "description": "Find the smallest value not less than k.",
+      "contract": "Read n, then n integers in nondecreasing order, then target k. Print the value, or NONE if absent. 0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 3 7\n4\n",
+          "expected": "7"
+        },
+        {
+          "input": "1\n-1\n-1\n",
+          "expected": "-1"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "bs-first-last",
+      "title": "First and last occurrence",
+      "level": "Intermediate",
+      "description": "Find the first and last zero-based indices of k.",
+      "contract": "Read n, then n integers in nondecreasing order, then target k. Print first and last, or -1 -1 if absent. 0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 2 2 4 7\n2\n",
+          "expected": "1 2"
+        },
+        {
+          "input": "2\n2 4\n5\n",
+          "expected": "-1 -1"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "-1 -1"
+        }
+      ]
+    },
+    {
+      "id": "bs-count-occurrences",
+      "title": "Count occurrences",
+      "level": "Intermediate",
+      "description": "Find how many times k occurs.",
+      "contract": "Read n, then n integers in nondecreasing order, then target k. Print one integer count. 0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 2 2 4 7\n2\n",
+          "expected": "2"
+        },
+        {
+          "input": "2\n2 4\n5\n",
+          "expected": "0"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bs-rotated-search",
+      "title": "Search rotated sorted array",
+      "level": "Intermediate",
+      "description": "Search a rotation of a sorted array of distinct values.",
+      "contract": "Read n, the rotated array, then k. Print the zero-based target index or -1. 1 ≤ n ≤ 100000; values are between −10^9 and 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n4 5 6 1 2 3\n2\n",
+          "expected": "4"
+        },
+        {
+          "input": "3\n3 1 2\n4\n",
+          "expected": "-1"
+        },
+        {
+          "input": "1\n9\n9\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bs-rotated-duplicates",
+      "title": "Search rotated array with duplicates",
+      "level": "Intermediate",
+      "description": "Search a rotation of a sorted array with duplicates allowed.",
+      "contract": "Read n, the rotated array, then k. Print YES or NO. 1 ≤ n ≤ 100000; values are between −10^9 and 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n4 5 6 1 2 3\n2\n",
+          "expected": "YES"
+        },
+        {
+          "input": "3\n3 1 2\n4\n",
+          "expected": "NO"
+        },
+        {
+          "input": "5\n2 2 2 3 2\n3\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "bs-rotated-min",
+      "title": "Minimum in rotated array",
+      "level": "Intermediate",
+      "description": "Find the smallest value in a rotated nondecreasing array, including duplicates.",
+      "contract": "Read n followed by n integers. Print one integer. 1 ≤ n ≤ 100000; values are between −10^9 and 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n4 5 1 2 3\n",
+          "expected": "1"
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "1"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7"
+        }
+      ]
+    },
+    {
+      "id": "bs-rotation-count",
+      "title": "Rotation count",
+      "level": "Intermediate",
+      "description": "Find the number of right rotations modulo n (the index of the minimum, with distinct values).",
+      "contract": "Read n followed by n integers. Print one integer. 1 ≤ n ≤ 100000; values are between −10^9 and 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n4 5 1 2 3\n",
+          "expected": "2"
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "0"
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bs-single-sorted",
+      "title": "Single element in sorted array",
+      "level": "Intermediate",
+      "description": "Every value occurs exactly twice except one singleton. Find it in logarithmic time.",
+      "contract": "Read n followed by n integers. Print the singleton value. 1 ≤ n ≤ 100000; values are between −10^9 and 10^9. n is odd; pairs are adjacent.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 1 2 3 3\n",
+          "expected": "2"
+        },
+        {
+          "input": "1\n8\n",
+          "expected": "8"
+        },
+        {
+          "input": "3\n1 2 2\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "bs-peak",
+      "title": "Peak of a unimodal array",
+      "level": "Intermediate",
+      "description": "Find the unique peak of a strictly increasing then strictly decreasing array. Either side may be empty.",
+      "contract": "Read n followed by n integers. Print the zero-based peak index. 1 ≤ n ≤ 100000; values are between −10^9 and 10^9. Adjacent elements differ; exactly one peak exists.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n1 4 7 3 2\n",
+          "expected": "2"
+        },
+        {
+          "input": "3\n4 3 1\n",
+          "expected": "0"
+        },
+        {
+          "input": "1\n5\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bs-integer-sqrt",
+      "title": "Integer square root",
+      "level": "Intermediate",
+      "description": "Find the floor of the square root of a nonnegative integer.",
+      "contract": "Read integer x. Print the largest integer r with r² ≤ x. 0 ≤ x ≤ 10^18.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    long long x; cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "10\n",
+          "expected": "3"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        },
+        {
+          "input": "1000000000000000000\n",
+          "expected": "1000000000"
+        }
+      ]
+    },
+    {
+      "id": "bs-nth-root",
+      "title": "Exact nth root",
+      "level": "Intermediate",
+      "description": "Find a nonnegative integer r satisfying r raised to exponent p equals x.",
+      "contract": "Read x p. Print r or -1 if no exact root exists. 0 ≤ x ≤ 10^18; 1 ≤ p ≤ 60.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    long long x; int p; cin>>x>>p;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "27 3\n",
+          "expected": "3"
+        },
+        {
+          "input": "28 3\n",
+          "expected": "-1"
+        },
+        {
+          "input": "0 5\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "bs-koko",
+      "title": "Minimum banana eating speed",
+      "level": "Intermediate",
+      "description": "Find the smallest positive integer speed allowing all piles to be finished within h hours. Each hour processes at most one pile.",
+      "contract": "Read n, n pile sizes, then h. Print minimum speed, or -1 if impossible. 1 ≤ n ≤ 100000; 1 ≤ pile ≤ 10^9; 0 ≤ h ≤ 10^14.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    long long h; cin>>h;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n3 6 7 11\n8\n",
+          "expected": "4"
+        },
+        {
+          "input": "5\n30 11 23 4 20\n5\n",
+          "expected": "30"
+        },
+        {
+          "input": "3\n1 2 3\n2\n",
+          "expected": "-1"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "bs-lower-bound": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/2_lowerBound.cpp",
+      "statement": "Find the first index whose value is at least k.",
+      "input": "Read n, then n integers in nondecreasing order, then target k.",
+      "output": "Print a zero-based index, or n if no such element exists.",
+      "constraints": "0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 2 4 7\n2\n",
+          "expected": "1",
+          "explanation": "The target appears twice."
+        },
+        {
+          "input": "2\n2 4\n5\n",
+          "expected": "2",
+          "explanation": "The target exceeds the largest element."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "0",
+          "explanation": "The empty array has no values."
+        }
+      ],
+      "hints": [
+        "Start with the half-open interval [0,n).",
+        "If the midpoint fails the predicate, discard it and all indices to its left."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A false-to-true predicate over sorted indices identifies a boundary.",
+          "steps": [
+            "Start with the half-open interval [0,n).",
+            "If the midpoint fails the predicate, discard it and all indices to its left.",
+            "Otherwise retain the midpoint as a possible answer by moving r to m.",
+            "When l equals r, output that boundary."
+          ],
+          "time": "O(log(n+1))",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Start l=0,r=5 on the first sample.",
+        "At m=2, equality satisfies the predicate; move r to 2.",
+        "Converge at index 1."
+      ],
+      "mistakes": [
+        "Do not return −1 for a past-the-end boundary.",
+        "Do not confuse strict > with ≥."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint bound(const vector<int>& a, int k, bool upper) {\n    int l=0, r=static_cast<int>(a.size());\n    while(l<r){\n        int m=l+(r-l)/2;\n        if(a[m]<k || (upper && a[m]==k)) l=m+1;\n        else r=m;\n    }\n    return l;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    cout << bound(a,k,false);\n    return 0;\n}\n",
+      "sourceCaution": "The original uses STL; this lesson shows the underlying half-open search."
+    },
+    "bs-upper-bound": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/3_upperBound.cpp",
+      "statement": "Find the first index whose value is strictly greater than k.",
+      "input": "Read n, then n integers in nondecreasing order, then target k.",
+      "output": "Print a zero-based index, or n if no such element exists.",
+      "constraints": "0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 2 4 7\n2\n",
+          "expected": "3",
+          "explanation": "The target appears twice."
+        },
+        {
+          "input": "2\n2 4\n5\n",
+          "expected": "2",
+          "explanation": "The target exceeds the largest element."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "0",
+          "explanation": "The empty array has no values."
+        }
+      ],
+      "hints": [
+        "Start with the half-open interval [0,n).",
+        "If the midpoint fails the predicate, discard it and all indices to its left."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A false-to-true predicate over sorted indices identifies a boundary.",
+          "steps": [
+            "Start with the half-open interval [0,n).",
+            "If the midpoint fails the predicate, discard it and all indices to its left.",
+            "Otherwise retain the midpoint as a possible answer by moving r to m.",
+            "When l equals r, output that boundary."
+          ],
+          "time": "O(log(n+1))",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Start l=0,r=5 on the first sample.",
+        "At m=2, equality fails the strict predicate; move l to 3.",
+        "Converge at index 3."
+      ],
+      "mistakes": [
+        "Do not return −1 for a past-the-end boundary.",
+        "Do not confuse strict > with ≥."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint bound(const vector<int>& a, int k, bool upper) {\n    int l=0, r=static_cast<int>(a.size());\n    while(l<r){\n        int m=l+(r-l)/2;\n        if(a[m]<k || (upper && a[m]==k)) l=m+1;\n        else r=m;\n    }\n    return l;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    cout << bound(a,k,true);\n    return 0;\n}\n",
+      "sourceCaution": "The original uses STL; this lesson shows the underlying half-open search."
+    },
+    "bs-insert-position": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/4_searchInsertPosition.cpp",
+      "statement": "Find the earliest position where k can be inserted while keeping the array sorted.",
+      "input": "Read n, then n integers in nondecreasing order, then target k.",
+      "output": "Print a zero-based index, or n if no such element exists.",
+      "constraints": "0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 2 4 7\n2\n",
+          "expected": "1",
+          "explanation": "The target appears twice."
+        },
+        {
+          "input": "2\n2 4\n5\n",
+          "expected": "2",
+          "explanation": "The target exceeds the largest element."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "0",
+          "explanation": "The empty array has no values."
+        }
+      ],
+      "hints": [
+        "Start with the half-open interval [0,n).",
+        "If the midpoint fails the predicate, discard it and all indices to its left."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A false-to-true predicate over sorted indices identifies a boundary.",
+          "steps": [
+            "Start with the half-open interval [0,n).",
+            "If the midpoint fails the predicate, discard it and all indices to its left.",
+            "Otherwise retain the midpoint as a possible answer by moving r to m.",
+            "When l equals r, output that boundary."
+          ],
+          "time": "O(log(n+1))",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Start l=0,r=5 on the first sample.",
+        "At m=2, equality satisfies the predicate; move r to 2.",
+        "Converge at index 1."
+      ],
+      "mistakes": [
+        "Do not return −1 for a past-the-end boundary.",
+        "Do not confuse strict > with ≥."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint bound(const vector<int>& a, int k, bool upper) {\n    int l=0, r=static_cast<int>(a.size());\n    while(l<r){\n        int m=l+(r-l)/2;\n        if(a[m]<k || (upper && a[m]==k)) l=m+1;\n        else r=m;\n    }\n    return l;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    cout << bound(a,k,false);\n    return 0;\n}\n",
+      "sourceCaution": "The original insert-position file is empty; this is a new lower-bound exercise."
+    },
+    "bs-floor": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/5_floor.cpp",
+      "statement": "Find the largest value not exceeding k.",
+      "input": "Read n, then n integers in nondecreasing order, then target k.",
+      "output": "Print the value, or NONE if absent.",
+      "constraints": "0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 3 7\n4\n",
+          "expected": "3",
+          "explanation": "The neighboring values surround the target."
+        },
+        {
+          "input": "1\n-1\n-1\n",
+          "expected": "-1",
+          "explanation": "Negative one is a valid answer."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "NONE",
+          "explanation": "No candidate exists."
+        }
+      ],
+      "hints": [
+        "Find the upper bound and subtract one.",
+        "Check whether the resulting index is in range."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Convert a boundary index into a value only if it is valid.",
+          "steps": [
+            "Find the upper bound and subtract one.",
+            "Check whether the resulting index is in range.",
+            "Print the value or NONE."
+          ],
+          "time": "O(log(n+1))",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "In [1,3,7], target 4 lies between 3 and 7.",
+        "The relevant boundary is index 2.",
+        "Return the predecessor 3."
+      ],
+      "mistakes": [
+        "Do not use −1 as an absent-value sentinel when −1 is valid.",
+        "Never dereference a past-the-end index."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint bound(const vector<int>& a, int k, bool upper) {\n    int l=0, r=static_cast<int>(a.size());\n    while(l<r){\n        int m=l+(r-l)/2;\n        if(a[m]<k || (upper && a[m]==k)) l=m+1;\n        else r=m;\n    }\n    return l;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    int i=bound(a,k,true)-1;\n    if(i<0) cout<<\"NONE\"; else cout<<a[i];\n    return 0;\n}\n",
+      "sourceCaution": "Original sentinel values are ambiguous for signed data; NONE is used."
+    },
+    "bs-ceil": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/6_ceil.cpp",
+      "statement": "Find the smallest value not less than k.",
+      "input": "Read n, then n integers in nondecreasing order, then target k.",
+      "output": "Print the value, or NONE if absent.",
+      "constraints": "0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 3 7\n4\n",
+          "expected": "7",
+          "explanation": "The neighboring values surround the target."
+        },
+        {
+          "input": "1\n-1\n-1\n",
+          "expected": "-1",
+          "explanation": "Negative one is a valid answer."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "NONE",
+          "explanation": "No candidate exists."
+        }
+      ],
+      "hints": [
+        "Find the lower bound.",
+        "Check whether the resulting index is in range."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Convert a boundary index into a value only if it is valid.",
+          "steps": [
+            "Find the lower bound.",
+            "Check whether the resulting index is in range.",
+            "Print the value or NONE."
+          ],
+          "time": "O(log(n+1))",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "In [1,3,7], target 4 lies between 3 and 7.",
+        "The relevant boundary is index 2.",
+        "Return the value 7."
+      ],
+      "mistakes": [
+        "Do not use −1 as an absent-value sentinel when −1 is valid.",
+        "Never dereference a past-the-end index."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint bound(const vector<int>& a, int k, bool upper) {\n    int l=0, r=static_cast<int>(a.size());\n    while(l<r){\n        int m=l+(r-l)/2;\n        if(a[m]<k || (upper && a[m]==k)) l=m+1;\n        else r=m;\n    }\n    return l;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    int i=bound(a,k,false);\n    if(i==n) cout<<\"NONE\"; else cout<<a[i];\n    return 0;\n}\n",
+      "sourceCaution": "Original sentinel values are ambiguous for signed data; NONE is used."
+    },
+    "bs-first-last": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/7_firstLastOccurance.cpp",
+      "statement": "Find the first and last zero-based indices of k.",
+      "input": "Read n, then n integers in nondecreasing order, then target k.",
+      "output": "Print first and last, or -1 -1 if absent.",
+      "constraints": "0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 2 4 7\n2\n",
+          "expected": "1 2",
+          "explanation": "The target appears twice."
+        },
+        {
+          "input": "2\n2 4\n5\n",
+          "expected": "-1 -1",
+          "explanation": "The target exceeds the largest element."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "-1 -1",
+          "explanation": "The empty array has no values."
+        }
+      ],
+      "hints": [
+        "Find the first position ≥ k.",
+        "Find the first position > k."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Equal values occupy the half-open range [lower,upper).",
+          "steps": [
+            "Find the first position ≥ k.",
+            "Find the first position > k.",
+            "Use their difference for the count or convert the upper bound to an inclusive last index."
+          ],
+          "time": "O(log(n+1))",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,2,4,7] and k=2, lower is 1.",
+        "Upper is 3.",
+        "The output is 1 2."
+      ],
+      "mistakes": [
+        "Check for absence before printing a range.",
+        "Upper bound is exclusive."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint bound(const vector<int>& a, int k, bool upper) {\n    int l=0, r=static_cast<int>(a.size());\n    while(l<r){\n        int m=l+(r-l)/2;\n        if(a[m]<k || (upper && a[m]==k)) l=m+1;\n        else r=m;\n    }\n    return l;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    int l=bound(a,k,false),r=bound(a,k,true);\n    if(l==r) cout<<\"-1 -1\"; else cout<<l<<\" \"<<r-1;\n    return 0;\n}\n",
+      "sourceCaution": "The original first/last program prints only the first index; this exercise returns both."
+    },
+    "bs-count-occurrences": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/8_countNumberWithDuplicates.cpp",
+      "statement": "Find how many times k occurs.",
+      "input": "Read n, then n integers in nondecreasing order, then target k.",
+      "output": "Print one integer count.",
+      "constraints": "0 ≤ n ≤ 100000; values and k are between −10^9 and 10^9.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 2 4 7\n2\n",
+          "expected": "2",
+          "explanation": "The target appears twice."
+        },
+        {
+          "input": "2\n2 4\n5\n",
+          "expected": "0",
+          "explanation": "The target exceeds the largest element."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "0",
+          "explanation": "The empty array has no values."
+        }
+      ],
+      "hints": [
+        "Find the first position ≥ k.",
+        "Find the first position > k."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Equal values occupy the half-open range [lower,upper).",
+          "steps": [
+            "Find the first position ≥ k.",
+            "Find the first position > k.",
+            "Use their difference for the count or convert the upper bound to an inclusive last index."
+          ],
+          "time": "O(log(n+1))",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,2,2,4,7] and k=2, lower is 1.",
+        "Upper is 3.",
+        "The output is 2."
+      ],
+      "mistakes": [
+        "Check for absence before printing a range.",
+        "Upper bound is exclusive."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint bound(const vector<int>& a, int k, bool upper) {\n    int l=0, r=static_cast<int>(a.size());\n    while(l<r){\n        int m=l+(r-l)/2;\n        if(a[m]<k || (upper && a[m]==k)) l=m+1;\n        else r=m;\n    }\n    return l;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    int l=bound(a,k,false),r=bound(a,k,true);\n    cout<<r-l;\n    return 0;\n}\n",
+      "sourceCaution": "An empty equal range automatically has count zero."
+    },
+    "bs-rotated-search": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/9_searchInRotatedSortedArray.cpp",
+      "statement": "Search a rotation of a sorted array of distinct values.",
+      "input": "Read n, the rotated array, then k.",
+      "output": "Print the zero-based target index or -1.",
+      "constraints": "1 ≤ n ≤ 100000; values are between −10^9 and 10^9.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "6\n4 5 6 1 2 3\n2\n",
+          "expected": "4",
+          "explanation": "The target lies in the wrapped suffix."
+        },
+        {
+          "input": "3\n3 1 2\n4\n",
+          "expected": "-1",
+          "explanation": "The target is absent."
+        },
+        {
+          "input": "1\n9\n9\n",
+          "expected": "0",
+          "explanation": "A single element is found immediately."
+        }
+      ],
+      "hints": [
+        "Check the midpoint for the target.",
+        "Determine the sorted half."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "At least one half is sorted unless equal boundary values obscure it.",
+          "steps": [
+            "Check the midpoint for the target.",
+            "Determine the sorted half.",
+            "Keep the sorted half only if the target belongs to its range; otherwise search the other half."
+          ],
+          "time": "O(log n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "First sample: midpoint value 6 is not 2.",
+        "Left half [4,5,6] cannot contain 2; move l to 3.",
+        "Next midpoint is 2; return the requested result."
+      ],
+      "mistakes": [
+        "Check the midpoint before discarding endpoints.",
+        "Use inclusive bounds for the retained range."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    int l=0,r=n-1,ans=-1;\n    while(l<=r){\n        int m=l+(r-l)/2;\n        if(a[m]==k){ans=m;break;}\n        if(a[l]<=a[m]){\n            if(a[l]<=k && k<a[m]) r=m-1; else l=m+1;\n        }else{\n            if(a[m]<k && k<=a[r]) l=m+1; else r=m-1;\n        }\n    }\n    cout<<ans;\n    return 0;\n}\n",
+      "sourceCaution": "Distinct values guarantee an identifiable sorted half."
+    },
+    "bs-rotated-duplicates": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/10_searchInRotatedSortedDuplicateArray.cpp",
+      "statement": "Search a rotation of a sorted array with duplicates allowed.",
+      "input": "Read n, the rotated array, then k.",
+      "output": "Print YES or NO.",
+      "constraints": "1 ≤ n ≤ 100000; values are between −10^9 and 10^9.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "6\n4 5 6 1 2 3\n2\n",
+          "expected": "YES",
+          "explanation": "The target lies in the wrapped suffix."
+        },
+        {
+          "input": "3\n3 1 2\n4\n",
+          "expected": "NO",
+          "explanation": "The target is absent."
+        },
+        {
+          "input": "5\n2 2 2 3 2\n3\n",
+          "expected": "YES",
+          "explanation": "Equal endpoints hide the sorted half."
+        }
+      ],
+      "hints": [
+        "Check the midpoint for the target.",
+        "Determine the sorted half after shrinking ambiguous equal endpoints."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "At least one half is sorted unless equal boundary values obscure it.",
+          "steps": [
+            "Check the midpoint for the target.",
+            "Determine the sorted half after shrinking ambiguous equal endpoints.",
+            "Keep the sorted half only if the target belongs to its range; otherwise search the other half."
+          ],
+          "time": "O(n) worst case, O(log n) when halves can be discarded",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "First sample: midpoint value 6 is not 2.",
+        "Left half [4,5,6] cannot contain 2; move l to 3.",
+        "Next midpoint is 2; return the requested result."
+      ],
+      "mistakes": [
+        "Check the midpoint before discarding endpoints.",
+        "Use inclusive bounds for the retained range."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    int l=0,r=n-1,ans=-1;\n    while(l<=r){\n        int m=l+(r-l)/2;\n        if(a[m]==k){ans=m;break;}\n        if(a[l]==a[m] && a[m]==a[r]){++l;--r;continue;}\n        if(a[l]<=a[m]){\n            if(a[l]<=k && k<a[m]) r=m-1; else l=m+1;\n        }else{\n            if(a[m]<k && k<=a[r]) l=m+1; else r=m-1;\n        }\n    }\n    cout<<(ans>=0?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "Original duplicate search computes a minimum and calls a mismatched signature; this implements membership."
+    },
+    "bs-rotated-min": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/11_minimumInRoatetedArray.cpp",
+      "statement": "Find the smallest value in a rotated nondecreasing array, including duplicates.",
+      "input": "Read n followed by n integers.",
+      "output": "Print one integer.",
+      "constraints": "1 ≤ n ≤ 100000; values are between −10^9 and 10^9.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "5\n4 5 1 2 3\n",
+          "expected": "1",
+          "explanation": "The minimum is at the wrap point."
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "1",
+          "explanation": "The array is unrotated."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "7",
+          "explanation": "One element needs no search."
+        }
+      ],
+      "hints": [
+        "If a[m] > a[r], the minimum is strictly to the right.",
+        "If a[m] < a[r], retain m and search left."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Compare the midpoint with the rightmost value to retain a minimum.",
+          "steps": [
+            "If a[m] > a[r], the minimum is strictly to the right.",
+            "If a[m] < a[r], retain m and search left.",
+            "If equal, discard the rightmost duplicate; stop at l=r."
+          ],
+          "time": "O(n) worst case, O(log n) for distinct values",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [4,5,1,2,3], m=2 has value 1 < 3, so r=2.",
+        "m=1 has value 5 > 1, so l=2.",
+        "The minimum index is 2; return 1."
+      ],
+      "mistakes": [
+        "Do not drop m when it may be the minimum.",
+        "Rotation count is unambiguous only for distinct values."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint minimumIndex(const vector<int>& a) {\n    int l=0,r=static_cast<int>(a.size())-1;\n    while(l<r){\n        int m=l+(r-l)/2;\n        if(a[m]>a[r]) l=m+1;\n        else if(a[m]<a[r]) r=m;\n        else --r;\n    }\n    return l;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int i=minimumIndex(a);\n    cout<<a[i];\n    return 0;\n}\n",
+      "sourceCaution": "Rotation count uses a distinct array; minimum permits duplicates."
+    },
+    "bs-rotation-count": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/12_noOfTimesRotated.cpp",
+      "statement": "Find the number of right rotations modulo n (the index of the minimum, with distinct values).",
+      "input": "Read n followed by n integers.",
+      "output": "Print one integer.",
+      "constraints": "1 ≤ n ≤ 100000; values are between −10^9 and 10^9.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "5\n4 5 1 2 3\n",
+          "expected": "2",
+          "explanation": "The minimum is at the wrap point."
+        },
+        {
+          "input": "3\n1 2 3\n",
+          "expected": "0",
+          "explanation": "The array is unrotated."
+        },
+        {
+          "input": "1\n7\n",
+          "expected": "0",
+          "explanation": "One element needs no search."
+        }
+      ],
+      "hints": [
+        "If a[m] > a[r], the minimum is strictly to the right.",
+        "If a[m] < a[r], retain m and search left."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Compare the midpoint with the rightmost value to retain a minimum.",
+          "steps": [
+            "If a[m] > a[r], the minimum is strictly to the right.",
+            "If a[m] < a[r], retain m and search left.",
+            "If equal, discard the rightmost duplicate; stop at l=r."
+          ],
+          "time": "O(log n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [4,5,1,2,3], m=2 has value 1 < 3, so r=2.",
+        "m=1 has value 5 > 1, so l=2.",
+        "The minimum index is 2; return 2."
+      ],
+      "mistakes": [
+        "Do not drop m when it may be the minimum.",
+        "Rotation count is unambiguous only for distinct values."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint minimumIndex(const vector<int>& a) {\n    int l=0,r=static_cast<int>(a.size())-1;\n    while(l<r){\n        int m=l+(r-l)/2;\n        if(a[m]>a[r]) l=m+1;\n        else if(a[m]<a[r]) r=m;\n        else --r;\n    }\n    return l;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int i=minimumIndex(a);\n    cout<<i;\n    return 0;\n}\n",
+      "sourceCaution": "Rotation count uses a distinct array; minimum permits duplicates."
+    },
+    "bs-single-sorted": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/13_singleElementInSortedArray.cpp",
+      "statement": "Every value occurs exactly twice except one singleton. Find it in logarithmic time.",
+      "input": "Read n followed by n integers.",
+      "output": "Print the singleton value.",
+      "constraints": "1 ≤ n ≤ 100000; values are between −10^9 and 10^9. n is odd; pairs are adjacent.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 1 2 3 3\n",
+          "expected": "2",
+          "explanation": "Pairs break at index 2."
+        },
+        {
+          "input": "1\n8\n",
+          "expected": "8",
+          "explanation": "No pair comparisons needed."
+        },
+        {
+          "input": "3\n1 2 2\n",
+          "expected": "1",
+          "explanation": "The singleton is first."
+        }
+      ],
+      "hints": [
+        "Choose an even midpoint.",
+        "If the next element matches, discard that complete pair and the prefix."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Before the singleton, pairs begin at even indices; after it they begin at odd indices.",
+          "steps": [
+            "Choose an even midpoint.",
+            "If the next element matches, discard that complete pair and the prefix.",
+            "Otherwise retain the midpoint in the left search range."
+          ],
+          "time": "O(log n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,1,2,3,3], m=2.",
+        "a[2] differs from a[3], so r=2.",
+        "m=0 matches a[1], so l=2; output 2."
+      ],
+      "mistakes": [
+        "Avoid comparing a[1] in a singleton array.",
+        "Do not move by one when discarding a complete pair."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int l=0,r=n-1;\n    while(l<r){int m=l+(r-l)/2; if(m%2) --m;\n        if(a[m]==a[m+1]) l=m+2; else r=m;\n    }\n    cout<<a[l];\n    return 0;\n}\n",
+      "sourceCaution": "The original brute-force routine reads a[1] before checking n=1."
+    },
+    "bs-peak": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/14_peakElement.cpp",
+      "statement": "Find the unique peak of a strictly increasing then strictly decreasing array. Either side may be empty.",
+      "input": "Read n followed by n integers.",
+      "output": "Print the zero-based peak index.",
+      "constraints": "1 ≤ n ≤ 100000; values are between −10^9 and 10^9. Adjacent elements differ; exactly one peak exists.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 4 7 3 2\n",
+          "expected": "2",
+          "explanation": "The slope changes at 7."
+        },
+        {
+          "input": "3\n4 3 1\n",
+          "expected": "0",
+          "explanation": "The peak is first."
+        },
+        {
+          "input": "1\n5\n",
+          "expected": "0",
+          "explanation": "A singleton is a peak."
+        }
+      ],
+      "hints": [
+        "Maintain a range containing the peak.",
+        "An upward slope means the peak is to the right; otherwise retain m and search left."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "The slope between m and m+1 identifies the direction containing the peak.",
+          "steps": [
+            "Maintain a range containing the peak.",
+            "An upward slope means the peak is to the right; otherwise retain m and search left.",
+            "Stop when both bounds meet."
+          ],
+          "time": "O(log n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "First sample: m=2, 7 > 3, so r=2.",
+        "m=1, 4 < 7, so l=2.",
+        "Return index 2."
+      ],
+      "mistakes": [
+        "Only access m+1 while l<r.",
+        "Do not assume arbitrary multi-peak inputs have one canonical output."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int l=0,r=n-1;\n    while(l<r){int m=l+(r-l)/2; if(a[m]<a[m+1]) l=m+1; else r=m;}\n    cout<<l;\n    return 0;\n}\n",
+      "sourceCaution": "The original allows multiple peaks; this exercise restricts input to a unique peak for deterministic grading."
+    },
+    "bs-integer-sqrt": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/15_sqrtOfNumber.cpp",
+      "statement": "Find the floor of the square root of a nonnegative integer.",
+      "input": "Read integer x.",
+      "output": "Print the largest integer r with r² ≤ x.",
+      "constraints": "0 ≤ x ≤ 10^18.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "10\n",
+          "expected": "3",
+          "explanation": "3² ≤ 10 < 4²."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "Zero has root zero."
+        },
+        {
+          "input": "1000000000000000000\n",
+          "expected": "1000000000",
+          "explanation": "The upper boundary is an exact square."
+        }
+      ],
+      "hints": [
+        "Set the candidate range from zero to min(x,10^9).",
+        "Use an upper midpoint and test m ≤ x/m."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Binary search the monotone predicate r² ≤ x using division.",
+          "steps": [
+            "Set the candidate range from zero to min(x,10^9).",
+            "Use an upper midpoint and test m ≤ x/m.",
+            "Keep feasible m as the lower bound; otherwise reduce the upper bound."
+          ],
+          "time": "O(log(x+1))",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For x=10, l=0,r=10.",
+        "m=5 fails; r=4. m=2 succeeds; l=2.",
+        "m=3 succeeds; m=4 fails; output 3."
+      ],
+      "mistakes": [
+        "Use upper midpoint when retaining l=m.",
+        "Avoid multiplication overflow; m is positive whenever the loop runs."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\n\nint main() {\n    long long x; cin>>x;\n    long long l=0,r=min(x,1000000000LL);\n    while(l<r){long long m=l+(r-l+1)/2; if(m<=x/m) l=m; else r=m-1;}\n    cout<<l;\n    return 0;\n}\n",
+      "sourceCaution": "Original main calls brute force, which returns 1 for zero; this uses overflow-safe binary search."
+    },
+    "bs-nth-root": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/16_nthRootOfNumber.cpp",
+      "statement": "Find a nonnegative integer r satisfying r raised to exponent p equals x.",
+      "input": "Read x p.",
+      "output": "Print r or -1 if no exact root exists.",
+      "constraints": "0 ≤ x ≤ 10^18; 1 ≤ p ≤ 60.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "27 3\n",
+          "expected": "3",
+          "explanation": "3 cubed is 27."
+        },
+        {
+          "input": "28 3\n",
+          "expected": "-1",
+          "explanation": "No integer cube equals 28."
+        },
+        {
+          "input": "0 5\n",
+          "expected": "0",
+          "explanation": "Zero raised to a positive exponent is zero."
+        }
+      ],
+      "hints": [
+        "Search positive candidates from 1 to x; handle x=0 separately.",
+        "Before multiplying v by m, test v>x/m."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Compare candidate powers exactly and terminate multiplication before overflow.",
+          "steps": [
+            "Search positive candidates from 1 to x; handle x=0 separately.",
+            "Before multiplying v by m, test v>x/m.",
+            "Move left for excessive powers, right for small powers, and return m on equality."
+          ],
+          "time": "O(p log(x+1))",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For x=27,p=3, candidates 14,7,3 are examined.",
+        "14 and 7 exceed 27 before all multiplications.",
+        "3³ equals 27, so return 3, not 27."
+      ],
+      "mistakes": [
+        "Return the root, not its power.",
+        "Do not use floating point equality for exact integer roots."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\n\nint main() {\n    long long x; int p; cin>>x>>p;\n    if(x==0){cout<<0;return 0;}\n    long long l=1,r=x,ans=-1;\n    while(l<=r){long long m=l+(r-l)/2,v=1;bool over=false;\n        for(int i=0;i<p;++i){if(v>x/m){over=true;break;}v*=m;}\n        if(!over && v==x){ans=m;break;}\n        if(over) r=m-1; else l=m+1;\n    }\n    cout<<ans;\n    return 0;\n}\n",
+      "sourceCaution": "The original optimal method returns the powered value and can overflow."
+    },
+    "bs-koko": {
+      "module": "binary-search",
+      "sourcePath": "08_Binary_Search/17_kokoEatingBananas.cpp",
+      "statement": "Find the smallest positive integer speed allowing all piles to be finished within h hours. Each hour processes at most one pile.",
+      "input": "Read n, n pile sizes, then h.",
+      "output": "Print minimum speed, or -1 if impossible.",
+      "constraints": "1 ≤ n ≤ 100000; 1 ≤ pile ≤ 10^9; 0 ≤ h ≤ 10^14.",
+      "prerequisites": [
+        "Arrays and indexing",
+        "Binary search invariant"
+      ],
+      "examples": [
+        {
+          "input": "4\n3 6 7 11\n8\n",
+          "expected": "4",
+          "explanation": "Speed 4 takes eight hours."
+        },
+        {
+          "input": "5\n30 11 23 4 20\n5\n",
+          "expected": "30",
+          "explanation": "One hour per pile requires speed 30."
+        },
+        {
+          "input": "3\n1 2 3\n2\n",
+          "expected": "-1",
+          "explanation": "Too few hours for three piles."
+        }
+      ],
+      "hints": [
+        "Check h≥n, because every nonempty pile needs one hour.",
+        "At each candidate speed, sum integer ceiling divisions over all piles."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Hours required is nonincreasing as speed increases. Search the first feasible speed.",
+          "steps": [
+            "Check h≥n, because every nonempty pile needs one hour.",
+            "At each candidate speed, sum integer ceiling divisions over all piles.",
+            "If feasible retain the speed and search smaller; otherwise increase speed."
+          ],
+          "time": "O(n log M), M=max pile",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [3,6,7,11], h=8, speed 6 needs 6 hours.",
+        "Speed 3 needs 10 hours; it is too slow.",
+        "Speed 4 needs 1+2+2+3=8 hours, and 3 fails."
+      ],
+      "mistakes": [
+        "Do not pass n instead of h to the solver.",
+        "Use 64-bit total hours and integer ceiling division."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    long long h; cin>>h;\n    if(h<n){cout<<-1;return 0;}\n    int l=1,r=*max_element(a.begin(),a.end());\n    while(l<r){int m=l+(r-l)/2;long long hours=0;\n        for(int x:a) hours+=(static_cast<long long>(x)+m-1)/m;\n        if(hours<=h) r=m; else l=m+1;\n    }\n    cout<<l;\n    return 0;\n}\n",
+      "sourceCaution": "Original main passes the pile count instead of the hour limit."
+    }
+  }
+}

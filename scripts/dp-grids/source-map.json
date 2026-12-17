@@ -1,0 +1,30 @@
+[
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/7_NinjasTraining.cpp",
+    "sha": "66647a0fffa8ec3b9a435b3a79e27161edb2c3ec"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/8_UniquePath.cpp",
+    "sha": "348eb3c8c7406347ec0dba8f241f3e735b75f669"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/9_UniquePaths2.cpp",
+    "sha": "72cb7db7bef62f643aa4244ffb3d30ecd99a7a81"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/10_MinimumPathSum.cpp",
+    "sha": "13fe7c7276b63dbe33732826d8e3fd49940e0b35"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/11_Triangle.cpp",
+    "sha": "03e9633e3bddc48373833f7d267ebfb20374fcfd"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/12_MinimumFallingPathSum.cpp",
+    "sha": "01fc0aedcdb72efd9614418e0492e038c621daea"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/13_CherryPickup2.cpp",
+    "sha": "a8b4535308ccdb1c5c6b38cd41a61b4e8322c418"
+  }
+]

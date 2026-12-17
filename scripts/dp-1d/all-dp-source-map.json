@@ -1,0 +1,234 @@
+[
+  {
+    "path": "19_DP/1_DP_1D/1_fibonacci.cpp",
+    "sha": "6e40465b96a19b54a6ed7e3b0edd491a6eee5f9f"
+  },
+  {
+    "path": "19_DP/1_DP_1D/2_ClimbingStairs.cpp",
+    "sha": "f4c1c10782038a3d7358f5c0e39ff401666547d0"
+  },
+  {
+    "path": "19_DP/1_DP_1D/3_FrogJump.cpp",
+    "sha": "92c685be9df9c1eb5e19bda39bf68f7772718bd4"
+  },
+  {
+    "path": "19_DP/1_DP_1D/4_FrogJumpWithK.cpp",
+    "sha": "6132b71e3bd2503f884effd79c7fe8d5425ac4cb"
+  },
+  {
+    "path": "19_DP/1_DP_1D/5_MaximumSumOfNonAdjacentElements.cpp",
+    "sha": "7d33526c203fef36d6665764da12051a87835dea"
+  },
+  {
+    "path": "19_DP/1_DP_1D/6_HouseRobber2.cpp",
+    "sha": "79da2859aa23f8322b19117aa40f789e9c9e9f3f"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/10_MinimumPathSum.cpp",
+    "sha": "13fe7c7276b63dbe33732826d8e3fd49940e0b35"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/11_Triangle.cpp",
+    "sha": "03e9633e3bddc48373833f7d267ebfb20374fcfd"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/12_MinimumFallingPathSum.cpp",
+    "sha": "01fc0aedcdb72efd9614418e0492e038c621daea"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/13_CherryPickup2.cpp",
+    "sha": "a8b4535308ccdb1c5c6b38cd41a61b4e8322c418"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/7_NinjasTraining.cpp",
+    "sha": "66647a0fffa8ec3b9a435b3a79e27161edb2c3ec"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/8_UniquePath.cpp",
+    "sha": "348eb3c8c7406347ec0dba8f241f3e735b75f669"
+  },
+  {
+    "path": "19_DP/2_DP_2D_3D_Grids/9_UniquePaths2.cpp",
+    "sha": "72cb7db7bef62f643aa4244ffb3d30ecd99a7a81"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/14_SubsetSumProblem.cpp",
+    "sha": "c98696f886f4d2e36f37ab26a0d522cc18863011"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/15_PartitionEqualSubsetSum.cpp",
+    "sha": "e999ddf7d543a029bc9fcce27e76557721c46204"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/16_MinimumSumPartition.cpp",
+    "sha": "4d083f23b1d70197e1c3fdf9cec11acabbcb59d9"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/17_CountsSubsetswWthSumK.cpp",
+    "sha": "528cd9f89577ae5f33bbec827d302b6d0c01a775"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/18_CountPartitionsWithGivenDifference.cpp",
+    "sha": "8f483f0d08ebf6061efbc5e7573bc69ade590e24"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/19_TargetSum.cpp",
+    "sha": "f9c18a67285481a90b8650f12d46471eb4011956"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/20_01Knapsack.cpp",
+    "sha": "de108406a63046c38e05356b704d3c7a77ee2f91"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/21_CoinChange.cpp",
+    "sha": "06435d87e071a8405fd56769602edf243b3a2442"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/22_CoinChange2.cpp",
+    "sha": "62d6b6ac5dcd3bded5777bdb14acabe4c02f120e"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/23_UnboundedKnapsack.cpp",
+    "sha": "0833b27d80e0ac0d8ef273b92b30611da69e921e"
+  },
+  {
+    "path": "19_DP/3_DP_Subsequences/24_RodCuttingProblem.cpp",
+    "sha": "f12d579281c527557125ee24a278069e6aa09427"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/25_LongestCommonSubsequence.cpp",
+    "sha": "d42b0744009fe28769422f2f8664c12e6f85c09f"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/26_LCSprint.cpp",
+    "sha": "b2da2d66147eace7fb6a18b3f793c60db574f3ff"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/27_LongestCommonSubstring.cpp",
+    "sha": "aee3d6e017a36a0b1fed2706587f26c091cf1e14"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/28_LongestPalindromicSubsequence.cpp",
+    "sha": "c30c668c26983353dc9767da821aea2dae7213a7"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/29_MinInsertionToMakeStringPalindrome.cpp",
+    "sha": "ed9c083645f05d0645acd5f1627b985bbda578c6"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/30_MinDelationToMakeSameString.cpp",
+    "sha": "7d92e93c67b9d384364b4d6e862c4a815add97f7"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/31_ConvertStringAtoB.cpp",
+    "sha": "0d80bd4251069ec5932903c492a871f667141356"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/32_ShortestCommonSupersequence.cpp",
+    "sha": "3be4da8c4130112ebbfafcba1f08b9b74b6e4fa8"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/33_Distinctsubsequences.cpp",
+    "sha": "418e62811a33f0c22614d13f323e2904273effd9"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/34_EditDistance.cpp",
+    "sha": "80f7c067095fcca382ec5ee074fa13884402dbab"
+  },
+  {
+    "path": "19_DP/4_DP_Strings/35_WildcardMatching.cpp",
+    "sha": "17764a640925ba902af1123f698f18f25bd28ce3"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/36_BestTimetoBuyandSellStock.cpp",
+    "sha": "f320fde45f94d5aad0bdb0b7851cb4c01d4bd390"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/37_BestTimetoBuyandSellStock2.cpp",
+    "sha": "77926ae7d815ed6c1902173afa5eedf90f07f96c"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/38_BestTimetoBuyandSellStock3.cpp",
+    "sha": "83ffed2536bc168a4cc5681616d61730c0c23876"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/39_BestTimetoBuyandSellStock3Method2.cpp",
+    "sha": "6d81ea757cb6d29d8caec07898264b6f3a99c441"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/40_BestTimetoBuyandSellStock4.cpp",
+    "sha": "1629a76bb105276a5d8a3baea777b5e503aca74a"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/41_BestTimeToBuyAndSellStockWithCooldown.cpp",
+    "sha": "a3965e98d40e8177642bbf87a1cab077bc543116"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/42_BestTimetoBuyAndSellStockWithTransactionFee.cpp",
+    "sha": "a441303000cc4fe718c0ee82088e37400db778ca"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/43_LongestIncreasingSubsequence.cpp",
+    "sha": "e99cc660ef53a613f9afb538dbd06e52de77b8a7"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/44_LongestIncreasingSubsequenceMethod2.cpp",
+    "sha": "776bd63a27986b521a3fa1ef2857e88837026eb7"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/45_LongestIncreasingSubsequenceMethod3.cpp",
+    "sha": "832a471b6d3ac7dbc55b21d22494dc61f2de9ddf"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/46_PrintLIS.cpp",
+    "sha": "b93f32945384cc54792d1b02eed30d3c0baeb876"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/47_LargestDivisibleSubset.cpp",
+    "sha": "ed47cbff02297ed2720444224ef041b47fdf93f8"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/48_LongestStringChain.cpp",
+    "sha": "5549e6ef5bcad3f6247e369d9655042d31071597"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/49_LongestBitonicSubsequence.cpp",
+    "sha": "22d40e466c0d23c8104fcb1f35ed8ba97930acd8"
+  },
+  {
+    "path": "19_DP/6_DP_LIS/50_NumberOfLongestIncreasingSubsequence.cpp",
+    "sha": "9f1d51648c944415d977e141620ce49f1521fe6e"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/51_MatrixChainMultiplication.cpp",
+    "sha": "2d08fb6c9f07d49d52edbcdf43092bf8c460cb14"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/52_MinimumCostToCutStick.cpp",
+    "sha": "9b9b68131c0f85a97eab519ece622f1feb63af28"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/53_BurstBalloons.cpp",
+    "sha": "abc640064de66bc52277bf63e375d3944e8dfa10"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/54_EvaluateBooleanExpressionTrue.cpp",
+    "sha": "563d7bd03ba98d0088bf60ef2358649a12e249d6"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/55_PalindromePartitioningII.cpp",
+    "sha": "42e4992ae58e8bcf6c556861238688616406022f"
+  },
+  {
+    "path": "19_DP/7_DP_MCM_Partition/56_PartitionArrayForMaximumSum.cpp",
+    "sha": "ad3a6a88a26efd76e0fe9dc11718d018e0d35a2b"
+  },
+  {
+    "path": "19_DP/8_DP_Squares/56_MaximumRectangle.cpp",
+    "sha": "b010756dbf105cefa94fe942348b3b9b5bad1afe"
+  },
+  {
+    "path": "19_DP/8_DP_Squares/57_CountSquareSubmatricesWithAllOnes.cpp",
+    "sha": "1c0024b27c8eeab99dc02cb5cddb9c9d43982bad"
+  }
+]

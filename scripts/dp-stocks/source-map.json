@@ -1,0 +1,30 @@
+[
+  {
+    "path": "19_DP/5_DP_Stocks/36_BestTimetoBuyandSellStock.cpp",
+    "sha": "f320fde45f94d5aad0bdb0b7851cb4c01d4bd390"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/37_BestTimetoBuyandSellStock2.cpp",
+    "sha": "77926ae7d815ed6c1902173afa5eedf90f07f96c"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/38_BestTimetoBuyandSellStock3.cpp",
+    "sha": "83ffed2536bc168a4cc5681616d61730c0c23876"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/39_BestTimetoBuyandSellStock3Method2.cpp",
+    "sha": "6d81ea757cb6d29d8caec07898264b6f3a99c441"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/40_BestTimetoBuyandSellStock4.cpp",
+    "sha": "1629a76bb105276a5d8a3baea777b5e503aca74a"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/41_BestTimeToBuyAndSellStockWithCooldown.cpp",
+    "sha": "a3965e98d40e8177642bbf87a1cab077bc543116"
+  },
+  {
+    "path": "19_DP/5_DP_Stocks/42_BestTimetoBuyAndSellStockWithTransactionFee.cpp",
+    "sha": "a441303000cc4fe718c0ee82088e37400db778ca"
+  }
+]

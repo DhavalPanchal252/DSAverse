@@ -1,0 +1,1112 @@
+{
+  "problems": [
+    {
+      "id": "strings-remove-outer-parentheses",
+      "title": "Remove outermost parentheses",
+      "level": "Foundation",
+      "description": "Split a valid parentheses string into primitive balanced components and remove the first opening and last closing parenthesis from every component.",
+      "contract": "Read one complete line. Print the resulting string, or NONE if it is empty. 0 ≤ length ≤ 100000; input is balanced and consists only of ( and ).",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s; getline(cin,s);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "(()())(())\n",
+          "expected": "()()()"
+        },
+        {
+          "input": "()()\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "((()))\n",
+          "expected": "(())"
+        }
+      ]
+    },
+    {
+      "id": "strings-reverse-words",
+      "title": "Reverse words in a string",
+      "level": "Foundation",
+      "description": "Reverse the order of words without reversing the characters within a word. Remove leading and trailing spaces and collapse repeated spaces.",
+      "contract": "Read one complete line. Print the reversed words separated by one space, or NONE if no words exist. 0 ≤ length ≤ 100000; words contain English letters or digits; separators are ASCII spaces.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s; getline(cin,s);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "  hello   world  \n",
+          "expected": "world hello"
+        },
+        {
+          "input": "DSA\n",
+          "expected": "DSA"
+        },
+        {
+          "input": "   \n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "strings-largest-odd",
+      "title": "Largest odd number in a string",
+      "level": "Foundation",
+      "description": "Find the numerically largest odd integer represented by a nonempty contiguous substring of the digit string. The input has no leading zeros unless it is exactly 0.",
+      "contract": "Read one complete line. Print that substring, or NONE when no odd digit exists. 1 ≤ length ≤ 100000; decimal digits only; no leading zeros except the single digit 0.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s; getline(cin,s);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "35420\n",
+          "expected": "35"
+        },
+        {
+          "input": "4206\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "9\n",
+          "expected": "9"
+        }
+      ]
+    },
+    {
+      "id": "strings-common-prefix",
+      "title": "Longest common prefix",
+      "level": "Intermediate",
+      "description": "Find the longest string that is a prefix of every input word.",
+      "contract": "Read n on the first line, then n complete lines (empty words allowed). Print the common prefix, or NONE if it is empty or n=0. 0 ≤ n ≤ 1000; lowercase letters; total word length ≤ 100000.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    int n; cin>>n; cin.ignore(numeric_limits<streamsize>::max(),'\\n');\n    vector<string> a(n); for(auto& x:a)getline(cin,x);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\nflower\nflow\nflight\n",
+          "expected": "fl"
+        },
+        {
+          "input": "3\ndog\nracecar\ncar\n",
+          "expected": "NONE"
+        },
+        {
+          "input": "2\nabc\n\n",
+          "expected": "NONE"
+        }
+      ]
+    },
+    {
+      "id": "strings-isomorphic",
+      "title": "Isomorphic strings",
+      "level": "Intermediate",
+      "description": "Decide whether a one-to-one character mapping transforms the first string into the second, preserving positions.",
+      "contract": "Read two complete lines, one string per line. Print YES or NO. Each string has 0 to 100000 printable ASCII characters (including spaces); comparisons are case-sensitive.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s,t; getline(cin,s); getline(cin,t);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "egg\nadd\n",
+          "expected": "YES"
+        },
+        {
+          "input": "foo\nbar\n",
+          "expected": "NO"
+        },
+        {
+          "input": "ab\naa\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "strings-rotation",
+      "title": "Check rotated string",
+      "level": "Intermediate",
+      "description": "Determine whether the second string is a cyclic rotation of the first, allowing zero rotations.",
+      "contract": "Read two complete lines, one string per line. Print YES or NO. Each string has 0 to 100000 printable ASCII characters (including spaces); comparisons are case-sensitive.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s,t; getline(cin,s); getline(cin,t);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abcde\ncdeab\n",
+          "expected": "YES"
+        },
+        {
+          "input": "abcde\nabced\n",
+          "expected": "NO"
+        },
+        {
+          "input": "\n\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "strings-anagram",
+      "title": "Valid anagram",
+      "level": "Foundation",
+      "description": "Determine whether two strings contain exactly the same characters with the same multiplicities, regardless of order.",
+      "contract": "Read two complete lines, one string per line. Print YES or NO. Each string has 0 to 100000 printable ASCII characters (including spaces); comparisons are case-sensitive.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s,t; getline(cin,s); getline(cin,t);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "listen\nsilent\n",
+          "expected": "YES"
+        },
+        {
+          "input": "rat\ncar\n",
+          "expected": "NO"
+        },
+        {
+          "input": "Aa\naa\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "strings-frequency-sort",
+      "title": "Sort characters by frequency",
+      "level": "Intermediate",
+      "description": "Group equal characters and order groups by decreasing frequency. Break ties by ascending ASCII character value.",
+      "contract": "Read one complete line. Print the grouped string, or NONE for empty input. 0 ≤ length ≤ 100000; only ASCII English letters and digits.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s; getline(cin,s);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "tree\n",
+          "expected": "eert"
+        },
+        {
+          "input": "cccaaa\n",
+          "expected": "aaaccc"
+        },
+        {
+          "input": "A1a1\n",
+          "expected": "11Aa"
+        }
+      ]
+    },
+    {
+      "id": "strings-parentheses-depth",
+      "title": "Maximum nesting depth",
+      "level": "Foundation",
+      "description": "Find the maximum number of simultaneously open parentheses in a valid expression. Ignore all other characters.",
+      "contract": "Read one complete line. Print the maximum depth as an integer. 0 ≤ length ≤ 100000; printable ASCII; parentheses are balanced.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s; getline(cin,s);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "(1+(2*3)+((8)/4))+1\n",
+          "expected": "3"
+        },
+        {
+          "input": "1 + 2\n",
+          "expected": "0"
+        },
+        {
+          "input": "()()\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "strings-roman-to-int",
+      "title": "Roman numeral to integer",
+      "level": "Foundation",
+      "description": "Convert a valid canonical Roman numeral to its decimal value. The six subtractive pairs are IV, IX, XL, XC, CD and CM.",
+      "contract": "Read one complete line. Print the integer value. Canonical uppercase Roman numerals representing integers from 1 to 3999.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s; getline(cin,s);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "III\n",
+          "expected": "3"
+        },
+        {
+          "input": "MCMXCIV\n",
+          "expected": "1994"
+        },
+        {
+          "input": "XL\n",
+          "expected": "40"
+        }
+      ]
+    },
+    {
+      "id": "strings-atoi",
+      "title": "String to integer (iterative ATOI)",
+      "level": "Intermediate",
+      "description": "Parse a decimal signed integer from the start of a line: skip leading ASCII spaces, consume one optional sign, then consume consecutive digits. Stop at the first other character. Clamp outside signed 32-bit range.",
+      "contract": "Read one complete line. Print the parsed integer; print 0 if no digits are consumed. 0 ≤ length ≤ 100000; printable ASCII.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s; getline(cin,s);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "   -42xyz\n",
+          "expected": "-42"
+        },
+        {
+          "input": "2147483648\n",
+          "expected": "2147483647"
+        },
+        {
+          "input": "words 987\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "strings-exact-k-distinct",
+      "title": "Count substrings with exactly K distinct characters",
+      "level": "Intermediate",
+      "description": "Count nonempty contiguous substrings containing exactly k distinct lowercase letters. Count different index intervals separately even when their text is identical.",
+      "contract": "Read s on the first line and k on the next line. Print the count as a 64-bit integer. 0 ≤ length ≤ 100000; characters are lowercase English letters. 0 ≤ k ≤ 26.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s; getline(cin,s);\n    int k;cin>>k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "pqpqs\n2\n",
+          "expected": "7"
+        },
+        {
+          "input": "aaa\n1\n",
+          "expected": "6"
+        },
+        {
+          "input": "abc\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "strings-beauty-sum",
+      "title": "Sum of beauty of all substrings",
+      "level": "Intermediate",
+      "description": "The beauty of a nonempty substring is the largest frequency minus the smallest positive frequency among characters present in it. Sum this over every nonempty substring.",
+      "contract": "Read one complete line. Print the total beauty. 0 ≤ length ≤ 500; lowercase English letters only.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s; getline(cin,s);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "aabcb\n",
+          "expected": "5"
+        },
+        {
+          "input": "aaaa\n",
+          "expected": "0"
+        },
+        {
+          "input": "abc\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "strings-longest-palindrome",
+      "title": "Longest palindromic substring",
+      "level": "Intermediate",
+      "description": "Find the longest contiguous substring that reads the same forward and backward. If several have the same maximum length, return the one with the smallest starting index.",
+      "contract": "Read one complete line. Print the chosen substring or NONE for empty input. 0 ≤ length ≤ 2000; lowercase English letters only.",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nint main() {\n    string s; getline(cin,s);\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "babad\n",
+          "expected": "bab"
+        },
+        {
+          "input": "cbbd\n",
+          "expected": "bb"
+        },
+        {
+          "input": "\n",
+          "expected": "NONE"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "strings-remove-outer-parentheses": {
+      "module": "strings",
+      "sourcePath": "09_Strings/1_removeOutermostParentheses.cpp",
+      "statement": "Split a valid parentheses string into primitive balanced components and remove the first opening and last closing parenthesis from every component.",
+      "input": "Read one complete line.",
+      "output": "Print the resulting string, or NONE if it is empty.",
+      "constraints": "0 ≤ length ≤ 100000; input is balanced and consists only of ( and ).",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "(()())(())\n",
+          "expected": "()()()",
+          "explanation": "The primitive interiors are ()() and ()."
+        },
+        {
+          "input": "()()\n",
+          "expected": "NONE",
+          "explanation": "Both primitive pairs disappear."
+        },
+        {
+          "input": "((()))\n",
+          "expected": "(())",
+          "explanation": "Only the first and last parentheses are removed."
+        }
+      ],
+      "hints": [
+        "Track nesting depth starting at zero.",
+        "For an opening parenthesis, append only if the old depth is positive."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A primitive begins at depth zero and ends when depth returns to zero. Skip only those two boundary characters.",
+          "steps": [
+            "Track nesting depth starting at zero.",
+            "For an opening parenthesis, append only if the old depth is positive.",
+            "For a closing parenthesis, decrement depth first, then append only if depth remains positive."
+          ],
+          "time": "O(n)",
+          "space": "O(1) excluding the output string"
+        }
+      ],
+      "dryRun": [
+        "For (()())(()), the first opening changes depth 0→1 and is skipped.",
+        "The interior ()() stays because its parentheses are nested.",
+        "When depth returns to zero, skip the closing; repeat for the next primitive."
+      ],
+      "mistakes": [
+        "Do not remove only the first and last characters of the whole input.",
+        "Use the correct depth before opening and after closing."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s; getline(cin,s);\n    int depth=0;\n    string result;\n    for(char c:s){\n        if(c=='('){if(depth>0)result+=c;++depth;}\n        else{--depth;if(depth>0)result+=c;}\n    }\n    cout<<(result.empty()?\"NONE\":result);\n    return 0;\n}\n",
+      "sourceCaution": "Adds an explicit empty-output sentinel for the existing checker."
+    },
+    "strings-reverse-words": {
+      "module": "strings",
+      "sourcePath": "09_Strings/2_reverseWord.cpp",
+      "statement": "Reverse the order of words without reversing the characters within a word. Remove leading and trailing spaces and collapse repeated spaces.",
+      "input": "Read one complete line.",
+      "output": "Print the reversed words separated by one space, or NONE if no words exist.",
+      "constraints": "0 ≤ length ≤ 100000; words contain English letters or digits; separators are ASCII spaces.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "  hello   world  \n",
+          "expected": "world hello",
+          "explanation": "The two words are reversed and spaces normalized."
+        },
+        {
+          "input": "DSA\n",
+          "expected": "DSA",
+          "explanation": "A single word stays the same."
+        },
+        {
+          "input": "   \n",
+          "expected": "NONE",
+          "explanation": "There are no words."
+        }
+      ],
+      "hints": [
+        "Reverse the complete input to reverse word order.",
+        "Find each maximal non-space run and reverse its characters."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Reverse the whole string, then reverse each word and compact the spaces using a write cursor.",
+          "steps": [
+            "Reverse the complete input to reverse word order.",
+            "Find each maximal non-space run and reverse its characters.",
+            "Copy runs toward the front, adding exactly one separator between words, then resize."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary beyond the mutable input"
+        }
+      ],
+      "dryRun": [
+        "Input \"  hello   world  \" becomes \"  dlrow   olleh  \".",
+        "Reverse dlrow and olleh separately to restore their spelling.",
+        "Compact to \"world hello\"."
+      ],
+      "mistakes": [
+        "Use getline rather than cin >> s to read spaces.",
+        "Do not write a leading separator or read past the end."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s; getline(cin,s);\n    reverse(s.begin(),s.end());\n    size_t read=0,write=0;\n    while(read<s.size()){\n        while(read<s.size()&&s[read]==' ')++read;\n        if(read==s.size())break;\n        size_t end=read;\n        while(end<s.size()&&s[end]!=' ')++end;\n        reverse(s.begin()+read,s.begin()+end);\n        if(write!=0)s[write++]=' ';\n        while(read<end)s[write++]=s[read++];\n    }\n    s.resize(write);\n    cout<<(s.empty()?\"NONE\":s);\n    return 0;\n}\n",
+      "sourceCaution": "Clarifies that spaces, not arbitrary Unicode whitespace, are separators."
+    },
+    "strings-largest-odd": {
+      "module": "strings",
+      "sourcePath": "09_Strings/3_largestOddNum.cpp",
+      "statement": "Find the numerically largest odd integer represented by a nonempty contiguous substring of the digit string. The input has no leading zeros unless it is exactly 0.",
+      "input": "Read one complete line.",
+      "output": "Print that substring, or NONE when no odd digit exists.",
+      "constraints": "1 ≤ length ≤ 100000; decimal digits only; no leading zeros except the single digit 0.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "35420\n",
+          "expected": "35",
+          "explanation": "The longest prefix ending in an odd digit is 35."
+        },
+        {
+          "input": "4206\n",
+          "expected": "NONE",
+          "explanation": "All digits are even."
+        },
+        {
+          "input": "9\n",
+          "expected": "9",
+          "explanation": "The single digit is already odd."
+        }
+      ],
+      "hints": [
+        "Scan backward for the last odd digit.",
+        "Discard every trailing even digit."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "An odd integer ends with an odd digit. For a fixed endpoint, keeping the whole prefix cannot decrease its numeric value; the rightmost odd endpoint gives the largest such prefix.",
+          "steps": [
+            "Scan backward for the last odd digit.",
+            "Discard every trailing even digit.",
+            "Return the remaining prefix; if no odd digit exists, print NONE."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary beyond the input"
+        }
+      ],
+      "dryRun": [
+        "In 35420, discard 0, 2 and 4.",
+        "The digit 5 is odd, so stop.",
+        "The remaining prefix is 35."
+      ],
+      "mistakes": [
+        "Do not convert a long digit string to an integer.",
+        "Do not choose the largest individual odd digit instead of a prefix."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s; getline(cin,s);\n    while(!s.empty()&&(s.back()-'0')%2==0)s.pop_back();\n    cout<<(s.empty()?\"NONE\":s);\n    return 0;\n}\n",
+      "sourceCaution": "Uses digit subtraction rather than relying on the parity of character codes."
+    },
+    "strings-common-prefix": {
+      "module": "strings",
+      "sourcePath": "09_Strings/4_longestCommonPrefix.cpp",
+      "statement": "Find the longest string that is a prefix of every input word.",
+      "input": "Read n on the first line, then n complete lines (empty words allowed).",
+      "output": "Print the common prefix, or NONE if it is empty or n=0.",
+      "constraints": "0 ≤ n ≤ 1000; lowercase letters; total word length ≤ 100000.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "3\nflower\nflow\nflight\n",
+          "expected": "fl",
+          "explanation": "All words share fl, then differ."
+        },
+        {
+          "input": "3\ndog\nracecar\ncar\n",
+          "expected": "NONE",
+          "explanation": "No first character is shared."
+        },
+        {
+          "input": "2\nabc\n\n",
+          "expected": "NONE",
+          "explanation": "An empty word forces an empty prefix."
+        }
+      ],
+      "hints": [
+        "Start with the length of the first word.",
+        "For each word, compare up to the smaller of its length and the current prefix length."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Keep the length of the prefix common to all words processed so far. Each new word can only shorten it.",
+          "steps": [
+            "Start with the length of the first word.",
+            "For each word, compare up to the smaller of its length and the current prefix length.",
+            "Replace the length with the first mismatch position; print that prefix."
+          ],
+          "time": "O(T+n), T=total characters",
+          "space": "O(1) auxiliary excluding output and input words"
+        }
+      ],
+      "dryRun": [
+        "With flower, prefix length is 6.",
+        "After flow, prefix length is 4.",
+        "With flight, mismatch at index 2 leaves fl."
+      ],
+      "mistakes": [
+        "Check both string lengths before indexing.",
+        "Do not return a substring that appears in the middle of a word."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    int n; cin>>n; cin.ignore(numeric_limits<streamsize>::max(),'\\n');\n    vector<string> a(n); for(auto& x:a)getline(cin,x);\n    if(a.empty()){cout<<\"NONE\";return 0;}\n    size_t len=a[0].size();\n    for(int i=1;i<n;++i){\n        len=min(len,a[i].size());size_t j=0;\n        while(j<len&&a[0][j]==a[i][j])++j;\n        len=j;\n    }\n    cout<<(len?a[0].substr(0,len):\"NONE\");\n    return 0;\n}\n",
+      "sourceCaution": "Avoids indexing the shorter sorted endpoint; also supports empty words."
+    },
+    "strings-isomorphic": {
+      "module": "strings",
+      "sourcePath": "09_Strings/5_isomorphicString.cpp",
+      "statement": "Decide whether a one-to-one character mapping transforms the first string into the second, preserving positions.",
+      "input": "Read two complete lines, one string per line.",
+      "output": "Print YES or NO.",
+      "constraints": "Each string has 0 to 100000 printable ASCII characters (including spaces); comparisons are case-sensitive.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "egg\nadd\n",
+          "expected": "YES",
+          "explanation": "e maps to a and g maps to d."
+        },
+        {
+          "input": "foo\nbar\n",
+          "expected": "NO",
+          "explanation": "The two o positions would need different targets."
+        },
+        {
+          "input": "ab\naa\n",
+          "expected": "NO",
+          "explanation": "Two distinct source characters cannot map to a."
+        }
+      ],
+      "hints": [
+        "Reject unequal lengths.",
+        "For each pair of characters, check both existing mapping directions."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A mapping must be consistent in both directions; use two fixed tables.",
+          "steps": [
+            "Reject unequal lengths.",
+            "For each pair of characters, check both existing mapping directions.",
+            "Record the mapping if compatible and finish with YES."
+          ],
+          "time": "O(n)",
+          "space": "O(1) for fixed ASCII alphabet"
+        }
+      ],
+      "dryRun": [
+        "At e/a, record e→a and a→e.",
+        "At g/d, record g→d and d→g.",
+        "The repeated g/d agrees, so egg and add are isomorphic."
+      ],
+      "mistakes": [
+        "One forward map does not prevent two sources mapping to the same target.",
+        "Check lengths before reading corresponding characters."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s,t; getline(cin,s); getline(cin,t);\n    if(s.size()!=t.size()){cout<<\"NO\";return 0;}\n    array<int,128> a,b;a.fill(-1);b.fill(-1);\n    for(size_t i=0;i<s.size();++i){\n        unsigned char x=s[i],y=t[i];\n        if((a[x]!=-1&&a[x]!=y)||(b[y]!=-1&&b[y]!=x)){cout<<\"NO\";return 0;}\n        a[x]=y;b[y]=x;\n    }\n    cout<<\"YES\";\n    return 0;\n}\n",
+      "sourceCaution": "Adds missing length validation and fixed character indexing."
+    },
+    "strings-rotation": {
+      "module": "strings",
+      "sourcePath": "09_Strings/6_checkRotatedString.cpp",
+      "statement": "Determine whether the second string is a cyclic rotation of the first, allowing zero rotations.",
+      "input": "Read two complete lines, one string per line.",
+      "output": "Print YES or NO.",
+      "constraints": "Each string has 0 to 100000 printable ASCII characters (including spaces); comparisons are case-sensitive.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Prefix function (KMP)"
+      ],
+      "examples": [
+        {
+          "input": "abcde\ncdeab\n",
+          "expected": "YES",
+          "explanation": "Rotating left twice yields cdeab."
+        },
+        {
+          "input": "abcde\nabced\n",
+          "expected": "NO",
+          "explanation": "No cyclic shift changes the order that way."
+        },
+        {
+          "input": "\n\n",
+          "expected": "YES",
+          "explanation": "Two empty strings match with zero rotations."
+        }
+      ],
+      "hints": [
+        "Reject unequal lengths; two empty strings match.",
+        "Build the prefix function for t: pi[i] stores the longest proper prefix also ending at i."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Every rotation appears as a length-n window of s+s. KMP matches t in a virtual doubled string without repeated rescanning.",
+          "steps": [
+            "Reject unequal lengths; two empty strings match.",
+            "Build the prefix function for t: pi[i] stores the longest proper prefix also ending at i.",
+            "Scan 2n−1 virtual characters of s, following prefix links on mismatches until a full match or exhaustion."
+          ],
+          "time": "O(n)",
+          "space": "O(n) prefix table"
+        }
+      ],
+      "dryRun": [
+        "For abcde, the virtual text starts abcdeabcd.",
+        "Search for cdeab; it starts at index 2.",
+        "A full match proves a rotation."
+      ],
+      "mistakes": [
+        "Do not use an int conversion of string::npos as the not-found test.",
+        "Reversing a string is not the same as cyclically rotating it."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s,t; getline(cin,s); getline(cin,t);\n    if(s.size()!=t.size()){cout<<\"NO\";return 0;}\n    if(t.empty()){cout<<\"YES\";return 0;}\n    vector<size_t> pi(t.size());\n    for(size_t i=1,j=0;i<t.size();++i){\n        while(j>0&&t[i]!=t[j])j=pi[j-1];\n        if(t[i]==t[j])++j;\n        pi[i]=j;\n    }\n    size_t j=0;\n    for(size_t i=0;i<2*s.size()-1;++i){\n        char c=s[i%s.size()];\n        while(j>0&&c!=t[j])j=pi[j-1];\n        if(c==t[j])++j;\n        if(j==t.size()){cout<<\"YES\";return 0;}\n    }\n    cout<<\"NO\";\n    return 0;\n}\n",
+      "sourceCaution": "Uses KMP to guarantee linear matching instead of assuming std::string::find has linear worst-case time."
+    },
+    "strings-anagram": {
+      "module": "strings",
+      "sourcePath": "09_Strings/7_anagram.cpp",
+      "statement": "Determine whether two strings contain exactly the same characters with the same multiplicities, regardless of order.",
+      "input": "Read two complete lines, one string per line.",
+      "output": "Print YES or NO.",
+      "constraints": "Each string has 0 to 100000 printable ASCII characters (including spaces); comparisons are case-sensitive.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "listen\nsilent\n",
+          "expected": "YES",
+          "explanation": "Both strings have the same six letters."
+        },
+        {
+          "input": "rat\ncar\n",
+          "expected": "NO",
+          "explanation": "The letters r and c differ in count."
+        },
+        {
+          "input": "Aa\naa\n",
+          "expected": "NO",
+          "explanation": "Case matters; uppercase A differs from a."
+        }
+      ],
+      "hints": [
+        "Reject differing lengths.",
+        "Increment counts for s and decrement for t."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "The frequency difference is zero for every character exactly when the two multisets match.",
+          "steps": [
+            "Reject differing lengths.",
+            "Increment counts for s and decrement for t.",
+            "Return YES only when all 128 counters are zero."
+          ],
+          "time": "O(n)",
+          "space": "O(1) fixed ASCII table"
+        }
+      ],
+      "dryRun": [
+        "For listen, each letter receives count +1.",
+        "For silent, each same letter contributes −1.",
+        "All counters are zero, proving an anagram."
+      ],
+      "mistakes": [
+        "Do not compare only the distinct-character sets.",
+        "Do not use lowercase-only indexing for uppercase or punctuation."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s,t; getline(cin,s); getline(cin,t);\n    if(s.size()!=t.size()){cout<<\"NO\";return 0;}\n    array<int,128> freq{};\n    for(unsigned char c:s)++freq[c];\n    for(unsigned char c:t)--freq[c];\n    cout<<(all_of(freq.begin(),freq.end(),[](int x){return x==0;})?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "Extends the original lowercase-only contract to printable ASCII."
+    },
+    "strings-frequency-sort": {
+      "module": "strings",
+      "sourcePath": "09_Strings/8_sortCharactersByFrequency.cpp",
+      "statement": "Group equal characters and order groups by decreasing frequency. Break ties by ascending ASCII character value.",
+      "input": "Read one complete line.",
+      "output": "Print the grouped string, or NONE for empty input.",
+      "constraints": "0 ≤ length ≤ 100000; only ASCII English letters and digits.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "tree\n",
+          "expected": "eert",
+          "explanation": "e occurs twice; r and t tie and r comes first."
+        },
+        {
+          "input": "cccaaa\n",
+          "expected": "aaaccc",
+          "explanation": "Both have frequency 3; a comes first."
+        },
+        {
+          "input": "A1a1\n",
+          "expected": "11Aa",
+          "explanation": "1 has frequency 2; A comes before a."
+        }
+      ],
+      "hints": [
+        "Build the frequency table.",
+        "Collect nonzero-count keys and sort by count descending, then character ascending."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Count characters once, sort only distinct keys, and output each key its recorded number of times.",
+          "steps": [
+            "Build the frequency table.",
+            "Collect nonzero-count keys and sort by count descending, then character ascending.",
+            "Emit each group exactly once."
+          ],
+          "time": "O(n + u log u), u=distinct characters",
+          "space": "O(u) auxiliary (fixed alphabet), plus temporary output group"
+        }
+      ],
+      "dryRun": [
+        "For tree, counts are t:1, r:1, e:2.",
+        "Sort keys e,r,t.",
+        "Repeat e twice and the others once: eert."
+      ],
+      "mistakes": [
+        "Do not use an unstable tie rule with unspecified map iteration order.",
+        "Comparator must return false for equal keys."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s; getline(cin,s);\n    array<int,128> freq{};\n    for(unsigned char c:s)++freq[c];\n    vector<int> keys;\n    for(int i=0;i<128;++i)if(freq[i])keys.push_back(i);\n    sort(keys.begin(),keys.end(),[&](int a,int b){return freq[a]!=freq[b]?freq[a]>freq[b]:a<b;});\n    if(keys.empty())cout<<\"NONE\";\n    for(int c:keys)cout<<string(freq[c],static_cast<char>(c));\n    return 0;\n}\n",
+      "sourceCaution": "Preserves the original deterministic tie rule."
+    },
+    "strings-parentheses-depth": {
+      "module": "strings",
+      "sourcePath": "09_Strings/9_depthofParanthesis.cpp",
+      "statement": "Find the maximum number of simultaneously open parentheses in a valid expression. Ignore all other characters.",
+      "input": "Read one complete line.",
+      "output": "Print the maximum depth as an integer.",
+      "constraints": "0 ≤ length ≤ 100000; printable ASCII; parentheses are balanced.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "(1+(2*3)+((8)/4))+1\n",
+          "expected": "3",
+          "explanation": "The deepest part ((8)/4) is nested three levels including the outer pair."
+        },
+        {
+          "input": "1 + 2\n",
+          "expected": "0",
+          "explanation": "No parentheses, so depth is zero."
+        },
+        {
+          "input": "()()\n",
+          "expected": "1",
+          "explanation": "Separate groups never overlap."
+        }
+      ],
+      "hints": [
+        "Initialize depth and maximum to zero.",
+        "Increment on ( and decrement on ); ignore all other characters."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Depth equals openings minus closings in the prefix. The largest prefix depth is the answer.",
+          "steps": [
+            "Initialize depth and maximum to zero.",
+            "Increment on ( and decrement on ); ignore all other characters.",
+            "Update the maximum after every character."
+          ],
+          "time": "O(n)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "The first ( raises depth to 1.",
+        "In ((8)/4), depth reaches 3 including the surrounding expression.",
+        "Closing parentheses reduce depth, but the maximum remains 3."
+      ],
+      "mistakes": [
+        "Do not count total parentheses instead of simultaneous nesting.",
+        "Use full-line input for expressions with spaces."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s; getline(cin,s);\n    int d=0,best=0;\n    for(char c:s){if(c=='(')++d;else if(c==')')--d;best=max(best,d);}\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "Adds full-line input handling."
+    },
+    "strings-roman-to-int": {
+      "module": "strings",
+      "sourcePath": "09_Strings/10_romanToInteger.cpp",
+      "statement": "Convert a valid canonical Roman numeral to its decimal value. The six subtractive pairs are IV, IX, XL, XC, CD and CM.",
+      "input": "Read one complete line.",
+      "output": "Print the integer value.",
+      "constraints": "Canonical uppercase Roman numerals representing integers from 1 to 3999.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "III\n",
+          "expected": "3",
+          "explanation": "Add three ones."
+        },
+        {
+          "input": "MCMXCIV\n",
+          "expected": "1994",
+          "explanation": "1000 + 900 + 90 + 4."
+        },
+        {
+          "input": "XL\n",
+          "expected": "40",
+          "explanation": "X before L means subtract ten from fifty."
+        }
+      ],
+      "hints": [
+        "Map the seven symbols to integer values.",
+        "For each symbol, compare to the next symbol if it exists."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "A smaller numeral immediately before a larger one contributes negatively; all other symbols contribute positively. Canonical input guarantees only legal pairs.",
+          "steps": [
+            "Map the seven symbols to integer values.",
+            "For each symbol, compare to the next symbol if it exists.",
+            "Subtract when smaller than the next; otherwise add."
+          ],
+          "time": "O(n)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "M contributes 1000.",
+        "CM contributes −100+1000; XC contributes −10+100.",
+        "IV contributes −1+5; sum is 1994."
+      ],
+      "mistakes": [
+        "Do not always add symbol values.",
+        "Do not access the next character after the last symbol."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s; getline(cin,s);\n    auto value=[](char c){switch(c){case 'I':return 1;case 'V':return 5;case 'X':return 10;case 'L':return 50;case 'C':return 100;case 'D':return 500;case 'M':return 1000;default:return 0;}};\n    int result=0;\n    for(size_t i=0;i<s.size();++i){int v=value(s[i]);result+=(i+1<s.size()&&v<value(s[i+1]))?-v:v;}\n    cout<<result;\n    return 0;\n}\n",
+      "sourceCaution": "The exercise assumes canonical input rather than silently accepting arbitrary Roman syntax."
+    },
+    "strings-atoi": {
+      "module": "strings",
+      "sourcePath": "09_Strings/11_stringToInt.cpp",
+      "statement": "Parse a decimal signed integer from the start of a line: skip leading ASCII spaces, consume one optional sign, then consume consecutive digits. Stop at the first other character. Clamp outside signed 32-bit range.",
+      "input": "Read one complete line.",
+      "output": "Print the parsed integer; print 0 if no digits are consumed.",
+      "constraints": "0 ≤ length ≤ 100000; printable ASCII.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "   -42xyz\n",
+          "expected": "-42",
+          "explanation": "Skip spaces, consume minus and 42, stop at x."
+        },
+        {
+          "input": "2147483648\n",
+          "expected": "2147483647",
+          "explanation": "Above INT_MAX; clamp to 2147483647."
+        },
+        {
+          "input": "words 987\n",
+          "expected": "0",
+          "explanation": "No digit at the starting position."
+        }
+      ],
+      "hints": [
+        "Skip spaces and read at most one sign.",
+        "Read digits until the first nondigit, checking v > (limit−digit)/10."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Consume input in the required order; guard accumulation against the magnitude limit before multiplication.",
+          "steps": [
+            "Skip spaces and read at most one sign.",
+            "Read digits until the first nondigit, checking v > (limit−digit)/10.",
+            "Apply the sign and print the value, or clamp immediately when the bound would be exceeded."
+          ],
+          "time": "O(n)",
+          "space": "O(1)"
+        }
+      ],
+      "dryRun": [
+        "Input \"   -42xyz\" starts with spaces, then sign −1.",
+        "Accumulate 4 then 42.",
+        "Stop at x and print −42."
+      ],
+      "mistakes": [
+        "Do not use cin >> s: it discards the rest of the input line.",
+        "Do not use platform-dependent long or let overflow occur before checking."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s; getline(cin,s);\n    size_t i=0;while(i<s.size()&&s[i]==' ')++i;\n    int sign=1;if(i<s.size()&&(s[i]=='-'||s[i]=='+')){if(s[i]=='-')sign=-1;++i;}\n    long long limit=sign==1?2147483647LL:2147483648LL,v=0;\n    while(i<s.size()&&s[i]>='0'&&s[i]<='9'){\n        int digit=s[i++]-'0';\n        if(v>(limit-digit)/10){cout<<(sign==1?2147483647LL:-2147483648LL);return 0;}\n        v=v*10+digit;\n    }\n    cout<<sign*v;\n    return 0;\n}\n",
+      "sourceCaution": "Uses portable 64-bit arithmetic and full-line parsing."
+    },
+    "strings-exact-k-distinct": {
+      "module": "strings",
+      "sourcePath": "09_Strings/12_countNumberofSubstrings.cpp",
+      "statement": "Count nonempty contiguous substrings containing exactly k distinct lowercase letters. Count different index intervals separately even when their text is identical.",
+      "input": "Read s on the first line and k on the next line.",
+      "output": "Print the count as a 64-bit integer.",
+      "constraints": "0 ≤ length ≤ 100000; characters are lowercase English letters. 0 ≤ k ≤ 26.",
+      "prerequisites": [
+        "Frequency arrays",
+        "Sliding window"
+      ],
+      "examples": [
+        {
+          "input": "pqpqs\n2\n",
+          "expected": "7",
+          "explanation": "The intervals pq, pqp, pqpq, qp, qpq, pq and qs qualify."
+        },
+        {
+          "input": "aaa\n1\n",
+          "expected": "6",
+          "explanation": "Every nonempty interval qualifies: six total."
+        },
+        {
+          "input": "abc\n0\n",
+          "expected": "0",
+          "explanation": "A nonempty substring cannot have zero distinct letters."
+        }
+      ],
+      "hints": [
+        "Return zero for an at-most query with negative k.",
+        "Expand right and shrink left until at most k distinct letters remain."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Exactly k = at most k − at most (k−1). Within a valid sliding window, every suffix ending at right is valid.",
+          "steps": [
+            "Return zero for an at-most query with negative k.",
+            "Expand right and shrink left until at most k distinct letters remain.",
+            "Add right−left+1 valid suffixes per right endpoint and subtract the two totals."
+          ],
+          "time": "O(n)",
+          "space": "O(1) fixed 26-letter table"
+        }
+      ],
+      "dryRun": [
+        "For pqpqs and k=2, at-most-2 counts all intervals except those spanning p,q,s.",
+        "At-most-1 counts each single letter (there are no adjacent equal letters).",
+        "The difference counts seven exactly-two intervals."
+      ],
+      "mistakes": [
+        "Count intervals, not unique substring text.",
+        "Use 64-bit totals; handle k=0 without unsigned comparisons."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\nlong long atMost(const string& s,int k){\n    if(k<0)return 0;\n    array<int,26> count{};int left=0,distinct=0;long long result=0;\n    for(int right=0;right<static_cast<int>(s.size());++right){\n        if(count[s[right]-'a']++==0)++distinct;\n        while(distinct>k){if(--count[s[left++]-'a']==0)--distinct;}\n        result+=right-left+1;\n    }\n    return result;\n}\n\nint main() {\n    string s; getline(cin,s);\n    int k;cin>>k;\n    cout<<atMost(s,k)-atMost(s,k-1);\n    return 0;\n}\n",
+      "sourceCaution": "Fixes the original negative-k edge case and count overflow."
+    },
+    "strings-beauty-sum": {
+      "module": "strings",
+      "sourcePath": "09_Strings/13_sumofBeautyofAllSubstring.cpp",
+      "statement": "The beauty of a nonempty substring is the largest frequency minus the smallest positive frequency among characters present in it. Sum this over every nonempty substring.",
+      "input": "Read one complete line.",
+      "output": "Print the total beauty.",
+      "constraints": "0 ≤ length ≤ 500; lowercase English letters only.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "aabcb\n",
+          "expected": "5",
+          "explanation": "Only aab, aabc, abcb and bcb have beauty 1; aabcb has beauty 1 as well."
+        },
+        {
+          "input": "aaaa\n",
+          "expected": "0",
+          "explanation": "Each substring has a single distinct character, beauty zero."
+        },
+        {
+          "input": "abc\n",
+          "expected": "0",
+          "explanation": "Every present character has frequency one."
+        }
+      ],
+      "hints": [
+        "Reset counts at each new start index.",
+        "Extend the end one character at a time and increment its count."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "For each starting index, extend the right endpoint and update a running table rather than recounting the entire substring. Ignore zero counts.",
+          "steps": [
+            "Reset counts at each new start index.",
+            "Extend the end one character at a time and increment its count.",
+            "Find min positive and max frequency in 26 slots; add their difference."
+          ],
+          "time": "O(26 n²) = O(n²)",
+          "space": "O(1) fixed table"
+        }
+      ],
+      "dryRun": [
+        "For start 0 in aabcb, a and aa have beauty 0.",
+        "aab has frequencies 2 and 1, beauty 1.",
+        "aabc and aabcb each contribute 1; sum over every start gives 5."
+      ],
+      "mistakes": [
+        "Do not let absent characters with zero frequency set the minimum.",
+        "Reset the table only at a new start, not at each extension."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s; getline(cin,s);\n    long long result=0;\n    for(size_t i=0;i<s.size();++i){\n        array<int,26> freq{};\n        for(size_t j=i;j<s.size();++j){\n            ++freq[s[j]-'a'];int lo=numeric_limits<int>::max(),hi=0;\n            for(int v:freq)if(v){lo=min(lo,v);hi=max(hi,v);}\n            result+=hi-lo;\n        }\n    }\n    cout<<result;\n    return 0;\n}\n",
+      "sourceCaution": "Specifies the fixed alphabet and uses a 64-bit accumulator."
+    },
+    "strings-longest-palindrome": {
+      "module": "strings",
+      "sourcePath": "09_Strings/14_longestPalindromicSubstring.cpp",
+      "statement": "Find the longest contiguous substring that reads the same forward and backward. If several have the same maximum length, return the one with the smallest starting index.",
+      "input": "Read one complete line.",
+      "output": "Print the chosen substring or NONE for empty input.",
+      "constraints": "0 ≤ length ≤ 2000; lowercase English letters only.",
+      "prerequisites": [
+        "Strings and indexing",
+        "Loops and conditions"
+      ],
+      "examples": [
+        {
+          "input": "babad\n",
+          "expected": "bab",
+          "explanation": "bab and aba both have length 3; bab starts earlier."
+        },
+        {
+          "input": "cbbd\n",
+          "expected": "bb",
+          "explanation": "The even-length palindrome bb is longest."
+        },
+        {
+          "input": "\n",
+          "expected": "NONE",
+          "explanation": "An empty input has no nonempty palindrome."
+        }
+      ],
+      "hints": [
+        "For each index, expand around (i,i) and (i,i+1).",
+        "When expansion stops, the valid interval is [left+1,right−1]."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Every palindrome has either a character center or a gap center. Expand around both types until the characters disagree.",
+          "steps": [
+            "For each index, expand around (i,i) and (i,i+1).",
+            "When expansion stops, the valid interval is [left+1,right−1].",
+            "Update the best length and prefer the earliest start on ties."
+          ],
+          "time": "O(n²)",
+          "space": "O(1) auxiliary excluding returned substring"
+        }
+      ],
+      "dryRun": [
+        "At center a in babad, expand to bab.",
+        "At center b, expand to aba; length ties, so keep bab.",
+        "Other centers produce shorter palindromes."
+      ],
+      "mistakes": [
+        "Check both odd and even centers.",
+        "Do not return a subsequence with skipped characters; use a contiguous substring."
+      ],
+      "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    string s; getline(cin,s);\n    int n=static_cast<int>(s.size()),start=0,best=0;\n    auto expand=[&](int l,int r){\n        while(l>=0&&r<n&&s[l]==s[r]){--l;++r;}\n        int len=r-l-1;\n        if(len>best||(len==best&&l+1<start)){start=l+1;best=len;}\n    };\n    for(int c=0;c<n;++c){expand(c,c);expand(c,c+1);}\n    cout<<(best?s.substr(start,best):\"NONE\");\n    return 0;\n}\n",
+      "sourceCaution": "Makes tie-breaking and empty inputs explicit."
+    }
+  }
+}

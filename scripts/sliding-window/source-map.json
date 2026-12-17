@@ -1,0 +1,54 @@
+[
+  {
+    "path": "13_Sliding_Window/1_longestWindowOfAtmostSumK.cpp",
+    "sha": "3ca9c0485aca33fbcc5d7b0cc583168eaac8d599"
+  },
+  {
+    "path": "13_Sliding_Window/2_MaximumPointsYouCanObtainfromCards.cpp",
+    "sha": "cc3676ba50ba36ab694bbeeb640c0e8853a634a9"
+  },
+  {
+    "path": "13_Sliding_Window/3_LongestSubstringWithoutRepeatingCharacters.cpp",
+    "sha": "afa4222a45f89cc8bfc63fcd0f730d9f61e01808"
+  },
+  {
+    "path": "13_Sliding_Window/4_MaxConsecutiveOnesIII.cpp",
+    "sha": "e1434d82a02ff2629b79fa5646c3f1c1b0fca7a0"
+  },
+  {
+    "path": "13_Sliding_Window/5_FruitsIntoBasket.cpp",
+    "sha": "5a0fb9f838af581dc33c3fb4ff5c0577abe20af0"
+  },
+  {
+    "path": "13_Sliding_Window/6_LongestSubstringWithAtMostKDistinctCharacters.cpp",
+    "sha": "42441213a754b88417807317cd7ab59c5f5605a0"
+  },
+  {
+    "path": "13_Sliding_Window/7_LongestRepeatingCharacterReplacement.cpp",
+    "sha": "041c40c8a9906aa05a462f9a508f8ac91fa35b60"
+  },
+  {
+    "path": "13_Sliding_Window/8_BinarySubarraysWithSum.cpp",
+    "sha": "26a82ffd0c3e2ca457b1ba4c1f652d90848d03d4"
+  },
+  {
+    "path": "13_Sliding_Window/9_CountNumberofNiceSubarrays.cpp",
+    "sha": "866c763669d34f92be0204ba770f0d0cb94101f0"
+  },
+  {
+    "path": "13_Sliding_Window/10_NumberofSubstringsContainingAllThreeCharacters.cpp",
+    "sha": "8a48ac265e3b89701d72c45903149569dc3dd560"
+  },
+  {
+    "path": "13_Sliding_Window/11_SubarrayswithKDifferentIntegers.cpp",
+    "sha": "50126e2693ee3ae75c6761a08f645a7aed8626a5"
+  },
+  {
+    "path": "13_Sliding_Window/12_MinimumWindowSubstring.cpp",
+    "sha": "28c56282f68250f8019c291e1d1fa7e0e3826fd5"
+  },
+  {
+    "path": "13_Sliding_Window/13_MinimumWindowSubsequence.cpp",
+    "sha": "6e1f075f36d172279f0e82c981bd5eaf819f81c7"
+  }
+]

@@ -1,0 +1,1359 @@
+{
+  "problems": [
+    {
+      "id": "greedy-assign-cookies",
+      "title": "Assign cookies — maximize satisfied requests",
+      "level": "Foundation",
+      "description": "Given minimum required sizes for requests and available cookie sizes, match at most one cookie per request and at most one request per cookie. Maximize the number of satisfied requests.",
+      "contract": "Read n, n required sizes, then m, m available sizes. Print the maximum number of matches. 0 ≤ n,m ≤ 100,000; sizes are nonnegative integers ≤ 1,000,000,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n,m;cin>>n;\n    vector<int> g(n);for(int& x:g)cin>>x;\n    cin>>m;vector<int> s(m);for(int& x:s)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 2 3\n2\n1 1\n",
+          "expected": "1"
+        },
+        {
+          "input": "2\n1 2\n3\n1 2 3\n",
+          "expected": "2"
+        },
+        {
+          "input": "0\n\n1\n4\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "greedy-fractional-knapsack",
+      "title": "Fractional knapsack",
+      "level": "Intermediate",
+      "description": "Choose portions of items to maximize total value within the weight capacity. Fractions of items are allowed, and value scales proportionally to the selected weight.",
+      "contract": "Read n, n item values, n item weights, then capacity C. Print the greatest value rounded to six decimal places, with exactly six digits after the decimal point; round half up. 0 ≤ n ≤ 100,000; 0 ≤ value ≤ 1,000,000; 1 ≤ weight ≤ 1,000,000; 0 ≤ C ≤ 100,000,000,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n),b(n);\n    for(int& x:a)cin>>x;\n    for(int& x:b)cin>>x;\n    long long c;cin>>c;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n60 100 120\n10 20 30\n50\n",
+          "expected": "240.000000"
+        },
+        {
+          "input": "1\n1\n3\n1\n",
+          "expected": "0.333333"
+        },
+        {
+          "input": "1\n1\n128\n1\n",
+          "expected": "0.007813"
+        }
+      ]
+    },
+    {
+      "id": "greedy-lemonade-change",
+      "title": "Lemonade change",
+      "level": "Foundation",
+      "description": "Process customers in order. Each purchase costs 5 units and payments are bills of 5, 10, or 20. Initially there is no change. Can every customer receive correct change from bills already collected?",
+      "contract": "Read n, then n payments. Print YES if all payments can be handled, otherwise NO. 0 ≤ n ≤ 100,000; each payment is 5, 10, or 20.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n5 5 5 10 20\n",
+          "expected": "YES"
+        },
+        {
+          "input": "3\n5 10 10\n",
+          "expected": "NO"
+        },
+        {
+          "input": "1\n20\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "greedy-wildcard-parentheses",
+      "title": "Valid parentheses with wildcard",
+      "level": "Intermediate",
+      "description": "Determine whether a string containing (, ), and * can become balanced when each * independently becomes an opening parenthesis, a closing parenthesis, or an empty string.",
+      "contract": "Read one full line s (possibly empty). Print YES if some assignment produces a balanced string, otherwise NO. 0 ≤ |s| ≤ 100,000; characters are only (, ), and *.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    string s;getline(cin,s);if(!s.empty()&&s.back()=='\\r')s.pop_back();\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "(*))\n",
+          "expected": "YES"
+        },
+        {
+          "input": ")(*\n",
+          "expected": "NO"
+        },
+        {
+          "input": "***\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "greedy-maximum-meetings",
+      "title": "Maximum meetings in one room",
+      "level": "Intermediate",
+      "description": "Choose as many meetings as possible in one room. A new meeting may start only strictly after the previous meeting finishes. Return the particular maximum schedule formed by earliest finish time, then smaller original index.",
+      "contract": "Read n, then n start times, then n finish times. Print selected original 1-based indices in ascending numerical order, or EMPTY if no meetings. 0 ≤ n ≤ 100,000; start and finish are signed 32-bit times; each start ≤ finish.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n),b(n);\n    for(int& x:a)cin>>x;\n    for(int& x:b)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n1 3 0 5 8 5\n2 4 6 7 9 9\n",
+          "expected": "1 2 4 5"
+        },
+        {
+          "input": "3\n0 1 2\n1 2 3\n",
+          "expected": "1 3"
+        },
+        {
+          "input": "3\n-5 -4 -2\n-4 -3 -1\n",
+          "expected": "1 3"
+        }
+      ]
+    },
+    {
+      "id": "greedy-jump-reachable",
+      "title": "Jump game — reachability",
+      "level": "Intermediate",
+      "description": "Start at index 0. Each array value is the maximum number of positions you may jump forward from that index. Determine if the last index is reachable.",
+      "contract": "Read n, then n maximum jump lengths. Print YES if the final index is reachable; otherwise NO. 1 ≤ n ≤ 100,000; each jump length is an integer between 0 and 1,000,000,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n2 3 1 1 4\n",
+          "expected": "YES"
+        },
+        {
+          "input": "5\n3 2 1 0 4\n",
+          "expected": "NO"
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "YES"
+        }
+      ]
+    },
+    {
+      "id": "greedy-jump-minimum",
+      "title": "Jump game II — minimum jumps",
+      "level": "Intermediate",
+      "description": "Start at index 0. From index i you can jump ahead up to a[i] positions. Return the fewest jumps needed to reach the final index, or -1 if it cannot be reached.",
+      "contract": "Read n, then n maximum jump lengths. Print the minimum number of jumps, or -1 if unreachable. 1 ≤ n ≤ 100,000; each jump length is an integer between 0 and 1,000,000,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n2 3 1 1 4\n",
+          "expected": "2"
+        },
+        {
+          "input": "3\n1 0 1\n",
+          "expected": "-1"
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "greedy-minimum-platforms",
+      "title": "Minimum railway platforms",
+      "level": "Intermediate",
+      "description": "Each train occupies one platform from its arrival through its departure time, inclusive. Find the minimum platforms needed so no train waits. Arrival at another train’s departure requires a separate platform.",
+      "contract": "Read n, n arrival times, then n paired departure times. Print the minimum platform count. 0 ≤ n ≤ 100,000; times are signed 32-bit integers on one timeline; each arrival ≤ its paired departure.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n),b(n);\n    for(int& x:a)cin>>x;\n    for(int& x:b)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n900 940 950 1100 1500 1800\n910 1200 1120 1130 1900 2000\n",
+          "expected": "3"
+        },
+        {
+          "input": "2\n1 2\n2 3\n",
+          "expected": "2"
+        },
+        {
+          "input": "0\n\n\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "greedy-job-sequencing",
+      "title": "Job sequencing with deadlines",
+      "level": "Advanced",
+      "description": "Each job takes one slot, earns its nonnegative profit only if completed by its deadline, and can run at most once. One job runs in each slot starting at slot 1. Maximize total profit, and among equal-profit solutions maximize completed job count.",
+      "contract": "Read n, n deadlines, then n profits. Print the completed job count followed by total profit. 0 ≤ n ≤ 100,000; 0 ≤ deadline ≤ 1,000,000,000; 0 ≤ profit ≤ 1,000,000,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n),b(n);\n    for(int& x:a)cin>>x;\n    for(int& x:b)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n2 1 2 1 3\n100 19 27 25 15\n",
+          "expected": "3 142"
+        },
+        {
+          "input": "3\n0 5 5\n100 0 9\n",
+          "expected": "2 9"
+        },
+        {
+          "input": "3\n1000000000 1000000000 1000000000\n1000000000 1000000000 1000000000\n",
+          "expected": "3 3000000000"
+        }
+      ]
+    },
+    {
+      "id": "greedy-candy-allocation",
+      "title": "Minimum candy allocation",
+      "level": "Intermediate",
+      "description": "Assign at least one token to each position in a ratings array. If one rating is strictly greater than an adjacent rating, its token count must be strictly greater. Minimize the total assigned tokens.",
+      "contract": "Read n, then n signed integer ratings. Print the minimum total tokens. 0 ≤ n ≤ 100,000; Each value is a signed 32-bit integer.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n1 0 2\n",
+          "expected": "5"
+        },
+        {
+          "input": "3\n1 2 2\n",
+          "expected": "4"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "greedy-shortest-job-first",
+      "title": "Shortest job first — floor average wait",
+      "level": "Intermediate",
+      "description": "All jobs arrive at time zero, run nonpreemptively on one processor, and have known burst durations. Choose an order minimizing total waiting time. Report the floor of the average waiting time.",
+      "contract": "Read n, then n nonnegative burst durations. Print floor(total waiting time divided by n), or 0 when n=0. 0 ≤ n ≤ 100,000; 0 ≤ each duration ≤ 1,000,000,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n4 3 7 1 2\n",
+          "expected": "4"
+        },
+        {
+          "input": "2\n2 1\n",
+          "expected": "0"
+        },
+        {
+          "input": "4\n1000000000 1000000000 1000000000 1000000000\n",
+          "expected": "1500000000"
+        }
+      ]
+    },
+    {
+      "id": "greedy-lru-page-faults",
+      "title": "Page faults under LRU replacement",
+      "level": "Intermediate",
+      "description": "Simulate an initially empty cache of capacity C. Each reference is a hit if its page is cached; otherwise count a page fault. On a fault in a full cache, evict the least recently used page. A hit updates recency.",
+      "contract": "Read n and C, then n page identifiers. Print the number of page faults. 0 ≤ n,C ≤ 100,000; Each value is a signed 32-bit integer.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n,c;cin>>n>>c;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7 3\n1 2 3 1 4 2 1\n",
+          "expected": "5"
+        },
+        {
+          "input": "3 0\n7 7 7\n",
+          "expected": "3"
+        },
+        {
+          "input": "4 1\n2 2 3 2\n",
+          "expected": "3"
+        }
+      ]
+    },
+    {
+      "id": "greedy-insert-interval",
+      "title": "Insert and merge an interval",
+      "level": "Intermediate",
+      "description": "Insert one closed interval into a sorted list of pairwise disjoint closed intervals, merging all overlaps with the inserted interval.",
+      "contract": "Read n, then n start/end pairs, followed by the new interval pair. Print the sorted result as space-separated [start,end] pairs, or EMPTY if the result is empty. 0 ≤ n ≤ 100,000; endpoints are signed 32-bit integers with start ≤ end. Intervals are closed: touching endpoints merge. Existing intervals are sorted by start and consecutive intervals satisfy previous end < next start.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<pair<int,int>> a(n);\n    for(auto& [l,r]:a)cin>>l>>r;\n    pair<int,int> x;cin>>x.first>>x.second;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2\n1 3\n6 9\n2 5\n",
+          "expected": "[1,5] [6,9]"
+        },
+        {
+          "input": "3\n1 2\n5 7\n9 10\n2 9\n",
+          "expected": "[1,10]"
+        },
+        {
+          "input": "0\n4 4\n",
+          "expected": "[4,4]"
+        }
+      ]
+    },
+    {
+      "id": "greedy-merge-intervals",
+      "title": "Merge overlapping closed intervals",
+      "level": "Intermediate",
+      "description": "Given arbitrary closed intervals, return their union as disjoint closed intervals sorted by start; touching endpoints belong to the same merged interval.",
+      "contract": "Read n, then n start/end pairs. Print the sorted result as space-separated [start,end] pairs, or EMPTY if the result is empty. 0 ≤ n ≤ 100,000; endpoints are signed 32-bit integers with start ≤ end. Intervals are closed: touching endpoints merge.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<pair<int,int>> a(n);\n    for(auto& [l,r]:a)cin>>l>>r;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n1 3\n2 6\n8 10\n15 18\n",
+          "expected": "[1,6] [8,10] [15,18]"
+        },
+        {
+          "input": "3\n5 7\n1 5\n3 4\n",
+          "expected": "[1,7]"
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "greedy-nonoverlapping-intervals",
+      "title": "Minimum removals for non-overlapping intervals",
+      "level": "Intermediate",
+      "description": "Remove the fewest intervals so the remaining intervals can be scheduled without positive-length overlap. In this exercise a meeting ending at a time permits another meeting to start at that same time.",
+      "contract": "Read n, then n start/end pairs. Print minimum removals. 0 ≤ n ≤ 100,000; signed 32-bit endpoints; every interval has start < end.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<pair<int,int>> a(n);\n    for(auto& [l,r]:a)cin>>l>>r;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n1 2\n2 3\n3 4\n1 3\n",
+          "expected": "1"
+        },
+        {
+          "input": "3\n1 3\n1 3\n1 3\n",
+          "expected": "2"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "greedy-assign-cookies": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/1_AssignCookies.cpp",
+      "statement": "Given minimum required sizes for requests and available cookie sizes, match at most one cookie per request and at most one request per cookie. Maximize the number of satisfied requests.",
+      "input": "Read n, n required sizes, then m, m available sizes.",
+      "output": "Print the maximum number of matches.",
+      "constraints": "0 ≤ n,m ≤ 100,000; sizes are nonnegative integers ≤ 1,000,000,000.",
+      "prerequisites": [
+        "Sorting",
+        "Two pointers",
+        "Greedy exchange"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 2 3\n2\n1 1\n",
+          "expected": "1",
+          "explanation": "Only one request can be satisfied."
+        },
+        {
+          "input": "2\n1 2\n3\n1 2 3\n",
+          "expected": "2",
+          "explanation": "Match size 1 to requirement 1 and size 2 to requirement 2."
+        },
+        {
+          "input": "0\n\n1\n4\n",
+          "expected": "0",
+          "explanation": "No requests exist."
+        }
+      ],
+      "hints": [
+        "Consider requirements from smallest to largest.",
+        "Use the smallest available size that can satisfy the current requirement."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Try every matching on small inputs.",
+          "steps": [
+            "Pick a request.",
+            "Try each unused fitting cookie or skip the request.",
+            "Return maximum successful matches."
+          ],
+          "time": "Exponential",
+          "space": "O(n+m) recursion and markers"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Sorting ensures that a cookie too small for the current unsatisfied request cannot satisfy any later request.",
+          "steps": [
+            "Sort both arrays ascending.",
+            "Keep a pointer to the smallest unsatisfied requirement.",
+            "Scan cookies: consume a fitting cookie and advance the requirement pointer.",
+            "The count of advanced requests is the answer."
+          ],
+          "time": "O(n log(n+1)+m log(m+1))",
+          "space": "O(log(n+1)+log(m+1)) sort stack; input arrays reused"
+        }
+      ],
+      "dryRun": [
+        "Requirements [1,2,3], cookies [1,1].",
+        "The first size 1 satisfies requirement 1.",
+        "The second size 1 cannot satisfy requirement 2, so answer is 1."
+      ],
+      "mistakes": [
+        "Do not assign a cookie to multiple requests.",
+        "Do not use a larger cookie when a smaller fitting one is available."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n,m;cin>>n;\n    vector<int> g(n);for(int& x:g)cin>>x;\n    cin>>m;vector<int> s(m);for(int& x:s)cin>>x;\n    sort(g.begin(),g.end());sort(s.begin(),s.end());\n    int i=0;\n    for(int x:s)if(i<n&&x>=g[i])++i;\n    cout<<i;\n    return 0;\n}\n",
+      "sourceCaution": "The allocation exercise handles empty lists and gives a single count."
+    },
+    "greedy-fractional-knapsack": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/2_FractionalKnapsack.cpp",
+      "statement": "Choose portions of items to maximize total value within the weight capacity. Fractions of items are allowed, and value scales proportionally to the selected weight.",
+      "input": "Read n, n item values, n item weights, then capacity C.",
+      "output": "Print the greatest value rounded to six decimal places, with exactly six digits after the decimal point; round half up.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ value ≤ 1,000,000; 1 ≤ weight ≤ 1,000,000; 0 ≤ C ≤ 100,000,000,000.",
+      "prerequisites": [
+        "Sorting comparators",
+        "Greedy exchange",
+        "Rational arithmetic"
+      ],
+      "examples": [
+        {
+          "input": "3\n60 100 120\n10 20 30\n50\n",
+          "expected": "240.000000",
+          "explanation": "Take the first two items and 20/30 of the last."
+        },
+        {
+          "input": "1\n1\n3\n1\n",
+          "expected": "0.333333",
+          "explanation": "One third of the only item is taken."
+        },
+        {
+          "input": "1\n1\n128\n1\n",
+          "expected": "0.007813",
+          "explanation": "1/128 equals 0.0078125 and rounds upward at the sixth decimal."
+        }
+      ],
+      "hints": [
+        "Prioritize value per weight, not absolute value.",
+        "Compare ratios by cross multiplication to avoid floating-point comparison errors."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "An optimal fractional solution fills highest-density items first; at most one item is partially used. Exact scaled integer arithmetic yields canonical rounded output.",
+          "steps": [
+            "Pair every value with its strictly positive weight.",
+            "Sort descending by value/weight using cross products.",
+            "Take each full item while it fits.",
+            "For the first partial item, compute its scaled rational value and round half up; then stop."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(n) auxiliary pairs"
+        }
+      ],
+      "dryRun": [
+        "Value/weight ratios are 6,5,4.",
+        "Capacity 50: take items of weights 10 and 20, gaining 160.",
+        "Take weight 20 from the last item, gaining 80; total 240."
+      ],
+      "mistakes": [
+        "This greedy rule does not solve the 0/1 knapsack problem.",
+        "Do not divide ratios using integer truncation; do not compare approximate ratios when exact cross multiplication is safe."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n),b(n);\n    for(int& x:a)cin>>x;\n    for(int& x:b)cin>>x;\n    long long c;cin>>c;\n    vector<pair<int,int>> items;\n    for(int i=0;i<n;++i)items.emplace_back(a[i],b[i]);\n    sort(items.begin(),items.end(),[](auto x,auto y){\n        return 1LL*x.first*y.second>1LL*y.first*x.second;\n    });\n    const long long scale=1000000;\n    long long scaled=0;\n    for(auto [v,w]:items){\n        if(c>=w){scaled+=scale*v;c-=w;}\n        else{\n            long long numer=c*v*scale;\n            scaled+=numer/w+(2*(numer%w)>=w);\n            break;\n        }\n    }\n    cout<<scaled/scale<<'.'<<setw(6)<<setfill('0')<<scaled%scale;\n    return 0;\n}\n",
+      "sourceCaution": "Exact integer cross products and rounding replace the source’s double output; bounded integer inputs guarantee safe 64-bit scaled arithmetic."
+    },
+    "greedy-lemonade-change": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/3_LemonadeChange.cpp",
+      "statement": "Process customers in order. Each purchase costs 5 units and payments are bills of 5, 10, or 20. Initially there is no change. Can every customer receive correct change from bills already collected?",
+      "input": "Read n, then n payments.",
+      "output": "Print YES if all payments can be handled, otherwise NO.",
+      "constraints": "0 ≤ n ≤ 100,000; each payment is 5, 10, or 20.",
+      "prerequisites": [
+        "Counters",
+        "Greedy exchange"
+      ],
+      "examples": [
+        {
+          "input": "5\n5 5 5 10 20\n",
+          "expected": "YES",
+          "explanation": "Use a 5 for the 10, then a 10 and a 5 for the 20."
+        },
+        {
+          "input": "3\n5 10 10\n",
+          "expected": "NO",
+          "explanation": "No 5-unit bill remains for the last customer."
+        },
+        {
+          "input": "1\n20\n",
+          "expected": "NO",
+          "explanation": "The first customer needs 15 units of change, but the till is empty."
+        }
+      ],
+      "hints": [
+        "A 20-unit payment needs 15 units of change.",
+        "When possible use one 10 and one 5; 5-unit bills are more flexible."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Search the possible exact change combinations on small inputs.",
+          "steps": [
+            "Track counts of fives and tens.",
+            "If both choices are available for 20, branch.",
+            "Check whether any branch handles the full customer sequence."
+          ],
+          "time": "Exponential worst case",
+          "space": "O(n) stack"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Track usable 5- and 10-unit bills, preserving 5-unit bills whenever a valid 10+5 payment is possible.",
+          "steps": [
+            "For bill 5, add a five.",
+            "For bill 10, require one five and add a ten.",
+            "For bill 20, prefer ten plus five; otherwise use three fives.",
+            "If change cannot be made, return NO immediately."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Three consecutive 5 payments leave three fives.",
+        "The 10 payment uses one five and adds one ten.",
+        "The 20 payment uses one ten and one five; all customers succeed."
+      ],
+      "mistakes": [
+        "Do not sort bills because customer order matters.",
+        "Do not prefer three fives if a ten plus five is available."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    int five=0,ten=0;\n    for(int x:a){\n        if(x==5)++five;\n        else if(x==10){if(five==0){cout<<\"NO\";return 0;}--five;++ten;}\n        else if(ten>0&&five>0){--ten;--five;}\n        else if(five>=3)five-=3;\n        else{cout<<\"NO\";return 0;}\n    }\n    cout<<\"YES\";\n    return 0;\n}\n",
+      "sourceCaution": "Uses YES/NO consistently for the arena; handles an empty queue."
+    },
+    "greedy-wildcard-parentheses": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/4_ValidParanthesisChecker.cpp",
+      "statement": "Determine whether a string containing (, ), and * can become balanced when each * independently becomes an opening parenthesis, a closing parenthesis, or an empty string.",
+      "input": "Read one full line s (possibly empty).",
+      "output": "Print YES if some assignment produces a balanced string, otherwise NO.",
+      "constraints": "0 ≤ |s| ≤ 100,000; characters are only (, ), and *.",
+      "prerequisites": [
+        "Balanced parentheses",
+        "Prefix constraints",
+        "Greedy ranges"
+      ],
+      "examples": [
+        {
+          "input": "(*))\n",
+          "expected": "YES",
+          "explanation": "Choose * as an opening parenthesis."
+        },
+        {
+          "input": ")(*\n",
+          "expected": "NO",
+          "explanation": "The first closing parenthesis has no possible matching opener."
+        },
+        {
+          "input": "***\n",
+          "expected": "YES",
+          "explanation": "All stars can be empty."
+        }
+      ],
+      "hints": [
+        "Track the smallest and largest possible unmatched-opening counts.",
+        "When the maximum becomes negative, every choice is invalid."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Track every reachable nonnegative unmatched-opening count.",
+          "steps": [
+            "Start with state zero.",
+            "For each character extend valid states by every allowed action.",
+            "Accept when zero remains reachable."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) rolling states"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "The feasible unmatched-open counts form a contiguous nonnegative range. Update its endpoints per character instead of branching over all wildcard choices.",
+          "steps": [
+            "Initialize lower and upper open counts to zero.",
+            "For ( add one to both; for ) subtract one from both; for * decrease lower and increase upper.",
+            "If upper is negative fail; clamp lower to zero.",
+            "Accept if lower is zero at the end."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For (*)), after ( the range is [1,1].",
+        "After * the range is [0,2].",
+        "After the two ) characters the ranges are [0,1] then [0,0]; balanced is possible."
+      ],
+      "mistakes": [
+        "Do not count each star as only one kind of parenthesis.",
+        "Do not ignore invalid prefixes or leave a negative lower bound."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    string s;getline(cin,s);if(!s.empty()&&s.back()=='\\r')s.pop_back();\n    int lo=0,hi=0;\n    for(char c:s){\n        if(c=='('){++lo;++hi;}\n        else if(c==')'){--lo;--hi;}\n        else{--lo;++hi;}\n        if(hi<0){cout<<\"NO\";return 0;}\n        lo=max(lo,0);\n    }\n    cout<<(lo==0?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "Avoids the source’s exponential recursion in the reference and accepts an empty input line."
+    },
+    "greedy-maximum-meetings": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/5_MaximumMeetingsInOneRoom.cpp",
+      "statement": "Choose as many meetings as possible in one room. A new meeting may start only strictly after the previous meeting finishes. Return the particular maximum schedule formed by earliest finish time, then smaller original index.",
+      "input": "Read n, then n start times, then n finish times.",
+      "output": "Print selected original 1-based indices in ascending numerical order, or EMPTY if no meetings.",
+      "constraints": "0 ≤ n ≤ 100,000; start and finish are signed 32-bit times; each start ≤ finish.",
+      "prerequisites": [
+        "Intervals",
+        "Sorting",
+        "Earliest-finish exchange"
+      ],
+      "examples": [
+        {
+          "input": "6\n1 3 0 5 8 5\n2 4 6 7 9 9\n",
+          "expected": "1 2 4 5",
+          "explanation": "Choose meetings with finish times 2,4,7,9."
+        },
+        {
+          "input": "3\n0 1 2\n1 2 3\n",
+          "expected": "1 3",
+          "explanation": "Meeting 2 starts at meeting 1’s finish, so it is not allowed."
+        },
+        {
+          "input": "3\n-5 -4 -2\n-4 -3 -1\n",
+          "expected": "1 3",
+          "explanation": "Negative times are valid and equal endpoints conflict."
+        }
+      ],
+      "hints": [
+        "A meeting finishing earliest leaves the most opportunity for later meetings.",
+        "Tie-break by original index before selecting; print selected indices sorted."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Enumerate subsets for small inputs.",
+          "steps": [
+            "Select a subset of meetings.",
+            "Order by finish and verify strict non-overlap.",
+            "Record the largest feasible subset size."
+          ],
+          "time": "O(2^n n log n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Replacing the first meeting of an optimal schedule with the earliest finish cannot reduce the number of subsequent compatible meetings.",
+          "steps": [
+            "Associate every meeting with its original index.",
+            "Sort by (finish, original index).",
+            "Accept the first and every later meeting whose start is strictly greater than the last finish.",
+            "Sort the selected one-based indices for output."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(n) indices and output"
+        }
+      ],
+      "dryRun": [
+        "Meetings 1,2,4 finish at 2,4,7 and are compatible.",
+        "Meeting 5 starts at 8, after finish 7, so select it.",
+        "Return indices 1,2,4,5."
+      ],
+      "mistakes": [
+        "Do not use start ≥ previous finish: this source uses a strict gap.",
+        "Do not initialize the previous finish to -1 when negative times are permitted."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n),b(n);\n    for(int& x:a)cin>>x;\n    for(int& x:b)cin>>x;\n    vector<int> ids(n);iota(ids.begin(),ids.end(),0);\n    sort(ids.begin(),ids.end(),[&](int i,int j){return pair{b[i],i}<pair{b[j],j};});\n    vector<int> chosen;int end=0;\n    for(int i:ids)if(chosen.empty()||a[i]>end){chosen.push_back(i+1);end=b[i];}\n    sort(chosen.begin(),chosen.end());\n    if(chosen.empty())cout<<\"EMPTY\";\n    for(size_t i=0;i<chosen.size();++i){if(i)cout<<' ';cout<<chosen[i];}\n    return 0;\n}\n",
+      "sourceCaution": "Preserves the source’s tie-break and sorted original indices, but removes assumptions about nonnegative times."
+    },
+    "greedy-jump-reachable": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/6_JumpGame.cpp",
+      "statement": "Start at index 0. Each array value is the maximum number of positions you may jump forward from that index. Determine if the last index is reachable.",
+      "input": "Read n, then n maximum jump lengths.",
+      "output": "Print YES if the final index is reachable; otherwise NO.",
+      "constraints": "1 ≤ n ≤ 100,000; each jump length is an integer between 0 and 1,000,000,000.",
+      "prerequisites": [
+        "Array indices",
+        "Reachable prefixes"
+      ],
+      "examples": [
+        {
+          "input": "5\n2 3 1 1 4\n",
+          "expected": "YES",
+          "explanation": "From 0 jump to 1, then to 4."
+        },
+        {
+          "input": "5\n3 2 1 0 4\n",
+          "expected": "NO",
+          "explanation": "Every reachable path stops before index 4."
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "YES",
+          "explanation": "Already at the destination."
+        }
+      ],
+      "hints": [
+        "The reachable indices form a contiguous prefix.",
+        "Never use a jump originating from an unreachable index."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Run reachability DP over all possible forward edges.",
+          "steps": [
+            "Set index 0 reachable.",
+            "From every reachable index mark each permitted next index.",
+            "Check the last state."
+          ],
+          "time": "O(n²)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Scan only reachable indices and maintain the greatest reachable right boundary.",
+          "steps": [
+            "Initialize reachable boundary to index zero.",
+            "If current i is inside boundary, extend it using i+a[i].",
+            "Clamp to last index and accept immediately when it is reached.",
+            "If scan runs out of reachable indices, fail."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "[3,2,1,0,4] initially reaches index 3.",
+        "Indices 1 and 2 do not increase reach.",
+        "Index 3 has jump 0, so index 4 is unreachable."
+      ],
+      "mistakes": [
+        "Do not sum all jump lengths indiscriminately.",
+        "A zero does not necessarily block the path if it can be skipped."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    int reach=0;\n    for(int i=0;i<n&&i<=reach;++i){\n        reach=max(reach,min(n-1,i+a[i]));\n        if(reach==n-1){cout<<\"YES\";return 0;}\n    }\n    cout<<\"NO\";\n    return 0;\n}\n",
+      "sourceCaution": "Defines nonempty array and bounds arithmetic; handles singleton input."
+    },
+    "greedy-jump-minimum": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/7_JumpGame2.cpp",
+      "statement": "Start at index 0. From index i you can jump ahead up to a[i] positions. Return the fewest jumps needed to reach the final index, or -1 if it cannot be reached.",
+      "input": "Read n, then n maximum jump lengths.",
+      "output": "Print the minimum number of jumps, or -1 if unreachable.",
+      "constraints": "1 ≤ n ≤ 100,000; each jump length is an integer between 0 and 1,000,000,000.",
+      "prerequisites": [
+        "Reachable prefixes",
+        "Breadth-first layers"
+      ],
+      "examples": [
+        {
+          "input": "5\n2 3 1 1 4\n",
+          "expected": "2",
+          "explanation": "Jump from index 0 to 1, then to index 4."
+        },
+        {
+          "input": "3\n1 0 1\n",
+          "expected": "-1",
+          "explanation": "The reachable interval cannot grow past index 1."
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "0",
+          "explanation": "No jump is necessary."
+        }
+      ],
+      "hints": [
+        "Consider all positions reachable using the current number of jumps.",
+        "A new jump extends that entire layer to its farthest possible boundary."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Use shortest-path DP over the forward DAG.",
+          "steps": [
+            "Set distance[0]=0 and all others to infinity.",
+            "Relax each permitted forward edge from reachable states.",
+            "Return the final distance or -1."
+          ],
+          "time": "O(n²)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Maintain breadth-first search layers as intervals. Each time the current layer is exhausted, commit one jump to the farthest next boundary.",
+          "steps": [
+            "Initialize current layer end and farthest to zero.",
+            "Scan current layer positions and collect the greatest next reach.",
+            "When reaching current end, return -1 if no progress is possible; otherwise increment jump count and update end.",
+            "Stop at destination; singleton needs zero jumps."
+          ],
+          "time": "O(n)",
+          "space": "O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Current layer {0} extends to index 2; jumps=1.",
+        "Scan indices 1 and 2; index 1 extends to 4.",
+        "Commit second jump when layer ends; destination is reachable in two jumps."
+      ],
+      "mistakes": [
+        "Do not blindly increment jumps when the reachable boundary fails to advance.",
+        "Do not count an extra jump after reaching the last index."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    int end=0,farthest=0,jumps=0;\n    for(int i=0;i<n-1;++i){\n        if(i>end){cout<<-1;return 0;}\n        farthest=max(farthest,min(n-1,i+a[i]));\n        if(i==end){\n            if(farthest==end){cout<<-1;return 0;}\n            ++jumps;end=farthest;\n            if(end>=n-1)break;\n        }\n    }\n    cout<<jumps;\n    return 0;\n}\n",
+      "sourceCaution": "The source assumes reachability; this version explicitly returns -1 to prevent stuck loops or incorrect counts."
+    },
+    "greedy-minimum-platforms": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/8_MinimumPlatforms.cpp",
+      "statement": "Each train occupies one platform from its arrival through its departure time, inclusive. Find the minimum platforms needed so no train waits. Arrival at another train’s departure requires a separate platform.",
+      "input": "Read n, n arrival times, then n paired departure times.",
+      "output": "Print the minimum platform count.",
+      "constraints": "0 ≤ n ≤ 100,000; times are signed 32-bit integers on one timeline; each arrival ≤ its paired departure.",
+      "prerequisites": [
+        "Sorting",
+        "Sweep line",
+        "Interval overlap"
+      ],
+      "examples": [
+        {
+          "input": "6\n900 940 950 1100 1500 1800\n910 1200 1120 1130 1900 2000\n",
+          "expected": "3",
+          "explanation": "Three trains overlap around 1100."
+        },
+        {
+          "input": "2\n1 2\n2 3\n",
+          "expected": "2",
+          "explanation": "Both trains occupy their platforms at time 2."
+        },
+        {
+          "input": "0\n\n\n",
+          "expected": "0",
+          "explanation": "No trains require no platforms."
+        }
+      ],
+      "hints": [
+        "The maximum number of simultaneously present trains equals the required number of platforms.",
+        "Departures strictly before the next arrival free platforms; equal times do not."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Evaluate occupancy at each arrival time.",
+          "steps": [
+            "Choose each arrival as a candidate time.",
+            "Count trains where arrival≤time≤departure.",
+            "Take the maximum."
+          ],
+          "time": "O(n²)",
+          "space": "O(1)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Sweep sorted arrivals; before processing each arrival, remove all strictly earlier departures.",
+          "steps": [
+            "Sort arrival and departure times separately.",
+            "Keep a pointer to the earliest unprocessed departure.",
+            "At each arrival, release platforms with departure < arrival, then occupy one.",
+            "Track the maximum active train count."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(log(n+1)) sort stack; input arrays reused"
+        }
+      ],
+      "dryRun": [
+        "After arrivals 940 and 950, two trains are active.",
+        "A third arrives at 1100 before both depart.",
+        "The maximum active count is three."
+      ],
+      "mistakes": [
+        "Preserve the specified tie rule at equal arrival/departure.",
+        "Do not initialize active=1 for an empty train list."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n),b(n);\n    for(int& x:a)cin>>x;\n    for(int& x:b)cin>>x;\n    sort(a.begin(),a.end());sort(b.begin(),b.end());\n    int j=0,active=0,best=0;\n    for(int start:a){\n        while(j<n&&b[j]<start){--active;++j;}\n        ++active;best=max(best,active);\n    }\n    cout<<best;\n    return 0;\n}\n",
+      "sourceCaution": "Fixes empty-input behavior and makes inclusive occupancy explicit."
+    },
+    "greedy-job-sequencing": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/9_Job_Sequencing.cpp",
+      "statement": "Each job takes one slot, earns its nonnegative profit only if completed by its deadline, and can run at most once. One job runs in each slot starting at slot 1. Maximize total profit, and among equal-profit solutions maximize completed job count.",
+      "input": "Read n, n deadlines, then n profits.",
+      "output": "Print the completed job count followed by total profit.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ deadline ≤ 1,000,000,000; 0 ≤ profit ≤ 1,000,000,000.",
+      "prerequisites": [
+        "Greedy sorting",
+        "Disjoint-set predecessor structure",
+        "Scheduling"
+      ],
+      "examples": [
+        {
+          "input": "5\n2 1 2 1 3\n100 19 27 25 15\n",
+          "expected": "3 142",
+          "explanation": "Schedule profits 100,27,15 in slots 2,1,3."
+        },
+        {
+          "input": "3\n0 5 5\n100 0 9\n",
+          "expected": "2 9",
+          "explanation": "Deadline zero is impossible; a zero-profit job takes an unused slot to maximize count."
+        },
+        {
+          "input": "3\n1000000000 1000000000 1000000000\n1000000000 1000000000 1000000000\n",
+          "expected": "3 3000000000",
+          "explanation": "Large deadlines can be capped at n; total profit needs 64 bits."
+        }
+      ],
+      "hints": [
+        "Schedule jobs in descending profit, reserving scarce early slots by choosing the latest feasible free slot.",
+        "There can be at most n jobs, so no deadline need exceed n."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Sort by descending profit and scan each deadline backwards.",
+          "steps": [
+            "Clamp deadlines at n.",
+            "For each job find the latest unoccupied slot by linear scan.",
+            "Reserve the slot if available and sum its profit."
+          ],
+          "time": "O(n²)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "A disjoint-set predecessor structure locates the latest free slot ≤ deadline and links a used slot to the next earlier free slot. Nonnegative profits allow filling leftover slots to maximize count.",
+          "steps": [
+            "Sort job indices by decreasing profit, breaking ties by deadline then index.",
+            "Initialize slot representatives 0…n; zero means no slot.",
+            "Find the largest free slot at or below the clamped deadline.",
+            "If positive, reserve it via the predecessor link and add job count and profit."
+          ],
+          "time": "O(n log(n+1)) total (sorting plus amortized path-compressed predecessor operations)",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Profit 100 with deadline 2 occupies slot 2.",
+        "Profit 27 with deadline 2 finds latest free slot 1.",
+        "Profit 25 and 19 cannot fit; profit 15 with deadline 3 occupies slot 3.",
+        "Count=3, profit=142."
+      ],
+      "mistakes": [
+        "Do not allocate a billion-element slots vector for huge deadlines.",
+        "Do not add profit for a job placed after its deadline or use a 32-bit total."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\nclass FreeSlots {\n    vector<int> parent;\npublic:\n    explicit FreeSlots(int n):parent(n+1){iota(parent.begin(),parent.end(),0);}\n    int find(int x){\n        int root=x;\n        while(parent[root]!=root)root=parent[root];\n        while(parent[x]!=x){int next=parent[x];parent[x]=root;x=next;}\n        return root;\n    }\n    void occupy(int x){parent[x]=find(x-1);}\n};\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n),b(n);\n    for(int& x:a)cin>>x;\n    for(int& x:b)cin>>x;\n    vector<int> ids(n);iota(ids.begin(),ids.end(),0);\n    sort(ids.begin(),ids.end(),[&](int i,int j){\n        if(b[i]!=b[j])return b[i]>b[j];\n        if(a[i]!=a[j])return a[i]<a[j];\n        return i<j;\n    });\n    FreeSlots slots(n);\n    long long total=0;int done=0;\n    for(int i:ids){\n        int slot=slots.find(min(a[i],n));\n        if(slot>0){slots.occupy(slot);++done;total+=b[i];}\n    }\n    cout<<done<<' '<<total;\n    return 0;\n}\n",
+      "sourceCaution": "Replaces linear backward slot search with iterative path compression, caps deadline and uses 64-bit profit; tie objective explicitly includes zero-profit jobs."
+    },
+    "greedy-candy-allocation": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/10_Candy.cpp",
+      "statement": "Assign at least one token to each position in a ratings array. If one rating is strictly greater than an adjacent rating, its token count must be strictly greater. Minimize the total assigned tokens.",
+      "input": "Read n, then n signed integer ratings.",
+      "output": "Print the minimum total tokens.",
+      "constraints": "0 ≤ n ≤ 100,000; Each value is a signed 32-bit integer.",
+      "prerequisites": [
+        "Arrays",
+        "Directional constraints",
+        "Greedy passes"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 0 2\n",
+          "expected": "5",
+          "explanation": "Counts 2,1,2 meet both neighbor rules."
+        },
+        {
+          "input": "3\n1 2 2\n",
+          "expected": "4",
+          "explanation": "Counts 1,2,1 work since equal ratings impose no inequality."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "No positions need tokens."
+        }
+      ],
+      "hints": [
+        "Left-to-right handles comparisons with the left neighbor.",
+        "Right-to-left ensures right-neighbor comparisons without violating prior bounds."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Iteratively relax violated neighbor inequalities.",
+          "steps": [
+            "Initialize all counts to one.",
+            "Increase counts for any higher-rating position that violates a neighbor inequality.",
+            "Repeat until no inequalities are violated."
+          ],
+          "time": "O(n²) full passes worst case",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Every position needs the maximum of the lower bounds implied by strictly increasing runs from either side.",
+          "steps": [
+            "Initialize all counts to one.",
+            "Scan left to right, increasing count when rating exceeds its left neighbor.",
+            "Scan right to left, maximizing count against right-neighbor requirement.",
+            "Sum the minimal counts using 64-bit arithmetic."
+          ],
+          "time": "O(n)",
+          "space": "O(n) auxiliary counts"
+        }
+      ],
+      "dryRun": [
+        "For ratings [1,0,2], initial counts [1,1,1].",
+        "Left-to-right sets last count to 2 → [1,1,2].",
+        "Right-to-left raises first count to 2 → [2,1,2]."
+      ],
+      "mistakes": [
+        "Do not impose extra tokens on equal ratings.",
+        "Do not overwrite the earlier directional lower bound; take max."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    vector<int> count(n,1);\n    for(int i=1;i<n;++i)if(a[i]>a[i-1])count[i]=count[i-1]+1;\n    for(int i=n-2;i>=0;--i)if(a[i]>a[i+1])count[i]=max(count[i],count[i+1]+1);\n    long long total=0;for(int x:count)total+=x;\n    cout<<total;\n    return 0;\n}\n",
+      "sourceCaution": "Fixes empty-array indexing and 32-bit total overflow. The exercise is an abstract allocation problem."
+    },
+    "greedy-shortest-job-first": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/11_ShortestJobFirst.cpp",
+      "statement": "All jobs arrive at time zero, run nonpreemptively on one processor, and have known burst durations. Choose an order minimizing total waiting time. Report the floor of the average waiting time.",
+      "input": "Read n, then n nonnegative burst durations.",
+      "output": "Print floor(total waiting time divided by n), or 0 when n=0.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ each duration ≤ 1,000,000,000.",
+      "prerequisites": [
+        "Scheduling",
+        "Sorting",
+        "Prefix sums"
+      ],
+      "examples": [
+        {
+          "input": "5\n4 3 7 1 2\n",
+          "expected": "4",
+          "explanation": "Order 1,2,3,4,7 yields waits 0,1,3,6,10: mean 4."
+        },
+        {
+          "input": "2\n2 1\n",
+          "expected": "0",
+          "explanation": "Waits 0 and 1 average to 0.5, whose floor is 0."
+        },
+        {
+          "input": "4\n1000000000 1000000000 1000000000 1000000000\n",
+          "expected": "1500000000",
+          "explanation": "Equal jobs wait 0,1,2,3 billion, so the mean is 1.5 billion."
+        }
+      ],
+      "hints": [
+        "Waiting time is elapsed work before the job starts, not its finish time.",
+        "Swapping an inverted adjacent duration pair reduces total waiting time."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Enumerate processing orders on tiny inputs.",
+          "steps": [
+            "Permute job durations.",
+            "Compute total waiting time for each order.",
+            "Take its minimum, then divide by n."
+          ],
+          "time": "O(n! n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Order jobs by shortest duration first, summing the elapsed duration before each job.",
+          "steps": [
+            "Sort burst durations ascending.",
+            "Start elapsed time and total wait at zero.",
+            "Add elapsed time to total wait before processing each duration.",
+            "Print floor(total/n), or zero for the empty set."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(log(n+1)) sort stack; input reused"
+        }
+      ],
+      "dryRun": [
+        "Sort [4,3,7,1,2] into [1,2,3,4,7].",
+        "Waiting times are [0,1,3,6,10].",
+        "Sum 20 divided by five gives 4."
+      ],
+      "mistakes": [
+        "Do not include a job’s own duration in its waiting time.",
+        "Do not assume average fits a 32-bit result or divide by zero."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    sort(a.begin(),a.end());\n    long long elapsed=0,total=0;\n    for(int x:a){total+=elapsed;elapsed+=x;}\n    cout<<(n?total/n:0);\n    return 0;\n}\n",
+      "sourceCaution": "Retains the source’s integer floor convention but uses 64-bit return/output and defines empty input."
+    },
+    "greedy-lru-page-faults": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/12_PageFaultsInLRU.cpp",
+      "statement": "Simulate an initially empty cache of capacity C. Each reference is a hit if its page is cached; otherwise count a page fault. On a fault in a full cache, evict the least recently used page. A hit updates recency.",
+      "input": "Read n and C, then n page identifiers.",
+      "output": "Print the number of page faults.",
+      "constraints": "0 ≤ n,C ≤ 100,000; Each value is a signed 32-bit integer.",
+      "prerequisites": [
+        "Linked lists",
+        "Hash maps",
+        "Caching"
+      ],
+      "examples": [
+        {
+          "input": "7 3\n1 2 3 1 4 2 1\n",
+          "expected": "5",
+          "explanation": "Misses occur for 1,2,3,4,2. Both repeated references to 1 are hits."
+        },
+        {
+          "input": "3 0\n7 7 7\n",
+          "expected": "3",
+          "explanation": "Capacity zero cannot retain any pages."
+        },
+        {
+          "input": "4 1\n2 2 3 2\n",
+          "expected": "3",
+          "explanation": "Miss 2, hit 2, miss 3, miss 2."
+        }
+      ],
+      "hints": [
+        "Maintain recently referenced pages from most recent at front to least recent at back.",
+        "Map each cached page to its list iterator so recency changes are constant-time on average."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Keep a simple sequence ordered by recency.",
+          "steps": [
+            "Search linearly for every page.",
+            "Remove and append on a hit.",
+            "On miss, evict oldest if full and append; count faults."
+          ],
+          "time": "O(nC)",
+          "space": "O(C)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "An unordered map detects hits and a doubly linked list supports constant-time recency updates and eviction.",
+          "steps": [
+            "If capacity is zero return n.",
+            "On a hit, move the page node to the front with splice.",
+            "On a miss, increment faults, evict the back if full, and add the new page at the front.",
+            "Keep the map and list in sync."
+          ],
+          "time": "O(n) expected",
+          "space": "O(min(n,C)) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "1,2,3 cause three faults; recency front-to-back is 3,2,1.",
+        "Hit 1 moves it to front: 1,3,2.",
+        "Fault 4 evicts 2; fault 2 evicts 3.",
+        "Hit 1 leaves the fault count at five."
+      ],
+      "mistakes": [
+        "A hit must refresh recency; FIFO is not LRU.",
+        "Handle zero capacity before trying to access the back of an empty list."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n,c;cin>>n>>c;\n    vector<int> a(n);for(int& x:a)cin>>x;\n    if(c==0){cout<<n;return 0;}\n    list<int> order;\n    unordered_map<int,list<int>::iterator> pos;\n    int faults=0;\n    for(int x:a){\n        auto it=pos.find(x);\n        if(it!=pos.end()){\n            order.splice(order.begin(),order,it->second);\n        }else{\n            ++faults;\n            if(static_cast<int>(order.size())==c){\n                pos.erase(order.back());order.pop_back();\n            }\n            order.push_front(x);pos[x]=order.begin();\n        }\n    }\n    cout<<faults;\n    return 0;\n}\n",
+      "sourceCaution": "Uses standard C++ vector instead of a variable-length array; handles C=0 and clarifies LRU is a replacement policy, not the optimal offline policy."
+    },
+    "greedy-insert-interval": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/13_InsertIntervals.cpp",
+      "statement": "Insert one closed interval into a sorted list of pairwise disjoint closed intervals, merging all overlaps with the inserted interval.",
+      "input": "Read n, then n start/end pairs, followed by the new interval pair.",
+      "output": "Print the sorted result as space-separated [start,end] pairs, or EMPTY if the result is empty.",
+      "constraints": "0 ≤ n ≤ 100,000; endpoints are signed 32-bit integers with start ≤ end. Intervals are closed: touching endpoints merge. Existing intervals are sorted by start and consecutive intervals satisfy previous end < next start.",
+      "prerequisites": [
+        "Sorted intervals",
+        "Linear scanning"
+      ],
+      "examples": [
+        {
+          "input": "2\n1 3\n6 9\n2 5\n",
+          "expected": "[1,5] [6,9]",
+          "explanation": "The new interval overlaps the first, but not the second."
+        },
+        {
+          "input": "3\n1 2\n5 7\n9 10\n2 9\n",
+          "expected": "[1,10]",
+          "explanation": "The new interval touches both outer intervals and spans the middle."
+        },
+        {
+          "input": "0\n4 4\n",
+          "expected": "[4,4]",
+          "explanation": "A point interval can be inserted into an empty set."
+        }
+      ],
+      "hints": [
+        "Copy intervals ending before the new start unchanged.",
+        "When merging, extend the new end before checking the next interval."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Insert then perform general interval merging.",
+          "steps": [
+            "Append the new interval.",
+            "Sort all intervals by start.",
+            "Merge overlaps in one scan."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(n) output"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Partition input into intervals entirely before the insertion, an overlapping block, and intervals entirely after the merged insertion.",
+          "steps": [
+            "Copy intervals with end < new start.",
+            "While the next start ≤ current new end, expand both new endpoints.",
+            "Append the merged interval.",
+            "Copy all remaining intervals."
+          ],
+          "time": "O(n)",
+          "space": "O(n) output; O(1) auxiliary beyond result"
+        }
+      ],
+      "dryRun": [
+        "[1,2], [5,7], [9,10], new=[2,9].",
+        "First interval touches at 2; expand to [1,9].",
+        "Merge [5,7] and touching [9,10] → [1,10]."
+      ],
+      "mistakes": [
+        "Touching closed intervals overlap; do not treat them as strictly separate.",
+        "Do not assume the original insertion end stays fixed after merging."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\nvoid printIntervals(const vector<pair<int,int>>& result){\n    if(result.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<result.size();++i){\n        if(i)cout<<' ';\n        cout<<'['<<result[i].first<<','<<result[i].second<<']';\n    }\n}\n\nint main(){\n    int n;cin>>n;\n    vector<pair<int,int>> a(n);\n    for(auto& [l,r]:a)cin>>l>>r;\n    pair<int,int> x;cin>>x.first>>x.second;\n    vector<pair<int,int>> result;int i=0;\n    while(i<n&&a[i].second<x.first)result.push_back(a[i++]);\n    while(i<n&&a[i].first<=x.second){\n        x.first=min(x.first,a[i].first);\n        x.second=max(x.second,a[i].second);\n        ++i;\n    }\n    result.push_back(x);\n    while(i<n)result.push_back(a[i++]);\n    printIntervals(result);\n    return 0;\n}\n",
+      "sourceCaution": "Preserves the original pair format, with canonical spacing and explicit sorted disjoint promise."
+    },
+    "greedy-merge-intervals": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/14_MergeIntervals.cpp",
+      "statement": "Given arbitrary closed intervals, return their union as disjoint closed intervals sorted by start; touching endpoints belong to the same merged interval.",
+      "input": "Read n, then n start/end pairs.",
+      "output": "Print the sorted result as space-separated [start,end] pairs, or EMPTY if the result is empty.",
+      "constraints": "0 ≤ n ≤ 100,000; endpoints are signed 32-bit integers with start ≤ end. Intervals are closed: touching endpoints merge.",
+      "prerequisites": [
+        "Sorting",
+        "Interval union"
+      ],
+      "examples": [
+        {
+          "input": "4\n1 3\n2 6\n8 10\n15 18\n",
+          "expected": "[1,6] [8,10] [15,18]",
+          "explanation": "The first two overlap; the others do not."
+        },
+        {
+          "input": "3\n5 7\n1 5\n3 4\n",
+          "expected": "[1,7]",
+          "explanation": "Nested and touching intervals all form one component."
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY",
+          "explanation": "An empty set has an empty union."
+        }
+      ],
+      "hints": [
+        "Sort by start so all potential overlaps are adjacent.",
+        "Only the last merged interval needs to be compared with the next input."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Maintain a sorted result of disjoint intervals. Extend its final end when the next interval overlaps; otherwise append a new interval.",
+          "steps": [
+            "Sort intervals lexicographically by start then end.",
+            "If result empty or prior end < next start, append.",
+            "Otherwise set final end=max(final end,next end).",
+            "Print the result in sorted order."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(n) result; O(log(n+1)) sort stack"
+        }
+      ],
+      "dryRun": [
+        "Sort [5,7], [1,5], [3,4] → [1,5],[3,4],[5,7].",
+        "Nested [3,4] does not change the end 5.",
+        "[5,7] touches at 5; merge to [1,7]."
+      ],
+      "mistakes": [
+        "Do not replace a larger end with a smaller nested end.",
+        "Do not use end+1 to test overlap: adjacent integer coordinates need not touch."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\nvoid printIntervals(const vector<pair<int,int>>& result){\n    if(result.empty()){cout<<\"EMPTY\";return;}\n    for(size_t i=0;i<result.size();++i){\n        if(i)cout<<' ';\n        cout<<'['<<result[i].first<<','<<result[i].second<<']';\n    }\n}\nvector<pair<int,int>> mergeAll(vector<pair<int,int>>& a){\n    sort(a.begin(),a.end());\n    vector<pair<int,int>> result;\n    for(auto [l,r]:a){\n        if(result.empty()||result.back().second<l)result.emplace_back(l,r);\n        else result.back().second=max(result.back().second,r);\n    }\n    return result;\n}\n\nint main(){\n    int n;cin>>n;\n    vector<pair<int,int>> a(n);\n    for(auto& [l,r]:a)cin>>l>>r;\n    printIntervals(mergeAll(a));\n    return 0;\n}\n",
+      "sourceCaution": "Explicit closed-interval semantics and empty output marker."
+    },
+    "greedy-nonoverlapping-intervals": {
+      "module": "greedy",
+      "sourcePath": "15_Greedy/15_NonoverlappingIntervals.cpp",
+      "statement": "Remove the fewest intervals so the remaining intervals can be scheduled without positive-length overlap. In this exercise a meeting ending at a time permits another meeting to start at that same time.",
+      "input": "Read n, then n start/end pairs.",
+      "output": "Print minimum removals.",
+      "constraints": "0 ≤ n ≤ 100,000; signed 32-bit endpoints; every interval has start < end.",
+      "prerequisites": [
+        "Interval scheduling",
+        "Earliest finish greedy"
+      ],
+      "examples": [
+        {
+          "input": "4\n1 2\n2 3\n3 4\n1 3\n",
+          "expected": "1",
+          "explanation": "Keep the three consecutive short intervals; remove [1,3]."
+        },
+        {
+          "input": "3\n1 3\n1 3\n1 3\n",
+          "expected": "2",
+          "explanation": "Identical positive-length intervals overlap; keep one."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "There is nothing to remove."
+        }
+      ],
+      "hints": [
+        "Minimizing deletions is equivalent to maximizing retained compatible intervals.",
+        "For this exercise, start ≥ previous end is compatible."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Check every subset on tiny inputs.",
+          "steps": [
+            "Enumerate subsets.",
+            "Order each by finish and check compatibility.",
+            "Subtract maximum valid subset size from n."
+          ],
+          "time": "O(2^n n log n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Sort by earliest finish and keep every compatible interval, maximizing the count retained.",
+          "steps": [
+            "Sort by finish and then start.",
+            "Keep the first interval, then accept each interval whose start ≥ last finish.",
+            "Return original count minus kept count."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(log(n+1)) sort stack; input reused"
+        }
+      ],
+      "dryRun": [
+        "Keep [1,2] first.",
+        "Keep [2,3]; discard [1,3] since it starts before the last finish.",
+        "Keep [3,4]; three retained, one removed."
+      ],
+      "mistakes": [
+        "Do not confuse this compatibility rule with the stricter meeting-selection task.",
+        "Avoid reading the first interval in an empty array."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <tuple>\n#include <utility>\n#include <list>\n#include <unordered_map>\n#include <numeric>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n;cin>>n;\n    vector<pair<int,int>> a(n);\n    for(auto& [l,r]:a)cin>>l>>r;\n    sort(a.begin(),a.end(),[](auto x,auto y){\n        return pair{x.second,x.first}<pair{y.second,y.first};\n    });\n    int kept=0,end=0;\n    for(auto [l,r]:a)if(kept==0||l>=end){++kept;end=r;}\n    cout<<n-kept;\n    return 0;\n}\n",
+      "sourceCaution": "Fixes empty-array access; makes positive duration and touching compatibility explicit."
+    }
+  }
+}

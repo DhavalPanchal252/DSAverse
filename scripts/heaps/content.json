@@ -1,0 +1,1086 @@
+{
+  "problems": [
+    {
+      "id": "heap-binary-heap-initialization",
+      "title": "Binary heap class — initialize capacity and size",
+      "level": "Foundation",
+      "description": "Create an initially empty fixed-capacity binary heap. Report its maximum permitted element count and current element count.",
+      "contract": "Read one integer C. Print the configured capacity and initial size separated by a space. 0 ≤ C ≤ 100,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\nclass BinaryHeap {\n    // TODO: store capacity and backing storage; expose capacity() and size().\n};\n\nint main(){\n    int c; cin >> c;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\n",
+          "expected": "5 0"
+        },
+        {
+          "input": "0\n",
+          "expected": "0 0"
+        },
+        {
+          "input": "100000\n",
+          "expected": "100000 0"
+        }
+      ]
+    },
+    {
+      "id": "heap-min-heap-insert",
+      "title": "Insert into a fixed-capacity min-heap",
+      "level": "Foundation",
+      "description": "Process insertion attempts into an empty min-heap. Store it in zero-based array order. Reject attempts when the capacity is reached.",
+      "contract": "Read C and n, then n integers in insertion order. Print OVERFLOW once per rejected insertion, followed by the final heap array in level order. If the heap is empty, print EMPTY after any overflow messages. 0 ≤ C,n ≤ 100,000; Each value is a signed 32-bit integer. Bubble up by exchanging only while parent > child; do not swap equal values.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\nclass MinHeap {\n    // TODO: store capacity and vector; implement insertion and level-order output.\n};\n\nint main(){\n    int c,n; cin>>c>>n;\n    vector<int> a(n); for(int& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 4\n4 3 1 2\n",
+          "expected": "1 2 3 4"
+        },
+        {
+          "input": "2 4\n7 2 1 0\n",
+          "expected": "OVERFLOW OVERFLOW 2 7"
+        },
+        {
+          "input": "0 1\n9\n",
+          "expected": "OVERFLOW EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "heap-kth-largest",
+      "title": "K-th largest element in an array",
+      "level": "Intermediate",
+      "description": "Find the largest value of rank K in the sorted multiset. Repeated values occupy separate ranks.",
+      "contract": "Read n, then n integers, then K. Print the K-th largest value. 1 ≤ n ≤ 100,000; 1 ≤ K ≤ n; Each value is a signed 32-bit integer.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n3 2 1 5 6 4\n2\n",
+          "expected": "5"
+        },
+        {
+          "input": "4\n8 8 -3 0\n2\n",
+          "expected": "8"
+        },
+        {
+          "input": "1\n-2147483648\n1\n",
+          "expected": "-2147483648"
+        }
+      ]
+    },
+    {
+      "id": "heap-kth-smallest",
+      "title": "K-th smallest element in an array",
+      "level": "Intermediate",
+      "description": "Find the smallest value of rank K in the sorted multiset. Repeated values occupy separate ranks.",
+      "contract": "Read n, then n integers, then K. Print the K-th smallest value. 1 ≤ n ≤ 100,000; 1 ≤ K ≤ n; Each value is a signed 32-bit integer.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n3 2 1 5 6 4\n2\n",
+          "expected": "2"
+        },
+        {
+          "input": "4\n8 8 -3 0\n2\n",
+          "expected": "0"
+        },
+        {
+          "input": "1\n-2147483648\n1\n",
+          "expected": "-2147483648"
+        }
+      ]
+    },
+    {
+      "id": "heap-nearly-sorted",
+      "title": "Sort a K-nearly-sorted array",
+      "level": "Intermediate",
+      "description": "Sort an array in ascending order given that every element is at most K positions away from its sorted position (equal values are ranked stably by their original order).",
+      "contract": "Read n, then n integers, then K. Print the sorted values separated by spaces, or EMPTY if n=0. 0 ≤ n ≤ 100,000; Each value is a signed 32-bit integer. 0 ≤ K ≤ n; stable sorted-position displacement is at most K.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n6 5 3 2 8 10 9\n3\n",
+          "expected": "2 3 5 6 8 9 10"
+        },
+        {
+          "input": "4\n-3 -3 0 7\n0\n",
+          "expected": "-3 -3 0 7"
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "heap-merge-k-lists",
+      "title": "Merge K sorted linked lists",
+      "level": "Advanced",
+      "description": "Merge multiple nondecreasing singly linked lists into one nondecreasing linked list, preserving all node values including duplicates.",
+      "contract": "Read K. For each list read its length then its values. Print merged values separated by spaces, or EMPTY if there are no nodes. 0 ≤ K ≤ 1,000; total node count N ≤ 100,000; Each value is a signed 32-bit integer. Each list is nondecreasing.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\nstruct Node {int value=0;Node* next=nullptr;};\n\nint main(){\n    int k;cin>>k;\n    vector<vector<Node>> nodes(k);\n    for(auto& row:nodes){\n        int n;cin>>n;row.resize(n);\n        for(int i=0;i<n;++i){\n            cin>>row[i].value;\n            if(i>0)row[i-1].next=&row[i];\n        }\n    }\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n3\n1 4 5\n3\n1 3 4\n2\n2 6\n",
+          "expected": "1 1 2 3 4 4 5 6"
+        },
+        {
+          "input": "4\n0\n\n3\n-5 -5 2\n0\n\n1\n0\n",
+          "expected": "-5 -5 0 2"
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "heap-task-scheduler",
+      "title": "Task scheduler with cooldown",
+      "level": "Advanced",
+      "description": "Schedule unit-duration labeled tasks on one processor. Tasks with identical labels must have at least C intervals between executions; other tasks or idle intervals may separate them. Minimize the total intervals.",
+      "contract": "Read n and C, followed by n uppercase task labels. Print the minimum number of intervals. 0 ≤ n ≤ 100,000; 0 ≤ C ≤ 1,000,000,000; labels A–Z.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n,c;cin>>n>>c;\n    vector<char> a(n);for(char& x:a)cin>>x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6 2\nA A A B B B\n",
+          "expected": "8"
+        },
+        {
+          "input": "6 0\nA B C A B C\n",
+          "expected": "6"
+        },
+        {
+          "input": "4 1000000000\nA A A A\n",
+          "expected": "3000000004"
+        }
+      ]
+    },
+    {
+      "id": "heap-consecutive-groups",
+      "title": "Partition integers into consecutive groups",
+      "level": "Intermediate",
+      "description": "Determine whether all integers can be partitioned into groups of exactly K values, each forming a consecutive increasing sequence without duplicates within the group.",
+      "contract": "Read n, then n signed integers, then K. Print YES if the partition is possible; otherwise NO. 0 ≤ n ≤ 100,000; Each value is a signed 32-bit integer. 1 ≤ K ≤ 100,000; the empty array can be partitioned into zero groups.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "9\n1 2 3 6 2 3 4 7 8\n3\n",
+          "expected": "YES"
+        },
+        {
+          "input": "4\n1 2 3 5\n2\n",
+          "expected": "NO"
+        },
+        {
+          "input": "2\n2147483647 2147483647\n2\n",
+          "expected": "NO"
+        }
+      ]
+    },
+    {
+      "id": "heap-connect-ropes",
+      "title": "Minimum cost to connect ropes",
+      "level": "Intermediate",
+      "description": "Repeatedly combine two ropes into one at a cost equal to their combined length. Find the least total cost to combine all ropes; zero or one rope requires no join.",
+      "contract": "Read n, then n nonnegative rope lengths. Print the minimum total cost. 0 ≤ n ≤ 100,000; 0 ≤ each length ≤ 1,000,000,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n4 3 2 6\n",
+          "expected": "29"
+        },
+        {
+          "input": "4\n1000000000 1000000000 1000000000 1000000000\n",
+          "expected": "8000000000"
+        },
+        {
+          "input": "1\n10\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "heap-top-k-frequent",
+      "title": "Top K frequent elements with deterministic ties",
+      "level": "Advanced",
+      "description": "Rank distinct integer values by decreasing frequency, breaking equal frequencies by smaller numerical value. Return the first K distinct values in that order.",
+      "contract": "Read n, then n integers, then K. Print the ranked values separated by spaces, or EMPTY if K=0. 0 ≤ n ≤ 100,000; Each value is a signed 32-bit integer. 0 ≤ K ≤ number of distinct values.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    // TODO: implement the algorithm and print the result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "6\n1 1 1 2 2 3\n2\n",
+          "expected": "1 2"
+        },
+        {
+          "input": "6\n4 -2 4 -2 0 0\n2\n",
+          "expected": "-2 0"
+        },
+        {
+          "input": "2\n-2147483648 2147483647\n1\n",
+          "expected": "-2147483648"
+        }
+      ]
+    },
+    {
+      "id": "heap-kth-largest-stream",
+      "title": "K-th largest element in a stream",
+      "level": "Advanced",
+      "description": "Initialize a stream with n integers, then add q integers one by one. After each addition, report the K-th largest value seen so far, counting occurrences.",
+      "contract": "Read K, n, q; then n initial values and q additions. Print one token after each addition: the K-th largest value, or NONE if fewer than K values have arrived. Print EMPTY if q=0. 1 ≤ K ≤ 100,000; 0 ≤ n,q; n+q ≤ 100,000; Each value is a signed 32-bit integer.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int k,n,q;cin>>k>>n>>q;\n    for(int i=0;i<n;++i){int x;cin>>x; /* TODO: initialize stream */}\n    for(int i=0;i<q;++i){int x;cin>>x; /* TODO: add x and emit rank */}\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 4 5\n4 5 8 2\n3 5 10 9 4\n",
+          "expected": "4 5 5 8 8"
+        },
+        {
+          "input": "3 0 4\n\n-5 7 7 9\n",
+          "expected": "NONE NONE -5 7"
+        },
+        {
+          "input": "1 1 0\n3\n\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "heap-median-stream",
+      "title": "Find the median from a data stream",
+      "level": "Advanced",
+      "description": "Process additions and median queries. The median is the middle sorted value for odd size and the mean of the two middle values for even size.",
+      "contract": "Read q, then q commands: ADD x or MEDIAN. For every MEDIAN command, print the answer with exactly one digit after the decimal point, or NONE if empty. Print EMPTY if no median queries occur. 0 ≤ q ≤ 100,000; Each value is a signed 32-bit integer.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\nclass MedianStream {\n    // TODO: two heaps, insertion, balancing, median query.\n};\n\nint main(){\n    int q;cin>>q;\n    for(int i=0;i<q;++i){\n        string op;cin>>op;\n        if(op==\"ADD\"){int x;cin>>x; /* TODO: insert x */}\n        else { /* TODO: report median */ }\n    }\n\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5\nADD 1\nADD 2\nMEDIAN\nADD 3\nMEDIAN\n",
+          "expected": "1.5 2.0"
+        },
+        {
+          "input": "4\nMEDIAN\nADD -2147483648\nADD 2147483647\nMEDIAN\n",
+          "expected": "NONE -0.5"
+        },
+        {
+          "input": "2\nADD 4\nADD 7\n",
+          "expected": "EMPTY"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "heap-binary-heap-initialization": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/01_BinaryHeadClass.cpp",
+      "statement": "Create an initially empty fixed-capacity binary heap. Report its maximum permitted element count and current element count.",
+      "input": "Read one integer C.",
+      "output": "Print the configured capacity and initial size separated by a space.",
+      "constraints": "0 ≤ C ≤ 100,000.",
+      "prerequisites": [
+        "Classes and constructors",
+        "Vectors",
+        "Array-backed complete binary trees"
+      ],
+      "examples": [
+        {
+          "input": "5\n",
+          "expected": "5 0",
+          "explanation": "A heap of capacity five initially has no elements."
+        },
+        {
+          "input": "0\n",
+          "expected": "0 0",
+          "explanation": "A zero-capacity heap is valid but cannot accept values."
+        },
+        {
+          "input": "100000\n",
+          "expected": "100000 0",
+          "explanation": "Reserving storage does not insert values."
+        }
+      ],
+      "hints": [
+        "Capacity is a permitted maximum, while size counts inserted values.",
+        "reserve(C) reserves storage without creating C elements."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Store a logical capacity and a vector that owns its storage. Use RAII so allocated memory is released automatically.",
+          "steps": [
+            "Create a class with a capacity field and a vector.",
+            "Initialize capacity from C and reserve space in the vector.",
+            "Report capacity and data.size() without reading uninitialized positions."
+          ],
+          "time": "O(1) metadata operations; allocation implementation-dependent",
+          "space": "O(C) reserved storage"
+        }
+      ],
+      "dryRun": [
+        "C=5 reaches the constructor.",
+        "The capacity field becomes 5; the vector has length 0 after reserve.",
+        "Report 5 0."
+      ],
+      "mistakes": [
+        "Do not mistake reserve(C) for resize(C).",
+        "Do not access heap[0] before inserting an element."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\nclass BinaryHeap {\n    int cap;\n    vector<int> data;\npublic:\n    explicit BinaryHeap(int c):cap(c){data.reserve(c);}\n    int capacity() const {return cap;}\n    int size() const {return static_cast<int>(data.size());}\n};\n\nint main(){\n    int c; cin >> c;\n    BinaryHeap heap(c);\n    cout<<heap.capacity()<<' '<<heap.size();\n    return 0;\n}\n",
+      "sourceCaution": "The original demonstrates raw allocation without ownership cleanup; this version uses vector RAII and a minimal observable input/output contract."
+    },
+    "heap-min-heap-insert": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/02_insert.cpp",
+      "statement": "Process insertion attempts into an empty min-heap. Store it in zero-based array order. Reject attempts when the capacity is reached.",
+      "input": "Read C and n, then n integers in insertion order.",
+      "output": "Print OVERFLOW once per rejected insertion, followed by the final heap array in level order. If the heap is empty, print EMPTY after any overflow messages.",
+      "constraints": "0 ≤ C,n ≤ 100,000; Each value is a signed 32-bit integer. Bubble up by exchanging only while parent > child; do not swap equal values.",
+      "prerequisites": [
+        "Binary heap initialization",
+        "Complete binary tree indices",
+        "Swapping"
+      ],
+      "examples": [
+        {
+          "input": "5 4\n4 3 1 2\n",
+          "expected": "1 2 3 4",
+          "explanation": "Append each value, swapping upward with larger parents."
+        },
+        {
+          "input": "2 4\n7 2 1 0\n",
+          "expected": "OVERFLOW OVERFLOW 2 7",
+          "explanation": "The first two values fill the heap; subsequent attempts are rejected."
+        },
+        {
+          "input": "0 1\n9\n",
+          "expected": "OVERFLOW EMPTY",
+          "explanation": "No element fits into a zero-capacity heap."
+        }
+      ],
+      "hints": [
+        "A zero-based index i>0 has parent (i-1)/2.",
+        "Append at the next available index before sifting upward."
+      ],
+      "approaches": [
+        {
+          "name": "Reference approach",
+          "idea": "Each insertion keeps the tree complete. Only the path from the new leaf to the root can violate min-heap order.",
+          "steps": [
+            "Reject if the logical size equals capacity.",
+            "Append the new value at the end.",
+            "While its parent is larger, swap with the parent and advance upward.",
+            "Print the exact resulting level-order array, not sorted values."
+          ],
+          "time": "O(n + m log(C+1)), where m=min(C,n)",
+          "space": "O(C) backing storage (apart from input)"
+        }
+      ],
+      "dryRun": [
+        "Insert 4 → [4].",
+        "Insert 3 → [3,4]; insert 1 → [1,4,3].",
+        "Insert 2 at index 3, swap with 4 → [1,2,3,4]."
+      ],
+      "mistakes": [
+        "Do not calculate the parent of the root before checking index > 0.",
+        "Do not replace the heap with a sorted array; the required representation follows insertion order."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\nclass MinHeap {\n    int capacity;\n    vector<int> data;\npublic:\n    explicit MinHeap(int c):capacity(c){data.reserve(c);}\n    bool insert(int value){\n        if(static_cast<int>(data.size())==capacity)return false;\n        data.push_back(value);\n        int pos=static_cast<int>(data.size())-1;\n        while(pos>0){\n            int parent=(pos-1)/2;\n            if(data[parent]<=data[pos])break;\n            swap(data[parent],data[pos]);\n            pos=parent;\n        }\n        return true;\n    }\n    void print() const {\n        if(data.empty()){cout<<\"EMPTY\";return;}\n        for(size_t i=0;i<data.size();++i){if(i)cout<<' ';cout<<data[i];}\n    }\n};\n\nint main(){\n    int c,n; cin>>c>>n;\n    vector<int> a(n); for(int& x:a)cin>>x;\n    MinHeap heap(c);\n    for(int x:a)if(!heap.insert(x))cout<<\"OVERFLOW\\n\";\n    heap.print();\n    return 0;\n}\n",
+      "sourceCaution": "Uses a vector instead of unowned raw memory, explicit rejection messages and strict comparisons to define a canonical layout."
+    },
+    "heap-kth-largest": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/03_kthLargetstElement.cpp",
+      "statement": "Find the largest value of rank K in the sorted multiset. Repeated values occupy separate ranks.",
+      "input": "Read n, then n integers, then K.",
+      "output": "Print the K-th largest value.",
+      "constraints": "1 ≤ n ≤ 100,000; 1 ≤ K ≤ n; Each value is a signed 32-bit integer.",
+      "prerequisites": [
+        "Priority queues",
+        "Sorting ranks"
+      ],
+      "examples": [
+        {
+          "input": "6\n3 2 1 5 6 4\n2\n",
+          "expected": "5",
+          "explanation": "The sorted values are 1,2,3,4,5,6."
+        },
+        {
+          "input": "4\n8 8 -3 0\n2\n",
+          "expected": "8",
+          "explanation": "Duplicate eights each occupy a rank."
+        },
+        {
+          "input": "1\n-2147483648\n1\n",
+          "expected": "-2147483648",
+          "explanation": "The single value is rank one."
+        }
+      ],
+      "hints": [
+        "Keep only the K largest candidates.",
+        "A min-heap exposes the weakest retained large candidate."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Sort the values and read the required rank.",
+          "steps": [
+            "Sort in ascending order.",
+            "Translate the one-based rank to a zero-based index.",
+            "Return that element, including duplicates."
+          ],
+          "time": "O(n log n)",
+          "space": "O(log n) sort stack (implementation-dependent)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Retain the K largest candidates using a bounded min-heap.",
+          "steps": [
+            "Initialize an empty min-heap.",
+            "Insert each array element.",
+            "If size exceeds K, remove the root.",
+            "After the scan, the root is the required rank."
+          ],
+          "time": "O(n log(K+1))",
+          "space": "O(K) auxiliary, excluding input"
+        }
+      ],
+      "dryRun": [
+        "K=2: process 3 and 2 → retained values {2,3}.",
+        "Insert 1; pop 1. Insert 5; pop 2 and retain {3,5}.",
+        "Insert 6 then 4; discard the smaller candidates, ending with {5,6}."
+      ],
+      "mistakes": [
+        "Ranks count occurrences, not distinct elements.",
+        "Using the opposite heap direction discards the wrong candidates."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    priority_queue<int,vector<int>,greater<int>> heap;\n    for(int x:a){\n        heap.push(x);\n        if(static_cast<int>(heap.size())>k)heap.pop();\n    }\n    cout<<heap.top();\n    return 0;\n}\n",
+      "sourceCaution": "Makes rank bounds and duplicates explicit; the source demonstrations are adapted to stdin/stdout."
+    },
+    "heap-kth-smallest": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/04_kthSmallestElement.cpp",
+      "statement": "Find the smallest value of rank K in the sorted multiset. Repeated values occupy separate ranks.",
+      "input": "Read n, then n integers, then K.",
+      "output": "Print the K-th smallest value.",
+      "constraints": "1 ≤ n ≤ 100,000; 1 ≤ K ≤ n; Each value is a signed 32-bit integer.",
+      "prerequisites": [
+        "Priority queues",
+        "Sorting ranks"
+      ],
+      "examples": [
+        {
+          "input": "6\n3 2 1 5 6 4\n2\n",
+          "expected": "2",
+          "explanation": "The sorted values are 1,2,3,4,5,6."
+        },
+        {
+          "input": "4\n8 8 -3 0\n2\n",
+          "expected": "0",
+          "explanation": "Duplicate eights each occupy a rank."
+        },
+        {
+          "input": "1\n-2147483648\n1\n",
+          "expected": "-2147483648",
+          "explanation": "The single value is rank one."
+        }
+      ],
+      "hints": [
+        "Keep only the K smallest candidates.",
+        "A max-heap exposes the largest retained small candidate."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Sort the values and read the required rank.",
+          "steps": [
+            "Sort in ascending order.",
+            "Translate the one-based rank to a zero-based index.",
+            "Return that element, including duplicates."
+          ],
+          "time": "O(n log n)",
+          "space": "O(log n) sort stack (implementation-dependent)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Retain the K smallest candidates using a bounded max-heap.",
+          "steps": [
+            "Initialize an empty max-heap.",
+            "Insert each array element.",
+            "If size exceeds K, remove the root.",
+            "After the scan, the root is the required rank."
+          ],
+          "time": "O(n log(K+1))",
+          "space": "O(K) auxiliary, excluding input"
+        }
+      ],
+      "dryRun": [
+        "K=2: process 3 and 2 → retained values {2,3}.",
+        "Insert 1; pop 3 and retain {1,2}.",
+        "All larger subsequent values are removed; root 2 is the answer."
+      ],
+      "mistakes": [
+        "Ranks count occurrences, not distinct elements.",
+        "Using the opposite heap direction discards the wrong candidates."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    priority_queue<int> heap;\n    for(int x:a){\n        heap.push(x);\n        if(static_cast<int>(heap.size())>k)heap.pop();\n    }\n    cout<<heap.top();\n    return 0;\n}\n",
+      "sourceCaution": "Makes rank bounds and duplicates explicit; the source demonstrations are adapted to stdin/stdout."
+    },
+    "heap-nearly-sorted": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/05_NearlySorted.cpp",
+      "statement": "Sort an array in ascending order given that every element is at most K positions away from its sorted position (equal values are ranked stably by their original order).",
+      "input": "Read n, then n integers, then K.",
+      "output": "Print the sorted values separated by spaces, or EMPTY if n=0.",
+      "constraints": "0 ≤ n ≤ 100,000; Each value is a signed 32-bit integer. 0 ≤ K ≤ n; stable sorted-position displacement is at most K.",
+      "prerequisites": [
+        "Min-heaps",
+        "Sorting",
+        "Array indices"
+      ],
+      "examples": [
+        {
+          "input": "7\n6 5 3 2 8 10 9\n3\n",
+          "expected": "2 3 5 6 8 9 10",
+          "explanation": "The smallest remaining value is available within the next K+1 candidates."
+        },
+        {
+          "input": "4\n-3 -3 0 7\n0\n",
+          "expected": "-3 -3 0 7",
+          "explanation": "K=0 implies the array is already sorted."
+        },
+        {
+          "input": "0\n\n0\n",
+          "expected": "EMPTY",
+          "explanation": "There are no values to sort."
+        }
+      ],
+      "hints": [
+        "The next sorted value must occur among the first K+1 not yet emitted candidates.",
+        "After reading all values, drain the remaining heap."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Ordinary sorting does not exploit the displacement guarantee.",
+          "steps": [
+            "Read all values.",
+            "Sort using a comparison sort.",
+            "Print the sorted result."
+          ],
+          "time": "O(n log n)",
+          "space": "O(log n) sort stack (implementation-dependent)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "A min-heap holds at most K+1 un-emitted values and releases the next minimum when enough candidates have arrived.",
+          "steps": [
+            "Push each input value into the min-heap.",
+            "When the heap reaches K+1 values, output and pop its minimum.",
+            "After the input ends, pop remaining values in ascending order."
+          ],
+          "time": "O(n log(K+2))",
+          "space": "O(K+1) auxiliary (excluding input)"
+        }
+      ],
+      "dryRun": [
+        "K=3: read 6,5,3,2; pop 2.",
+        "Read 8 and pop 3; read 10 and pop 5.",
+        "Read 9 and pop 6. Drain 8,9,10."
+      ],
+      "mistakes": [
+        "A K-bound implies a lookahead of K+1, not K.",
+        "Do not use this algorithm on an arbitrary unsorted array without the displacement promise."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    priority_queue<int,vector<int>,greater<int>> heap;\n    bool first=true;\n    auto emit=[&](int x){if(!first)cout<<' ';cout<<x;first=false;};\n    for(int x:a){\n        heap.push(x);\n        if(static_cast<int>(heap.size())>k){emit(heap.top());heap.pop();}\n    }\n    while(!heap.empty()){emit(heap.top());heap.pop();}\n    if(first)cout<<\"EMPTY\";\n    return 0;\n}\n",
+      "sourceCaution": "Explicit stable displacement definition and K=0 handling make the contract testable."
+    },
+    "heap-merge-k-lists": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/06_MergeKSortedLists.cpp",
+      "statement": "Merge multiple nondecreasing singly linked lists into one nondecreasing linked list, preserving all node values including duplicates.",
+      "input": "Read K. For each list read its length then its values.",
+      "output": "Print merged values separated by spaces, or EMPTY if there are no nodes.",
+      "constraints": "0 ≤ K ≤ 1,000; total node count N ≤ 100,000; Each value is a signed 32-bit integer. Each list is nondecreasing.",
+      "prerequisites": [
+        "Linked lists",
+        "Custom priority-queue comparator",
+        "Merge algorithm"
+      ],
+      "examples": [
+        {
+          "input": "3\n3\n1 4 5\n3\n1 3 4\n2\n2 6\n",
+          "expected": "1 1 2 3 4 4 5 6",
+          "explanation": "Expose the next candidate from each list and always consume its smallest head."
+        },
+        {
+          "input": "4\n0\n\n3\n-5 -5 2\n0\n\n1\n0\n",
+          "expected": "-5 -5 0 2",
+          "explanation": "Empty lists and duplicate values are supported."
+        },
+        {
+          "input": "0\n",
+          "expected": "EMPTY",
+          "explanation": "Zero input lists yield an empty merged list."
+        }
+      ],
+      "hints": [
+        "Only each list’s first unconsumed node is needed as a candidate.",
+        "Save or enqueue its next pointer before rewiring the node."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Collect and sort all node values, then build the result.",
+          "steps": [
+            "Traverse every input list.",
+            "Sort the concatenated values.",
+            "Construct a fresh sorted list."
+          ],
+          "time": "O(K + N log N)",
+          "space": "O(N) value and output storage"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Store at most one head from each input list in a min-heap and relink extracted nodes.",
+          "steps": [
+            "Build the input lists with stable node addresses.",
+            "Push each nonempty list head.",
+            "Pop the minimum node; push its successor if present; append the popped node to the result.",
+            "Terminate the final node with null and output the merged list."
+          ],
+          "time": "O(K + N log(K+1))",
+          "space": "O(K) auxiliary beyond input node storage"
+        }
+      ],
+      "dryRun": [
+        "Initial heads are 1,1,2.",
+        "Pop a 1 and enqueue its successor; pop the other 1.",
+        "Continue extracting and advancing one list at a time.",
+        "The output is 1,1,2,3,4,4,5,6."
+      ],
+      "mistakes": [
+        "Do not drop duplicate nodes.",
+        "Do not lose a node’s successor before enqueuing it or leave a stale next pointer at the end."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\nstruct Node {int value=0;Node* next=nullptr;};\nstruct Compare {\n    bool operator()(const Node* a,const Node* b) const {return a->value>b->value;}\n};\n\nint main(){\n    int k;cin>>k;\n    vector<vector<Node>> nodes(k);\n    for(auto& row:nodes){\n        int n;cin>>n;row.resize(n);\n        for(int i=0;i<n;++i){\n            cin>>row[i].value;\n            if(i>0)row[i-1].next=&row[i];\n        }\n    }\n    priority_queue<Node*,vector<Node*>,Compare> heap;\n    for(auto& row:nodes)if(!row.empty())heap.push(&row[0]);\n    Node dummy;Node* tail=&dummy;\n    while(!heap.empty()){\n        Node* next=heap.top();heap.pop();\n        if(next->next)heap.push(next->next);\n        tail->next=next;\n        tail=next;\n    }\n    tail->next=nullptr;\n    bool first=true;\n    for(Node* p=dummy.next;p;p=p->next){\n        if(!first)cout<<' ';\n        cout<<p->value;first=false;\n    }\n    if(first)cout<<\"EMPTY\";\n    return 0;\n}\n",
+      "sourceCaution": "Uses vector-owned stable node storage and a stack dummy instead of leaking raw nodes; ties have equal values and do not change output."
+    },
+    "heap-task-scheduler": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/07_TaskSchedular.cpp",
+      "statement": "Schedule unit-duration labeled tasks on one processor. Tasks with identical labels must have at least C intervals between executions; other tasks or idle intervals may separate them. Minimize the total intervals.",
+      "input": "Read n and C, followed by n uppercase task labels.",
+      "output": "Print the minimum number of intervals.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ C ≤ 1,000,000,000; labels A–Z.",
+      "prerequisites": [
+        "Frequency maps",
+        "Max-heaps",
+        "Greedy choice"
+      ],
+      "examples": [
+        {
+          "input": "6 2\nA A A B B B\n",
+          "expected": "8",
+          "explanation": "A B idle A B idle A B gives eight intervals."
+        },
+        {
+          "input": "6 0\nA B C A B C\n",
+          "expected": "6",
+          "explanation": "There is no cooling requirement, so all tasks execute without idling."
+        },
+        {
+          "input": "4 1000000000\nA A A A\n",
+          "expected": "3000000004",
+          "explanation": "Three cooldown gaps of a billion intervals are necessary."
+        }
+      ],
+      "hints": [
+        "A cycle of C+1 slots can contain each task label at most once.",
+        "Fill each cycle with the highest remaining frequencies, then advance time by unused slots only if tasks remain."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "The most frequent tasks determine a lower bound achievable by filling frames.",
+          "steps": [
+            "Count frequencies; for no tasks return 0.",
+            "Let f be maximum frequency and t be the count of labels with frequency f.",
+            "Return max(n,(f−1)(C+1)+t) using 64-bit arithmetic."
+          ],
+          "time": "O(n)",
+          "space": "O(26)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Execute up to C+1 distinct tasks per cycle in descending remaining frequency; restore unfinished tasks only after the cycle.",
+          "steps": [
+            "Count the frequencies of all task labels.",
+            "Push positive frequencies into a max-heap.",
+            "In each cycle pop at most C+1 entries, decrement and set aside unfinished entries.",
+            "Return unfinished tasks to the heap; count a full cycle only while work remains."
+          ],
+          "time": "O(n log 26) = O(n); idle gaps counted in bulk",
+          "space": "O(26) = O(1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "AAABBB, C=2: heap frequencies 3,3.",
+        "Cycle one executes A,B then idles: three intervals.",
+        "Cycle two repeats the process: six intervals total.",
+        "The final cycle executes A,B only; total eight."
+      ],
+      "mistakes": [
+        "Do not reinsert unfinished tasks mid-cycle.",
+        "Do not add unused idle slots after all tasks finish; use a 64-bit elapsed counter."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n,c;cin>>n>>c;\n    vector<char> a(n);for(char& x:a)cin>>x;\n    array<int,26> freq{};\n    for(char x:a)++freq[x-'A'];\n    priority_queue<int> heap;\n    for(int f:freq)if(f)heap.push(f);\n    long long time=0,cycle=static_cast<long long>(c)+1;\n    while(!heap.empty()){\n        vector<int> delayed;\n        long long used=0;\n        while(!heap.empty()&&used<cycle){\n            int remaining=heap.top()-1;heap.pop();\n            if(remaining)delayed.push_back(remaining);\n            ++used;\n        }\n        for(int f:delayed)heap.push(f);\n        time+=heap.empty()?used:cycle;\n    }\n    cout<<time;\n    return 0;\n}\n",
+      "sourceCaution": "Supports an empty task set and billion-slot cooldowns; uses arithmetic to skip idle blocks."
+    },
+    "heap-consecutive-groups": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/08_HandOfStraights.cpp",
+      "statement": "Determine whether all integers can be partitioned into groups of exactly K values, each forming a consecutive increasing sequence without duplicates within the group.",
+      "input": "Read n, then n signed integers, then K.",
+      "output": "Print YES if the partition is possible; otherwise NO.",
+      "constraints": "0 ≤ n ≤ 100,000; Each value is a signed 32-bit integer. 1 ≤ K ≤ 100,000; the empty array can be partitioned into zero groups.",
+      "prerequisites": [
+        "Ordered maps",
+        "Frequency counting",
+        "Greedy algorithms"
+      ],
+      "examples": [
+        {
+          "input": "9\n1 2 3 6 2 3 4 7 8\n3\n",
+          "expected": "YES",
+          "explanation": "Groups [1,2,3], [2,3,4] and [6,7,8] use every occurrence."
+        },
+        {
+          "input": "4\n1 2 3 5\n2\n",
+          "expected": "NO",
+          "explanation": "After pairing 1,2, there is no 4 to pair with 3."
+        },
+        {
+          "input": "2\n2147483647 2147483647\n2\n",
+          "expected": "NO",
+          "explanation": "Equal maxima do not form consecutive values; do not wrap around."
+        }
+      ],
+      "hints": [
+        "Every partition must begin a group at the smallest remaining number.",
+        "Consume one occurrence of each next consecutive integer."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Sort and explicitly mark consumed occurrences.",
+          "steps": [
+            "Sort values, then find smallest unused occurrence.",
+            "Search for the next K−1 required unused values.",
+            "Fail if missing; otherwise mark group used."
+          ],
+          "time": "O(n²)",
+          "space": "O(n) marks"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Use an ordered map to choose the minimum remaining number, then consume its entire forced consecutive group.",
+          "steps": [
+            "Check that n is a multiple of K.",
+            "Count values in an ordered map.",
+            "Select smallest remaining x; look up x,x+1,…,x+K−1.",
+            "Fail if any is absent, otherwise decrement counts and erase exhausted keys. Repeat until empty."
+          ],
+          "time": "O(n log(d+1)), d distinct values",
+          "space": "O(d) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Smallest is 1: consume 1,2,3.",
+        "Next smallest is 2: consume 2,3,4.",
+        "Next smallest is 6: consume 6,7,8. The map is empty."
+      ],
+      "mistakes": [
+        "Do not use distinct-key counts in place of occurrence counts.",
+        "Use a widened key for start+offset so INT_MAX cannot wrap."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    if(n%k!=0){cout<<\"NO\";return 0;}\n    map<long long,int> freq;\n    for(int x:a)++freq[x];\n    while(!freq.empty()){\n        long long start=freq.begin()->first;\n        for(int j=0;j<k;++j){\n            auto it=freq.find(start+j);\n            if(it==freq.end()){cout<<\"NO\";return 0;}\n            if(--it->second==0)freq.erase(it);\n        }\n    }\n    cout<<\"YES\";\n    return 0;\n}\n",
+      "sourceCaution": "Source contains a misspelled demonstration function call; this implementation compiles, widens interval arithmetic and uses plain numeric grouping."
+    },
+    "heap-connect-ropes": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/09_MinCostToConnectRopes.cpp",
+      "statement": "Repeatedly combine two ropes into one at a cost equal to their combined length. Find the least total cost to combine all ropes; zero or one rope requires no join.",
+      "input": "Read n, then n nonnegative rope lengths.",
+      "output": "Print the minimum total cost.",
+      "constraints": "0 ≤ n ≤ 100,000; 0 ≤ each length ≤ 1,000,000,000.",
+      "prerequisites": [
+        "Min-heaps",
+        "Greedy algorithms",
+        "64-bit integers"
+      ],
+      "examples": [
+        {
+          "input": "4\n4 3 2 6\n",
+          "expected": "29",
+          "explanation": "Join 2+3=5, then 4+5=9, then 6+9=15; total 29."
+        },
+        {
+          "input": "4\n1000000000 1000000000 1000000000 1000000000\n",
+          "expected": "8000000000",
+          "explanation": "Two joins of 2 billion and one of 4 billion cost 8 billion."
+        },
+        {
+          "input": "1\n10\n",
+          "expected": "0",
+          "explanation": "A single rope is already connected."
+        }
+      ],
+      "hints": [
+        "A merged rope may participate in several further joins.",
+        "Joining the two shortest available ropes minimizes repeated charges; this is the optimal merge/Huffman pattern."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Try all pairs recursively to establish the optimum on tiny inputs.",
+          "steps": [
+            "Enumerate every pair to connect.",
+            "Recurse on the remaining and combined lengths.",
+            "Compare the total cost across all choices."
+          ],
+          "time": "Exponential",
+          "space": "O(n²) naive recursion storage"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "A min-heap exposes the two cheapest available ropes at every merge.",
+          "steps": [
+            "Push all original lengths into a min-heap of long long.",
+            "While at least two remain, pop the two smallest lengths.",
+            "Add their sum to the cost and push the combined length.",
+            "Return the accumulated cost."
+          ],
+          "time": "O(n log(n+1))",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Available lengths 2,3,4,6; join 2+3, cost 5.",
+        "Available 4,5,6; join 4+5, cost 14.",
+        "Available 6,9; join 6+9, cost 29."
+      ],
+      "mistakes": [
+        "Do not forget to reinsert the newly combined rope.",
+        "Both heap elements and the running cost must be 64-bit; converting after int addition is too late."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    priority_queue<long long,vector<long long>,greater<long long>> heap;\n    for(int x:a)heap.push(x);\n    long long cost=0;\n    while(heap.size()>1){\n        long long x=heap.top();heap.pop();\n        long long y=heap.top();heap.pop();\n        long long combined=x+y;\n        cost+=combined;heap.push(combined);\n    }\n    cout<<cost;\n    return 0;\n}\n",
+      "sourceCaution": "Fixes the original int-sized priority queue and int addition despite a long long cost variable."
+    },
+    "heap-top-k-frequent": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/10_TopKFrequentElements.cpp",
+      "statement": "Rank distinct integer values by decreasing frequency, breaking equal frequencies by smaller numerical value. Return the first K distinct values in that order.",
+      "input": "Read n, then n integers, then K.",
+      "output": "Print the ranked values separated by spaces, or EMPTY if K=0.",
+      "constraints": "0 ≤ n ≤ 100,000; Each value is a signed 32-bit integer. 0 ≤ K ≤ number of distinct values.",
+      "prerequisites": [
+        "Frequency maps",
+        "Pair comparison",
+        "Bounded min-heaps"
+      ],
+      "examples": [
+        {
+          "input": "6\n1 1 1 2 2 3\n2\n",
+          "expected": "1 2",
+          "explanation": "1 occurs three times and 2 occurs twice."
+        },
+        {
+          "input": "6\n4 -2 4 -2 0 0\n2\n",
+          "expected": "-2 0",
+          "explanation": "All frequencies tie; the smallest two numerical values win."
+        },
+        {
+          "input": "2\n-2147483648 2147483647\n1\n",
+          "expected": "-2147483648",
+          "explanation": "INT_MIN is the smaller tie winner, and the key must not overflow."
+        }
+      ],
+      "hints": [
+        "Rank candidates by (frequency, −value), where larger keys are better.",
+        "Negate after widening to long long, particularly for INT_MIN."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Rank all distinct values with a custom comparison sort.",
+          "steps": [
+            "Count frequencies in a map.",
+            "Sort distinct values by frequency descending and value ascending.",
+            "Print the first K."
+          ],
+          "time": "O(n + d log d) expected",
+          "space": "O(d) auxiliary"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Maintain only the K best keys in a min-heap, then reverse extraction order to print best first.",
+          "steps": [
+            "Count each integer with a frequency map.",
+            "For every distinct value, push its (frequency, negative widened value) key.",
+            "If size exceeds K, discard the smallest key.",
+            "Pop remaining keys from worst to best, reverse, and print their recovered values."
+          ],
+          "time": "O(n + d log(K+1) + K log(K+1)) expected",
+          "space": "O(d + K) auxiliary, d distinct values"
+        }
+      ],
+      "dryRun": [
+        "Values 4,−2,0 each have frequency 2.",
+        "Their keys are (2,−4), (2,2), (2,0).",
+        "For K=2 discard (2,−4), then reverse min-heap extraction to print −2,0."
+      ],
+      "mistakes": [
+        "Heap iteration order is not a sorted ranking.",
+        "Do not negate INT_MIN in int arithmetic; the frequency map still needs O(d) memory."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x:a) cin >> x;\n    int k; cin >> k;\n    unordered_map<int,int> freq;\n    for(int x:a)++freq[x];\n    using Key=pair<int,long long>;\n    priority_queue<Key,vector<Key>,greater<Key>> heap;\n    for(auto [x,f]:freq){\n        heap.emplace(f,-static_cast<long long>(x));\n        if(static_cast<int>(heap.size())>k)heap.pop();\n    }\n    vector<int> result;\n    while(!heap.empty()){\n        result.push_back(static_cast<int>(-heap.top().second));heap.pop();\n    }\n    reverse(result.begin(),result.end());\n    if(result.empty())cout<<\"EMPTY\";\n    for(size_t i=0;i<result.size();++i){if(i)cout<<' ';cout<<result[i];}\n    return 0;\n}\n",
+      "sourceCaution": "Canonical order resolves ties for the exact-output judge, unlike the source’s arbitrary order."
+    },
+    "heap-kth-largest-stream": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/11_KthLargestElementInStream.cpp",
+      "statement": "Initialize a stream with n integers, then add q integers one by one. After each addition, report the K-th largest value seen so far, counting occurrences.",
+      "input": "Read K, n, q; then n initial values and q additions.",
+      "output": "Print one token after each addition: the K-th largest value, or NONE if fewer than K values have arrived. Print EMPTY if q=0.",
+      "constraints": "1 ≤ K ≤ 100,000; 0 ≤ n,q; n+q ≤ 100,000; Each value is a signed 32-bit integer.",
+      "prerequisites": [
+        "Bounded min-heap",
+        "Online algorithms"
+      ],
+      "examples": [
+        {
+          "input": "3 4 5\n4 5 8 2\n3 5 10 9 4\n",
+          "expected": "4 5 5 8 8",
+          "explanation": "Retain the three largest values, including duplicates."
+        },
+        {
+          "input": "3 0 4\n\n-5 7 7 9\n",
+          "expected": "NONE NONE -5 7",
+          "explanation": "Before three arrivals no rank-three value exists."
+        },
+        {
+          "input": "1 1 0\n3\n\n",
+          "expected": "EMPTY",
+          "explanation": "There are no additions, so no rank outputs."
+        }
+      ],
+      "hints": [
+        "Retain the largest K values seen so far.",
+        "A rank does not exist until total observations reach K."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Store and re-sort all observations after each addition.",
+          "steps": [
+            "Store initial values.",
+            "Append each new value and sort descending.",
+            "If the rank exists, print it; otherwise NONE."
+          ],
+          "time": "O(q(n+q) log(n+q+1)) upper bound",
+          "space": "O(n+q)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Update a bounded min-heap for each incoming value, keeping its root as rank K when enough values exist.",
+          "steps": [
+            "Initialize a min-heap and insert initial values one by one.",
+            "For an addition, push the value then pop the root if heap size exceeds K.",
+            "If fewer than K entries remain, emit NONE; otherwise emit heap.top().",
+            "Repeat independently for every addition."
+          ],
+          "time": "O((n+q) log(K+1)) total; O(log(K+1)) per addition",
+          "space": "O(K) auxiliary; reads observations incrementally"
+        }
+      ],
+      "dryRun": [
+        "Initial retained values are 4,5,8.",
+        "Add 3 and discard 3: rank stays 4.",
+        "Add 5 and discard 4: rank becomes 5.",
+        "Continue adding 10,9,4: ranks 5,8,8."
+      ],
+      "mistakes": [
+        "Do not return heap.top() when fewer than K elements exist.",
+        "Do not discard equal values: rank counts duplicate observations."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\n\nint main(){\n    int k,n,q;cin>>k>>n>>q;\n    priority_queue<int,vector<int>,greater<int>> heap;\n    auto add=[&](int x){\n        heap.push(x);\n        if(static_cast<int>(heap.size())>k)heap.pop();\n    };\n    for(int i=0;i<n;++i){int x;cin>>x;add(x);}\n    for(int i=0;i<q;++i){\n        int x;cin>>x;add(x);\n        if(i)cout<<' ';\n        if(static_cast<int>(heap.size())<k)cout<<\"NONE\";\n        else cout<<heap.top();\n    }\n    if(q==0)cout<<\"EMPTY\";\n    return 0;\n}\n",
+      "sourceCaution": "Original returns a root even before K elements exist; NONE and EMPTY make the generalized stream contract explicit."
+    },
+    "heap-median-stream": {
+      "module": "heaps",
+      "sourcePath": "14_heaps/12_FindMedianFromDataStream.cpp",
+      "statement": "Process additions and median queries. The median is the middle sorted value for odd size and the mean of the two middle values for even size.",
+      "input": "Read q, then q commands: ADD x or MEDIAN.",
+      "output": "For every MEDIAN command, print the answer with exactly one digit after the decimal point, or NONE if empty. Print EMPTY if no median queries occur.",
+      "constraints": "0 ≤ q ≤ 100,000; Each value is a signed 32-bit integer.",
+      "prerequisites": [
+        "Min-heap and max-heap",
+        "Median definition",
+        "Online algorithms"
+      ],
+      "examples": [
+        {
+          "input": "5\nADD 1\nADD 2\nMEDIAN\nADD 3\nMEDIAN\n",
+          "expected": "1.5 2.0",
+          "explanation": "Two values give 1.5; adding 3 gives middle value 2."
+        },
+        {
+          "input": "4\nMEDIAN\nADD -2147483648\nADD 2147483647\nMEDIAN\n",
+          "expected": "NONE -0.5",
+          "explanation": "The widened sum is -1; its half is -0.5."
+        },
+        {
+          "input": "2\nADD 4\nADD 7\n",
+          "expected": "EMPTY",
+          "explanation": "Only additions occurred; no query outputs."
+        }
+      ],
+      "hints": [
+        "A max-heap represents the lower half; a min-heap represents the upper half.",
+        "Keep lower’s size equal to upper’s or exactly one larger."
+      ],
+      "approaches": [
+        {
+          "name": "Alternative approach",
+          "idea": "Keep a vector of all observations and sort a copy when queried.",
+          "steps": [
+            "Append every value.",
+            "On MEDIAN sort a copy.",
+            "Read middle value(s), using widened arithmetic."
+          ],
+          "time": "ADD amortized O(1); MEDIAN O(m log(m+1))",
+          "space": "O(m)"
+        },
+        {
+          "name": "Reference approach",
+          "idea": "Balance two heaps after each insertion while preserving the partition order; their roots contain the middle values.",
+          "steps": [
+            "Insert x into lower if lower is empty or x≤lower.top(), otherwise into upper.",
+            "If lower is too large, move its root to upper; if upper is larger, move its root to lower.",
+            "If no values exist, print NONE.",
+            "If sizes differ, use lower.top(); otherwise widen and average both roots."
+          ],
+          "time": "ADD O(log(m+1)); MEDIAN O(1), m inserted values",
+          "space": "O(m)"
+        }
+      ],
+      "dryRun": [
+        "Add 1 → lower=[1], upper empty.",
+        "Add 2 → lower=[1], upper=[2]; median=1.5.",
+        "Add 3 → upper temporarily has two; move 2 to lower; median=2.0."
+      ],
+      "mistakes": [
+        "Do not average both roots using 32-bit integer addition.",
+        "Do not access an empty heap; use the size invariant for odd counts."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <array>\n#include <algorithm>\n#include <queue>\n#include <functional>\n#include <map>\n#include <unordered_map>\n#include <utility>\n#include <iomanip>\nusing namespace std;\n\nclass MedianStream {\n    priority_queue<int> lower;\n    priority_queue<int,vector<int>,greater<int>> upper;\npublic:\n    void add(int x){\n        if(lower.empty()||x<=lower.top())lower.push(x);\n        else upper.push(x);\n        if(lower.size()>upper.size()+1){upper.push(lower.top());lower.pop();}\n        else if(upper.size()>lower.size()){lower.push(upper.top());upper.pop();}\n    }\n    bool empty() const {return lower.empty();}\n    double median() const {\n        if(lower.size()!=upper.size())return lower.top();\n        long long sum=static_cast<long long>(lower.top())+upper.top();\n        return sum/2.0;\n    }\n};\n\nint main(){\n    int q;cin>>q;\n    MedianStream stream;\n    bool queried=false;\n    cout<<fixed<<setprecision(1);\n    for(int i=0;i<q;++i){\n        string op;cin>>op;\n        if(op==\"ADD\"){\n            int x;cin>>x;stream.add(x);\n        }else{\n            if(queried)cout<<' ';\n            queried=true;\n            if(stream.empty())cout<<\"NONE\";\n            else cout<<stream.median();\n        }\n    }\n    if(!queried)cout<<\"EMPTY\";\n    return 0;\n}\n",
+      "sourceCaution": "Explicit empty-query behavior and fixed one-decimal formatting make online queries deterministic."
+    }
+  }
+}

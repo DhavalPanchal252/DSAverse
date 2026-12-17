@@ -1,0 +1,1367 @@
+{
+  "problems": [
+    {
+      "id": "graph-dag-shortest",
+      "title": "Shortest path in a DAG",
+      "level": "Intermediate",
+      "description": "Calculate shortest distances from vertex 0 in a weighted directed acyclic graph.",
+      "contract": "Read n m followed by m directed edges u v w with labels 0 through n−1. Print n distances in vertex order separated by spaces; print INF for an unreachable vertex. 1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. The input is a DAG. −10^9 ≤ w ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    Graph adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n    }\n    // TODO: Calculate shortest distances from vertex 0 in a weighted directed acyclic graph.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 4\n0 1 4\n0 2 2\n2 1 -5\n1 3 1\n",
+          "expected": "0 -3 2 -2"
+        },
+        {
+          "input": "3 1\n1 2 -3\n",
+          "expected": "0 INF INF"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-unit-shortest",
+      "title": "Shortest path in an undirected unit-weight graph",
+      "level": "Foundation",
+      "description": "Find minimum edge counts from a source to every vertex in an unweighted undirected graph.",
+      "contract": "Read n m s followed by m pairs u v, vertices 0 through n−1. Print n distances in order, using -1 for unreachable. 1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m,s; cin >> n >> m >> s;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){int u,v;cin >> u >> v;adj[u].push_back(v);adj[v].push_back(u);}\n    // TODO: Find minimum edge counts from a source to every vertex in an unweighted undirected graph.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "5 3 0\n0 1\n1 2\n0 3\n",
+          "expected": "0 1 2 1 -1"
+        },
+        {
+          "input": "3 2 2\n0 1\n1 2\n",
+          "expected": "2 1 0"
+        },
+        {
+          "input": "1 0 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-dijkstra-heap",
+      "title": "Dijkstra using priority queue",
+      "level": "Intermediate",
+      "description": "Find all minimum weighted distances from the source in a nonnegative undirected graph.",
+      "contract": "Read n m s, followed by m undirected edges u v w. Vertices are 0 through n−1; s is the source. Print n distances in vertex order separated by spaces; print INF for an unreachable vertex. 1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. Edge weights are integers in [0, 10^9].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m,s; cin >> n >> m >> s;\n    Graph adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n        adj[v].push_back({u,w});\n    }\n    // TODO: Find all minimum weighted distances from the source in a nonnegative undirected graph.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 4 0\n0 1 9\n0 2 2\n2 1 1\n1 3 4\n",
+          "expected": "0 3 2 7"
+        },
+        {
+          "input": "4 2 1\n1 2 0\n2 3 1000000000\n",
+          "expected": "INF 0 0 1000000000"
+        },
+        {
+          "input": "1 0 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-dijkstra-set",
+      "title": "Dijkstra using ordered set",
+      "level": "Intermediate",
+      "description": "Find all minimum weighted distances from the source in a nonnegative undirected graph.",
+      "contract": "Read n m s, followed by m undirected edges u v w. Vertices are 0 through n−1; s is the source. Print n distances in vertex order separated by spaces; print INF for an unreachable vertex. 1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. Edge weights are integers in [0, 10^9].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m,s; cin >> n >> m >> s;\n    Graph adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n        adj[v].push_back({u,w});\n    }\n    // TODO: Find all minimum weighted distances from the source in a nonnegative undirected graph.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 4 0\n0 1 9\n0 2 2\n2 1 1\n1 3 4\n",
+          "expected": "0 3 2 7"
+        },
+        {
+          "input": "4 2 1\n1 2 0\n2 3 1000000000\n",
+          "expected": "INF 0 0 1000000000"
+        },
+        {
+          "input": "1 0 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-print-shortest-path",
+      "title": "Print the shortest path",
+      "level": "Advanced",
+      "description": "Print the lexicographically smallest minimum-cost path from vertex 1 to vertex n in a positively weighted undirected graph.",
+      "contract": "Read n m followed by undirected edges u v w; vertices are 1 through n. Print the path as space-separated vertex labels, or -1 if unreachable. 1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. All edge weights are integers in [1, 10^9].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    Graph adj(n+1);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n        adj[v].push_back({u,w});\n    }\n    // TODO: Print the lexicographically smallest minimum-cost path from vertex 1 to vertex n in a positively weighted undirected graph.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 4\n1 3 1\n3 4 1\n1 2 1\n2 4 1\n",
+          "expected": "1 2 4"
+        },
+        {
+          "input": "3 1\n1 2 5\n",
+          "expected": "-1"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "graph-binary-maze",
+      "title": "Shortest path in a binary matrix",
+      "level": "Intermediate",
+      "description": "Find the shortest clear path from the top-left to bottom-right cell, using eight-direction movement.",
+      "contract": "Read n followed by n×n cells (0=open, 1=blocked). Diagonal movement is allowed even beside blocked cells. Print the minimum number of cells on a clear path, including both endpoints, or -1. 1 ≤ n ≤ 200; each cell is 0 or 1.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n; cin >> n;\n    vector<vector<int>> g(n,vector<int>(n));\n    for(auto& row:g)for(int& x:row)cin >> x;\n    // TODO: Find the shortest clear path from the top-left to bottom-right cell, using eight-direction movement.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2\n0 1\n1 0\n",
+          "expected": "2"
+        },
+        {
+          "input": "1\n1\n",
+          "expected": "-1"
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "graph-min-effort",
+      "title": "Path with minimum effort",
+      "level": "Intermediate",
+      "description": "Minimize the maximum absolute height difference along a four-neighbor path from top-left to bottom-right.",
+      "contract": "Read r c followed by r×c integer heights, row-major. Print the smallest possible maximum step difference. 1 ≤ r,c ≤ 200; r*c ≤ 40,000; 0 ≤ height ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int r,c; cin >> r >> c;\n    vector<vector<ll>> g(r,vector<ll>(c));\n    for(auto& row:g)for(auto& x:row)cin >> x;\n    // TODO: Minimize the maximum absolute height difference along a four-neighbor path from top-left to bottom-right.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 3\n1 2 2\n3 8 2\n5 3 5\n",
+          "expected": "2"
+        },
+        {
+          "input": "1 1\n7\n",
+          "expected": "0"
+        },
+        {
+          "input": "1 3\n1 100 1\n",
+          "expected": "99"
+        }
+      ]
+    },
+    {
+      "id": "graph-cheapest-flights",
+      "title": "Cheapest flights within K stops",
+      "level": "Advanced",
+      "description": "Minimize flight cost from a source to a destination with at most k intermediate stops.",
+      "contract": "Read n m s t k, then m directed triples u v price. Labels are 0 through n−1. A route may take at most k+1 flights. Print the minimum cost, or -1 if unreachable within the limit. 1 ≤ n ≤ 500; 0 ≤ m ≤ 10,000; 0 ≤ k ≤ 500; prices in [0,10^9]; endpoints valid, no duplicate arcs or self-loops.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m,s,t,k; cin >> n >> m >> s >> t >> k;\n    vector<Edge> edges(m);\n    for(auto& [u,v,w]:edges)cin >> u >> v >> w;\n    // TODO: Minimize flight cost from a source to a destination with at most k intermediate stops.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 3 0 2 1\n0 1 100\n1 2 100\n0 2 500\n",
+          "expected": "200"
+        },
+        {
+          "input": "3 3 0 2 0\n0 1 100\n1 2 100\n0 2 500\n",
+          "expected": "500"
+        },
+        {
+          "input": "2 0 0 1 3\n",
+          "expected": "-1"
+        }
+      ]
+    },
+    {
+      "id": "graph-network-delay",
+      "title": "Network Delay Time",
+      "level": "Intermediate",
+      "description": "Find the time until all vertices receive a signal sent from a given source on a directed weighted graph.",
+      "contract": "Read n m s, then m directed edges u v w. Labels are 1 through n. Print maximum finite shortest distance from s to all vertices, or -1 if any vertex is unreachable. 1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. Edge weights are integers in [0, 10^9].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m,s; cin >> n >> m >> s;\n    Graph adj(n+1);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n    }\n    // TODO: Find the time until all vertices receive a signal sent from a given source on a directed weighted graph.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 3 2\n2 1 1\n2 3 1\n3 4 1\n",
+          "expected": "2"
+        },
+        {
+          "input": "2 1 2\n1 2 8\n",
+          "expected": "-1"
+        },
+        {
+          "input": "1 0 1\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-shortest-path-count",
+      "title": "Number of ways to arrive at destination",
+      "level": "Advanced",
+      "description": "Count the number of minimum-cost paths from vertex 0 to vertex n−1 in a positively weighted undirected graph.",
+      "contract": "Read n m followed by roads u v w, vertices 0 through n−1. Print the number of shortest paths modulo 1,000,000,007, or 0 if unreachable. 1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. All edge weights are integers in [1, 10^9].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    Graph adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n        adj[v].push_back({u,w});\n    }\n    // TODO: Count the number of minimum-cost paths from vertex 0 to vertex n−1 in a positively weighted undirected graph.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 4\n0 1 1\n0 2 1\n1 3 1\n2 3 1\n",
+          "expected": "2"
+        },
+        {
+          "input": "3 1\n0 1 1\n",
+          "expected": "0"
+        },
+        {
+          "input": "1 0\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "graph-min-multiplications",
+      "title": "Minimum multiplications to reach an end value",
+      "level": "Intermediate",
+      "description": "Find the minimum number of multiplications to transform s into t with each result reduced modulo 1000.",
+      "contract": "Read n s t followed by n nonnegative multipliers. An operation replaces x with (x*a[i]) mod 1000. Print the minimum operations, or -1 if impossible. 0 ≤ n ≤ 100; 0 ≤ s,t < 1000; 0 ≤ a[i] ≤ 10^9; repeated multipliers permitted.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,s,t;cin >> n >> s >> t;\n    vector<int> a(n);for(int& x:a)cin >> x;\n    // TODO: Find the minimum number of multiplications to transform s into t with each result reduced modulo 1000.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 2 12\n2 3\n",
+          "expected": "2"
+        },
+        {
+          "input": "1 5 1\n0\n",
+          "expected": "-1"
+        },
+        {
+          "input": "0 7 7\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-bellman-ford",
+      "title": "Bellman–Ford algorithm",
+      "level": "Advanced",
+      "description": "Compute shortest distances on a weighted directed graph or detect a negative cycle reachable from the source.",
+      "contract": "Read n m s followed by m directed edges u v w, labels 0 through n−1. Print n distances in vertex order separated by spaces; print INF for an unreachable vertex. If a negative cycle is reachable from s, print NEGATIVE CYCLE instead. 1 ≤ n ≤ 500; 0 ≤ m ≤ 10,000; valid endpoints, self-loops allowed, no duplicate arcs; −10^9 ≤ w ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m,s; cin >> n >> m >> s;\n    vector<Edge> edges(m);\n    for(auto& [u,v,w]:edges)cin >> u >> v >> w;\n    // TODO: Compute shortest distances on a weighted directed graph or detect a negative cycle reachable from the source.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 2 0\n0 1 3\n1 2 -4\n",
+          "expected": "0 3 -1 INF"
+        },
+        {
+          "input": "3 3 0\n0 1 1\n1 2 -2\n2 1 -2\n",
+          "expected": "NEGATIVE CYCLE"
+        },
+        {
+          "input": "3 2 0\n1 2 -2\n2 1 -2\n",
+          "expected": "0 INF INF"
+        }
+      ]
+    },
+    {
+      "id": "graph-floyd-warshall",
+      "title": "Floyd–Warshall all-pairs shortest paths",
+      "level": "Advanced",
+      "description": "Compute all-pairs shortest distances in a directed weighted graph with no negative cycles.",
+      "contract": "Read n followed by an n×n adjacency matrix. Diagonal entries are 0, absent edges use INF, others are integer weights. Print n rows as space-separated distances with literal | between rows; use INF for unreachable pairs. 1 ≤ n ≤ 150; −10^9 ≤ finite weights ≤ 10^9; no negative cycles.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n;cin >> n;\n    vector<vector<ll>> d(n,vector<ll>(n));\n    for(auto& row:d)for(auto& x:row){string token;cin >> token;x=token==\"INF\"?INF:stoll(token);}\n    // TODO: Compute all-pairs shortest distances in a directed weighted graph with no negative cycles.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n0 4 INF\nINF 0 -2\nINF INF 0\n",
+          "expected": "0 4 2 | INF 0 -2 | INF INF 0"
+        },
+        {
+          "input": "2\n0 INF\nINF 0\n",
+          "expected": "0 INF | INF 0"
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-city-threshold",
+      "title": "Find city with fewest reachable neighbors",
+      "level": "Intermediate",
+      "description": "Find the city having the fewest other cities within a shortest-path distance threshold; break ties by largest label.",
+      "contract": "Read n m threshold followed by m undirected weighted edges u v w, labels 0 through n−1. Print the selected city label. 1 ≤ n ≤ 150; 0 ≤ m ≤ n(n−1)/2; distinct undirected edges, valid endpoints, no self-loops; weights in [0,10^9]; threshold in [0,10^12].",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m;ll threshold;cin >> n >> m >> threshold;\n    vector<vector<ll>> d(n,vector<ll>(n,INF));\n    for(int i=0;i<n;++i)d[i][i]=0;\n    for(int i=0;i<m;++i){int u,v;ll w;cin >> u >> v >> w;d[u][v]=min(d[u][v],w);d[v][u]=min(d[v][u],w);}\n    // TODO: Find the city having the fewest other cities within a shortest-path distance threshold; break ties by largest label.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 4 4\n0 1 3\n1 2 1\n2 3 2\n0 3 8\n",
+          "expected": "3"
+        },
+        {
+          "input": "3 0 4\n",
+          "expected": "2"
+        },
+        {
+          "input": "1 0 0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "graph-grid-parity-cost",
+      "title": "Minimum cost grid traversal with parity penalty",
+      "level": "Advanced",
+      "description": "Minimize total cost to reach the bottom-right cell while parity flips on every move or wait.",
+      "contract": "Read r c followed by r×c nonnegative penalties. Start at (0,0), cost 1, parity odd. Waiting costs the current cell penalty. Any orthogonal move costs (destination row+1)*(destination col+1), plus the current cell penalty unless odd and moving right/down or even and moving left/up. Every action flips parity. Print the minimum destination cost over either parity. 1 ≤ r,c ≤ 200; r*c ≤ 40,000; 0 ≤ penalty ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int r,c; cin >> r >> c;\n    vector<vector<ll>> g(r,vector<ll>(c));\n    for(auto& row:g)for(auto& x:row)cin >> x;\n    // TODO: Minimize total cost to reach the bottom-right cell while parity flips on every move or wait.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "2 2\n1 2\n3 4\n",
+          "expected": "9"
+        },
+        {
+          "input": "1 1\n100\n",
+          "expected": "1"
+        },
+        {
+          "input": "1 3\n0 0 0\n",
+          "expected": "6"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "graph-dag-shortest": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/28_ShortestPathDAGusingTopological.cpp",
+      "statement": "Calculate shortest distances from vertex 0 in a weighted directed acyclic graph.",
+      "input": "Read n m followed by m directed edges u v w with labels 0 through n−1.",
+      "output": "Print n distances in vertex order separated by spaces; print INF for an unreachable vertex.",
+      "constraints": "1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. The input is a DAG. −10^9 ≤ w ≤ 10^9.",
+      "examples": [
+        {
+          "input": "4 4\n0 1 4\n0 2 2\n2 1 -5\n1 3 1\n",
+          "expected": "0 -3 2 -2",
+          "explanation": "The negative edge improves vertex 1 before its outgoing edge is relaxed."
+        },
+        {
+          "input": "3 1\n1 2 -3\n",
+          "expected": "0 INF INF",
+          "explanation": "Unreachable tails cannot propagate finite paths."
+        },
+        {
+          "input": "1 0\n",
+          "expected": "0",
+          "explanation": "The source needs no edges."
+        }
+      ],
+      "hints": [
+        "A DAG has a topological order even with negative edges.",
+        "Never relax edges from an unreachable vertex."
+      ],
+      "approaches": [
+        {
+          "name": "Bellman–Ford",
+          "idea": "At most n−1 edges suffice for shortest paths without reachable negative cycles.",
+          "steps": [
+            "Initialize source and unreachable distances.",
+            "Relax all edges up to n−1 times, skipping unreachable tails.",
+            "Test one extra relaxation for a reachable negative cycle."
+          ],
+          "time": "O(nm)",
+          "space": "O(n) beyond edges"
+        },
+        {
+          "name": "Topological relaxation",
+          "idea": "Process each vertex after its predecessors.",
+          "steps": [
+            "Compute indegrees and enqueue every zero-indegree vertex.",
+            "Initialize distance 0 at the source; remove vertices in topological order.",
+            "Relax edges only when the tail is reachable and update indegrees."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "Start with dist[0]=0.",
+        "Relax 0→1 to 4 and 0→2 to 2; then 2→1 improves 1 to −3.",
+        "Relax 1→3 to −2."
+      ],
+      "mistakes": [
+        "Dijkstra does not generally handle negative weights.",
+        "Do not initialize all distances to zero."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    Graph adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n    }\n    vector<int> deg(n);\n    for(const auto& a:adj)for(auto [v,w]:a){(void)w;++deg[v];}\n    queue<int> q;\n    for(int i=0;i<n;++i)if(!deg[i])q.push(i);\n    vector<ll> d(n,INF);d[0]=0;\n    while(!q.empty()){\n        int u=q.front();q.pop();\n        for(auto [v,w]:adj[u]){\n            if(d[u]!=INF)d[v]=min(d[v],d[u]+w);\n            if(--deg[v]==0)q.push(v);\n        }\n    }\n    printDistances(d);\n    return 0;\n}\n",
+      "prerequisites": [
+        "DAGs",
+        "Topological sorting",
+        "Relaxation"
+      ],
+      "sourceCaution": "Use INF rather than -1 so a legitimate negative distance -1 remains distinguishable from unreachable; iterative Kahn order replaces recursive DFS."
+    },
+    "graph-unit-shortest": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/29_ShortestPathinUndirectedGraph.cpp",
+      "statement": "Find minimum edge counts from a source to every vertex in an unweighted undirected graph.",
+      "input": "Read n m s followed by m pairs u v, vertices 0 through n−1.",
+      "output": "Print n distances in order, using -1 for unreachable.",
+      "constraints": "1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops.",
+      "examples": [
+        {
+          "input": "5 3 0\n0 1\n1 2\n0 3\n",
+          "expected": "0 1 2 1 -1",
+          "explanation": "Vertex 4 is disconnected."
+        },
+        {
+          "input": "3 2 2\n0 1\n1 2\n",
+          "expected": "2 1 0",
+          "explanation": "Distances are from source 2."
+        },
+        {
+          "input": "1 0 0\n",
+          "expected": "0",
+          "explanation": "Zero moves reach the source."
+        }
+      ],
+      "hints": [
+        "Each edge adds exactly one.",
+        "Mark visited when enqueuing."
+      ],
+      "approaches": [
+        {
+          "name": "Unit-weight Dijkstra",
+          "idea": "Treat all edges as weight 1.",
+          "steps": [
+            "Initialize source distance.",
+            "Extract minimum and relax all incident edges.",
+            "Convert unreachable distances to -1."
+          ],
+          "time": "O((n+m) log(n+m+1))",
+          "space": "O(n+m)"
+        },
+        {
+          "name": "BFS layers",
+          "idea": "The first discovery gives the minimum hop count.",
+          "steps": [
+            "Initialize distances to -1, with source 0.",
+            "Enqueue source and pop in FIFO order.",
+            "Discover only unvisited neighbors with distance +1."
+          ],
+          "time": "O(n+m)",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "Start at 0; discover 1 and 3 at distance 1.",
+        "From 1 discover 2 at distance 2.",
+        "Vertex 4 is never discovered; output -1."
+      ],
+      "mistakes": [
+        "Do not use DFS depth as shortest distance.",
+        "Do not add only one direction."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m,s; cin >> n >> m >> s;\n    vector<vector<int>> adj(n);\n    for(int i=0;i<m;++i){int u,v;cin >> u >> v;adj[u].push_back(v);adj[v].push_back(u);}\n    vector<int> d(n,-1);queue<int> q;d[s]=0;q.push(s);\n    while(!q.empty()){\n        int u=q.front();q.pop();\n        for(int v:adj[u])if(d[v]<0){d[v]=d[u]+1;q.push(v);}\n    }\n    for(int i=0;i<n;++i){if(i)cout << ' ';cout << d[i];}\n    return 0;\n}\n",
+      "prerequisites": [
+        "BFS",
+        "Undirected adjacency",
+        "Queues"
+      ]
+    },
+    "graph-dijkstra-heap": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/30_DijkstraAlgorithmPriorityQueue.cpp",
+      "statement": "Find all minimum weighted distances from the source in a nonnegative undirected graph.",
+      "input": "Read n m s, followed by m undirected edges u v w. Vertices are 0 through n−1; s is the source.",
+      "output": "Print n distances in vertex order separated by spaces; print INF for an unreachable vertex.",
+      "constraints": "1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. Edge weights are integers in [0, 10^9].",
+      "examples": [
+        {
+          "input": "4 4 0\n0 1 9\n0 2 2\n2 1 1\n1 3 4\n",
+          "expected": "0 3 2 7",
+          "explanation": "The initial cost 9 to vertex 1 improves to 3 through vertex 2."
+        },
+        {
+          "input": "4 2 1\n1 2 0\n2 3 1000000000\n",
+          "expected": "INF 0 0 1000000000",
+          "explanation": "Zero-weight edges are valid and a billion is a real distance."
+        },
+        {
+          "input": "1 0 0\n",
+          "expected": "0",
+          "explanation": "Source distance is zero."
+        }
+      ],
+      "hints": [
+        "Relax only when the candidate strictly improves the known distance.",
+        "A popped heap entry can be stale; compare it with the current distance."
+      ],
+      "approaches": [
+        {
+          "name": "Ordered-set Dijkstra",
+          "idea": "Keep at most one pending pair for each vertex.",
+          "steps": [
+            "Initialize the queue-like set with the source.",
+            "Remove the smallest pair and relax its neighbors.",
+            "Erase an old finite pair before inserting its improved value."
+          ],
+          "time": "O((n+m) log(n+1))",
+          "space": "O(n+m)"
+        },
+        {
+          "name": "Heap Dijkstra",
+          "idea": "Extract the currently smallest tentative distance; nonnegative weights make it final.",
+          "steps": [
+            "Set source distance to 0 and all others to INF.",
+            "Extract the minimum (distance, vertex), skipping stale entries.",
+            "Relax outgoing edges; push entries only on strict improvement."
+          ],
+          "time": "O((n+m) log(n+m+1))",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "Pop (0,0), giving candidate distances 9 to 1 and 2 to 2.",
+        "Process vertex 2 at cost 2 and improve 1 to 3.",
+        "Process 1 at cost 3, relaxing 3 to 7; ignore or erase the obsolete (9,1)."
+      ],
+      "mistakes": [
+        "Never use negative edge weights.",
+        "Use 64-bit distances and a distinct infinity sentinel."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\nvector<ll> dijkstra(const Graph& adj,int s){\n    vector<ll> dist(adj.size(),INF);\n    priority_queue<pair<ll,int>,vector<pair<ll,int>>,greater<pair<ll,int>>> q;\n    dist[s]=0; q.push({0,s});\n    while(!q.empty()){\n        auto [d,u]=q.top(); q.pop();\n        if(d!=dist[u])continue;\n        for(auto [v,w]:adj[u])if(d+w<dist[v]){\n            dist[v]=d+w;\n            q.push({dist[v],v});\n        }\n    }\n    return dist;\n}\n\nint main(){\n    int n,m,s; cin >> n >> m >> s;\n    Graph adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n        adj[v].push_back({u,w});\n    }\n    printDistances(dijkstra(adj,s));\n    return 0;\n}\n",
+      "prerequisites": [
+        "Weighted adjacency",
+        "Min-priority queue",
+        "Relaxation"
+      ],
+      "sourceCaution": "The source uses a fixed 1e9 sentinel and int distances; the arena uses 64-bit sums and a distinct INF token."
+    },
+    "graph-dijkstra-set": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/31_DijkstraAlgorithmSet.cpp",
+      "statement": "Find all minimum weighted distances from the source in a nonnegative undirected graph.",
+      "input": "Read n m s, followed by m undirected edges u v w. Vertices are 0 through n−1; s is the source.",
+      "output": "Print n distances in vertex order separated by spaces; print INF for an unreachable vertex.",
+      "constraints": "1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. Edge weights are integers in [0, 10^9].",
+      "examples": [
+        {
+          "input": "4 4 0\n0 1 9\n0 2 2\n2 1 1\n1 3 4\n",
+          "expected": "0 3 2 7",
+          "explanation": "The initial cost 9 to vertex 1 improves to 3 through vertex 2."
+        },
+        {
+          "input": "4 2 1\n1 2 0\n2 3 1000000000\n",
+          "expected": "INF 0 0 1000000000",
+          "explanation": "Zero-weight edges are valid and a billion is a real distance."
+        },
+        {
+          "input": "1 0 0\n",
+          "expected": "0",
+          "explanation": "Source distance is zero."
+        }
+      ],
+      "hints": [
+        "Relax only when the candidate strictly improves the known distance.",
+        "Erase the previous finite pair before inserting a new one."
+      ],
+      "approaches": [
+        {
+          "name": "Heap Dijkstra",
+          "idea": "Extract the currently smallest tentative distance; nonnegative weights make it final.",
+          "steps": [
+            "Set source distance to 0 and all others to INF.",
+            "Extract the minimum (distance, vertex), skipping stale entries.",
+            "Relax outgoing edges; push entries only on strict improvement."
+          ],
+          "time": "O((n+m) log(n+m+1))",
+          "space": "O(n+m)"
+        },
+        {
+          "name": "Ordered-set Dijkstra",
+          "idea": "Keep at most one pending pair for each vertex.",
+          "steps": [
+            "Initialize the queue-like set with the source.",
+            "Remove the smallest pair and relax its neighbors.",
+            "Erase an old finite pair before inserting its improved value."
+          ],
+          "time": "O((n+m) log(n+1))",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "Pop (0,0), giving candidate distances 9 to 1 and 2 to 2.",
+        "Process vertex 2 at cost 2 and improve 1 to 3.",
+        "Process 1 at cost 3, relaxing 3 to 7; ignore or erase the obsolete (9,1)."
+      ],
+      "mistakes": [
+        "Never use negative edge weights.",
+        "Use 64-bit distances and a distinct infinity sentinel."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\nvector<ll> dijkstraSet(const Graph& adj,int s){\n    vector<ll> dist(adj.size(),INF);\n    set<pair<ll,int>> pending;\n    dist[s]=0; pending.insert({0,s});\n    while(!pending.empty()){\n        auto [d,u]=*pending.begin();\n        pending.erase(pending.begin());\n        for(auto [v,w]:adj[u])if(d+w<dist[v]){\n            if(dist[v]!=INF)pending.erase({dist[v],v});\n            dist[v]=d+w;\n            pending.insert({dist[v],v});\n        }\n    }\n    return dist;\n}\n\nint main(){\n    int n,m,s; cin >> n >> m >> s;\n    Graph adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n        adj[v].push_back({u,w});\n    }\n    printDistances(dijkstraSet(adj,s));\n    return 0;\n}\n",
+      "prerequisites": [
+        "Weighted adjacency",
+        "Min-priority queue",
+        "Relaxation"
+      ],
+      "sourceCaution": "The source uses a fixed 1e9 sentinel and int distances; the arena uses 64-bit sums and a distinct INF token."
+    },
+    "graph-print-shortest-path": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/32_PrintShortestPath.cpp",
+      "statement": "Print the lexicographically smallest minimum-cost path from vertex 1 to vertex n in a positively weighted undirected graph.",
+      "input": "Read n m followed by undirected edges u v w; vertices are 1 through n.",
+      "output": "Print the path as space-separated vertex labels, or -1 if unreachable.",
+      "constraints": "1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. All edge weights are integers in [1, 10^9].",
+      "examples": [
+        {
+          "input": "4 4\n1 3 1\n3 4 1\n1 2 1\n2 4 1\n",
+          "expected": "1 2 4",
+          "explanation": "Both routes cost 2, but the route via 2 is lexicographically smaller."
+        },
+        {
+          "input": "3 1\n1 2 5\n",
+          "expected": "-1",
+          "explanation": "The destination 3 is disconnected."
+        },
+        {
+          "input": "1 0\n",
+          "expected": "1",
+          "explanation": "The source is already the destination."
+        }
+      ],
+      "hints": [
+        "Run Dijkstra from the destination to get remaining minimum costs.",
+        "Choose the smallest neighbor satisfying d[u]=w+d[v]; positive weights make remaining distance strictly decrease."
+      ],
+      "approaches": [
+        {
+          "name": "Shortest-path DAG + sorted traversal",
+          "idea": "Find all tight edges using distances and walk with ascending-label tie breaks.",
+          "steps": [
+            "Compute distances from destination.",
+            "Keep directed edges that strictly reduce remaining distance by their weight.",
+            "Choose the smallest tight neighbor at each step until destination."
+          ],
+          "time": "O((n+m) log(n+m+1))",
+          "space": "O(n+m)"
+        },
+        {
+          "name": "Greedy reconstruction",
+          "idea": "Avoid storing a separate tight-edge graph.",
+          "steps": [
+            "Run Dijkstra from n.",
+            "Report -1 if 1 is unreachable.",
+            "At each visited vertex scan its adjacency for the smallest tight neighbor and append it."
+          ],
+          "time": "O((n+m) log(n+m+1))",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "From destination 4, remaining costs of 2 and 3 are both 1; 1 has cost 2.",
+        "At 1 both 2 and 3 are tight, so choose 2.",
+        "At 2 choose 4; output 1 2 4."
+      ],
+      "mistakes": [
+        "An arbitrary parent tie does not guarantee lexicographic output.",
+        "Zero-weight cycles would invalidate the strictly decreasing reconstruction; weights must be positive."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\nvector<ll> dijkstra(const Graph& adj,int s){\n    vector<ll> dist(adj.size(),INF);\n    priority_queue<pair<ll,int>,vector<pair<ll,int>>,greater<pair<ll,int>>> q;\n    dist[s]=0; q.push({0,s});\n    while(!q.empty()){\n        auto [d,u]=q.top(); q.pop();\n        if(d!=dist[u])continue;\n        for(auto [v,w]:adj[u])if(d+w<dist[v]){\n            dist[v]=d+w;\n            q.push({dist[v],v});\n        }\n    }\n    return dist;\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    Graph adj(n+1);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n        adj[v].push_back({u,w});\n    }\n    auto d=dijkstra(adj,n);\n    if(d[1]==INF){cout << -1;return 0;}\n    int u=1;cout << u;\n    while(u!=n){\n        int best=n+1;\n        for(auto [v,w]:adj[u])if(d[v]!=INF&&d[u]==w+d[v])best=min(best,v);\n        u=best;cout << ' ' << u;\n    }\n    return 0;\n}\n",
+      "prerequisites": [
+        "Graph representation",
+        "Shortest paths",
+        "Edge relaxation"
+      ],
+      "sourceCaution": "Original parent reconstruction accepts any optimal path. Arena uses a positive-weight contract and lexicographic tie rule for exact output."
+    },
+    "graph-binary-maze": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/33_ShortestDistanceInBinaryMaze.cpp",
+      "statement": "Find the shortest clear path from the top-left to bottom-right cell, using eight-direction movement.",
+      "input": "Read n followed by n×n cells (0=open, 1=blocked). Diagonal movement is allowed even beside blocked cells.",
+      "output": "Print the minimum number of cells on a clear path, including both endpoints, or -1.",
+      "constraints": "1 ≤ n ≤ 200; each cell is 0 or 1.",
+      "examples": [
+        {
+          "input": "2\n0 1\n1 0\n",
+          "expected": "2",
+          "explanation": "A diagonal move reaches the target directly."
+        },
+        {
+          "input": "1\n1\n",
+          "expected": "-1",
+          "explanation": "The only cell is blocked."
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "1",
+          "explanation": "An open one-cell path counts one cell."
+        }
+      ],
+      "hints": [
+        "Use eight directions, including diagonals.",
+        "Distance begins at 1 because the start is counted."
+      ],
+      "approaches": [
+        {
+          "name": "Explicit unit-weight graph",
+          "idea": "Build an edge for every legal cell transition.",
+          "steps": [
+            "Treat each open cell as a node.",
+            "Connect all open eight-neighbors.",
+            "Run BFS from top-left and add one to hop count."
+          ],
+          "time": "O(n²)",
+          "space": "O(n²)"
+        },
+        {
+          "name": "Implicit-grid BFS",
+          "idea": "Generate legal neighbors only when visiting a cell.",
+          "steps": [
+            "Reject blocked endpoints.",
+            "Enqueue (0,0) with distance 1.",
+            "Visit each open neighbor once and return the destination distance."
+          ],
+          "time": "O(n²)",
+          "space": "O(n²)"
+        }
+      ],
+      "dryRun": [
+        "Start at open (0,0) with length 1.",
+        "Orthogonal neighbors are blocked but (1,1) is open.",
+        "The target is discovered at length 2."
+      ],
+      "mistakes": [
+        "Do not count edges instead of cells.",
+        "Do not use only four directions."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n; cin >> n;\n    vector<vector<int>> g(n,vector<int>(n));\n    for(auto& row:g)for(int& x:row)cin >> x;\n    if(g[0][0]||g[n-1][n-1]){cout << -1;return 0;}\n    vector<vector<int>> d(n,vector<int>(n,-1));queue<pair<int,int>> q;\n    d[0][0]=1;q.push({0,0});\n    while(!q.empty()){\n        auto [x,y]=q.front();q.pop();\n        for(int i=-1;i<=1;++i)for(int j=-1;j<=1;++j){\n            if(!i&&!j)continue;\n            int a=x+i,b=y+j;\n            if(a>=0&&b>=0&&a<n&&b<n&&!g[a][b]&&d[a][b]<0){\n                d[a][b]=d[x][y]+1;q.push({a,b});\n            }\n        }\n    }\n    cout << d[n-1][n-1];\n    return 0;\n}\n",
+      "prerequisites": [
+        "BFS",
+        "Matrix indices",
+        "Eight-neighbor traversal"
+      ]
+    },
+    "graph-min-effort": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/34_PathWithMinEfforts.cpp",
+      "statement": "Minimize the maximum absolute height difference along a four-neighbor path from top-left to bottom-right.",
+      "input": "Read r c followed by r×c integer heights, row-major.",
+      "output": "Print the smallest possible maximum step difference.",
+      "constraints": "1 ≤ r,c ≤ 200; r*c ≤ 40,000; 0 ≤ height ≤ 10^9.",
+      "examples": [
+        {
+          "input": "3 3\n1 2 2\n3 8 2\n5 3 5\n",
+          "expected": "2",
+          "explanation": "The route down the left and along the bottom has jumps 2,2,2,2."
+        },
+        {
+          "input": "1 1\n7\n",
+          "expected": "0",
+          "explanation": "No movement implies zero effort."
+        },
+        {
+          "input": "1 3\n1 100 1\n",
+          "expected": "99",
+          "explanation": "Both necessary jumps have magnitude 99."
+        }
+      ],
+      "hints": [
+        "Path effort is the maximum edge cost, not the sum.",
+        "Extending a path cannot reduce its current maximum."
+      ],
+      "approaches": [
+        {
+          "name": "Binary search + reachability",
+          "idea": "Check whether a threshold allows source to reach destination.",
+          "steps": [
+            "Choose a candidate maximum jump.",
+            "BFS through edges whose difference is at most that threshold.",
+            "Binary search for the smallest feasible threshold."
+          ],
+          "time": "O(rc log(10^9+1))",
+          "space": "O(rc)"
+        },
+        {
+          "name": "Minimax Dijkstra",
+          "idea": "Replace addition with max in relaxation.",
+          "steps": [
+            "Start with effort 0.",
+            "Extract the state with minimum known effort and skip stale entries.",
+            "For each four-neighbor edge, relax max(current, abs(height difference))."
+          ],
+          "time": "O(rc log(rc+1))",
+          "space": "O(rc)"
+        }
+      ],
+      "dryRun": [
+        "The top row route would eventually jump from 2 to 5, effort 3.",
+        "The lower route 1→3→5→3→5 uses jumps of 2.",
+        "Dijkstra therefore finalizes the destination with effort 2."
+      ],
+      "mistakes": [
+        "Do not sum the absolute differences.",
+        "Use four orthogonal neighbors, not diagonals."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\nconst int dr[]={-1,1,0,0};\nconst int dc[]={0,0,-1,1};\n\nint main(){\n    int r,c; cin >> r >> c;\n    vector<vector<ll>> g(r,vector<ll>(c));\n    for(auto& row:g)for(auto& x:row)cin >> x;\n    vector<vector<ll>> d(r,vector<ll>(c,INF));\n    priority_queue<tuple<ll,int,int>,vector<tuple<ll,int,int>>,greater<tuple<ll,int,int>>> q;\n    d[0][0]=0;q.push({0,0,0});\n    while(!q.empty()){\n        auto [cost,x,y]=q.top();q.pop();if(cost!=d[x][y])continue;\n        if(x==r-1&&y==c-1){cout << cost;return 0;}\n        for(int k=0;k<4;++k){\n            int a=x+dr[k],b=y+dc[k];if(a<0||b<0||a>=r||b>=c)continue;\n            ll cand=max(cost,abs(g[x][y]-g[a][b]));\n            if(cand<d[a][b]){d[a][b]=cand;q.push({cand,a,b});}\n        }\n    }\n    return 0;\n}\n",
+      "prerequisites": [
+        "Dijkstra",
+        "Grid graphs",
+        "Monotone cost"
+      ],
+      "sourceCaution": "The source walkthrough shows a jump of 3 yet claims effort 2; the corrected sample explanation gives the actual effort-2 route."
+    },
+    "graph-cheapest-flights": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/35_CheapestFlightsWithinKStops.cpp",
+      "statement": "Minimize flight cost from a source to a destination with at most k intermediate stops.",
+      "input": "Read n m s t k, then m directed triples u v price. Labels are 0 through n−1. A route may take at most k+1 flights.",
+      "output": "Print the minimum cost, or -1 if unreachable within the limit.",
+      "constraints": "1 ≤ n ≤ 500; 0 ≤ m ≤ 10,000; 0 ≤ k ≤ 500; prices in [0,10^9]; endpoints valid, no duplicate arcs or self-loops.",
+      "examples": [
+        {
+          "input": "3 3 0 2 1\n0 1 100\n1 2 100\n0 2 500\n",
+          "expected": "200",
+          "explanation": "Two flights via 1 cost 200 and use one stop."
+        },
+        {
+          "input": "3 3 0 2 0\n0 1 100\n1 2 100\n0 2 500\n",
+          "expected": "500",
+          "explanation": "Only direct flights are permitted."
+        },
+        {
+          "input": "2 0 0 1 3\n",
+          "expected": "-1",
+          "explanation": "No permitted route exists."
+        }
+      ],
+      "hints": [
+        "The budget counts flights: k stops allows k+1 edges.",
+        "Keep old and new DP layers separate to prevent using multiple flights in one round."
+      ],
+      "approaches": [
+        {
+          "name": "Layered-state Dijkstra",
+          "idea": "Represent (city, flights used) as distinct states.",
+          "steps": [
+            "Start at (s,0).",
+            "For each legal flight, move to (v, used+1) and add price.",
+            "Take the best destination state with used≤k+1."
+          ],
+          "time": "O((k+1)(n+m) log((k+2)(n+m)))",
+          "space": "O((k+2)(n+m))"
+        },
+        {
+          "name": "Bounded Bellman–Ford",
+          "idea": "Maintain the best cost with at most the current number of flights.",
+          "steps": [
+            "Initialize source cost 0, others INF.",
+            "For each allowed flight count, copy distances and relax all edges using only the previous layer.",
+            "After k+1 rounds return destination cost."
+          ],
+          "time": "O((k+1)(n+m))",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "Round 1 gives prices 100 to city 1 and 500 to city 2.",
+        "Round 2 uses the previous cost 100 to reach 2 at 200.",
+        "The best at most two-flight route costs 200."
+      ],
+      "mistakes": [
+        "An ordinary one-distance Dijkstra can discard useful fewer-flight states.",
+        "In-place layer updates violate the flight budget."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m,s,t,k; cin >> n >> m >> s >> t >> k;\n    vector<Edge> edges(m);\n    for(auto& [u,v,w]:edges)cin >> u >> v >> w;\n    vector<ll> d(n,INF);d[s]=0;\n    for(int i=0;i<k+1;++i){\n        auto next=d;\n        for(auto [u,v,w]:edges)if(d[u]!=INF)next[v]=min(next[v],d[u]+w);\n        d.swap(next);\n    }\n    cout << (d[t]==INF?-1:d[t]);\n    return 0;\n}\n",
+      "prerequisites": [
+        "Edge relaxation",
+        "Bellman–Ford",
+        "Layered states"
+      ],
+      "sourceCaution": "The source queue explanation understates the stop-dependent runtime; bounded Bellman–Ford gives explicit O((k+1)(n+m)) time and preserves layers."
+    },
+    "graph-network-delay": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/36_NetworkDelayTime.cpp",
+      "statement": "Find the time until all vertices receive a signal sent from a given source on a directed weighted graph.",
+      "input": "Read n m s, then m directed edges u v w. Labels are 1 through n.",
+      "output": "Print maximum finite shortest distance from s to all vertices, or -1 if any vertex is unreachable.",
+      "constraints": "1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. Edge weights are integers in [0, 10^9].",
+      "examples": [
+        {
+          "input": "4 3 2\n2 1 1\n2 3 1\n3 4 1\n",
+          "expected": "2",
+          "explanation": "Node 4 receives the signal last at time 2."
+        },
+        {
+          "input": "2 1 2\n1 2 8\n",
+          "expected": "-1",
+          "explanation": "Directed edges cannot be traversed backwards."
+        },
+        {
+          "input": "1 0 1\n",
+          "expected": "0",
+          "explanation": "The source already receives the signal."
+        }
+      ],
+      "hints": [
+        "This graph is directed.",
+        "The answer is the maximum shortest distance, not the sum."
+      ],
+      "approaches": [
+        {
+          "name": "Bellman–Ford",
+          "idea": "At most n−1 edges suffice for shortest paths without reachable negative cycles.",
+          "steps": [
+            "Initialize source and unreachable distances.",
+            "Relax all edges up to n−1 times, skipping unreachable tails.",
+            "Test one extra relaxation for a reachable negative cycle."
+          ],
+          "time": "O(nm)",
+          "space": "O(n) beyond edges"
+        },
+        {
+          "name": "Heap Dijkstra",
+          "idea": "Extract the currently smallest tentative distance; nonnegative weights make it final.",
+          "steps": [
+            "Set source distance to 0 and all others to INF.",
+            "Extract the minimum (distance, vertex), skipping stale entries.",
+            "Relax outgoing edges; push entries only on strict improvement."
+          ],
+          "time": "O((n+m) log(n+m+1))",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "Source 2 reaches 1 and 3 at time 1.",
+        "Node 3 reaches 4 at time 2.",
+        "All are reachable; maximum distance is 2."
+      ],
+      "mistakes": [
+        "Do not reverse edges.",
+        "Check reachability before taking the maximum."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\nvector<ll> dijkstra(const Graph& adj,int s){\n    vector<ll> dist(adj.size(),INF);\n    priority_queue<pair<ll,int>,vector<pair<ll,int>>,greater<pair<ll,int>>> q;\n    dist[s]=0; q.push({0,s});\n    while(!q.empty()){\n        auto [d,u]=q.top(); q.pop();\n        if(d!=dist[u])continue;\n        for(auto [v,w]:adj[u])if(d+w<dist[v]){\n            dist[v]=d+w;\n            q.push({dist[v],v});\n        }\n    }\n    return dist;\n}\n\nint main(){\n    int n,m,s; cin >> n >> m >> s;\n    Graph adj(n+1);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n    }\n    auto d=dijkstra(adj,s);\n    ll answer=0;\n    for(int i=1;i<=n;++i){if(d[i]==INF){cout << -1;return 0;}answer=max(answer,d[i]);}\n    cout << answer;\n    return 0;\n}\n",
+      "prerequisites": [
+        "Directed edges",
+        "Dijkstra",
+        "Maximum distance"
+      ]
+    },
+    "graph-shortest-path-count": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/37_NumberofWaystoArriveatDestination.cpp",
+      "statement": "Count the number of minimum-cost paths from vertex 0 to vertex n−1 in a positively weighted undirected graph.",
+      "input": "Read n m followed by roads u v w, vertices 0 through n−1.",
+      "output": "Print the number of shortest paths modulo 1,000,000,007, or 0 if unreachable.",
+      "constraints": "1 ≤ n ≤ 20,000; 0 ≤ m ≤ 50,000; valid endpoints, no duplicate arcs/edges or self-loops. All edge weights are integers in [1, 10^9].",
+      "examples": [
+        {
+          "input": "4 4\n0 1 1\n0 2 1\n1 3 1\n2 3 1\n",
+          "expected": "2",
+          "explanation": "Both branches have shortest cost 2."
+        },
+        {
+          "input": "3 1\n0 1 1\n",
+          "expected": "0",
+          "explanation": "Destination 2 is unreachable."
+        },
+        {
+          "input": "1 0\n",
+          "expected": "1",
+          "explanation": "The empty path is one valid shortest path."
+        }
+      ],
+      "hints": [
+        "On a strict distance improvement replace ways[v]; on an equal candidate add ways[u].",
+        "Positive weights guarantee every shortest predecessor is finalized before its successor."
+      ],
+      "approaches": [
+        {
+          "name": "Two-pass shortest-path DAG",
+          "idea": "Compute distances, then count over tight edges.",
+          "steps": [
+            "Run Dijkstra for distances.",
+            "Sort reachable vertices by increasing distance.",
+            "Propagate ways along tight edges with modular addition."
+          ],
+          "time": "O((n+m) log(n+m+1))",
+          "space": "O(n+m)"
+        },
+        {
+          "name": "Integrated Dijkstra + counting",
+          "idea": "Track distance and number of optimal paths together.",
+          "steps": [
+            "Initialize ways[source]=1 and others 0.",
+            "When relaxing a strictly shorter path, replace distance and count.",
+            "When equal, add predecessor count modulo 1e9+7."
+          ],
+          "time": "O((n+m) log(n+m+1))",
+          "space": "O(n+m)"
+        }
+      ],
+      "dryRun": [
+        "Source has one path of cost 0.",
+        "Vertices 1 and 2 each receive one optimal path at cost 1.",
+        "Both relax destination with cost 2; total ways becomes 2."
+      ],
+      "mistakes": [
+        "Do not add counts when a strictly better path replaces the old ones.",
+        "Do not allow zero-weight cycles in this counting contract."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m; cin >> n >> m;\n    Graph adj(n);\n    for(int i=0;i<m;++i){\n        int u,v; ll w; cin >> u >> v >> w;\n        adj[u].push_back({v,w});\n        adj[v].push_back({u,w});\n    }\n    const ll mod=1000000007;\n    vector<ll> d(n,INF),ways(n);\n    priority_queue<pair<ll,int>,vector<pair<ll,int>>,greater<pair<ll,int>>> q;\n    d[0]=0;ways[0]=1;q.push({0,0});\n    while(!q.empty()){\n        auto [cost,u]=q.top();q.pop();if(cost!=d[u])continue;\n        for(auto [v,w]:adj[u]){\n            ll nd=cost+w;\n            if(nd<d[v]){d[v]=nd;ways[v]=ways[u];q.push({nd,v});}\n            else if(nd==d[v])ways[v]=(ways[v]+ways[u])%mod;\n        }\n    }\n    cout << ways[n-1];\n    return 0;\n}\n",
+      "prerequisites": [
+        "Dijkstra",
+        "Modular arithmetic",
+        "Path counting"
+      ],
+      "sourceCaution": "Adds explicit modulo and 64-bit distances to prevent overflow; all weights are strictly positive to make shortest-path counts finite and ordered."
+    },
+    "graph-min-multiplications": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/38_MinimumMultiplicationsToReachEnd.cpp",
+      "statement": "Find the minimum number of multiplications to transform s into t with each result reduced modulo 1000.",
+      "input": "Read n s t followed by n nonnegative multipliers. An operation replaces x with (x*a[i]) mod 1000.",
+      "output": "Print the minimum operations, or -1 if impossible.",
+      "constraints": "0 ≤ n ≤ 100; 0 ≤ s,t < 1000; 0 ≤ a[i] ≤ 10^9; repeated multipliers permitted.",
+      "examples": [
+        {
+          "input": "2 2 12\n2 3\n",
+          "expected": "2",
+          "explanation": "2×2×3 gives 12 in two operations."
+        },
+        {
+          "input": "1 5 1\n0\n",
+          "expected": "-1",
+          "explanation": "The only reachable new state is 0."
+        },
+        {
+          "input": "0 7 7\n",
+          "expected": "0",
+          "explanation": "Start and target match already."
+        }
+      ],
+      "hints": [
+        "There are exactly 1000 possible residue states.",
+        "Every operation costs one step, so BFS finds the minimum."
+      ],
+      "approaches": [
+        {
+          "name": "Explicit residue graph",
+          "idea": "Materialize every transition.",
+          "steps": [
+            "For each residue and multiplier compute its next residue.",
+            "Run BFS from s.",
+            "Return distance to t or -1."
+          ],
+          "time": "O(1000n)",
+          "space": "O(1000n+1000)"
+        },
+        {
+          "name": "Implicit residue BFS",
+          "idea": "Compute neighbors on demand.",
+          "steps": [
+            "Initialize all residue distances to -1.",
+            "Enqueue s with distance zero.",
+            "For each popped residue, generate next residues and mark newly reached states."
+          ],
+          "time": "O(1000(n+1))",
+          "space": "O(1000+n)"
+        }
+      ],
+      "dryRun": [
+        "Start with 2 at distance 0.",
+        "Multipliers reach 4 and 6 in one operation.",
+        "From either, reach 12 in two operations."
+      ],
+      "mistakes": [
+        "Apply modulus after each multiplication with 64-bit arithmetic.",
+        "Do not accidentally use the more common modulus 100000; this source uses 1000."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,s,t;cin >> n >> s >> t;\n    vector<int> a(n);for(int& x:a)cin >> x;\n    vector<int> d(1000,-1);queue<int> q;d[s]=0;q.push(s);\n    while(!q.empty()){\n        int u=q.front();q.pop();if(u==t){cout << d[u];return 0;}\n        for(int x:a){\n            int v=static_cast<int>((1LL*u*x)%1000);\n            if(d[v]<0){d[v]=d[u]+1;q.push(v);}\n        }\n    }\n    cout << -1;\n    return 0;\n}\n",
+      "prerequisites": [
+        "BFS",
+        "Modulo arithmetic",
+        "Implicit graph"
+      ]
+    },
+    "graph-bellman-ford": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/39_BellmanFord.cpp",
+      "statement": "Compute shortest distances on a weighted directed graph or detect a negative cycle reachable from the source.",
+      "input": "Read n m s followed by m directed edges u v w, labels 0 through n−1.",
+      "output": "Print n distances in vertex order separated by spaces; print INF for an unreachable vertex. If a negative cycle is reachable from s, print NEGATIVE CYCLE instead.",
+      "constraints": "1 ≤ n ≤ 500; 0 ≤ m ≤ 10,000; valid endpoints, self-loops allowed, no duplicate arcs; −10^9 ≤ w ≤ 10^9.",
+      "examples": [
+        {
+          "input": "4 2 0\n0 1 3\n1 2 -4\n",
+          "expected": "0 3 -1 INF",
+          "explanation": "The finite −1 distance is not unreachable."
+        },
+        {
+          "input": "3 3 0\n0 1 1\n1 2 -2\n2 1 -2\n",
+          "expected": "NEGATIVE CYCLE",
+          "explanation": "The negative cycle is reachable from source 0."
+        },
+        {
+          "input": "3 2 0\n1 2 -2\n2 1 -2\n",
+          "expected": "0 INF INF",
+          "explanation": "An unreachable negative cycle does not affect source distances."
+        }
+      ],
+      "hints": [
+        "A simple shortest path has at most n−1 edges when no reachable negative cycle exists.",
+        "Skip relaxation if the tail is INF."
+      ],
+      "approaches": [
+        {
+          "name": "Edge-count dynamic programming",
+          "idea": "Track paths using at most h edges with two arrays.",
+          "steps": [
+            "Initialize source and infinite distances.",
+            "Copy the previous layer and relax edges from it for n−1 rounds.",
+            "Check one more layer for any strict improvement."
+          ],
+          "time": "O(n(n+m))",
+          "space": "O(n+m)"
+        },
+        {
+          "name": "Bellman–Ford",
+          "idea": "At most n−1 edges suffice for shortest paths without reachable negative cycles.",
+          "steps": [
+            "Initialize source and unreachable distances.",
+            "Relax all edges up to n−1 times, skipping unreachable tails.",
+            "Test one extra relaxation for a reachable negative cycle."
+          ],
+          "time": "O(nm)",
+          "space": "O(n) beyond edges"
+        }
+      ],
+      "dryRun": [
+        "Initial distances are [0,INF,INF,INF].",
+        "Relax 0→1 to 3 and 1→2 to −1.",
+        "No further relaxation is possible; 3 remains INF."
+      ],
+      "mistakes": [
+        "Do not flag disconnected negative cycles.",
+        "Guard INF before arithmetic."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\n\nint main(){\n    int n,m,s; cin >> n >> m >> s;\n    vector<Edge> edges(m);\n    for(auto& [u,v,w]:edges)cin >> u >> v >> w;\n    vector<ll> d(n,INF);d[s]=0;\n    for(int pass=0;pass<n-1;++pass){\n        bool changed=false;\n        for(auto [u,v,w]:edges)if(d[u]!=INF&&d[u]+w<d[v]){d[v]=d[u]+w;changed=true;}\n        if(!changed)break;\n    }\n    for(auto [u,v,w]:edges)if(d[u]!=INF&&d[u]+w<d[v]){cout << \"NEGATIVE CYCLE\";return 0;}\n    printDistances(d);\n    return 0;\n}\n",
+      "prerequisites": [
+        "Edge relaxation",
+        "Negative-weight edges",
+        "Directed cycles"
+      ],
+      "sourceCaution": "Use INF to distinguish finite negative distances, 64-bit arithmetic, and a separate NEGATIVE CYCLE output."
+    },
+    "graph-floyd-warshall": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/40_FloydWarshall.cpp",
+      "statement": "Compute all-pairs shortest distances in a directed weighted graph with no negative cycles.",
+      "input": "Read n followed by an n×n adjacency matrix. Diagonal entries are 0, absent edges use INF, others are integer weights.",
+      "output": "Print n rows as space-separated distances with literal | between rows; use INF for unreachable pairs.",
+      "constraints": "1 ≤ n ≤ 150; −10^9 ≤ finite weights ≤ 10^9; no negative cycles.",
+      "examples": [
+        {
+          "input": "3\n0 4 INF\nINF 0 -2\nINF INF 0\n",
+          "expected": "0 4 2 | INF 0 -2 | INF INF 0",
+          "explanation": "0→1→2 costs 2."
+        },
+        {
+          "input": "2\n0 INF\nINF 0\n",
+          "expected": "0 INF | INF 0",
+          "explanation": "Only self-distances are finite."
+        },
+        {
+          "input": "1\n0\n",
+          "expected": "0",
+          "explanation": "Distance to itself is zero."
+        }
+      ],
+      "hints": [
+        "The intermediate vertex loop must be outermost.",
+        "Require both legs to be finite before adding."
+      ],
+      "approaches": [
+        {
+          "name": "Repeated Bellman–Ford",
+          "idea": "Compute each row using a separate source.",
+          "steps": [
+            "Convert the matrix to an edge list.",
+            "Run Bellman–Ford from every source.",
+            "Collect the distance rows."
+          ],
+          "time": "O(n²m+n²)",
+          "space": "O(n²+m)"
+        },
+        {
+          "name": "Floyd–Warshall",
+          "idea": "Allow each vertex as an intermediate in increasing order.",
+          "steps": [
+            "Initialize diagonal zeros, direct weights and INF for missing arcs.",
+            "For each intermediate k, compare current d[i][j] with d[i][k]+d[k][j] only when both are finite.",
+            "Return the resulting matrix."
+          ],
+          "time": "O(n³)",
+          "space": "O(n²) total matrix"
+        }
+      ],
+      "dryRun": [
+        "Initially 0→2 is INF.",
+        "With vertex 1 allowed, 0→1 plus 1→2 gives 4−2=2.",
+        "The remaining intermediate cannot improve the matrix; output rows."
+      ],
+      "mistakes": [
+        "Do not swap the loop ordering.",
+        "Do not add INF to a negative weight."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\nvoid floyd(vector<vector<ll>>& d){\n    int n=static_cast<int>(d.size());\n    for(int k=0;k<n;++k)\n        for(int i=0;i<n;++i)if(d[i][k]!=INF)\n            for(int j=0;j<n;++j)if(d[k][j]!=INF)\n                d[i][j]=min(d[i][j],d[i][k]+d[k][j]);\n}\n\nint main(){\n    int n;cin >> n;\n    vector<vector<ll>> d(n,vector<ll>(n));\n    for(auto& row:d)for(auto& x:row){string token;cin >> token;x=token==\"INF\"?INF:stoll(token);}\n    floyd(d);\n    for(int i=0;i<n;++i){if(i)cout << \" | \";printDistances(d[i]);}\n    return 0;\n}\n",
+      "prerequisites": [
+        "Matrices",
+        "Dynamic programming",
+        "Negative edges"
+      ]
+    },
+    "graph-city-threshold": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/41_FindCityWithSmallestNumberOfNeighborsAtThreshold.cpp",
+      "statement": "Find the city having the fewest other cities within a shortest-path distance threshold; break ties by largest label.",
+      "input": "Read n m threshold followed by m undirected weighted edges u v w, labels 0 through n−1.",
+      "output": "Print the selected city label.",
+      "constraints": "1 ≤ n ≤ 150; 0 ≤ m ≤ n(n−1)/2; distinct undirected edges, valid endpoints, no self-loops; weights in [0,10^9]; threshold in [0,10^12].",
+      "examples": [
+        {
+          "input": "4 4 4\n0 1 3\n1 2 1\n2 3 2\n0 3 8\n",
+          "expected": "3",
+          "explanation": "Cities 0 and 3 each reach two other cities; select 3."
+        },
+        {
+          "input": "3 0 4\n",
+          "expected": "2",
+          "explanation": "All have zero reachable neighbors, so choose the largest ID."
+        },
+        {
+          "input": "1 0 0\n",
+          "expected": "0",
+          "explanation": "Only city 0 is available."
+        }
+      ],
+      "hints": [
+        "Count other cities, not the city itself.",
+        "On equal count, replace the current answer with a larger index."
+      ],
+      "approaches": [
+        {
+          "name": "Repeated Dijkstra",
+          "idea": "Run shortest paths once per city.",
+          "steps": [
+            "Build an undirected adjacency list.",
+            "For each city, compute distances using Dijkstra.",
+            "Count finite distances ≤ threshold excluding itself and keep minimum count (largest ID on tie)."
+          ],
+          "time": "O(n(n+m) log(n+m+1))",
+          "space": "O(n+m)"
+        },
+        {
+          "name": "Floyd then count",
+          "idea": "Compute the distance matrix once.",
+          "steps": [
+            "Initialize diagonal zero and undirected edge distances.",
+            "Perform Floyd–Warshall.",
+            "Scan each row and select the last city with a minimum reachable count."
+          ],
+          "time": "O(n³)",
+          "space": "O(n²)"
+        }
+      ],
+      "dryRun": [
+        "City 0 can reach 1 and 2, but not 3 within 4.",
+        "Cities 1 and 2 reach all other cities; city 3 reaches 1 and 2.",
+        "Counts are [2,3,3,2]; pick 3."
+      ],
+      "mistakes": [
+        "Count by shortest distance, not direct edges.",
+        "Use inclusive ≤ threshold and largest-ID tie rule."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\nvoid floyd(vector<vector<ll>>& d){\n    int n=static_cast<int>(d.size());\n    for(int k=0;k<n;++k)\n        for(int i=0;i<n;++i)if(d[i][k]!=INF)\n            for(int j=0;j<n;++j)if(d[k][j]!=INF)\n                d[i][j]=min(d[i][j],d[i][k]+d[k][j]);\n}\n\nint main(){\n    int n,m;ll threshold;cin >> n >> m >> threshold;\n    vector<vector<ll>> d(n,vector<ll>(n,INF));\n    for(int i=0;i<n;++i)d[i][i]=0;\n    for(int i=0;i<m;++i){int u,v;ll w;cin >> u >> v >> w;d[u][v]=min(d[u][v],w);d[v][u]=min(d[v][u],w);}\n    floyd(d);\n    int best=-1,smallest=n+1;\n    for(int i=0;i<n;++i){\n        int count=0;\n        for(int j=0;j<n;++j)if(i!=j&&d[i][j]!=INF&&d[i][j]<=threshold)++count;\n        if(count<=smallest){smallest=count;best=i;}\n    }\n    cout << best;\n    return 0;\n}\n",
+      "prerequisites": [
+        "Floyd–Warshall",
+        "Undirected weighted graphs",
+        "Tie-breaking"
+      ],
+      "sourceCaution": "The original counts the city itself; excluding it subtracts exactly one for every city with nonnegative threshold, preserving the chosen city."
+    },
+    "graph-grid-parity-cost": {
+      "module": "graphs",
+      "sourcePath": "18_Graphs/3_Shortest_Path/42_MinimumCostGridTraversalwithParityPenalty.cpp",
+      "statement": "Minimize total cost to reach the bottom-right cell while parity flips on every move or wait.",
+      "input": "Read r c followed by r×c nonnegative penalties. Start at (0,0), cost 1, parity odd. Waiting costs the current cell penalty. Any orthogonal move costs (destination row+1)*(destination col+1), plus the current cell penalty unless odd and moving right/down or even and moving left/up. Every action flips parity.",
+      "output": "Print the minimum destination cost over either parity.",
+      "constraints": "1 ≤ r,c ≤ 200; r*c ≤ 40,000; 0 ≤ penalty ≤ 10^9.",
+      "examples": [
+        {
+          "input": "2 2\n1 2\n3 4\n",
+          "expected": "9",
+          "explanation": "Right costs 2, then down costs 4 plus penalty 2: 1+2+6=9."
+        },
+        {
+          "input": "1 1\n100\n",
+          "expected": "1",
+          "explanation": "Already at the destination."
+        },
+        {
+          "input": "1 3\n0 0 0\n",
+          "expected": "6",
+          "explanation": "Two right moves add 2 and 3; the even-step departure penalty is zero."
+        }
+      ],
+      "hints": [
+        "Cell position alone is insufficient: parity determines the next transition cost.",
+        "Waiting is an edge from a cell to its opposite parity; all weights are nonnegative."
+      ],
+      "approaches": [
+        {
+          "name": "Explicit expanded graph",
+          "idea": "Construct two nodes for every cell and directed edges for actions.",
+          "steps": [
+            "Create states (row,column,parity).",
+            "Insert wait and all valid movement edges with their costs.",
+            "Run Dijkstra and take min of destination states."
+          ],
+          "time": "O(rc log(rc+1))",
+          "space": "O(rc)"
+        },
+        {
+          "name": "Implicit-state Dijkstra",
+          "idea": "Generate wait and move neighbors only when a state is processed.",
+          "steps": [
+            "Initialize odd start cost to 1.",
+            "Extract cheapest state and skip obsolete entries.",
+            "Relax a parity-flipping wait and four possible parity-flipping movements; first destination pop is optimal."
+          ],
+          "time": "O(rc log(rc+1))",
+          "space": "O(rc)"
+        }
+      ],
+      "dryRun": [
+        "Start odd at (0,0), cost 1.",
+        "Move right to (0,1), base 2, cost 3; parity becomes even.",
+        "Down costs base 4 plus current penalty 2, so destination cost is 9."
+      ],
+      "mistakes": [
+        "Do not collapse even and odd distance states.",
+        "Penalty is charged at the departure cell, not the arrival cell.",
+        "A wait also flips parity."
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <set>\n#include <tuple>\n#include <string>\n#include <algorithm>\n#include <functional>\n#include <cstdlib>\nusing namespace std;\nusing ll = long long;\nconstexpr ll INF = 4000000000000000000LL;\nusing Graph = vector<vector<pair<int,ll>>>;\nusing Edge = tuple<int,int,ll>;\n\nvoid printDistances(const vector<ll>& d){\n    for(size_t i=0;i<d.size();++i){\n        if(i)cout << ' ';\n        if(d[i]==INF)cout << \"INF\";\n        else cout << d[i];\n    }\n}\nconst int dr[]={-1,1,0,0};\nconst int dc[]={0,0,-1,1};\n\nint main(){\n    int r,c; cin >> r >> c;\n    vector<vector<ll>> g(r,vector<ll>(c));\n    for(auto& row:g)for(auto& x:row)cin >> x;\n    vector<vector<vector<ll>>> d(r,vector<vector<ll>>(c,vector<ll>(2,INF)));\n    priority_queue<tuple<ll,int,int,int>,vector<tuple<ll,int,int,int>>,greater<tuple<ll,int,int,int>>> q;\n    d[0][0][1]=1;q.push({1,0,0,1});\n    while(!q.empty()){\n        auto [cost,x,y,p]=q.top();q.pop();if(cost!=d[x][y][p])continue;\n        if(x==r-1&&y==c-1){cout << cost;return 0;}\n        auto relax=[&](int a,int b,ll nd){if(nd<d[a][b][p^1]){d[a][b][p^1]=nd;q.push({nd,a,b,p^1});}};\n        relax(x,y,cost+g[x][y]);\n        for(int k=0;k<4;++k){\n            int a=x+dr[k],b=y+dc[k];if(a<0||b<0||a>=r||b>=c)continue;\n            bool forward=(a>x||b>y);\n            bool allowed=(p==1)==forward;\n            relax(a,b,cost+1LL*(a+1)*(b+1)+(allowed?0:g[x][y]));\n        }\n    }\n    return 0;\n}\n",
+      "prerequisites": [
+        "Dijkstra",
+        "State expansion",
+        "Parity"
+      ],
+      "sourceCaution": "All moves are allowed; the parity rule only changes the penalty. Staying also flips parity."
+    }
+  }
+}

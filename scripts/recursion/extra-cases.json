@@ -1,0 +1,534 @@
+{
+  "recursion-print": [
+    {
+      "input": "2\n",
+      "expected": "1 2"
+    },
+    {
+      "input": "4\n",
+      "expected": "1 2 3 4"
+    },
+    {
+      "input": "10\n",
+      "expected": "1 2 3 4 5 6 7 8 9 10"
+    },
+    {
+      "input": "50\n",
+      "expected": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50"
+    },
+    {
+      "input": "100\n",
+      "expected": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100"
+    }
+  ],
+  "recursion-print-name": [
+    {
+      "input": "4 Hello\n",
+      "expected": "Hello\nHello\nHello\nHello"
+    },
+    {
+      "input": "100 X\n",
+      "expected": "X\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX"
+    },
+    {
+      "input": "7 Recursion\n",
+      "expected": "Recursion\nRecursion\nRecursion\nRecursion\nRecursion\nRecursion\nRecursion"
+    }
+  ],
+  "recursion-print-orders": [
+    {
+      "input": "2\n",
+      "expected": "1 2\n2 1"
+    },
+    {
+      "input": "10\n",
+      "expected": "1 2 3 4 5 6 7 8 9 10\n10 9 8 7 6 5 4 3 2 1"
+    },
+    {
+      "input": "100\n",
+      "expected": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100\n100 99 98 97 96 95 94 93 92 91 90 89 88 87 86 85 84 83 82 81 80 79 78 77 76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 47 46 45 44 43 42 41 40 39 38 37 36 35 34 33 32 31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1"
+    }
+  ],
+  "recursion-sum-n": [
+    {
+      "input": "1\n",
+      "expected": "1"
+    },
+    {
+      "input": "2\n",
+      "expected": "3"
+    },
+    {
+      "input": "5\n",
+      "expected": "15"
+    },
+    {
+      "input": "99\n",
+      "expected": "4950"
+    },
+    {
+      "input": "100\n",
+      "expected": "5050"
+    },
+    {
+      "input": "999\n",
+      "expected": "499500"
+    },
+    {
+      "input": "1000\n",
+      "expected": "500500"
+    }
+  ],
+  "recursion-factorial": [
+    {
+      "input": "0\n",
+      "expected": "1"
+    },
+    {
+      "input": "1\n",
+      "expected": "1"
+    },
+    {
+      "input": "2\n",
+      "expected": "2"
+    },
+    {
+      "input": "3\n",
+      "expected": "6"
+    },
+    {
+      "input": "4\n",
+      "expected": "24"
+    },
+    {
+      "input": "5\n",
+      "expected": "120"
+    },
+    {
+      "input": "6\n",
+      "expected": "720"
+    },
+    {
+      "input": "7\n",
+      "expected": "5040"
+    },
+    {
+      "input": "8\n",
+      "expected": "40320"
+    },
+    {
+      "input": "9\n",
+      "expected": "362880"
+    },
+    {
+      "input": "10\n",
+      "expected": "3628800"
+    },
+    {
+      "input": "11\n",
+      "expected": "39916800"
+    },
+    {
+      "input": "12\n",
+      "expected": "479001600"
+    },
+    {
+      "input": "13\n",
+      "expected": "6227020800"
+    },
+    {
+      "input": "14\n",
+      "expected": "87178291200"
+    },
+    {
+      "input": "15\n",
+      "expected": "1307674368000"
+    },
+    {
+      "input": "16\n",
+      "expected": "20922789888000"
+    },
+    {
+      "input": "17\n",
+      "expected": "355687428096000"
+    },
+    {
+      "input": "18\n",
+      "expected": "6402373705728000"
+    },
+    {
+      "input": "19\n",
+      "expected": "121645100408832000"
+    },
+    {
+      "input": "20\n",
+      "expected": "2432902008176640000"
+    }
+  ],
+  "recursion-fibonacci": [
+    {
+      "input": "1\n",
+      "expected": "1"
+    },
+    {
+      "input": "2\n",
+      "expected": "1"
+    },
+    {
+      "input": "3\n",
+      "expected": "2"
+    },
+    {
+      "input": "5\n",
+      "expected": "5"
+    },
+    {
+      "input": "20\n",
+      "expected": "6765"
+    },
+    {
+      "input": "40\n",
+      "expected": "102334155"
+    },
+    {
+      "input": "60\n",
+      "expected": "1548008755920"
+    },
+    {
+      "input": "90\n",
+      "expected": "2880067194370816120"
+    }
+  ],
+  "recursion-palindrome": [
+    {
+      "input": "a\n",
+      "expected": "YES"
+    },
+    {
+      "input": "abba\n",
+      "expected": "YES"
+    },
+    {
+      "input": "abcba\n",
+      "expected": "YES"
+    },
+    {
+      "input": "abc\n",
+      "expected": "NO"
+    },
+    {
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+      "expected": "YES"
+    }
+  ],
+  "recursion-normalized-palindrome": [
+    {
+      "input": "\n",
+      "expected": "YES"
+    },
+    {
+      "input": "   \n",
+      "expected": "YES"
+    },
+    {
+      "input": "A1a\n",
+      "expected": "YES"
+    },
+    {
+      "input": "1a2\n",
+      "expected": "NO"
+    },
+    {
+      "input": "No lemon, no melon\n",
+      "expected": "YES"
+    },
+    {
+      "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!\n",
+      "expected": "YES"
+    }
+  ],
+  "recursion-reverse-array": [
+    {
+      "input": "2 1 2\n",
+      "expected": "2 1"
+    },
+    {
+      "input": "3 -1 0 1\n",
+      "expected": "1 0 -1"
+    },
+    {
+      "input": "6 9 8 7 6 5 4\n",
+      "expected": "4 5 6 7 8 9"
+    }
+  ],
+  "recursion-atoi": [
+    {
+      "input": "\n",
+      "expected": "0"
+    },
+    {
+      "input": " \n",
+      "expected": "0"
+    },
+    {
+      "input": "+\n",
+      "expected": "0"
+    },
+    {
+      "input": "-2147483648\n",
+      "expected": "-2147483648"
+    },
+    {
+      "input": "2147483647\n",
+      "expected": "2147483647"
+    },
+    {
+      "input": "2147483648\n",
+      "expected": "2147483647"
+    },
+    {
+      "input": "-2147483649\n",
+      "expected": "-2147483648"
+    },
+    {
+      "input": "0000012\n",
+      "expected": "12"
+    },
+    {
+      "input": "+-2\n",
+      "expected": "0"
+    },
+    {
+      "input": "0-1\n",
+      "expected": "0"
+    },
+    {
+      "input": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\n",
+      "expected": "2147483647"
+    }
+  ],
+  "recursion-power": [
+    {
+      "input": "0 0\n",
+      "expected": "1.00000000"
+    },
+    {
+      "input": "0 8\n",
+      "expected": "0.00000000"
+    },
+    {
+      "input": "-2 -3\n",
+      "expected": "-0.12500000"
+    },
+    {
+      "input": "10 -8\n",
+      "expected": "0.00000001"
+    },
+    {
+      "input": "-10 8\n",
+      "expected": "100000000.00000000"
+    },
+    {
+      "input": "1 -8\n",
+      "expected": "1.00000000"
+    },
+    {
+      "input": "5 0\n",
+      "expected": "1.00000000"
+    },
+    {
+      "input": "3 -2\n",
+      "expected": "0.11111111"
+    },
+    {
+      "input": "7 7\n",
+      "expected": "823543.00000000"
+    }
+  ],
+  "recursion-good-numbers": [
+    {
+      "input": "2\n",
+      "expected": "20"
+    },
+    {
+      "input": "4\n",
+      "expected": "400"
+    },
+    {
+      "input": "5\n",
+      "expected": "2000"
+    },
+    {
+      "input": "50\n",
+      "expected": "564908303"
+    },
+    {
+      "input": "1000\n",
+      "expected": "36020987"
+    },
+    {
+      "input": "1000000000000000\n",
+      "expected": "711414395"
+    },
+    {
+      "input": "999999999999999\n",
+      "expected": "927853604"
+    }
+  ],
+  "recursion-sort-stack": [
+    {
+      "input": "1 7\n",
+      "expected": "7"
+    },
+    {
+      "input": "2 -1 5\n",
+      "expected": "5 -1"
+    },
+    {
+      "input": "5 5 4 3 2 1\n",
+      "expected": "5 4 3 2 1"
+    },
+    {
+      "input": "4 2 2 2 2\n",
+      "expected": "2 2 2 2"
+    }
+  ],
+  "recursion-reverse-stack": [
+    {
+      "input": "1 7\n",
+      "expected": "7"
+    },
+    {
+      "input": "2 -1 5\n",
+      "expected": "-1 5"
+    },
+    {
+      "input": "5 5 4 3 2 1\n",
+      "expected": "5 4 3 2 1"
+    },
+    {
+      "input": "4 2 2 2 2\n",
+      "expected": "2 2 2 2"
+    }
+  ],
+  "recursion-binary-strings": [
+    {
+      "input": "4\n",
+      "expected": "0101\n0110\n0111\n1010\n1011\n1101\n1110\n1111"
+    },
+    {
+      "input": "5\n",
+      "expected": "01010\n01011\n01101\n01110\n01111\n10101\n10110\n10111\n11010\n11011\n11101\n11110\n11111"
+    },
+    {
+      "input": "6\n",
+      "expected": "010101\n010110\n010111\n011010\n011011\n011101\n011110\n011111\n101010\n101011\n101101\n101110\n101111\n110101\n110110\n110111\n111010\n111011\n111101\n111110\n111111"
+    },
+    {
+      "input": "7\n",
+      "expected": "0101010\n0101011\n0101101\n0101110\n0101111\n0110101\n0110110\n0110111\n0111010\n0111011\n0111101\n0111110\n0111111\n1010101\n1010110\n1010111\n1011010\n1011011\n1011101\n1011110\n1011111\n1101010\n1101011\n1101101\n1101110\n1101111\n1110101\n1110110\n1110111\n1111010\n1111011\n1111101\n1111110\n1111111"
+    },
+    {
+      "input": "8\n",
+      "expected": "01010101\n01010110\n01010111\n01011010\n01011011\n01011101\n01011110\n01011111\n01101010\n01101011\n01101101\n01101110\n01101111\n01110101\n01110110\n01110111\n01111010\n01111011\n01111101\n01111110\n01111111\n10101010\n10101011\n10101101\n10101110\n10101111\n10110101\n10110110\n10110111\n10111010\n10111011\n10111101\n10111110\n10111111\n11010101\n11010110\n11010111\n11011010\n11011011\n11011101\n11011110\n11011111\n11101010\n11101011\n11101101\n11101110\n11101111\n11110101\n11110110\n11110111\n11111010\n11111011\n11111101\n11111110\n11111111"
+    },
+    {
+      "input": "9\n",
+      "expected": "010101010\n010101011\n010101101\n010101110\n010101111\n010110101\n010110110\n010110111\n010111010\n010111011\n010111101\n010111110\n010111111\n011010101\n011010110\n011010111\n011011010\n011011011\n011011101\n011011110\n011011111\n011101010\n011101011\n011101101\n011101110\n011101111\n011110101\n011110110\n011110111\n011111010\n011111011\n011111101\n011111110\n011111111\n101010101\n101010110\n101010111\n101011010\n101011011\n101011101\n101011110\n101011111\n101101010\n101101011\n101101101\n101101110\n101101111\n101110101\n101110110\n101110111\n101111010\n101111011\n101111101\n101111110\n101111111\n110101010\n110101011\n110101101\n110101110\n110101111\n110110101\n110110110\n110110111\n110111010\n110111011\n110111101\n110111110\n110111111\n111010101\n111010110\n111010111\n111011010\n111011011\n111011101\n111011110\n111011111\n111101010\n111101011\n111101101\n111101110\n111101111\n111110101\n111110110\n111110111\n111111010\n111111011\n111111101\n111111110\n111111111"
+    },
+    {
+      "input": "10\n",
+      "expected": "0101010101\n0101010110\n0101010111\n0101011010\n0101011011\n0101011101\n0101011110\n0101011111\n0101101010\n0101101011\n0101101101\n0101101110\n0101101111\n0101110101\n0101110110\n0101110111\n0101111010\n0101111011\n0101111101\n0101111110\n0101111111\n0110101010\n0110101011\n0110101101\n0110101110\n0110101111\n0110110101\n0110110110\n0110110111\n0110111010\n0110111011\n0110111101\n0110111110\n0110111111\n0111010101\n0111010110\n0111010111\n0111011010\n0111011011\n0111011101\n0111011110\n0111011111\n0111101010\n0111101011\n0111101101\n0111101110\n0111101111\n0111110101\n0111110110\n0111110111\n0111111010\n0111111011\n0111111101\n0111111110\n0111111111\n1010101010\n1010101011\n1010101101\n1010101110\n1010101111\n1010110101\n1010110110\n1010110111\n1010111010\n1010111011\n1010111101\n1010111110\n1010111111\n1011010101\n1011010110\n1011010111\n1011011010\n1011011011\n1011011101\n1011011110\n1011011111\n1011101010\n1011101011\n1011101101\n1011101110\n1011101111\n1011110101\n1011110110\n1011110111\n1011111010\n1011111011\n1011111101\n1011111110\n1011111111\n1101010101\n1101010110\n1101010111\n1101011010\n1101011011\n1101011101\n1101011110\n1101011111\n1101101010\n1101101011\n1101101101\n1101101110\n1101101111\n1101110101\n1101110110\n1101110111\n1101111010\n1101111011\n1101111101\n1101111110\n1101111111\n1110101010\n1110101011\n1110101101\n1110101110\n1110101111\n1110110101\n1110110110\n1110110111\n1110111010\n1110111011\n1110111101\n1110111110\n1110111111\n1111010101\n1111010110\n1111010111\n1111011010\n1111011011\n1111011101\n1111011110\n1111011111\n1111101010\n1111101011\n1111101101\n1111101110\n1111101111\n1111110101\n1111110110\n1111110111\n1111111010\n1111111011\n1111111101\n1111111110\n1111111111"
+    },
+    {
+      "input": "11\n",
+      "expected": "01010101010\n01010101011\n01010101101\n01010101110\n01010101111\n01010110101\n01010110110\n01010110111\n01010111010\n01010111011\n01010111101\n01010111110\n01010111111\n01011010101\n01011010110\n01011010111\n01011011010\n01011011011\n01011011101\n01011011110\n01011011111\n01011101010\n01011101011\n01011101101\n01011101110\n01011101111\n01011110101\n01011110110\n01011110111\n01011111010\n01011111011\n01011111101\n01011111110\n01011111111\n01101010101\n01101010110\n01101010111\n01101011010\n01101011011\n01101011101\n01101011110\n01101011111\n01101101010\n01101101011\n01101101101\n01101101110\n01101101111\n01101110101\n01101110110\n01101110111\n01101111010\n01101111011\n01101111101\n01101111110\n01101111111\n01110101010\n01110101011\n01110101101\n01110101110\n01110101111\n01110110101\n01110110110\n01110110111\n01110111010\n01110111011\n01110111101\n01110111110\n01110111111\n01111010101\n01111010110\n01111010111\n01111011010\n01111011011\n01111011101\n01111011110\n01111011111\n01111101010\n01111101011\n01111101101\n01111101110\n01111101111\n01111110101\n01111110110\n01111110111\n01111111010\n01111111011\n01111111101\n01111111110\n01111111111\n10101010101\n10101010110\n10101010111\n10101011010\n10101011011\n10101011101\n10101011110\n10101011111\n10101101010\n10101101011\n10101101101\n10101101110\n10101101111\n10101110101\n10101110110\n10101110111\n10101111010\n10101111011\n10101111101\n10101111110\n10101111111\n10110101010\n10110101011\n10110101101\n10110101110\n10110101111\n10110110101\n10110110110\n10110110111\n10110111010\n10110111011\n10110111101\n10110111110\n10110111111\n10111010101\n10111010110\n10111010111\n10111011010\n10111011011\n10111011101\n10111011110\n10111011111\n10111101010\n10111101011\n10111101101\n10111101110\n10111101111\n10111110101\n10111110110\n10111110111\n10111111010\n10111111011\n10111111101\n10111111110\n10111111111\n11010101010\n11010101011\n11010101101\n11010101110\n11010101111\n11010110101\n11010110110\n11010110111\n11010111010\n11010111011\n11010111101\n11010111110\n11010111111\n11011010101\n11011010110\n11011010111\n11011011010\n11011011011\n11011011101\n11011011110\n11011011111\n11011101010\n11011101011\n11011101101\n11011101110\n11011101111\n11011110101\n11011110110\n11011110111\n11011111010\n11011111011\n11011111101\n11011111110\n11011111111\n11101010101\n11101010110\n11101010111\n11101011010\n11101011011\n11101011101\n11101011110\n11101011111\n11101101010\n11101101011\n11101101101\n11101101110\n11101101111\n11101110101\n11101110110\n11101110111\n11101111010\n11101111011\n11101111101\n11101111110\n11101111111\n11110101010\n11110101011\n11110101101\n11110101110\n11110101111\n11110110101\n11110110110\n11110110111\n11110111010\n11110111011\n11110111101\n11110111110\n11110111111\n11111010101\n11111010110\n11111010111\n11111011010\n11111011011\n11111011101\n11111011110\n11111011111\n11111101010\n11111101011\n11111101101\n11111101110\n11111101111\n11111110101\n11111110110\n11111110111\n11111111010\n11111111011\n11111111101\n11111111110\n11111111111"
+    },
+    {
+      "input": "12\n",
+      "expected": "010101010101\n010101010110\n010101010111\n010101011010\n010101011011\n010101011101\n010101011110\n010101011111\n010101101010\n010101101011\n010101101101\n010101101110\n010101101111\n010101110101\n010101110110\n010101110111\n010101111010\n010101111011\n010101111101\n010101111110\n010101111111\n010110101010\n010110101011\n010110101101\n010110101110\n010110101111\n010110110101\n010110110110\n010110110111\n010110111010\n010110111011\n010110111101\n010110111110\n010110111111\n010111010101\n010111010110\n010111010111\n010111011010\n010111011011\n010111011101\n010111011110\n010111011111\n010111101010\n010111101011\n010111101101\n010111101110\n010111101111\n010111110101\n010111110110\n010111110111\n010111111010\n010111111011\n010111111101\n010111111110\n010111111111\n011010101010\n011010101011\n011010101101\n011010101110\n011010101111\n011010110101\n011010110110\n011010110111\n011010111010\n011010111011\n011010111101\n011010111110\n011010111111\n011011010101\n011011010110\n011011010111\n011011011010\n011011011011\n011011011101\n011011011110\n011011011111\n011011101010\n011011101011\n011011101101\n011011101110\n011011101111\n011011110101\n011011110110\n011011110111\n011011111010\n011011111011\n011011111101\n011011111110\n011011111111\n011101010101\n011101010110\n011101010111\n011101011010\n011101011011\n011101011101\n011101011110\n011101011111\n011101101010\n011101101011\n011101101101\n011101101110\n011101101111\n011101110101\n011101110110\n011101110111\n011101111010\n011101111011\n011101111101\n011101111110\n011101111111\n011110101010\n011110101011\n011110101101\n011110101110\n011110101111\n011110110101\n011110110110\n011110110111\n011110111010\n011110111011\n011110111101\n011110111110\n011110111111\n011111010101\n011111010110\n011111010111\n011111011010\n011111011011\n011111011101\n011111011110\n011111011111\n011111101010\n011111101011\n011111101101\n011111101110\n011111101111\n011111110101\n011111110110\n011111110111\n011111111010\n011111111011\n011111111101\n011111111110\n011111111111\n101010101010\n101010101011\n101010101101\n101010101110\n101010101111\n101010110101\n101010110110\n101010110111\n101010111010\n101010111011\n101010111101\n101010111110\n101010111111\n101011010101\n101011010110\n101011010111\n101011011010\n101011011011\n101011011101\n101011011110\n101011011111\n101011101010\n101011101011\n101011101101\n101011101110\n101011101111\n101011110101\n101011110110\n101011110111\n101011111010\n101011111011\n101011111101\n101011111110\n101011111111\n101101010101\n101101010110\n101101010111\n101101011010\n101101011011\n101101011101\n101101011110\n101101011111\n101101101010\n101101101011\n101101101101\n101101101110\n101101101111\n101101110101\n101101110110\n101101110111\n101101111010\n101101111011\n101101111101\n101101111110\n101101111111\n101110101010\n101110101011\n101110101101\n101110101110\n101110101111\n101110110101\n101110110110\n101110110111\n101110111010\n101110111011\n101110111101\n101110111110\n101110111111\n101111010101\n101111010110\n101111010111\n101111011010\n101111011011\n101111011101\n101111011110\n101111011111\n101111101010\n101111101011\n101111101101\n101111101110\n101111101111\n101111110101\n101111110110\n101111110111\n101111111010\n101111111011\n101111111101\n101111111110\n101111111111\n110101010101\n110101010110\n110101010111\n110101011010\n110101011011\n110101011101\n110101011110\n110101011111\n110101101010\n110101101011\n110101101101\n110101101110\n110101101111\n110101110101\n110101110110\n110101110111\n110101111010\n110101111011\n110101111101\n110101111110\n110101111111\n110110101010\n110110101011\n110110101101\n110110101110\n110110101111\n110110110101\n110110110110\n110110110111\n110110111010\n110110111011\n110110111101\n110110111110\n110110111111\n110111010101\n110111010110\n110111010111\n110111011010\n110111011011\n110111011101\n110111011110\n110111011111\n110111101010\n110111101011\n110111101101\n110111101110\n110111101111\n110111110101\n110111110110\n110111110111\n110111111010\n110111111011\n110111111101\n110111111110\n110111111111\n111010101010\n111010101011\n111010101101\n111010101110\n111010101111\n111010110101\n111010110110\n111010110111\n111010111010\n111010111011\n111010111101\n111010111110\n111010111111\n111011010101\n111011010110\n111011010111\n111011011010\n111011011011\n111011011101\n111011011110\n111011011111\n111011101010\n111011101011\n111011101101\n111011101110\n111011101111\n111011110101\n111011110110\n111011110111\n111011111010\n111011111011\n111011111101\n111011111110\n111011111111\n111101010101\n111101010110\n111101010111\n111101011010\n111101011011\n111101011101\n111101011110\n111101011111\n111101101010\n111101101011\n111101101101\n111101101110\n111101101111\n111101110101\n111101110110\n111101110111\n111101111010\n111101111011\n111101111101\n111101111110\n111101111111\n111110101010\n111110101011\n111110101101\n111110101110\n111110101111\n111110110101\n111110110110\n111110110111\n111110111010\n111110111011\n111110111101\n111110111110\n111110111111\n111111010101\n111111010110\n111111010111\n111111011010\n111111011011\n111111011101\n111111011110\n111111011111\n111111101010\n111111101011\n111111101101\n111111101110\n111111101111\n111111110101\n111111110110\n111111110111\n111111111010\n111111111011\n111111111101\n111111111110\n111111111111"
+    }
+  ],
+  "recursion-power-set": [
+    {
+      "input": "ab\n",
+      "expected": "a\nab\nb"
+    },
+    {
+      "input": "aba\n",
+      "expected": "a\na\naa\nab\naba\nb\nba"
+    },
+    {
+      "input": "bca\n",
+      "expected": "a\nb\nba\nbc\nbca\nc\nca"
+    },
+    {
+      "input": "aaaa\n",
+      "expected": "a\na\na\na\naa\naa\naa\naa\naa\naa\naaa\naaa\naaa\naaa\naaaa"
+    },
+    {
+      "input": "dcba\n",
+      "expected": "a\nb\nba\nc\nca\ncb\ncba\nd\nda\ndb\ndba\ndc\ndca\ndcb\ndcba"
+    },
+    {
+      "input": "abcdefgh\n",
+      "expected": "a\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefh\nabcdeg\nabcdegh\nabcdeh\nabcdf\nabcdfg\nabcdfgh\nabcdfh\nabcdg\nabcdgh\nabcdh\nabce\nabcef\nabcefg\nabcefgh\nabcefh\nabceg\nabcegh\nabceh\nabcf\nabcfg\nabcfgh\nabcfh\nabcg\nabcgh\nabch\nabd\nabde\nabdef\nabdefg\nabdefgh\nabdefh\nabdeg\nabdegh\nabdeh\nabdf\nabdfg\nabdfgh\nabdfh\nabdg\nabdgh\nabdh\nabe\nabef\nabefg\nabefgh\nabefh\nabeg\nabegh\nabeh\nabf\nabfg\nabfgh\nabfh\nabg\nabgh\nabh\nac\nacd\nacde\nacdef\nacdefg\nacdefgh\nacdefh\nacdeg\nacdegh\nacdeh\nacdf\nacdfg\nacdfgh\nacdfh\nacdg\nacdgh\nacdh\nace\nacef\nacefg\nacefgh\nacefh\naceg\nacegh\naceh\nacf\nacfg\nacfgh\nacfh\nacg\nacgh\nach\nad\nade\nadef\nadefg\nadefgh\nadefh\nadeg\nadegh\nadeh\nadf\nadfg\nadfgh\nadfh\nadg\nadgh\nadh\nae\naef\naefg\naefgh\naefh\naeg\naegh\naeh\naf\nafg\nafgh\nafh\nag\nagh\nah\nb\nbc\nbcd\nbcde\nbcdef\nbcdefg\nbcdefgh\nbcdefh\nbcdeg\nbcdegh\nbcdeh\nbcdf\nbcdfg\nbcdfgh\nbcdfh\nbcdg\nbcdgh\nbcdh\nbce\nbcef\nbcefg\nbcefgh\nbcefh\nbceg\nbcegh\nbceh\nbcf\nbcfg\nbcfgh\nbcfh\nbcg\nbcgh\nbch\nbd\nbde\nbdef\nbdefg\nbdefgh\nbdefh\nbdeg\nbdegh\nbdeh\nbdf\nbdfg\nbdfgh\nbdfh\nbdg\nbdgh\nbdh\nbe\nbef\nbefg\nbefgh\nbefh\nbeg\nbegh\nbeh\nbf\nbfg\nbfgh\nbfh\nbg\nbgh\nbh\nc\ncd\ncde\ncdef\ncdefg\ncdefgh\ncdefh\ncdeg\ncdegh\ncdeh\ncdf\ncdfg\ncdfgh\ncdfh\ncdg\ncdgh\ncdh\nce\ncef\ncefg\ncefgh\ncefh\nceg\ncegh\nceh\ncf\ncfg\ncfgh\ncfh\ncg\ncgh\nch\nd\nde\ndef\ndefg\ndefgh\ndefh\ndeg\ndegh\ndeh\ndf\ndfg\ndfgh\ndfh\ndg\ndgh\ndh\ne\nef\nefg\nefgh\nefh\neg\negh\neh\nf\nfg\nfgh\nfh\ng\ngh\nh"
+    },
+    {
+      "input": "abcdefghijkl\n",
+      "expected": "a\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefghi\nabcdefghij\nabcdefghijk\nabcdefghijkl\nabcdefghijl\nabcdefghik\nabcdefghikl\nabcdefghil\nabcdefghj\nabcdefghjk\nabcdefghjkl\nabcdefghjl\nabcdefghk\nabcdefghkl\nabcdefghl\nabcdefgi\nabcdefgij\nabcdefgijk\nabcdefgijkl\nabcdefgijl\nabcdefgik\nabcdefgikl\nabcdefgil\nabcdefgj\nabcdefgjk\nabcdefgjkl\nabcdefgjl\nabcdefgk\nabcdefgkl\nabcdefgl\nabcdefh\nabcdefhi\nabcdefhij\nabcdefhijk\nabcdefhijkl\nabcdefhijl\nabcdefhik\nabcdefhikl\nabcdefhil\nabcdefhj\nabcdefhjk\nabcdefhjkl\nabcdefhjl\nabcdefhk\nabcdefhkl\nabcdefhl\nabcdefi\nabcdefij\nabcdefijk\nabcdefijkl\nabcdefijl\nabcdefik\nabcdefikl\nabcdefil\nabcdefj\nabcdefjk\nabcdefjkl\nabcdefjl\nabcdefk\nabcdefkl\nabcdefl\nabcdeg\nabcdegh\nabcdeghi\nabcdeghij\nabcdeghijk\nabcdeghijkl\nabcdeghijl\nabcdeghik\nabcdeghikl\nabcdeghil\nabcdeghj\nabcdeghjk\nabcdeghjkl\nabcdeghjl\nabcdeghk\nabcdeghkl\nabcdeghl\nabcdegi\nabcdegij\nabcdegijk\nabcdegijkl\nabcdegijl\nabcdegik\nabcdegikl\nabcdegil\nabcdegj\nabcdegjk\nabcdegjkl\nabcdegjl\nabcdegk\nabcdegkl\nabcdegl\nabcdeh\nabcdehi\nabcdehij\nabcdehijk\nabcdehijkl\nabcdehijl\nabcdehik\nabcdehikl\nabcdehil\nabcdehj\nabcdehjk\nabcdehjkl\nabcdehjl\nabcdehk\nabcdehkl\nabcdehl\nabcdei\nabcdeij\nabcdeijk\nabcdeijkl\nabcdeijl\nabcdeik\nabcdeikl\nabcdeil\nabcdej\nabcdejk\nabcdejkl\nabcdejl\nabcdek\nabcdekl\nabcdel\nabcdf\nabcdfg\nabcdfgh\nabcdfghi\nabcdfghij\nabcdfghijk\nabcdfghijkl\nabcdfghijl\nabcdfghik\nabcdfghikl\nabcdfghil\nabcdfghj\nabcdfghjk\nabcdfghjkl\nabcdfghjl\nabcdfghk\nabcdfghkl\nabcdfghl\nabcdfgi\nabcdfgij\nabcdfgijk\nabcdfgijkl\nabcdfgijl\nabcdfgik\nabcdfgikl\nabcdfgil\nabcdfgj\nabcdfgjk\nabcdfgjkl\nabcdfgjl\nabcdfgk\nabcdfgkl\nabcdfgl\nabcdfh\nabcdfhi\nabcdfhij\nabcdfhijk\nabcdfhijkl\nabcdfhijl\nabcdfhik\nabcdfhikl\nabcdfhil\nabcdfhj\nabcdfhjk\nabcdfhjkl\nabcdfhjl\nabcdfhk\nabcdfhkl\nabcdfhl\nabcdfi\nabcdfij\nabcdfijk\nabcdfijkl\nabcdfijl\nabcdfik\nabcdfikl\nabcdfil\nabcdfj\nabcdfjk\nabcdfjkl\nabcdfjl\nabcdfk\nabcdfkl\nabcdfl\nabcdg\nabcdgh\nabcdghi\nabcdghij\nabcdghijk\nabcdghijkl\nabcdghijl\nabcdghik\nabcdghikl\nabcdghil\nabcdghj\nabcdghjk\nabcdghjkl\nabcdghjl\nabcdghk\nabcdghkl\nabcdghl\nabcdgi\nabcdgij\nabcdgijk\nabcdgijkl\nabcdgijl\nabcdgik\nabcdgikl\nabcdgil\nabcdgj\nabcdgjk\nabcdgjkl\nabcdgjl\nabcdgk\nabcdgkl\nabcdgl\nabcdh\nabcdhi\nabcdhij\nabcdhijk\nabcdhijkl\nabcdhijl\nabcdhik\nabcdhikl\nabcdhil\nabcdhj\nabcdhjk\nabcdhjkl\nabcdhjl\nabcdhk\nabcdhkl\nabcdhl\nabcdi\nabcdij\nabcdijk\nabcdijkl\nabcdijl\nabcdik\nabcdikl\nabcdil\nabcdj\nabcdjk\nabcdjkl\nabcdjl\nabcdk\nabcdkl\nabcdl\nabce\nabcef\nabcefg\nabcefgh\nabcefghi\nabcefghij\nabcefghijk\nabcefghijkl\nabcefghijl\nabcefghik\nabcefghikl\nabcefghil\nabcefghj\nabcefghjk\nabcefghjkl\nabcefghjl\nabcefghk\nabcefghkl\nabcefghl\nabcefgi\nabcefgij\nabcefgijk\nabcefgijkl\nabcefgijl\nabcefgik\nabcefgikl\nabcefgil\nabcefgj\nabcefgjk\nabcefgjkl\nabcefgjl\nabcefgk\nabcefgkl\nabcefgl\nabcefh\nabcefhi\nabcefhij\nabcefhijk\nabcefhijkl\nabcefhijl\nabcefhik\nabcefhikl\nabcefhil\nabcefhj\nabcefhjk\nabcefhjkl\nabcefhjl\nabcefhk\nabcefhkl\nabcefhl\nabcefi\nabcefij\nabcefijk\nabcefijkl\nabcefijl\nabcefik\nabcefikl\nabcefil\nabcefj\nabcefjk\nabcefjkl\nabcefjl\nabcefk\nabcefkl\nabcefl\nabceg\nabcegh\nabceghi\nabceghij\nabceghijk\nabceghijkl\nabceghijl\nabceghik\nabceghikl\nabceghil\nabceghj\nabceghjk\nabceghjkl\nabceghjl\nabceghk\nabceghkl\nabceghl\nabcegi\nabcegij\nabcegijk\nabcegijkl\nabcegijl\nabcegik\nabcegikl\nabcegil\nabcegj\nabcegjk\nabcegjkl\nabcegjl\nabcegk\nabcegkl\nabcegl\nabceh\nabcehi\nabcehij\nabcehijk\nabcehijkl\nabcehijl\nabcehik\nabcehikl\nabcehil\nabcehj\nabcehjk\nabcehjkl\nabcehjl\nabcehk\nabcehkl\nabcehl\nabcei\nabceij\nabceijk\nabceijkl\nabceijl\nabceik\nabceikl\nabceil\nabcej\nabcejk\nabcejkl\nabcejl\nabcek\nabcekl\nabcel\nabcf\nabcfg\nabcfgh\nabcfghi\nabcfghij\nabcfghijk\nabcfghijkl\nabcfghijl\nabcfghik\nabcfghikl\nabcfghil\nabcfghj\nabcfghjk\nabcfghjkl\nabcfghjl\nabcfghk\nabcfghkl\nabcfghl\nabcfgi\nabcfgij\nabcfgijk\nabcfgijkl\nabcfgijl\nabcfgik\nabcfgikl\nabcfgil\nabcfgj\nabcfgjk\nabcfgjkl\nabcfgjl\nabcfgk\nabcfgkl\nabcfgl\nabcfh\nabcfhi\nabcfhij\nabcfhijk\nabcfhijkl\nabcfhijl\nabcfhik\nabcfhikl\nabcfhil\nabcfhj\nabcfhjk\nabcfhjkl\nabcfhjl\nabcfhk\nabcfhkl\nabcfhl\nabcfi\nabcfij\nabcfijk\nabcfijkl\nabcfijl\nabcfik\nabcfikl\nabcfil\nabcfj\nabcfjk\nabcfjkl\nabcfjl\nabcfk\nabcfkl\nabcfl\nabcg\nabcgh\nabcghi\nabcghij\nabcghijk\nabcghijkl\nabcghijl\nabcghik\nabcghikl\nabcghil\nabcghj\nabcghjk\nabcghjkl\nabcghjl\nabcghk\nabcghkl\nabcghl\nabcgi\nabcgij\nabcgijk\nabcgijkl\nabcgijl\nabcgik\nabcgikl\nabcgil\nabcgj\nabcgjk\nabcgjkl\nabcgjl\nabcgk\nabcgkl\nabcgl\nabch\nabchi\nabchij\nabchijk\nabchijkl\nabchijl\nabchik\nabchikl\nabchil\nabchj\nabchjk\nabchjkl\nabchjl\nabchk\nabchkl\nabchl\nabci\nabcij\nabcijk\nabcijkl\nabcijl\nabcik\nabcikl\nabcil\nabcj\nabcjk\nabcjkl\nabcjl\nabck\nabckl\nabcl\nabd\nabde\nabdef\nabdefg\nabdefgh\nabdefghi\nabdefghij\nabdefghijk\nabdefghijkl\nabdefghijl\nabdefghik\nabdefghikl\nabdefghil\nabdefghj\nabdefghjk\nabdefghjkl\nabdefghjl\nabdefghk\nabdefghkl\nabdefghl\nabdefgi\nabdefgij\nabdefgijk\nabdefgijkl\nabdefgijl\nabdefgik\nabdefgikl\nabdefgil\nabdefgj\nabdefgjk\nabdefgjkl\nabdefgjl\nabdefgk\nabdefgkl\nabdefgl\nabdefh\nabdefhi\nabdefhij\nabdefhijk\nabdefhijkl\nabdefhijl\nabdefhik\nabdefhikl\nabdefhil\nabdefhj\nabdefhjk\nabdefhjkl\nabdefhjl\nabdefhk\nabdefhkl\nabdefhl\nabdefi\nabdefij\nabdefijk\nabdefijkl\nabdefijl\nabdefik\nabdefikl\nabdefil\nabdefj\nabdefjk\nabdefjkl\nabdefjl\nabdefk\nabdefkl\nabdefl\nabdeg\nabdegh\nabdeghi\nabdeghij\nabdeghijk\nabdeghijkl\nabdeghijl\nabdeghik\nabdeghikl\nabdeghil\nabdeghj\nabdeghjk\nabdeghjkl\nabdeghjl\nabdeghk\nabdeghkl\nabdeghl\nabdegi\nabdegij\nabdegijk\nabdegijkl\nabdegijl\nabdegik\nabdegikl\nabdegil\nabdegj\nabdegjk\nabdegjkl\nabdegjl\nabdegk\nabdegkl\nabdegl\nabdeh\nabdehi\nabdehij\nabdehijk\nabdehijkl\nabdehijl\nabdehik\nabdehikl\nabdehil\nabdehj\nabdehjk\nabdehjkl\nabdehjl\nabdehk\nabdehkl\nabdehl\nabdei\nabdeij\nabdeijk\nabdeijkl\nabdeijl\nabdeik\nabdeikl\nabdeil\nabdej\nabdejk\nabdejkl\nabdejl\nabdek\nabdekl\nabdel\nabdf\nabdfg\nabdfgh\nabdfghi\nabdfghij\nabdfghijk\nabdfghijkl\nabdfghijl\nabdfghik\nabdfghikl\nabdfghil\nabdfghj\nabdfghjk\nabdfghjkl\nabdfghjl\nabdfghk\nabdfghkl\nabdfghl\nabdfgi\nabdfgij\nabdfgijk\nabdfgijkl\nabdfgijl\nabdfgik\nabdfgikl\nabdfgil\nabdfgj\nabdfgjk\nabdfgjkl\nabdfgjl\nabdfgk\nabdfgkl\nabdfgl\nabdfh\nabdfhi\nabdfhij\nabdfhijk\nabdfhijkl\nabdfhijl\nabdfhik\nabdfhikl\nabdfhil\nabdfhj\nabdfhjk\nabdfhjkl\nabdfhjl\nabdfhk\nabdfhkl\nabdfhl\nabdfi\nabdfij\nabdfijk\nabdfijkl\nabdfijl\nabdfik\nabdfikl\nabdfil\nabdfj\nabdfjk\nabdfjkl\nabdfjl\nabdfk\nabdfkl\nabdfl\nabdg\nabdgh\nabdghi\nabdghij\nabdghijk\nabdghijkl\nabdghijl\nabdghik\nabdghikl\nabdghil\nabdghj\nabdghjk\nabdghjkl\nabdghjl\nabdghk\nabdghkl\nabdghl\nabdgi\nabdgij\nabdgijk\nabdgijkl\nabdgijl\nabdgik\nabdgikl\nabdgil\nabdgj\nabdgjk\nabdgjkl\nabdgjl\nabdgk\nabdgkl\nabdgl\nabdh\nabdhi\nabdhij\nabdhijk\nabdhijkl\nabdhijl\nabdhik\nabdhikl\nabdhil\nabdhj\nabdhjk\nabdhjkl\nabdhjl\nabdhk\nabdhkl\nabdhl\nabdi\nabdij\nabdijk\nabdijkl\nabdijl\nabdik\nabdikl\nabdil\nabdj\nabdjk\nabdjkl\nabdjl\nabdk\nabdkl\nabdl\nabe\nabef\nabefg\nabefgh\nabefghi\nabefghij\nabefghijk\nabefghijkl\nabefghijl\nabefghik\nabefghikl\nabefghil\nabefghj\nabefghjk\nabefghjkl\nabefghjl\nabefghk\nabefghkl\nabefghl\nabefgi\nabefgij\nabefgijk\nabefgijkl\nabefgijl\nabefgik\nabefgikl\nabefgil\nabefgj\nabefgjk\nabefgjkl\nabefgjl\nabefgk\nabefgkl\nabefgl\nabefh\nabefhi\nabefhij\nabefhijk\nabefhijkl\nabefhijl\nabefhik\nabefhikl\nabefhil\nabefhj\nabefhjk\nabefhjkl\nabefhjl\nabefhk\nabefhkl\nabefhl\nabefi\nabefij\nabefijk\nabefijkl\nabefijl\nabefik\nabefikl\nabefil\nabefj\nabefjk\nabefjkl\nabefjl\nabefk\nabefkl\nabefl\nabeg\nabegh\nabeghi\nabeghij\nabeghijk\nabeghijkl\nabeghijl\nabeghik\nabeghikl\nabeghil\nabeghj\nabeghjk\nabeghjkl\nabeghjl\nabeghk\nabeghkl\nabeghl\nabegi\nabegij\nabegijk\nabegijkl\nabegijl\nabegik\nabegikl\nabegil\nabegj\nabegjk\nabegjkl\nabegjl\nabegk\nabegkl\nabegl\nabeh\nabehi\nabehij\nabehijk\nabehijkl\nabehijl\nabehik\nabehikl\nabehil\nabehj\nabehjk\nabehjkl\nabehjl\nabehk\nabehkl\nabehl\nabei\nabeij\nabeijk\nabeijkl\nabeijl\nabeik\nabeikl\nabeil\nabej\nabejk\nabejkl\nabejl\nabek\nabekl\nabel\nabf\nabfg\nabfgh\nabfghi\nabfghij\nabfghijk\nabfghijkl\nabfghijl\nabfghik\nabfghikl\nabfghil\nabfghj\nabfghjk\nabfghjkl\nabfghjl\nabfghk\nabfghkl\nabfghl\nabfgi\nabfgij\nabfgijk\nabfgijkl\nabfgijl\nabfgik\nabfgikl\nabfgil\nabfgj\nabfgjk\nabfgjkl\nabfgjl\nabfgk\nabfgkl\nabfgl\nabfh\nabfhi\nabfhij\nabfhijk\nabfhijkl\nabfhijl\nabfhik\nabfhikl\nabfhil\nabfhj\nabfhjk\nabfhjkl\nabfhjl\nabfhk\nabfhkl\nabfhl\nabfi\nabfij\nabfijk\nabfijkl\nabfijl\nabfik\nabfikl\nabfil\nabfj\nabfjk\nabfjkl\nabfjl\nabfk\nabfkl\nabfl\nabg\nabgh\nabghi\nabghij\nabghijk\nabghijkl\nabghijl\nabghik\nabghikl\nabghil\nabghj\nabghjk\nabghjkl\nabghjl\nabghk\nabghkl\nabghl\nabgi\nabgij\nabgijk\nabgijkl\nabgijl\nabgik\nabgikl\nabgil\nabgj\nabgjk\nabgjkl\nabgjl\nabgk\nabgkl\nabgl\nabh\nabhi\nabhij\nabhijk\nabhijkl\nabhijl\nabhik\nabhikl\nabhil\nabhj\nabhjk\nabhjkl\nabhjl\nabhk\nabhkl\nabhl\nabi\nabij\nabijk\nabijkl\nabijl\nabik\nabikl\nabil\nabj\nabjk\nabjkl\nabjl\nabk\nabkl\nabl\nac\nacd\nacde\nacdef\nacdefg\nacdefgh\nacdefghi\nacdefghij\nacdefghijk\nacdefghijkl\nacdefghijl\nacdefghik\nacdefghikl\nacdefghil\nacdefghj\nacdefghjk\nacdefghjkl\nacdefghjl\nacdefghk\nacdefghkl\nacdefghl\nacdefgi\nacdefgij\nacdefgijk\nacdefgijkl\nacdefgijl\nacdefgik\nacdefgikl\nacdefgil\nacdefgj\nacdefgjk\nacdefgjkl\nacdefgjl\nacdefgk\nacdefgkl\nacdefgl\nacdefh\nacdefhi\nacdefhij\nacdefhijk\nacdefhijkl\nacdefhijl\nacdefhik\nacdefhikl\nacdefhil\nacdefhj\nacdefhjk\nacdefhjkl\nacdefhjl\nacdefhk\nacdefhkl\nacdefhl\nacdefi\nacdefij\nacdefijk\nacdefijkl\nacdefijl\nacdefik\nacdefikl\nacdefil\nacdefj\nacdefjk\nacdefjkl\nacdefjl\nacdefk\nacdefkl\nacdefl\nacdeg\nacdegh\nacdeghi\nacdeghij\nacdeghijk\nacdeghijkl\nacdeghijl\nacdeghik\nacdeghikl\nacdeghil\nacdeghj\nacdeghjk\nacdeghjkl\nacdeghjl\nacdeghk\nacdeghkl\nacdeghl\nacdegi\nacdegij\nacdegijk\nacdegijkl\nacdegijl\nacdegik\nacdegikl\nacdegil\nacdegj\nacdegjk\nacdegjkl\nacdegjl\nacdegk\nacdegkl\nacdegl\nacdeh\nacdehi\nacdehij\nacdehijk\nacdehijkl\nacdehijl\nacdehik\nacdehikl\nacdehil\nacdehj\nacdehjk\nacdehjkl\nacdehjl\nacdehk\nacdehkl\nacdehl\nacdei\nacdeij\nacdeijk\nacdeijkl\nacdeijl\nacdeik\nacdeikl\nacdeil\nacdej\nacdejk\nacdejkl\nacdejl\nacdek\nacdekl\nacdel\nacdf\nacdfg\nacdfgh\nacdfghi\nacdfghij\nacdfghijk\nacdfghijkl\nacdfghijl\nacdfghik\nacdfghikl\nacdfghil\nacdfghj\nacdfghjk\nacdfghjkl\nacdfghjl\nacdfghk\nacdfghkl\nacdfghl\nacdfgi\nacdfgij\nacdfgijk\nacdfgijkl\nacdfgijl\nacdfgik\nacdfgikl\nacdfgil\nacdfgj\nacdfgjk\nacdfgjkl\nacdfgjl\nacdfgk\nacdfgkl\nacdfgl\nacdfh\nacdfhi\nacdfhij\nacdfhijk\nacdfhijkl\nacdfhijl\nacdfhik\nacdfhikl\nacdfhil\nacdfhj\nacdfhjk\nacdfhjkl\nacdfhjl\nacdfhk\nacdfhkl\nacdfhl\nacdfi\nacdfij\nacdfijk\nacdfijkl\nacdfijl\nacdfik\nacdfikl\nacdfil\nacdfj\nacdfjk\nacdfjkl\nacdfjl\nacdfk\nacdfkl\nacdfl\nacdg\nacdgh\nacdghi\nacdghij\nacdghijk\nacdghijkl\nacdghijl\nacdghik\nacdghikl\nacdghil\nacdghj\nacdghjk\nacdghjkl\nacdghjl\nacdghk\nacdghkl\nacdghl\nacdgi\nacdgij\nacdgijk\nacdgijkl\nacdgijl\nacdgik\nacdgikl\nacdgil\nacdgj\nacdgjk\nacdgjkl\nacdgjl\nacdgk\nacdgkl\nacdgl\nacdh\nacdhi\nacdhij\nacdhijk\nacdhijkl\nacdhijl\nacdhik\nacdhikl\nacdhil\nacdhj\nacdhjk\nacdhjkl\nacdhjl\nacdhk\nacdhkl\nacdhl\nacdi\nacdij\nacdijk\nacdijkl\nacdijl\nacdik\nacdikl\nacdil\nacdj\nacdjk\nacdjkl\nacdjl\nacdk\nacdkl\nacdl\nace\nacef\nacefg\nacefgh\nacefghi\nacefghij\nacefghijk\nacefghijkl\nacefghijl\nacefghik\nacefghikl\nacefghil\nacefghj\nacefghjk\nacefghjkl\nacefghjl\nacefghk\nacefghkl\nacefghl\nacefgi\nacefgij\nacefgijk\nacefgijkl\nacefgijl\nacefgik\nacefgikl\nacefgil\nacefgj\nacefgjk\nacefgjkl\nacefgjl\nacefgk\nacefgkl\nacefgl\nacefh\nacefhi\nacefhij\nacefhijk\nacefhijkl\nacefhijl\nacefhik\nacefhikl\nacefhil\nacefhj\nacefhjk\nacefhjkl\nacefhjl\nacefhk\nacefhkl\nacefhl\nacefi\nacefij\nacefijk\nacefijkl\nacefijl\nacefik\nacefikl\nacefil\nacefj\nacefjk\nacefjkl\nacefjl\nacefk\nacefkl\nacefl\naceg\nacegh\naceghi\naceghij\naceghijk\naceghijkl\naceghijl\naceghik\naceghikl\naceghil\naceghj\naceghjk\naceghjkl\naceghjl\naceghk\naceghkl\naceghl\nacegi\nacegij\nacegijk\nacegijkl\nacegijl\nacegik\nacegikl\nacegil\nacegj\nacegjk\nacegjkl\nacegjl\nacegk\nacegkl\nacegl\naceh\nacehi\nacehij\nacehijk\nacehijkl\nacehijl\nacehik\nacehikl\nacehil\nacehj\nacehjk\nacehjkl\nacehjl\nacehk\nacehkl\nacehl\nacei\naceij\naceijk\naceijkl\naceijl\naceik\naceikl\naceil\nacej\nacejk\nacejkl\nacejl\nacek\nacekl\nacel\nacf\nacfg\nacfgh\nacfghi\nacfghij\nacfghijk\nacfghijkl\nacfghijl\nacfghik\nacfghikl\nacfghil\nacfghj\nacfghjk\nacfghjkl\nacfghjl\nacfghk\nacfghkl\nacfghl\nacfgi\nacfgij\nacfgijk\nacfgijkl\nacfgijl\nacfgik\nacfgikl\nacfgil\nacfgj\nacfgjk\nacfgjkl\nacfgjl\nacfgk\nacfgkl\nacfgl\nacfh\nacfhi\nacfhij\nacfhijk\nacfhijkl\nacfhijl\nacfhik\nacfhikl\nacfhil\nacfhj\nacfhjk\nacfhjkl\nacfhjl\nacfhk\nacfhkl\nacfhl\nacfi\nacfij\nacfijk\nacfijkl\nacfijl\nacfik\nacfikl\nacfil\nacfj\nacfjk\nacfjkl\nacfjl\nacfk\nacfkl\nacfl\nacg\nacgh\nacghi\nacghij\nacghijk\nacghijkl\nacghijl\nacghik\nacghikl\nacghil\nacghj\nacghjk\nacghjkl\nacghjl\nacghk\nacghkl\nacghl\nacgi\nacgij\nacgijk\nacgijkl\nacgijl\nacgik\nacgikl\nacgil\nacgj\nacgjk\nacgjkl\nacgjl\nacgk\nacgkl\nacgl\nach\nachi\nachij\nachijk\nachijkl\nachijl\nachik\nachikl\nachil\nachj\nachjk\nachjkl\nachjl\nachk\nachkl\nachl\naci\nacij\nacijk\nacijkl\nacijl\nacik\nacikl\nacil\nacj\nacjk\nacjkl\nacjl\nack\nackl\nacl\nad\nade\nadef\nadefg\nadefgh\nadefghi\nadefghij\nadefghijk\nadefghijkl\nadefghijl\nadefghik\nadefghikl\nadefghil\nadefghj\nadefghjk\nadefghjkl\nadefghjl\nadefghk\nadefghkl\nadefghl\nadefgi\nadefgij\nadefgijk\nadefgijkl\nadefgijl\nadefgik\nadefgikl\nadefgil\nadefgj\nadefgjk\nadefgjkl\nadefgjl\nadefgk\nadefgkl\nadefgl\nadefh\nadefhi\nadefhij\nadefhijk\nadefhijkl\nadefhijl\nadefhik\nadefhikl\nadefhil\nadefhj\nadefhjk\nadefhjkl\nadefhjl\nadefhk\nadefhkl\nadefhl\nadefi\nadefij\nadefijk\nadefijkl\nadefijl\nadefik\nadefikl\nadefil\nadefj\nadefjk\nadefjkl\nadefjl\nadefk\nadefkl\nadefl\nadeg\nadegh\nadeghi\nadeghij\nadeghijk\nadeghijkl\nadeghijl\nadeghik\nadeghikl\nadeghil\nadeghj\nadeghjk\nadeghjkl\nadeghjl\nadeghk\nadeghkl\nadeghl\nadegi\nadegij\nadegijk\nadegijkl\nadegijl\nadegik\nadegikl\nadegil\nadegj\nadegjk\nadegjkl\nadegjl\nadegk\nadegkl\nadegl\nadeh\nadehi\nadehij\nadehijk\nadehijkl\nadehijl\nadehik\nadehikl\nadehil\nadehj\nadehjk\nadehjkl\nadehjl\nadehk\nadehkl\nadehl\nadei\nadeij\nadeijk\nadeijkl\nadeijl\nadeik\nadeikl\nadeil\nadej\nadejk\nadejkl\nadejl\nadek\nadekl\nadel\nadf\nadfg\nadfgh\nadfghi\nadfghij\nadfghijk\nadfghijkl\nadfghijl\nadfghik\nadfghikl\nadfghil\nadfghj\nadfghjk\nadfghjkl\nadfghjl\nadfghk\nadfghkl\nadfghl\nadfgi\nadfgij\nadfgijk\nadfgijkl\nadfgijl\nadfgik\nadfgikl\nadfgil\nadfgj\nadfgjk\nadfgjkl\nadfgjl\nadfgk\nadfgkl\nadfgl\nadfh\nadfhi\nadfhij\nadfhijk\nadfhijkl\nadfhijl\nadfhik\nadfhikl\nadfhil\nadfhj\nadfhjk\nadfhjkl\nadfhjl\nadfhk\nadfhkl\nadfhl\nadfi\nadfij\nadfijk\nadfijkl\nadfijl\nadfik\nadfikl\nadfil\nadfj\nadfjk\nadfjkl\nadfjl\nadfk\nadfkl\nadfl\nadg\nadgh\nadghi\nadghij\nadghijk\nadghijkl\nadghijl\nadghik\nadghikl\nadghil\nadghj\nadghjk\nadghjkl\nadghjl\nadghk\nadghkl\nadghl\nadgi\nadgij\nadgijk\nadgijkl\nadgijl\nadgik\nadgikl\nadgil\nadgj\nadgjk\nadgjkl\nadgjl\nadgk\nadgkl\nadgl\nadh\nadhi\nadhij\nadhijk\nadhijkl\nadhijl\nadhik\nadhikl\nadhil\nadhj\nadhjk\nadhjkl\nadhjl\nadhk\nadhkl\nadhl\nadi\nadij\nadijk\nadijkl\nadijl\nadik\nadikl\nadil\nadj\nadjk\nadjkl\nadjl\nadk\nadkl\nadl\nae\naef\naefg\naefgh\naefghi\naefghij\naefghijk\naefghijkl\naefghijl\naefghik\naefghikl\naefghil\naefghj\naefghjk\naefghjkl\naefghjl\naefghk\naefghkl\naefghl\naefgi\naefgij\naefgijk\naefgijkl\naefgijl\naefgik\naefgikl\naefgil\naefgj\naefgjk\naefgjkl\naefgjl\naefgk\naefgkl\naefgl\naefh\naefhi\naefhij\naefhijk\naefhijkl\naefhijl\naefhik\naefhikl\naefhil\naefhj\naefhjk\naefhjkl\naefhjl\naefhk\naefhkl\naefhl\naefi\naefij\naefijk\naefijkl\naefijl\naefik\naefikl\naefil\naefj\naefjk\naefjkl\naefjl\naefk\naefkl\naefl\naeg\naegh\naeghi\naeghij\naeghijk\naeghijkl\naeghijl\naeghik\naeghikl\naeghil\naeghj\naeghjk\naeghjkl\naeghjl\naeghk\naeghkl\naeghl\naegi\naegij\naegijk\naegijkl\naegijl\naegik\naegikl\naegil\naegj\naegjk\naegjkl\naegjl\naegk\naegkl\naegl\naeh\naehi\naehij\naehijk\naehijkl\naehijl\naehik\naehikl\naehil\naehj\naehjk\naehjkl\naehjl\naehk\naehkl\naehl\naei\naeij\naeijk\naeijkl\naeijl\naeik\naeikl\naeil\naej\naejk\naejkl\naejl\naek\naekl\nael\naf\nafg\nafgh\nafghi\nafghij\nafghijk\nafghijkl\nafghijl\nafghik\nafghikl\nafghil\nafghj\nafghjk\nafghjkl\nafghjl\nafghk\nafghkl\nafghl\nafgi\nafgij\nafgijk\nafgijkl\nafgijl\nafgik\nafgikl\nafgil\nafgj\nafgjk\nafgjkl\nafgjl\nafgk\nafgkl\nafgl\nafh\nafhi\nafhij\nafhijk\nafhijkl\nafhijl\nafhik\nafhikl\nafhil\nafhj\nafhjk\nafhjkl\nafhjl\nafhk\nafhkl\nafhl\nafi\nafij\nafijk\nafijkl\nafijl\nafik\nafikl\nafil\nafj\nafjk\nafjkl\nafjl\nafk\nafkl\nafl\nag\nagh\naghi\naghij\naghijk\naghijkl\naghijl\naghik\naghikl\naghil\naghj\naghjk\naghjkl\naghjl\naghk\naghkl\naghl\nagi\nagij\nagijk\nagijkl\nagijl\nagik\nagikl\nagil\nagj\nagjk\nagjkl\nagjl\nagk\nagkl\nagl\nah\nahi\nahij\nahijk\nahijkl\nahijl\nahik\nahikl\nahil\nahj\nahjk\nahjkl\nahjl\nahk\nahkl\nahl\nai\naij\naijk\naijkl\naijl\naik\naikl\nail\naj\najk\najkl\najl\nak\nakl\nal\nb\nbc\nbcd\nbcde\nbcdef\nbcdefg\nbcdefgh\nbcdefghi\nbcdefghij\nbcdefghijk\nbcdefghijkl\nbcdefghijl\nbcdefghik\nbcdefghikl\nbcdefghil\nbcdefghj\nbcdefghjk\nbcdefghjkl\nbcdefghjl\nbcdefghk\nbcdefghkl\nbcdefghl\nbcdefgi\nbcdefgij\nbcdefgijk\nbcdefgijkl\nbcdefgijl\nbcdefgik\nbcdefgikl\nbcdefgil\nbcdefgj\nbcdefgjk\nbcdefgjkl\nbcdefgjl\nbcdefgk\nbcdefgkl\nbcdefgl\nbcdefh\nbcdefhi\nbcdefhij\nbcdefhijk\nbcdefhijkl\nbcdefhijl\nbcdefhik\nbcdefhikl\nbcdefhil\nbcdefhj\nbcdefhjk\nbcdefhjkl\nbcdefhjl\nbcdefhk\nbcdefhkl\nbcdefhl\nbcdefi\nbcdefij\nbcdefijk\nbcdefijkl\nbcdefijl\nbcdefik\nbcdefikl\nbcdefil\nbcdefj\nbcdefjk\nbcdefjkl\nbcdefjl\nbcdefk\nbcdefkl\nbcdefl\nbcdeg\nbcdegh\nbcdeghi\nbcdeghij\nbcdeghijk\nbcdeghijkl\nbcdeghijl\nbcdeghik\nbcdeghikl\nbcdeghil\nbcdeghj\nbcdeghjk\nbcdeghjkl\nbcdeghjl\nbcdeghk\nbcdeghkl\nbcdeghl\nbcdegi\nbcdegij\nbcdegijk\nbcdegijkl\nbcdegijl\nbcdegik\nbcdegikl\nbcdegil\nbcdegj\nbcdegjk\nbcdegjkl\nbcdegjl\nbcdegk\nbcdegkl\nbcdegl\nbcdeh\nbcdehi\nbcdehij\nbcdehijk\nbcdehijkl\nbcdehijl\nbcdehik\nbcdehikl\nbcdehil\nbcdehj\nbcdehjk\nbcdehjkl\nbcdehjl\nbcdehk\nbcdehkl\nbcdehl\nbcdei\nbcdeij\nbcdeijk\nbcdeijkl\nbcdeijl\nbcdeik\nbcdeikl\nbcdeil\nbcdej\nbcdejk\nbcdejkl\nbcdejl\nbcdek\nbcdekl\nbcdel\nbcdf\nbcdfg\nbcdfgh\nbcdfghi\nbcdfghij\nbcdfghijk\nbcdfghijkl\nbcdfghijl\nbcdfghik\nbcdfghikl\nbcdfghil\nbcdfghj\nbcdfghjk\nbcdfghjkl\nbcdfghjl\nbcdfghk\nbcdfghkl\nbcdfghl\nbcdfgi\nbcdfgij\nbcdfgijk\nbcdfgijkl\nbcdfgijl\nbcdfgik\nbcdfgikl\nbcdfgil\nbcdfgj\nbcdfgjk\nbcdfgjkl\nbcdfgjl\nbcdfgk\nbcdfgkl\nbcdfgl\nbcdfh\nbcdfhi\nbcdfhij\nbcdfhijk\nbcdfhijkl\nbcdfhijl\nbcdfhik\nbcdfhikl\nbcdfhil\nbcdfhj\nbcdfhjk\nbcdfhjkl\nbcdfhjl\nbcdfhk\nbcdfhkl\nbcdfhl\nbcdfi\nbcdfij\nbcdfijk\nbcdfijkl\nbcdfijl\nbcdfik\nbcdfikl\nbcdfil\nbcdfj\nbcdfjk\nbcdfjkl\nbcdfjl\nbcdfk\nbcdfkl\nbcdfl\nbcdg\nbcdgh\nbcdghi\nbcdghij\nbcdghijk\nbcdghijkl\nbcdghijl\nbcdghik\nbcdghikl\nbcdghil\nbcdghj\nbcdghjk\nbcdghjkl\nbcdghjl\nbcdghk\nbcdghkl\nbcdghl\nbcdgi\nbcdgij\nbcdgijk\nbcdgijkl\nbcdgijl\nbcdgik\nbcdgikl\nbcdgil\nbcdgj\nbcdgjk\nbcdgjkl\nbcdgjl\nbcdgk\nbcdgkl\nbcdgl\nbcdh\nbcdhi\nbcdhij\nbcdhijk\nbcdhijkl\nbcdhijl\nbcdhik\nbcdhikl\nbcdhil\nbcdhj\nbcdhjk\nbcdhjkl\nbcdhjl\nbcdhk\nbcdhkl\nbcdhl\nbcdi\nbcdij\nbcdijk\nbcdijkl\nbcdijl\nbcdik\nbcdikl\nbcdil\nbcdj\nbcdjk\nbcdjkl\nbcdjl\nbcdk\nbcdkl\nbcdl\nbce\nbcef\nbcefg\nbcefgh\nbcefghi\nbcefghij\nbcefghijk\nbcefghijkl\nbcefghijl\nbcefghik\nbcefghikl\nbcefghil\nbcefghj\nbcefghjk\nbcefghjkl\nbcefghjl\nbcefghk\nbcefghkl\nbcefghl\nbcefgi\nbcefgij\nbcefgijk\nbcefgijkl\nbcefgijl\nbcefgik\nbcefgikl\nbcefgil\nbcefgj\nbcefgjk\nbcefgjkl\nbcefgjl\nbcefgk\nbcefgkl\nbcefgl\nbcefh\nbcefhi\nbcefhij\nbcefhijk\nbcefhijkl\nbcefhijl\nbcefhik\nbcefhikl\nbcefhil\nbcefhj\nbcefhjk\nbcefhjkl\nbcefhjl\nbcefhk\nbcefhkl\nbcefhl\nbcefi\nbcefij\nbcefijk\nbcefijkl\nbcefijl\nbcefik\nbcefikl\nbcefil\nbcefj\nbcefjk\nbcefjkl\nbcefjl\nbcefk\nbcefkl\nbcefl\nbceg\nbcegh\nbceghi\nbceghij\nbceghijk\nbceghijkl\nbceghijl\nbceghik\nbceghikl\nbceghil\nbceghj\nbceghjk\nbceghjkl\nbceghjl\nbceghk\nbceghkl\nbceghl\nbcegi\nbcegij\nbcegijk\nbcegijkl\nbcegijl\nbcegik\nbcegikl\nbcegil\nbcegj\nbcegjk\nbcegjkl\nbcegjl\nbcegk\nbcegkl\nbcegl\nbceh\nbcehi\nbcehij\nbcehijk\nbcehijkl\nbcehijl\nbcehik\nbcehikl\nbcehil\nbcehj\nbcehjk\nbcehjkl\nbcehjl\nbcehk\nbcehkl\nbcehl\nbcei\nbceij\nbceijk\nbceijkl\nbceijl\nbceik\nbceikl\nbceil\nbcej\nbcejk\nbcejkl\nbcejl\nbcek\nbcekl\nbcel\nbcf\nbcfg\nbcfgh\nbcfghi\nbcfghij\nbcfghijk\nbcfghijkl\nbcfghijl\nbcfghik\nbcfghikl\nbcfghil\nbcfghj\nbcfghjk\nbcfghjkl\nbcfghjl\nbcfghk\nbcfghkl\nbcfghl\nbcfgi\nbcfgij\nbcfgijk\nbcfgijkl\nbcfgijl\nbcfgik\nbcfgikl\nbcfgil\nbcfgj\nbcfgjk\nbcfgjkl\nbcfgjl\nbcfgk\nbcfgkl\nbcfgl\nbcfh\nbcfhi\nbcfhij\nbcfhijk\nbcfhijkl\nbcfhijl\nbcfhik\nbcfhikl\nbcfhil\nbcfhj\nbcfhjk\nbcfhjkl\nbcfhjl\nbcfhk\nbcfhkl\nbcfhl\nbcfi\nbcfij\nbcfijk\nbcfijkl\nbcfijl\nbcfik\nbcfikl\nbcfil\nbcfj\nbcfjk\nbcfjkl\nbcfjl\nbcfk\nbcfkl\nbcfl\nbcg\nbcgh\nbcghi\nbcghij\nbcghijk\nbcghijkl\nbcghijl\nbcghik\nbcghikl\nbcghil\nbcghj\nbcghjk\nbcghjkl\nbcghjl\nbcghk\nbcghkl\nbcghl\nbcgi\nbcgij\nbcgijk\nbcgijkl\nbcgijl\nbcgik\nbcgikl\nbcgil\nbcgj\nbcgjk\nbcgjkl\nbcgjl\nbcgk\nbcgkl\nbcgl\nbch\nbchi\nbchij\nbchijk\nbchijkl\nbchijl\nbchik\nbchikl\nbchil\nbchj\nbchjk\nbchjkl\nbchjl\nbchk\nbchkl\nbchl\nbci\nbcij\nbcijk\nbcijkl\nbcijl\nbcik\nbcikl\nbcil\nbcj\nbcjk\nbcjkl\nbcjl\nbck\nbckl\nbcl\nbd\nbde\nbdef\nbdefg\nbdefgh\nbdefghi\nbdefghij\nbdefghijk\nbdefghijkl\nbdefghijl\nbdefghik\nbdefghikl\nbdefghil\nbdefghj\nbdefghjk\nbdefghjkl\nbdefghjl\nbdefghk\nbdefghkl\nbdefghl\nbdefgi\nbdefgij\nbdefgijk\nbdefgijkl\nbdefgijl\nbdefgik\nbdefgikl\nbdefgil\nbdefgj\nbdefgjk\nbdefgjkl\nbdefgjl\nbdefgk\nbdefgkl\nbdefgl\nbdefh\nbdefhi\nbdefhij\nbdefhijk\nbdefhijkl\nbdefhijl\nbdefhik\nbdefhikl\nbdefhil\nbdefhj\nbdefhjk\nbdefhjkl\nbdefhjl\nbdefhk\nbdefhkl\nbdefhl\nbdefi\nbdefij\nbdefijk\nbdefijkl\nbdefijl\nbdefik\nbdefikl\nbdefil\nbdefj\nbdefjk\nbdefjkl\nbdefjl\nbdefk\nbdefkl\nbdefl\nbdeg\nbdegh\nbdeghi\nbdeghij\nbdeghijk\nbdeghijkl\nbdeghijl\nbdeghik\nbdeghikl\nbdeghil\nbdeghj\nbdeghjk\nbdeghjkl\nbdeghjl\nbdeghk\nbdeghkl\nbdeghl\nbdegi\nbdegij\nbdegijk\nbdegijkl\nbdegijl\nbdegik\nbdegikl\nbdegil\nbdegj\nbdegjk\nbdegjkl\nbdegjl\nbdegk\nbdegkl\nbdegl\nbdeh\nbdehi\nbdehij\nbdehijk\nbdehijkl\nbdehijl\nbdehik\nbdehikl\nbdehil\nbdehj\nbdehjk\nbdehjkl\nbdehjl\nbdehk\nbdehkl\nbdehl\nbdei\nbdeij\nbdeijk\nbdeijkl\nbdeijl\nbdeik\nbdeikl\nbdeil\nbdej\nbdejk\nbdejkl\nbdejl\nbdek\nbdekl\nbdel\nbdf\nbdfg\nbdfgh\nbdfghi\nbdfghij\nbdfghijk\nbdfghijkl\nbdfghijl\nbdfghik\nbdfghikl\nbdfghil\nbdfghj\nbdfghjk\nbdfghjkl\nbdfghjl\nbdfghk\nbdfghkl\nbdfghl\nbdfgi\nbdfgij\nbdfgijk\nbdfgijkl\nbdfgijl\nbdfgik\nbdfgikl\nbdfgil\nbdfgj\nbdfgjk\nbdfgjkl\nbdfgjl\nbdfgk\nbdfgkl\nbdfgl\nbdfh\nbdfhi\nbdfhij\nbdfhijk\nbdfhijkl\nbdfhijl\nbdfhik\nbdfhikl\nbdfhil\nbdfhj\nbdfhjk\nbdfhjkl\nbdfhjl\nbdfhk\nbdfhkl\nbdfhl\nbdfi\nbdfij\nbdfijk\nbdfijkl\nbdfijl\nbdfik\nbdfikl\nbdfil\nbdfj\nbdfjk\nbdfjkl\nbdfjl\nbdfk\nbdfkl\nbdfl\nbdg\nbdgh\nbdghi\nbdghij\nbdghijk\nbdghijkl\nbdghijl\nbdghik\nbdghikl\nbdghil\nbdghj\nbdghjk\nbdghjkl\nbdghjl\nbdghk\nbdghkl\nbdghl\nbdgi\nbdgij\nbdgijk\nbdgijkl\nbdgijl\nbdgik\nbdgikl\nbdgil\nbdgj\nbdgjk\nbdgjkl\nbdgjl\nbdgk\nbdgkl\nbdgl\nbdh\nbdhi\nbdhij\nbdhijk\nbdhijkl\nbdhijl\nbdhik\nbdhikl\nbdhil\nbdhj\nbdhjk\nbdhjkl\nbdhjl\nbdhk\nbdhkl\nbdhl\nbdi\nbdij\nbdijk\nbdijkl\nbdijl\nbdik\nbdikl\nbdil\nbdj\nbdjk\nbdjkl\nbdjl\nbdk\nbdkl\nbdl\nbe\nbef\nbefg\nbefgh\nbefghi\nbefghij\nbefghijk\nbefghijkl\nbefghijl\nbefghik\nbefghikl\nbefghil\nbefghj\nbefghjk\nbefghjkl\nbefghjl\nbefghk\nbefghkl\nbefghl\nbefgi\nbefgij\nbefgijk\nbefgijkl\nbefgijl\nbefgik\nbefgikl\nbefgil\nbefgj\nbefgjk\nbefgjkl\nbefgjl\nbefgk\nbefgkl\nbefgl\nbefh\nbefhi\nbefhij\nbefhijk\nbefhijkl\nbefhijl\nbefhik\nbefhikl\nbefhil\nbefhj\nbefhjk\nbefhjkl\nbefhjl\nbefhk\nbefhkl\nbefhl\nbefi\nbefij\nbefijk\nbefijkl\nbefijl\nbefik\nbefikl\nbefil\nbefj\nbefjk\nbefjkl\nbefjl\nbefk\nbefkl\nbefl\nbeg\nbegh\nbeghi\nbeghij\nbeghijk\nbeghijkl\nbeghijl\nbeghik\nbeghikl\nbeghil\nbeghj\nbeghjk\nbeghjkl\nbeghjl\nbeghk\nbeghkl\nbeghl\nbegi\nbegij\nbegijk\nbegijkl\nbegijl\nbegik\nbegikl\nbegil\nbegj\nbegjk\nbegjkl\nbegjl\nbegk\nbegkl\nbegl\nbeh\nbehi\nbehij\nbehijk\nbehijkl\nbehijl\nbehik\nbehikl\nbehil\nbehj\nbehjk\nbehjkl\nbehjl\nbehk\nbehkl\nbehl\nbei\nbeij\nbeijk\nbeijkl\nbeijl\nbeik\nbeikl\nbeil\nbej\nbejk\nbejkl\nbejl\nbek\nbekl\nbel\nbf\nbfg\nbfgh\nbfghi\nbfghij\nbfghijk\nbfghijkl\nbfghijl\nbfghik\nbfghikl\nbfghil\nbfghj\nbfghjk\nbfghjkl\nbfghjl\nbfghk\nbfghkl\nbfghl\nbfgi\nbfgij\nbfgijk\nbfgijkl\nbfgijl\nbfgik\nbfgikl\nbfgil\nbfgj\nbfgjk\nbfgjkl\nbfgjl\nbfgk\nbfgkl\nbfgl\nbfh\nbfhi\nbfhij\nbfhijk\nbfhijkl\nbfhijl\nbfhik\nbfhikl\nbfhil\nbfhj\nbfhjk\nbfhjkl\nbfhjl\nbfhk\nbfhkl\nbfhl\nbfi\nbfij\nbfijk\nbfijkl\nbfijl\nbfik\nbfikl\nbfil\nbfj\nbfjk\nbfjkl\nbfjl\nbfk\nbfkl\nbfl\nbg\nbgh\nbghi\nbghij\nbghijk\nbghijkl\nbghijl\nbghik\nbghikl\nbghil\nbghj\nbghjk\nbghjkl\nbghjl\nbghk\nbghkl\nbghl\nbgi\nbgij\nbgijk\nbgijkl\nbgijl\nbgik\nbgikl\nbgil\nbgj\nbgjk\nbgjkl\nbgjl\nbgk\nbgkl\nbgl\nbh\nbhi\nbhij\nbhijk\nbhijkl\nbhijl\nbhik\nbhikl\nbhil\nbhj\nbhjk\nbhjkl\nbhjl\nbhk\nbhkl\nbhl\nbi\nbij\nbijk\nbijkl\nbijl\nbik\nbikl\nbil\nbj\nbjk\nbjkl\nbjl\nbk\nbkl\nbl\nc\ncd\ncde\ncdef\ncdefg\ncdefgh\ncdefghi\ncdefghij\ncdefghijk\ncdefghijkl\ncdefghijl\ncdefghik\ncdefghikl\ncdefghil\ncdefghj\ncdefghjk\ncdefghjkl\ncdefghjl\ncdefghk\ncdefghkl\ncdefghl\ncdefgi\ncdefgij\ncdefgijk\ncdefgijkl\ncdefgijl\ncdefgik\ncdefgikl\ncdefgil\ncdefgj\ncdefgjk\ncdefgjkl\ncdefgjl\ncdefgk\ncdefgkl\ncdefgl\ncdefh\ncdefhi\ncdefhij\ncdefhijk\ncdefhijkl\ncdefhijl\ncdefhik\ncdefhikl\ncdefhil\ncdefhj\ncdefhjk\ncdefhjkl\ncdefhjl\ncdefhk\ncdefhkl\ncdefhl\ncdefi\ncdefij\ncdefijk\ncdefijkl\ncdefijl\ncdefik\ncdefikl\ncdefil\ncdefj\ncdefjk\ncdefjkl\ncdefjl\ncdefk\ncdefkl\ncdefl\ncdeg\ncdegh\ncdeghi\ncdeghij\ncdeghijk\ncdeghijkl\ncdeghijl\ncdeghik\ncdeghikl\ncdeghil\ncdeghj\ncdeghjk\ncdeghjkl\ncdeghjl\ncdeghk\ncdeghkl\ncdeghl\ncdegi\ncdegij\ncdegijk\ncdegijkl\ncdegijl\ncdegik\ncdegikl\ncdegil\ncdegj\ncdegjk\ncdegjkl\ncdegjl\ncdegk\ncdegkl\ncdegl\ncdeh\ncdehi\ncdehij\ncdehijk\ncdehijkl\ncdehijl\ncdehik\ncdehikl\ncdehil\ncdehj\ncdehjk\ncdehjkl\ncdehjl\ncdehk\ncdehkl\ncdehl\ncdei\ncdeij\ncdeijk\ncdeijkl\ncdeijl\ncdeik\ncdeikl\ncdeil\ncdej\ncdejk\ncdejkl\ncdejl\ncdek\ncdekl\ncdel\ncdf\ncdfg\ncdfgh\ncdfghi\ncdfghij\ncdfghijk\ncdfghijkl\ncdfghijl\ncdfghik\ncdfghikl\ncdfghil\ncdfghj\ncdfghjk\ncdfghjkl\ncdfghjl\ncdfghk\ncdfghkl\ncdfghl\ncdfgi\ncdfgij\ncdfgijk\ncdfgijkl\ncdfgijl\ncdfgik\ncdfgikl\ncdfgil\ncdfgj\ncdfgjk\ncdfgjkl\ncdfgjl\ncdfgk\ncdfgkl\ncdfgl\ncdfh\ncdfhi\ncdfhij\ncdfhijk\ncdfhijkl\ncdfhijl\ncdfhik\ncdfhikl\ncdfhil\ncdfhj\ncdfhjk\ncdfhjkl\ncdfhjl\ncdfhk\ncdfhkl\ncdfhl\ncdfi\ncdfij\ncdfijk\ncdfijkl\ncdfijl\ncdfik\ncdfikl\ncdfil\ncdfj\ncdfjk\ncdfjkl\ncdfjl\ncdfk\ncdfkl\ncdfl\ncdg\ncdgh\ncdghi\ncdghij\ncdghijk\ncdghijkl\ncdghijl\ncdghik\ncdghikl\ncdghil\ncdghj\ncdghjk\ncdghjkl\ncdghjl\ncdghk\ncdghkl\ncdghl\ncdgi\ncdgij\ncdgijk\ncdgijkl\ncdgijl\ncdgik\ncdgikl\ncdgil\ncdgj\ncdgjk\ncdgjkl\ncdgjl\ncdgk\ncdgkl\ncdgl\ncdh\ncdhi\ncdhij\ncdhijk\ncdhijkl\ncdhijl\ncdhik\ncdhikl\ncdhil\ncdhj\ncdhjk\ncdhjkl\ncdhjl\ncdhk\ncdhkl\ncdhl\ncdi\ncdij\ncdijk\ncdijkl\ncdijl\ncdik\ncdikl\ncdil\ncdj\ncdjk\ncdjkl\ncdjl\ncdk\ncdkl\ncdl\nce\ncef\ncefg\ncefgh\ncefghi\ncefghij\ncefghijk\ncefghijkl\ncefghijl\ncefghik\ncefghikl\ncefghil\ncefghj\ncefghjk\ncefghjkl\ncefghjl\ncefghk\ncefghkl\ncefghl\ncefgi\ncefgij\ncefgijk\ncefgijkl\ncefgijl\ncefgik\ncefgikl\ncefgil\ncefgj\ncefgjk\ncefgjkl\ncefgjl\ncefgk\ncefgkl\ncefgl\ncefh\ncefhi\ncefhij\ncefhijk\ncefhijkl\ncefhijl\ncefhik\ncefhikl\ncefhil\ncefhj\ncefhjk\ncefhjkl\ncefhjl\ncefhk\ncefhkl\ncefhl\ncefi\ncefij\ncefijk\ncefijkl\ncefijl\ncefik\ncefikl\ncefil\ncefj\ncefjk\ncefjkl\ncefjl\ncefk\ncefkl\ncefl\nceg\ncegh\nceghi\nceghij\nceghijk\nceghijkl\nceghijl\nceghik\nceghikl\nceghil\nceghj\nceghjk\nceghjkl\nceghjl\nceghk\nceghkl\nceghl\ncegi\ncegij\ncegijk\ncegijkl\ncegijl\ncegik\ncegikl\ncegil\ncegj\ncegjk\ncegjkl\ncegjl\ncegk\ncegkl\ncegl\nceh\ncehi\ncehij\ncehijk\ncehijkl\ncehijl\ncehik\ncehikl\ncehil\ncehj\ncehjk\ncehjkl\ncehjl\ncehk\ncehkl\ncehl\ncei\nceij\nceijk\nceijkl\nceijl\nceik\nceikl\nceil\ncej\ncejk\ncejkl\ncejl\ncek\ncekl\ncel\ncf\ncfg\ncfgh\ncfghi\ncfghij\ncfghijk\ncfghijkl\ncfghijl\ncfghik\ncfghikl\ncfghil\ncfghj\ncfghjk\ncfghjkl\ncfghjl\ncfghk\ncfghkl\ncfghl\ncfgi\ncfgij\ncfgijk\ncfgijkl\ncfgijl\ncfgik\ncfgikl\ncfgil\ncfgj\ncfgjk\ncfgjkl\ncfgjl\ncfgk\ncfgkl\ncfgl\ncfh\ncfhi\ncfhij\ncfhijk\ncfhijkl\ncfhijl\ncfhik\ncfhikl\ncfhil\ncfhj\ncfhjk\ncfhjkl\ncfhjl\ncfhk\ncfhkl\ncfhl\ncfi\ncfij\ncfijk\ncfijkl\ncfijl\ncfik\ncfikl\ncfil\ncfj\ncfjk\ncfjkl\ncfjl\ncfk\ncfkl\ncfl\ncg\ncgh\ncghi\ncghij\ncghijk\ncghijkl\ncghijl\ncghik\ncghikl\ncghil\ncghj\ncghjk\ncghjkl\ncghjl\ncghk\ncghkl\ncghl\ncgi\ncgij\ncgijk\ncgijkl\ncgijl\ncgik\ncgikl\ncgil\ncgj\ncgjk\ncgjkl\ncgjl\ncgk\ncgkl\ncgl\nch\nchi\nchij\nchijk\nchijkl\nchijl\nchik\nchikl\nchil\nchj\nchjk\nchjkl\nchjl\nchk\nchkl\nchl\nci\ncij\ncijk\ncijkl\ncijl\ncik\ncikl\ncil\ncj\ncjk\ncjkl\ncjl\nck\nckl\ncl\nd\nde\ndef\ndefg\ndefgh\ndefghi\ndefghij\ndefghijk\ndefghijkl\ndefghijl\ndefghik\ndefghikl\ndefghil\ndefghj\ndefghjk\ndefghjkl\ndefghjl\ndefghk\ndefghkl\ndefghl\ndefgi\ndefgij\ndefgijk\ndefgijkl\ndefgijl\ndefgik\ndefgikl\ndefgil\ndefgj\ndefgjk\ndefgjkl\ndefgjl\ndefgk\ndefgkl\ndefgl\ndefh\ndefhi\ndefhij\ndefhijk\ndefhijkl\ndefhijl\ndefhik\ndefhikl\ndefhil\ndefhj\ndefhjk\ndefhjkl\ndefhjl\ndefhk\ndefhkl\ndefhl\ndefi\ndefij\ndefijk\ndefijkl\ndefijl\ndefik\ndefikl\ndefil\ndefj\ndefjk\ndefjkl\ndefjl\ndefk\ndefkl\ndefl\ndeg\ndegh\ndeghi\ndeghij\ndeghijk\ndeghijkl\ndeghijl\ndeghik\ndeghikl\ndeghil\ndeghj\ndeghjk\ndeghjkl\ndeghjl\ndeghk\ndeghkl\ndeghl\ndegi\ndegij\ndegijk\ndegijkl\ndegijl\ndegik\ndegikl\ndegil\ndegj\ndegjk\ndegjkl\ndegjl\ndegk\ndegkl\ndegl\ndeh\ndehi\ndehij\ndehijk\ndehijkl\ndehijl\ndehik\ndehikl\ndehil\ndehj\ndehjk\ndehjkl\ndehjl\ndehk\ndehkl\ndehl\ndei\ndeij\ndeijk\ndeijkl\ndeijl\ndeik\ndeikl\ndeil\ndej\ndejk\ndejkl\ndejl\ndek\ndekl\ndel\ndf\ndfg\ndfgh\ndfghi\ndfghij\ndfghijk\ndfghijkl\ndfghijl\ndfghik\ndfghikl\ndfghil\ndfghj\ndfghjk\ndfghjkl\ndfghjl\ndfghk\ndfghkl\ndfghl\ndfgi\ndfgij\ndfgijk\ndfgijkl\ndfgijl\ndfgik\ndfgikl\ndfgil\ndfgj\ndfgjk\ndfgjkl\ndfgjl\ndfgk\ndfgkl\ndfgl\ndfh\ndfhi\ndfhij\ndfhijk\ndfhijkl\ndfhijl\ndfhik\ndfhikl\ndfhil\ndfhj\ndfhjk\ndfhjkl\ndfhjl\ndfhk\ndfhkl\ndfhl\ndfi\ndfij\ndfijk\ndfijkl\ndfijl\ndfik\ndfikl\ndfil\ndfj\ndfjk\ndfjkl\ndfjl\ndfk\ndfkl\ndfl\ndg\ndgh\ndghi\ndghij\ndghijk\ndghijkl\ndghijl\ndghik\ndghikl\ndghil\ndghj\ndghjk\ndghjkl\ndghjl\ndghk\ndghkl\ndghl\ndgi\ndgij\ndgijk\ndgijkl\ndgijl\ndgik\ndgikl\ndgil\ndgj\ndgjk\ndgjkl\ndgjl\ndgk\ndgkl\ndgl\ndh\ndhi\ndhij\ndhijk\ndhijkl\ndhijl\ndhik\ndhikl\ndhil\ndhj\ndhjk\ndhjkl\ndhjl\ndhk\ndhkl\ndhl\ndi\ndij\ndijk\ndijkl\ndijl\ndik\ndikl\ndil\ndj\ndjk\ndjkl\ndjl\ndk\ndkl\ndl\ne\nef\nefg\nefgh\nefghi\nefghij\nefghijk\nefghijkl\nefghijl\nefghik\nefghikl\nefghil\nefghj\nefghjk\nefghjkl\nefghjl\nefghk\nefghkl\nefghl\nefgi\nefgij\nefgijk\nefgijkl\nefgijl\nefgik\nefgikl\nefgil\nefgj\nefgjk\nefgjkl\nefgjl\nefgk\nefgkl\nefgl\nefh\nefhi\nefhij\nefhijk\nefhijkl\nefhijl\nefhik\nefhikl\nefhil\nefhj\nefhjk\nefhjkl\nefhjl\nefhk\nefhkl\nefhl\nefi\nefij\nefijk\nefijkl\nefijl\nefik\nefikl\nefil\nefj\nefjk\nefjkl\nefjl\nefk\nefkl\nefl\neg\negh\neghi\neghij\neghijk\neghijkl\neghijl\neghik\neghikl\neghil\neghj\neghjk\neghjkl\neghjl\neghk\neghkl\neghl\negi\negij\negijk\negijkl\negijl\negik\negikl\negil\negj\negjk\negjkl\negjl\negk\negkl\negl\neh\nehi\nehij\nehijk\nehijkl\nehijl\nehik\nehikl\nehil\nehj\nehjk\nehjkl\nehjl\nehk\nehkl\nehl\nei\neij\neijk\neijkl\neijl\neik\neikl\neil\nej\nejk\nejkl\nejl\nek\nekl\nel\nf\nfg\nfgh\nfghi\nfghij\nfghijk\nfghijkl\nfghijl\nfghik\nfghikl\nfghil\nfghj\nfghjk\nfghjkl\nfghjl\nfghk\nfghkl\nfghl\nfgi\nfgij\nfgijk\nfgijkl\nfgijl\nfgik\nfgikl\nfgil\nfgj\nfgjk\nfgjkl\nfgjl\nfgk\nfgkl\nfgl\nfh\nfhi\nfhij\nfhijk\nfhijkl\nfhijl\nfhik\nfhikl\nfhil\nfhj\nfhjk\nfhjkl\nfhjl\nfhk\nfhkl\nfhl\nfi\nfij\nfijk\nfijkl\nfijl\nfik\nfikl\nfil\nfj\nfjk\nfjkl\nfjl\nfk\nfkl\nfl\ng\ngh\nghi\nghij\nghijk\nghijkl\nghijl\nghik\nghikl\nghil\nghj\nghjk\nghjkl\nghjl\nghk\nghkl\nghl\ngi\ngij\ngijk\ngijkl\ngijl\ngik\ngikl\ngil\ngj\ngjk\ngjkl\ngjl\ngk\ngkl\ngl\nh\nhi\nhij\nhijk\nhijkl\nhijl\nhik\nhikl\nhil\nhj\nhjk\nhjkl\nhjl\nhk\nhkl\nhl\ni\nij\nijk\nijkl\nijl\nik\nikl\nil\nj\njk\njkl\njl\nk\nkl\nl"
+    }
+  ],
+  "recursion-subsequence-sum": [
+    {
+      "input": "0 0\n",
+      "expected": "YES"
+    },
+    {
+      "input": "0 5\n",
+      "expected": "NO"
+    },
+    {
+      "input": "3 -1 1 2 0\n",
+      "expected": "YES"
+    },
+    {
+      "input": "4 3 -2 1 4 2\n",
+      "expected": "YES"
+    },
+    {
+      "input": "6 1 1 1 1 1 1 3\n",
+      "expected": "YES"
+    },
+    {
+      "input": "12 0 0 0 0 0 0 0 0 0 0 0 0 0\n",
+      "expected": "YES"
+    }
+  ],
+  "recursion-count-subsequence-sum": [
+    {
+      "input": "0 0\n",
+      "expected": "1"
+    },
+    {
+      "input": "0 5\n",
+      "expected": "0"
+    },
+    {
+      "input": "3 -1 1 2 0\n",
+      "expected": "2"
+    },
+    {
+      "input": "4 3 -2 1 4 2\n",
+      "expected": "2"
+    },
+    {
+      "input": "6 1 1 1 1 1 1 3\n",
+      "expected": "20"
+    },
+    {
+      "input": "12 0 0 0 0 0 0 0 0 0 0 0 0 0\n",
+      "expected": "4096"
+    }
+  ]
+}

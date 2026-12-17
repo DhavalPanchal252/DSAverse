@@ -1,0 +1,62 @@
+[
+  {
+    "path": "15_Greedy/1_AssignCookies.cpp",
+    "sha": "264f0b777739e691b3ce90693f2694e1a297458e"
+  },
+  {
+    "path": "15_Greedy/2_FractionalKnapsack.cpp",
+    "sha": "2caa6fd9bd0184692b4d8a8e8708836fc89e30b9"
+  },
+  {
+    "path": "15_Greedy/3_LemonadeChange.cpp",
+    "sha": "5c500de1a04c3e2f87d53def233f2684042d06af"
+  },
+  {
+    "path": "15_Greedy/4_ValidParanthesisChecker.cpp",
+    "sha": "634118cfc9d45e6c3f6b3aff8adf40b8e552b2f1"
+  },
+  {
+    "path": "15_Greedy/5_MaximumMeetingsInOneRoom.cpp",
+    "sha": "598b8037de2a8646b28c64bd48a1e942a913aa1a"
+  },
+  {
+    "path": "15_Greedy/6_JumpGame.cpp",
+    "sha": "aa339cbd247fa154eeaf6540204f9f2b574d3124"
+  },
+  {
+    "path": "15_Greedy/7_JumpGame2.cpp",
+    "sha": "414e73a796b568cebea1ef907c79ea498861e8a7"
+  },
+  {
+    "path": "15_Greedy/8_MinimumPlatforms.cpp",
+    "sha": "e6eafbc31a4f3fe81c2f6544a711f0fd80183213"
+  },
+  {
+    "path": "15_Greedy/9_Job_Sequencing.cpp",
+    "sha": "7266bae1bf6c51eacb3204f37bc0c729553543d8"
+  },
+  {
+    "path": "15_Greedy/10_Candy.cpp",
+    "sha": "60ac193df47cf6e94cba7a96a0b6e8bd6573d4ef"
+  },
+  {
+    "path": "15_Greedy/11_ShortestJobFirst.cpp",
+    "sha": "9cfe05502fbd60c94284d485d805bfd2143acab0"
+  },
+  {
+    "path": "15_Greedy/12_PageFaultsInLRU.cpp",
+    "sha": "f25b1167b0789fe83857d2196d80b61028eeea64"
+  },
+  {
+    "path": "15_Greedy/13_InsertIntervals.cpp",
+    "sha": "d862e9bbf18dbd481db9c73d9912804d5b2e4f29"
+  },
+  {
+    "path": "15_Greedy/14_MergeIntervals.cpp",
+    "sha": "e0efd2729c4d388fee84101c55721f84c4a41b7e"
+  },
+  {
+    "path": "15_Greedy/15_NonoverlappingIntervals.cpp",
+    "sha": "f7e6ec929333949eaec3dc4aa9bf53797b3753bd"
+  }
+]

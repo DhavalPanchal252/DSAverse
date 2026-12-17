@@ -1,0 +1,624 @@
+{
+  "problems": [
+    {
+      "id": "dp-matrix-chain",
+      "title": "Matrix chain multiplication",
+      "level": "Advanced",
+      "description": "Given dimensions d[0..n−1], matrix i (1≤i<n) has dimensions d[i−1] by d[i]. Find the minimum number of scalar multiplications over all parenthesizations of the product in the original order. A chain with zero or one matrix costs zero.",
+      "contract": "Read n, the number of dimensions, then n positive integers. Print the optimum as a decimal integer. 1 ≤ n ≤ 301; 1 ≤ d[i] ≤ 100,000. All possible costs fit signed 64-bit.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: Given dimensions d[0..n−1], matrix i (1≤i<n) has dimensions d[i−1] by d[i]. Find the minimum number of scalar multiplications over all parenthesizations of the product in the original order. A chain with zero or one matrix costs zero.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n10 30 5 60\n",
+          "expected": "4500"
+        },
+        {
+          "input": "2\n5 8\n",
+          "expected": "0"
+        },
+        {
+          "input": "3\n100000 100000 100000\n",
+          "expected": "1000000000000000"
+        }
+      ]
+    },
+    {
+      "id": "dp-min-cut-stick",
+      "title": "Minimum cost to cut a stick",
+      "level": "Advanced",
+      "description": "A stick of length L has distinct required interior cut positions. Choose their order; the cost of each cut is the length of the piece currently containing that position. Make every cut exactly once and minimize total cost.",
+      "contract": "Read L and c, then c distinct cut positions in any order. Print the optimum as a decimal integer. 1 ≤ L ≤ 10^9; 0 ≤ c ≤ 300; each cut is an integer strictly between 0 and L.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    ll L;int c;cin >> L >> c;\n    vector<ll> a(c);\n    for(ll& x:a)cin >> x;\n    // TODO: A stick of length L has distinct required interior cut positions. Choose their order; the cost of each cut is the length of the piece currently containing that position. Make every cut exactly once and minimize total cost.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7 4\n1 3 4 5\n",
+          "expected": "16"
+        },
+        {
+          "input": "10 0\n\n",
+          "expected": "0"
+        },
+        {
+          "input": "1000000000 3\n250000000 500000000 750000000\n",
+          "expected": "2000000000"
+        }
+      ]
+    },
+    {
+      "id": "dp-burst-balloons",
+      "title": "Burst balloons — last-action interval DP",
+      "level": "Advanced",
+      "description": "Given n nonnegative balloon values, remove all balloons in any order. Removing a balloon gives the product of its current left-neighbor value, own value, and current right-neighbor value; missing neighbors are 1. Maximize the total score.",
+      "contract": "Read n followed by n integer balloon values. Print the optimum as a decimal integer. 0 ≤ n ≤ 300; 0 ≤ a[i] ≤ 100,000. All scores fit signed 64-bit.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    // TODO: Given n nonnegative balloon values, remove all balloons in any order. Removing a balloon gives the product of its current left-neighbor value, own value, and current right-neighbor value; missing neighbors are 1. Maximize the total score.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n3 1 5 8\n",
+          "expected": "167"
+        },
+        {
+          "input": "2\n1 5\n",
+          "expected": "10"
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-boolean-parenthesization",
+      "title": "Boolean parenthesization — evaluate to true",
+      "level": "Advanced",
+      "description": "Count full binary parenthesizations of a valid expression of alternating operands T or F and binary operators & (AND), | (OR), ^ (XOR) that evaluate to true. Preserve operand/operator order; only grouping changes.",
+      "contract": "Read one expression token with no spaces, or - for an empty expression. Print the number of true parenthesizations modulo 1,000,000,007. Empty expression gives zero. 0 ≤ n ≤ 150 operands; nonempty input has exactly 2n−1 alternating symbols with operands at even zero-based positions.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string s;cin >> s;\n    if(s==\"-\")s.clear();\n    // TODO: Count full binary parenthesizations of a valid expression of alternating operands T or F and binary operators & (AND), | (OR), ^ (XOR) that evaluate to true. Preserve operand/operator order; only grouping changes.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "T|T&F^T\n",
+          "expected": "4"
+        },
+        {
+          "input": "F\n",
+          "expected": "0"
+        },
+        {
+          "input": "T^F\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "dp-palindrome-partition-cuts",
+      "title": "Palindrome partitioning II — minimum cuts",
+      "level": "Advanced",
+      "description": "Partition a string into nonempty contiguous palindromic substrings using as few cuts as possible. Return the number of cuts, not pieces. Empty input requires zero cuts.",
+      "contract": "Read one lowercase string token; - represents the empty string. Print the minimum number of cuts. 0 ≤ n ≤ 2,000; characters are lowercase English letters.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string s;cin >> s;\n    if(s==\"-\")s.clear();\n    // TODO: Partition a string into nonempty contiguous palindromic substrings using as few cuts as possible. Return the number of cuts, not pieces. Empty input requires zero cuts.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "aab\n",
+          "expected": "1"
+        },
+        {
+          "input": "racecar\n",
+          "expected": "0"
+        },
+        {
+          "input": "abc\n",
+          "expected": "2"
+        }
+      ]
+    },
+    {
+      "id": "dp-partition-array-max-sum",
+      "title": "Partition array for maximum sum",
+      "level": "Intermediate",
+      "description": "Partition all array elements into contiguous nonempty blocks of length at most k. Replace each value with the maximum of its block, then maximize the total resulting sum. Every element must belong to a block, even if values are negative.",
+      "contract": "Read n followed by n signed integers, then integer k. Print the optimum as a decimal integer. 0 ≤ n ≤ 100,000; −10^9 ≤ a[i] ≤ 10^9; 1 ≤ k ≤ 100,000; n·min(n,k) ≤ 10,000,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    int k;cin >> k;\n    // TODO: Partition all array elements into contiguous nonempty blocks of length at most k. Replace each value with the maximum of its block, then maximize the total resulting sum. Every element must belong to a block, even if values are negative.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "7\n1 15 7 9 2 5 10\n3\n",
+          "expected": "84"
+        },
+        {
+          "input": "3\n-5 -2 -7\n2\n",
+          "expected": "-9"
+        },
+        {
+          "input": "3\n1000000000 1000000000 1000000000\n3\n",
+          "expected": "3000000000"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "dp-matrix-chain": {
+      "module": "dp",
+      "sourcePath": "19_DP/7_DP_MCM_Partition/51_MatrixChainMultiplication.cpp",
+      "statement": "Given dimensions d[0..n−1], matrix i (1≤i<n) has dimensions d[i−1] by d[i]. Find the minimum number of scalar multiplications over all parenthesizations of the product in the original order. A chain with zero or one matrix costs zero.",
+      "input": "Read n, the number of dimensions, then n positive integers.",
+      "output": "Print the optimum as a decimal integer.",
+      "constraints": "1 ≤ n ≤ 301; 1 ≤ d[i] ≤ 100,000. All possible costs fit signed 64-bit.",
+      "examples": [
+        {
+          "input": "4\n10 30 5 60\n",
+          "expected": "4500",
+          "explanation": "Multiply the first two matrices for 1500, then their product by the third for 3000."
+        },
+        {
+          "input": "2\n5 8\n",
+          "expected": "0",
+          "explanation": "There is only one matrix."
+        },
+        {
+          "input": "3\n100000 100000 100000\n",
+          "expected": "1000000000000000",
+          "explanation": "One matrix product takes 100000³ scalar multiplications."
+        }
+      ],
+      "hints": [
+        "Choose the final split rather than a greedy adjacent multiplication.",
+        "For interval of matrices i through j, split k combines dimensions d[i−1]×d[k] and d[k]×d[j]."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive interval splitting",
+          "idea": "C(i,j) is the least cost of multiplying matrices i through j.",
+          "steps": [
+            "Identify the boundary: C(i,i)=0; no matrix costs zero.",
+            "Try every legal split/pivot and recursively evaluate independent smaller intervals: minimize C(i,k)+C(k+1,j)+d[i−1]·d[k]·d[j] over i≤k<j",
+            "Combine candidates and return C(1,n−1)."
+          ],
+          "time": "Exponential upper bound",
+          "space": "O(n) recursion stack"
+        },
+        {
+          "name": "Top-down memoization",
+          "idea": "C(i,j) is the least cost of multiplying matrices i through j.",
+          "steps": [
+            "Cache states indexed by the interval boundaries.",
+            "If a boundary case applies return immediately; otherwise try all splits: minimize C(i,k)+C(k+1,j)+d[i−1]·d[k]·d[j] over i≤k<j",
+            "Store the optimum and return C(1,n−1)."
+          ],
+          "time": "O((n+1)^3)",
+          "space": "O((n+1)^2) cache + O(n) stack"
+        },
+        {
+          "name": "Bottom-up interval tabulation",
+          "idea": "C(i,j) is the least cost of multiplying matrices i through j.",
+          "steps": [
+            "Initialize boundary states: C(i,i)=0; no matrix costs zero.",
+            "Fill intervals by increasing span so both smaller intervals are available.",
+            "For each interval apply minimize C(i,k)+C(k+1,j)+d[i−1]·d[k]·d[j] over i≤k<j; return C(1,n−1)."
+          ],
+          "time": "O((n+1)^3)",
+          "space": "O((n+1)^2) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For dimensions [10,30,5,60], C(1,2)=1500 and C(2,3)=9000.",
+        "Split after matrix 1 costs 9000+10·30·60=27000.",
+        "Split after matrix 2 costs 1500+10·5·60=4500, the minimum."
+      ],
+      "mistakes": [
+        "Do not interpret n as the number of matrices.",
+        "Do not reorder the matrices.",
+        "Avoid 32-bit multiplication and fixed small infinity sentinels."
+      ],
+      "prerequisites": [
+        "Matrix dimensions",
+        "Interval DP",
+        "64-bit arithmetic"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    if(n<=2){cout << 0;return 0;}\n    vector<vector<ll>> dp(n,vector<ll>(n,0));\n    for(int len=2;len<n;++len){\n        for(int i=1;i+len-1<n;++i){\n            int j=i+len-1;\n            ll best=numeric_limits<ll>::max();\n            for(int k=i;k<j;++k)\n                best=min(best,dp[i][k]+dp[k+1][j]+a[i-1]*a[k]*a[j]);\n            dp[i][j]=best;\n        }\n    }\n    cout << dp[1][n-1];\n    return 0;\n}\n",
+      "sourceCaution": "The source int arithmetic and 1e9 initial minimum can fail for large dimensions. Uses signed 64-bit products and a safe initial bound."
+    },
+    "dp-min-cut-stick": {
+      "module": "dp",
+      "sourcePath": "19_DP/7_DP_MCM_Partition/52_MinimumCostToCutStick.cpp",
+      "statement": "A stick of length L has distinct required interior cut positions. Choose their order; the cost of each cut is the length of the piece currently containing that position. Make every cut exactly once and minimize total cost.",
+      "input": "Read L and c, then c distinct cut positions in any order.",
+      "output": "Print the optimum as a decimal integer.",
+      "constraints": "1 ≤ L ≤ 10^9; 0 ≤ c ≤ 300; each cut is an integer strictly between 0 and L.",
+      "examples": [
+        {
+          "input": "7 4\n1 3 4 5\n",
+          "expected": "16",
+          "explanation": "Cut at 3,5,1,4 to incur costs 7+4+3+2."
+        },
+        {
+          "input": "10 0\n\n",
+          "expected": "0",
+          "explanation": "No cuts are required."
+        },
+        {
+          "input": "1000000000 3\n250000000 500000000 750000000\n",
+          "expected": "2000000000",
+          "explanation": "First cut the midpoint, then the two halves: 10^9+5·10^8+5·10^8."
+        }
+      ],
+      "hints": [
+        "Add the two end coordinates and sort all positions.",
+        "A chosen first cut splits the remaining cuts into independent subintervals."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive interval splitting",
+          "idea": "C(i,j) is the minimum cost of performing every cut strictly between sorted boundary coordinates x[i] and x[j].",
+          "steps": [
+            "Identify the boundary: Adjacent boundaries have no cuts and cost 0.",
+            "Try every legal split/pivot and recursively evaluate independent smaller intervals: minimize C(i,k)+C(k,j)+x[j]−x[i] over i<k<j",
+            "Combine candidates and return C(0,c+1)."
+          ],
+          "time": "Exponential upper bound",
+          "space": "O(c) recursion stack"
+        },
+        {
+          "name": "Top-down memoization",
+          "idea": "C(i,j) is the minimum cost of performing every cut strictly between sorted boundary coordinates x[i] and x[j].",
+          "steps": [
+            "Cache states indexed by the interval boundaries.",
+            "If a boundary case applies return immediately; otherwise try all splits: minimize C(i,k)+C(k,j)+x[j]−x[i] over i<k<j",
+            "Store the optimum and return C(0,c+1)."
+          ],
+          "time": "O((c+1)^3)",
+          "space": "O((c+1)^2) cache + O(c) stack"
+        },
+        {
+          "name": "Bottom-up interval tabulation",
+          "idea": "C(i,j) is the minimum cost of performing every cut strictly between sorted boundary coordinates x[i] and x[j].",
+          "steps": [
+            "Initialize boundary states: Adjacent boundaries have no cuts and cost 0.",
+            "Fill intervals by increasing span so both smaller intervals are available.",
+            "For each interval apply minimize C(i,k)+C(k,j)+x[j]−x[i] over i<k<j; return C(0,c+1)."
+          ],
+          "time": "O((c+1)^3)",
+          "space": "O((c+1)^2) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Sort cuts with endpoints: [0,1,3,4,5,7].",
+        "First cut at 3 costs 7, leaving intervals [0,3] and [3,7].",
+        "The left optimum is 3 and right optimum 6; total 16."
+      ],
+      "mistakes": [
+        "Do not process given cuts in input order.",
+        "Do not omit endpoints or duplicate a cut.",
+        "The cost is current segment length, not the absolute cut coordinate."
+      ],
+      "prerequisites": [
+        "Interval DP",
+        "Sorting",
+        "Boundary coordinates"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    ll L;int c;cin >> L >> c;\n    vector<ll> a(c);\n    for(ll& x:a)cin >> x;\n    a.push_back(0);a.push_back(L);\n    sort(a.begin(),a.end());\n    int n=c+2;\n    vector<vector<ll>> dp(n,vector<ll>(n,0));\n    for(int span=2;span<n;++span){\n        for(int i=0;i+span<n;++i){\n            int j=i+span;\n            ll best=numeric_limits<ll>::max();\n            for(int k=i+1;k<j;++k)\n                best=min(best,dp[i][k]+dp[k][j]+a[j]-a[i]);\n            dp[i][j]=best;\n        }\n    }\n    cout << dp[0][n-1];\n    return 0;\n}\n",
+      "sourceCaution": "Uses open intervals with adjacent-boundary base states and 64-bit costs instead of the source small finite sentinel."
+    },
+    "dp-burst-balloons": {
+      "module": "dp",
+      "sourcePath": "19_DP/7_DP_MCM_Partition/53_BurstBalloons.cpp",
+      "statement": "Given n nonnegative balloon values, remove all balloons in any order. Removing a balloon gives the product of its current left-neighbor value, own value, and current right-neighbor value; missing neighbors are 1. Maximize the total score.",
+      "input": "Read n followed by n integer balloon values.",
+      "output": "Print the optimum as a decimal integer.",
+      "constraints": "0 ≤ n ≤ 300; 0 ≤ a[i] ≤ 100,000. All scores fit signed 64-bit.",
+      "examples": [
+        {
+          "input": "4\n3 1 5 8\n",
+          "expected": "167",
+          "explanation": "Remove 1,5,3,8 for scores 15+120+24+8."
+        },
+        {
+          "input": "2\n1 5\n",
+          "expected": "10",
+          "explanation": "Remove 1 then 5: 1·1·5 + 1·5·1 = 10."
+        },
+        {
+          "input": "0\n\n",
+          "expected": "0",
+          "explanation": "No balloons contribute any score."
+        }
+      ],
+      "hints": [
+        "Choose which balloon is removed LAST in an interval, so its two outside neighbors remain fixed.",
+        "Pad the input with 1 at both ends; empty internal interval has score zero."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive interval splitting",
+          "idea": "B(i,j) is the maximum score from removing all balloons strictly between boundary indices i and j, with those boundaries still present.",
+          "steps": [
+            "Identify the boundary: B(i,i+1)=0.",
+            "Try every legal split/pivot and recursively evaluate independent smaller intervals: maximize B(i,k)+B(k,j)+v[i]·v[k]·v[j] over i<k<j",
+            "Combine candidates and return B(0,n+1)."
+          ],
+          "time": "Exponential upper bound",
+          "space": "O(n) recursion stack"
+        },
+        {
+          "name": "Top-down memoization",
+          "idea": "B(i,j) is the maximum score from removing all balloons strictly between boundary indices i and j, with those boundaries still present.",
+          "steps": [
+            "Cache states indexed by the interval boundaries.",
+            "If a boundary case applies return immediately; otherwise try all splits: maximize B(i,k)+B(k,j)+v[i]·v[k]·v[j] over i<k<j",
+            "Store the optimum and return B(0,n+1)."
+          ],
+          "time": "O((n+1)^3)",
+          "space": "O((n+1)^2) cache + O(n) stack"
+        },
+        {
+          "name": "Bottom-up interval tabulation",
+          "idea": "B(i,j) is the maximum score from removing all balloons strictly between boundary indices i and j, with those boundaries still present.",
+          "steps": [
+            "Initialize boundary states: B(i,i+1)=0.",
+            "Fill intervals by increasing span so both smaller intervals are available.",
+            "For each interval apply maximize B(i,k)+B(k,j)+v[i]·v[k]·v[j] over i<k<j; return B(0,n+1)."
+          ],
+          "time": "O((n+1)^3)",
+          "space": "O((n+1)^2) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Pad [3,1,5,8] with outer 1s.",
+        "If 8 is removed last, its score is 8 and the left interval can score 159.",
+        "The sequence 1,5,3,8 realizes 15+120+24+8=167, the optimum."
+      ],
+      "mistakes": [
+        "Choosing the first removal does not produce independent fixed-boundary subproblems.",
+        "Do not use original immediate neighbors after balloons are removed.",
+        "Use 64-bit multiplication for three values."
+      ],
+      "prerequisites": [
+        "Interval DP",
+        "Fixed boundaries",
+        "Reverse thinking"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    a.insert(a.begin(),1);a.push_back(1);\n    int m=n+2;\n    vector<vector<ll>> dp(m,vector<ll>(m,0));\n    for(int span=2;span<m;++span){\n        for(int i=0;i+span<m;++i){\n            int j=i+span;\n            for(int k=i+1;k<j;++k)\n                dp[i][j]=max(dp[i][j],dp[i][k]+dp[k][j]+a[i]*a[k]*a[j]);\n        }\n    }\n    cout << dp[0][m-1];\n    return 0;\n}\n",
+      "sourceCaution": "Use 64-bit scores and explicit empty states; no external visual reference required."
+    },
+    "dp-boolean-parenthesization": {
+      "module": "dp",
+      "sourcePath": "19_DP/7_DP_MCM_Partition/54_EvaluateBooleanExpressionTrue.cpp",
+      "statement": "Count full binary parenthesizations of a valid expression of alternating operands T or F and binary operators & (AND), | (OR), ^ (XOR) that evaluate to true. Preserve operand/operator order; only grouping changes.",
+      "input": "Read one expression token with no spaces, or - for an empty expression.",
+      "output": "Print the number of true parenthesizations modulo 1,000,000,007. Empty expression gives zero.",
+      "constraints": "0 ≤ n ≤ 150 operands; nonempty input has exactly 2n−1 alternating symbols with operands at even zero-based positions.",
+      "examples": [
+        {
+          "input": "T|T&F^T\n",
+          "expected": "4",
+          "explanation": "There are five full binary groupings; four evaluate to true."
+        },
+        {
+          "input": "F\n",
+          "expected": "0",
+          "explanation": "The only grouping evaluates to false."
+        },
+        {
+          "input": "T^F\n",
+          "expected": "1",
+          "explanation": "True XOR false evaluates to true."
+        }
+      ],
+      "hints": [
+        "For each interval, keep both false and true counts.",
+        "For a split operator, combine all four truth-value pairs and multiply independent left/right counts."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive interval splitting",
+          "idea": "W(i,j,b) counts full groupings of operands i through j evaluating to b in {0,1}.",
+          "steps": [
+            "Identify the boundary: A single operand has exactly one grouping, in its matching truth state.",
+            "Try every legal split/pivot and recursively evaluate independent smaller intervals: sum left-count times right-count for each split and each truth pair, using the operator truth table modulo M",
+            "Combine candidates and return W(0,n−1,1)."
+          ],
+          "time": "Exponential upper bound",
+          "space": "O(n) recursion stack"
+        },
+        {
+          "name": "Top-down memoization",
+          "idea": "W(i,j,b) counts full groupings of operands i through j evaluating to b in {0,1}.",
+          "steps": [
+            "Cache states indexed by the interval boundaries.",
+            "If a boundary case applies return immediately; otherwise try all splits: sum left-count times right-count for each split and each truth pair, using the operator truth table modulo M",
+            "Store the optimum and return W(0,n−1,1)."
+          ],
+          "time": "O((n+1)^3)",
+          "space": "O((n+1)^2) cache + O(n) stack"
+        },
+        {
+          "name": "Bottom-up interval tabulation",
+          "idea": "W(i,j,b) counts full groupings of operands i through j evaluating to b in {0,1}.",
+          "steps": [
+            "Initialize boundary states: A single operand has exactly one grouping, in its matching truth state.",
+            "Fill intervals by increasing span so both smaller intervals are available.",
+            "For each interval apply sum left-count times right-count for each split and each truth pair, using the operator truth table modulo M; return W(0,n−1,1)."
+          ],
+          "time": "O((n+1)^3)",
+          "space": "O((n+1)^2) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For T|F, the left true count is 1 and right false count is 1.",
+        "The split operator OR maps (true,false) to true, so add 1·1 to the true count.",
+        "False count stays zero. Return 1."
+      ],
+      "mistakes": [
+        "Split only at operators, never within an operand.",
+        "Multiply counts for independent subexpressions instead of adding them.",
+        "Keep false counts too; use modulo on each product/addition."
+      ],
+      "prerequisites": [
+        "Boolean truth tables",
+        "Interval counting",
+        "Modulo arithmetic"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string s;cin >> s;\n    if(s==\"-\")s.clear();\n    if(s.empty()){cout << 0;return 0;}\n    constexpr ll M=1000000007;\n    int n=static_cast<int>(s.size()+1)/2;\n    vector<vector<ll>> f(n,vector<ll>(n,0)),t(n,vector<ll>(n,0));\n    for(int i=0;i<n;++i){t[i][i]=(s[2*i]=='T');f[i][i]=1-t[i][i];}\n    for(int len=2;len<=n;++len){\n        for(int i=0;i+len<=n;++i){\n            int j=i+len-1;\n            for(int k=i;k<j;++k){\n                char op=s[2*k+1];\n                for(int x=0;x<2;++x)for(int y=0;y<2;++y){\n                    ll left=x?t[i][k]:f[i][k],right=y?t[k+1][j]:f[k+1][j];\n                    int value=op=='&'?(x&y):op=='|'?(x|y):(x^y);\n                    ll& dest=value?t[i][j]:f[i][j];\n                    dest=(dest+left*right)%M;\n                }\n            }\n        }\n    }\n    cout << t[0][n-1];\n    return 0;\n}\n",
+      "sourceCaution": "Original int counts and products overflow for many operands; arena specifies modulo and uses safe 64-bit intermediate products."
+    },
+    "dp-palindrome-partition-cuts": {
+      "module": "dp",
+      "sourcePath": "19_DP/7_DP_MCM_Partition/55_PalindromePartitioningII.cpp",
+      "statement": "Partition a string into nonempty contiguous palindromic substrings using as few cuts as possible. Return the number of cuts, not pieces. Empty input requires zero cuts.",
+      "input": "Read one lowercase string token; - represents the empty string.",
+      "output": "Print the minimum number of cuts.",
+      "constraints": "0 ≤ n ≤ 2,000; characters are lowercase English letters.",
+      "examples": [
+        {
+          "input": "aab\n",
+          "expected": "1",
+          "explanation": "Cut aa|b; both pieces are palindromes."
+        },
+        {
+          "input": "racecar\n",
+          "expected": "0",
+          "explanation": "The whole string is a palindrome."
+        },
+        {
+          "input": "abc\n",
+          "expected": "2",
+          "explanation": "Only single letters are palindromic pieces."
+        }
+      ],
+      "hints": [
+        "First compute pal[i][j] using equal endpoints and the smaller interior (or length≤2).",
+        "For each suffix, try every palindromic prefix; minimize piece count, then subtract one for nonempty input."
+      ],
+      "approaches": [
+        {
+          "name": "Direct recursion",
+          "idea": "Try every palindromic prefix of the remaining suffix.",
+          "steps": [
+            "Return zero pieces for empty suffix.",
+            "Check each prefix for palindrome by scanning two pointers; recurse on the rest.",
+            "Minimize pieces and subtract one for nonempty input."
+          ],
+          "time": "O(n²·2^n) upper bound",
+          "space": "O(n) stack"
+        },
+        {
+          "name": "Memoized suffix partition",
+          "idea": "Cache minimum pieces from each starting index and precompute palindrome truth.",
+          "steps": [
+            "Build pal[i][j] in increasing interval length.",
+            "For each suffix, consider valid palindromic ends and cache 1+best(end+1).",
+            "Return best(0)−1, or zero for empty input."
+          ],
+          "time": "O(n²)",
+          "space": "O(n²) table + O(n) stack"
+        },
+        {
+          "name": "Bottom-up partition with palindrome table",
+          "idea": "Compute palindrome truth in quadratic time and minimum suffix pieces iteratively.",
+          "steps": [
+            "For i from n−1 down to 0, fill pal[i][j] using shorter interiors.",
+            "Compute pieces[i] from already-known pieces[j+1] for each palindromic prefix.",
+            "Return pieces[0]−1 for nonempty input."
+          ],
+          "time": "O(n²)",
+          "space": "O(n²) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For aab, pal[0][1] is true for aa and pal[0][2] false.",
+        "Suffix b needs one piece; suffix ab needs two.",
+        "Prefix aa plus suffix b gives two pieces, so cuts=1."
+      ],
+      "mistakes": [
+        "Do not confuse subsequences with contiguous substrings.",
+        "Do not count the boundary after the last piece as a cut.",
+        "Repeated substring scans inside the DP can make the method cubic."
+      ],
+      "prerequisites": [
+        "Palindromes",
+        "Suffix partition DP",
+        "Interval truth table"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string s;cin >> s;\n    if(s==\"-\")s.clear();\n    int n=static_cast<int>(s.size());\n    if(n==0){cout << 0;return 0;}\n    vector<vector<char>> pal(n,vector<char>(n,0));\n    vector<int> pieces(n+1,0);\n    for(int i=n-1;i>=0;--i){\n        pieces[i]=n-i;\n        for(int j=i;j<n;++j){\n            pal[i][j]=(s[i]==s[j])&&(j-i<2||pal[i+1][j-1]);\n            if(pal[i][j])pieces[i]=min(pieces[i],1+pieces[j+1]);\n        }\n    }\n    cout << pieces[0]-1;\n    return 0;\n}\n",
+      "sourceCaution": "The source caches individual O(n) palindrome scans, yielding cubic worst case. The reference computes palindrome states in O(n²) total and handles empty input."
+    },
+    "dp-partition-array-max-sum": {
+      "module": "dp",
+      "sourcePath": "19_DP/7_DP_MCM_Partition/56_PartitionArrayForMaximumSum.cpp",
+      "statement": "Partition all array elements into contiguous nonempty blocks of length at most k. Replace each value with the maximum of its block, then maximize the total resulting sum. Every element must belong to a block, even if values are negative.",
+      "input": "Read n followed by n signed integers, then integer k.",
+      "output": "Print the optimum as a decimal integer.",
+      "constraints": "0 ≤ n ≤ 100,000; −10^9 ≤ a[i] ≤ 10^9; 1 ≤ k ≤ 100,000; n·min(n,k) ≤ 10,000,000.",
+      "examples": [
+        {
+          "input": "7\n1 15 7 9 2 5 10\n3\n",
+          "expected": "84",
+          "explanation": "Blocks [1,15,7], [9], [2,5,10] contribute 45+9+30."
+        },
+        {
+          "input": "3\n-5 -2 -7\n2\n",
+          "expected": "-9",
+          "explanation": "Block [-5,-2] contributes −4, then −7 gives −11; block [-2,-7] contributes −4, with −5 gives −9, the optimum."
+        },
+        {
+          "input": "3\n1000000000 1000000000 1000000000\n3\n",
+          "expected": "3000000000",
+          "explanation": "Every value is 10^9; total exceeds 32-bit."
+        }
+      ],
+      "hints": [
+        "Track the maximum as a potential block grows from one through k elements.",
+        "The best suffix must consume every element; initialize the optimum using a valid block when negatives are possible."
+      ],
+      "approaches": [
+        {
+          "name": "Direct recursive partitions",
+          "idea": "Choose the next block length from 1 to min(k,remaining).",
+          "steps": [
+            "Return 0 at the empty suffix.",
+            "Extend the block one index at a time, updating its maximum.",
+            "Combine block length times maximum with recursively computed suffix score."
+          ],
+          "time": "Exponential upper bound",
+          "space": "O(n) stack"
+        },
+        {
+          "name": "Memoization",
+          "idea": "F(i) is the best score over complete partitions of the suffix starting at i.",
+          "steps": [
+            "Cache each F(i), with F(n)=0.",
+            "For each valid block i..j compute (j−i+1)·max(a[i..j])+F(j+1).",
+            "Store the largest valid candidate."
+          ],
+          "time": "O(n·min(n,k))",
+          "space": "O(n) cache + O(n) stack"
+        },
+        {
+          "name": "Bottom-up suffix DP",
+          "idea": "All candidate suffix scores refer to greater indices.",
+          "steps": [
+            "Set dp[n]=0.",
+            "Traverse i downward, maintaining the running block maximum and evaluating each allowed end.",
+            "Store the largest actual candidate and return dp[0]."
+          ],
+          "time": "O(n·min(n,k))",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For [1,15,7], k=3, dp[3]=0 and dp[2]=7.",
+        "dp[1]=max(15+7,2·15)=30.",
+        "dp[0]=max(1+30,2·15+7,3·15)=45."
+      ],
+      "mistakes": [
+        "Do not assume the best score or running maximum is zero for negative input.",
+        "Do not skip elements or exceed k.",
+        "Use 64-bit for block length times maximum and total sum."
+      ],
+      "prerequisites": [
+        "Suffix DP",
+        "Contiguous blocks",
+        "Maximum recurrence"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<ll> a(n);\n    for(ll& x:a)cin >> x;\n    int k;cin >> k;\n    vector<ll> dp(n+1,0);\n    for(int i=n-1;i>=0;--i){\n        ll mx=a[i],best=a[i]+dp[i+1];\n        for(int j=i;j<n&&j-i<k;++j){\n            mx=max(mx,a[j]);\n            best=max(best,static_cast<ll>(j-i+1)*mx+dp[j+1]);\n        }\n        dp[i]=best;\n    }\n    cout << dp[0];\n    return 0;\n}\n",
+      "sourceCaution": "Extends the original assumed nonnegative values to signed inputs and uses valid-block initialization with 64-bit sums."
+    }
+  }
+}

@@ -1,0 +1,1133 @@
+{
+  "problems": [
+    {
+      "id": "dp-lcs-length",
+      "title": "Longest common subsequence — length",
+      "level": "Intermediate",
+      "description": "Find the maximum length of a sequence that appears in both strings in the same relative order, without requiring contiguous positions.",
+      "contract": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string. Print the LCS length. 0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    // TODO: Find the maximum length of a sequence that appears in both strings in the same relative order, without requiring contiguous positions.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abcde\nace\n",
+          "expected": "3"
+        },
+        {
+          "input": "abc\ndef\n",
+          "expected": "0"
+        },
+        {
+          "input": "-\nabc\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-lcs-reconstruct",
+      "title": "Print the longest common subsequence",
+      "level": "Advanced",
+      "description": "Output a longest common subsequence of two strings. For deterministic judging, let L(i,j) be the LCS length of the first i and j characters. Starting at (n,m), if the last characters match, take the diagonal; otherwise move up only if L(i−1,j)>L(i,j−1), and move left on equality. Finish at an empty prefix.",
+      "contract": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string. Print the canonical LCS, or EMPTY if its length is zero. 0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    // TODO: Output a longest common subsequence of two strings. For deterministic judging, let L(i,j) be the LCS length of the first i and j characters. Starting at (n,m), if the last characters match, take the diagonal; otherwise move up only if L(i−1,j)>L(i,j−1), and move left on equality. Finish at an empty prefix.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abcde\nace\n",
+          "expected": "ace"
+        },
+        {
+          "input": "ab\nba\n",
+          "expected": "b"
+        },
+        {
+          "input": "abc\nxyz\n",
+          "expected": "EMPTY"
+        }
+      ]
+    },
+    {
+      "id": "dp-longest-common-substring",
+      "title": "Longest common substring",
+      "level": "Intermediate",
+      "description": "Find the maximum length of a contiguous block of characters that occurs in both strings.",
+      "contract": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string. Print the maximum common substring length. 0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    // TODO: Find the maximum length of a contiguous block of characters that occurs in both strings.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abcjklp\nacjkp\n",
+          "expected": "3"
+        },
+        {
+          "input": "abcde\nace\n",
+          "expected": "1"
+        },
+        {
+          "input": "-\nabc\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-longest-palindromic-subsequence",
+      "title": "Longest palindromic subsequence",
+      "level": "Intermediate",
+      "description": "Find the largest number of characters that can be retained in order to form a palindrome. A palindrome reads identically in reverse.",
+      "contract": "Read one string a. Use the token - for an empty string. Print the maximum palindromic subsequence length. 0 ≤ n=|a| ≤ 1000; contains only lowercase English letters (a–z), apart from the empty token.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a;cin >> a;\n    if(a==\"-\")a.clear();\n    // TODO: Find the largest number of characters that can be retained in order to form a palindrome. A palindrome reads identically in reverse.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "bbbab\n",
+          "expected": "4"
+        },
+        {
+          "input": "cbbd\n",
+          "expected": "2"
+        },
+        {
+          "input": "-\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-min-insertions-palindrome",
+      "title": "Minimum insertions to make a palindrome",
+      "level": "Intermediate",
+      "description": "Insert individual lowercase letters at any positions until the string becomes a palindrome. Find the minimum number of insertions; deletion and replacement are not allowed.",
+      "contract": "Read one string a. Use the token - for an empty string. Print the minimum number of insertions. 0 ≤ n=|a| ≤ 1000; contains only lowercase English letters (a–z), apart from the empty token.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a;cin >> a;\n    if(a==\"-\")a.clear();\n    // TODO: Insert individual lowercase letters at any positions until the string becomes a palindrome. Find the minimum number of insertions; deletion and replacement are not allowed.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "mbadm\n",
+          "expected": "2"
+        },
+        {
+          "input": "zzazz\n",
+          "expected": "0"
+        },
+        {
+          "input": "abc\n",
+          "expected": "2"
+        }
+      ]
+    },
+    {
+      "id": "dp-min-deletions-equal",
+      "title": "Minimum deletions to make two strings equal",
+      "level": "Intermediate",
+      "description": "Delete single characters from either string until the remaining strings are identical. Minimize the total count of deletions.",
+      "contract": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string. Print the minimum number of deletions. 0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    // TODO: Delete single characters from either string until the remaining strings are identical. Minimize the total count of deletions.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "sea\neat\n",
+          "expected": "2"
+        },
+        {
+          "input": "abc\nxyz\n",
+          "expected": "6"
+        },
+        {
+          "input": "abc\nabc\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-convert-insert-delete",
+      "title": "Convert string A to B using insertions and deletions",
+      "level": "Intermediate",
+      "description": "Transform a into b using only single-character insertions and deletions. Minimize the total number of operations.",
+      "contract": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string. Print the minimum number of operations (sum of insertions and deletions). 0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    // TODO: Transform a into b using only single-character insertions and deletions. Minimize the total number of operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "heap\npea\n",
+          "expected": "3"
+        },
+        {
+          "input": "-\nabc\n",
+          "expected": "3"
+        },
+        {
+          "input": "abc\nadc\n",
+          "expected": "2"
+        }
+      ]
+    },
+    {
+      "id": "dp-shortest-common-supersequence",
+      "title": "Shortest common supersequence",
+      "level": "Advanced",
+      "description": "Construct a shortest string that contains both input strings as subsequences. For deterministic judging, use the LCS prefix table and begin at (n,m). If characters match, emit the common character once and move diagonally. Otherwise move up and emit a[i−1] only if L(i−1,j)>L(i,j−1); on equality or a larger left value, emit b[j−1] and move left. Emit the remaining prefix of either string in reverse order, then reverse the full result.",
+      "contract": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string. Print the canonical shortest supersequence, or EMPTY if both strings are empty. 0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    // TODO: Construct a shortest string that contains both input strings as subsequences. For deterministic judging, use the LCS prefix table and begin at (n,m). If characters match, emit the common character once and move diagonally. Otherwise move up and emit a[i−1] only if L(i−1,j)>L(i,j−1); on equality or a larger left value, emit b[j−1] and move left. Emit the remaining prefix of either string in reverse order, then reverse the full result.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "abac\ncab\n",
+          "expected": "cabac"
+        },
+        {
+          "input": "a\nb\n",
+          "expected": "ab"
+        },
+        {
+          "input": "-\nabc\n",
+          "expected": "abc"
+        }
+      ]
+    },
+    {
+      "id": "dp-distinct-subsequences",
+      "title": "Distinct subsequences — count index choices",
+      "level": "Advanced",
+      "description": "Count the increasing sequences of indices in a whose characters spell b exactly. Two choices of indices count separately even when the resulting text is identical.",
+      "contract": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string. Print the number of choices modulo 1,000,000,007. 0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    // TODO: Count the increasing sequences of indices in a whose characters spell b exactly. Two choices of indices count separately even when the resulting text is identical.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "rabbbit\nrabbit\n",
+          "expected": "3"
+        },
+        {
+          "input": "babgbag\nbag\n",
+          "expected": "5"
+        },
+        {
+          "input": "abc\n-\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "dp-edit-distance",
+      "title": "Edit distance — insert, delete, replace",
+      "level": "Advanced",
+      "description": "Transform a into b with unit-cost single-character insertions, deletions or replacements. Find the minimum number of operations.",
+      "contract": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string. Print the minimum edit distance. 0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    // TODO: Transform a into b with unit-cost single-character insertions, deletions or replacements. Find the minimum number of operations.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "horse\nros\n",
+          "expected": "3"
+        },
+        {
+          "input": "abc\nadc\n",
+          "expected": "1"
+        },
+        {
+          "input": "-\nabc\n",
+          "expected": "3"
+        }
+      ]
+    },
+    {
+      "id": "dp-wildcard-matching",
+      "title": "Wildcard matching — full string",
+      "level": "Advanced",
+      "description": "Decide whether the entire text a matches pattern b. A lowercase letter matches itself, ? matches exactly one letter, and * matches any sequence of zero or more letters.",
+      "contract": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string. Print YES if the whole text matches, otherwise NO. 0 ≤ n=|a|, m=|b| ≤ 1000; a uses lowercase letters, b uses lowercase letters plus ? and *; token - means empty.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    // TODO: Decide whether the entire text a matches pattern b. A lowercase letter matches itself, ? matches exactly one letter, and * matches any sequence of zero or more letters.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "adceb\n*a*b\n",
+          "expected": "YES"
+        },
+        {
+          "input": "acdcb\na*c?b\n",
+          "expected": "NO"
+        },
+        {
+          "input": "-\n***\n",
+          "expected": "YES"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "dp-lcs-length": {
+      "module": "dp",
+      "sourcePath": "19_DP/4_DP_Strings/25_LongestCommonSubsequence.cpp",
+      "statement": "Find the maximum length of a sequence that appears in both strings in the same relative order, without requiring contiguous positions.",
+      "input": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string.",
+      "output": "Print the LCS length.",
+      "constraints": "0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "examples": [
+        {
+          "input": "abcde\nace\n",
+          "expected": "3",
+          "explanation": "The sequence ace appears in order in both strings."
+        },
+        {
+          "input": "abc\ndef\n",
+          "expected": "0",
+          "explanation": "There are no shared letters."
+        },
+        {
+          "input": "-\nabc\n",
+          "expected": "0",
+          "explanation": "An empty string has no nonempty subsequences."
+        }
+      ],
+      "hints": [
+        "Use prefix lengths as indices, not raw character indices.",
+        "A mismatch permits skipping the last character of either prefix."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "L(i,j) is the longest common subsequence length of prefixes a[0..i) and b[0..j).",
+          "steps": [
+            "Initialize the boundaries: L(0,j)=L(i,0)=0.",
+            "For each unseen state: If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Cache the result; return L(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "L(i,j) is the longest common subsequence length of prefixes a[0..i) and b[0..j).",
+          "steps": [
+            "Initialize the empty-prefix boundaries.",
+            "Fill rows and columns in ascending prefix order: If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Return l(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1))"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Use previous and current rows, keeping the old diagonal and above plus the new left state.",
+          "steps": [
+            "Initialize the boundary row.",
+            "Compute each new row from the valid earlier states, then replace the previous row.",
+            "Use the final row to return L(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O(m+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For a=abc and b=ac, the empty row is [0,0,0].",
+        "After a, row is [0,1,1]; after b it stays [0,1,1].",
+        "After c, row is [0,1,2]; answer 2."
+      ],
+      "mistakes": [
+        "Do not require adjacent characters; that is substring DP.",
+        "Do not confuse prefix size i with a character at index i.",
+        "Do not destroy old diagonal values before computing the new row."
+      ],
+      "prerequisites": [
+        "Two-dimensional DP",
+        "Subsequences",
+        "Prefix states"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nint lcsLength(const string& a,const string& b){\n    vector<int> prev(b.size()+1,0),cur(b.size()+1,0);\n    for(char x:a){\n        cur[0]=0;\n        for(size_t j=1;j<=b.size();++j)\n            cur[j]=(x==b[j-1])?prev[j-1]+1:max(prev[j],cur[j-1]);\n        prev.swap(cur);\n    }\n    return prev.back();\n}\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    cout << lcsLength(a,b);\n    return 0;\n}\n",
+      "sourceCaution": "The source recursive routine contains a compile-breaking sxreturn typo; the new portable solution corrects the recurrence and handles empty inputs."
+    },
+    "dp-lcs-reconstruct": {
+      "module": "dp",
+      "sourcePath": "19_DP/4_DP_Strings/26_LCSprint.cpp",
+      "statement": "Output a longest common subsequence of two strings. For deterministic judging, let L(i,j) be the LCS length of the first i and j characters. Starting at (n,m), if the last characters match, take the diagonal; otherwise move up only if L(i−1,j)>L(i,j−1), and move left on equality. Finish at an empty prefix.",
+      "input": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string.",
+      "output": "Print the canonical LCS, or EMPTY if its length is zero.",
+      "constraints": "0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "examples": [
+        {
+          "input": "abcde\nace\n",
+          "expected": "ace",
+          "explanation": "The three matching characters are kept in order."
+        },
+        {
+          "input": "ab\nba\n",
+          "expected": "b",
+          "explanation": "At (2,2) both neighbors have length 1; moving left leads to the matching b."
+        },
+        {
+          "input": "abc\nxyz\n",
+          "expected": "EMPTY",
+          "explanation": "No common letter exists."
+        }
+      ],
+      "hints": [
+        "Compute lengths first, then reconstruct by walking backward.",
+        "Equal row/column lengths can lead to different valid LCS strings; the required tie is left."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive string reconstruction",
+          "idea": "Return an optimal string for each prefix pair directly.",
+          "steps": [
+            "Return an empty string when one prefix is empty.",
+            "On a match, recurse diagonally and append the common character; otherwise compare branches by maximum length and choose left on ties.",
+            "Return the constructed string; this repeats subproblems and copies strings."
+          ],
+          "time": "O((n+m)·2^(n+m)) upper bound",
+          "space": "O((n+m)²) upper bound including temporary strings"
+        },
+        {
+          "name": "Memoized lengths with reconstruction",
+          "idea": "L(i,j) is the longest common subsequence length of prefixes a[0..i) and b[0..j).",
+          "steps": [
+            "Compute L(n,m) through cached prefix states, obtaining other required lengths on demand.",
+            "Trace matching diagonals; for mismatches choose up only for strictly larger L above, else left, and discard the skipped character.",
+            "At an empty prefix, reverse the selected matches."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1)) table + O(n+m) stack/output"
+        },
+        {
+          "name": "Bottom-up length table and backtracking",
+          "idea": "Store lengths, not entire partial strings.",
+          "steps": [
+            "Fill the prefix length table using If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Walk from (n,m) with the stated deterministic tie policy; discard the skipped character at mismatches.",
+            "When reaching a boundary, reverse the selected matches."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1)) table + O(n+m) output"
+        }
+      ],
+      "dryRun": [
+        "For a=ab,b=ba, L(2,2)=1, while L(1,2)=L(2,1)=1.",
+        "Move left to (2,1); b matches b, append b and move diagonally.",
+        "Reach j=0; reverse the selected characters to obtain b."
+      ],
+      "mistakes": [
+        "Do not print an arbitrary LCS when the judge uses the canonical tie rule.",
+        "Do not print the backward traversal without reversing.",
+        "Do not substitute rolling length-only DP if you need the full trace."
+      ],
+      "prerequisites": [
+        "LCS length",
+        "Backtracking",
+        "Deterministic tie handling"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nvector<vector<int>> lcsTable(const string& a,const string& b){\n    vector<vector<int>> d(a.size()+1,vector<int>(b.size()+1,0));\n    for(size_t i=1;i<=a.size();++i)\n        for(size_t j=1;j<=b.size();++j)\n            d[i][j]=(a[i-1]==b[j-1])?1+d[i-1][j-1]:max(d[i-1][j],d[i][j-1]);\n    return d;\n}\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    auto d=lcsTable(a,b);\n    size_t i=a.size(),j=b.size();\n    string result;\n    while(i&&j){\n        if(a[i-1]==b[j-1]){result+=a[i-1];--i;--j;}\n        else if(d[i-1][j]>d[i][j-1])--i;\n        else --j;\n    }\n    reverse(result.begin(),result.end());\n    cout << (result.empty()?\"EMPTY\":result);\n    return 0;\n}\n",
+      "sourceCaution": "Preserves the original left-on-tie trace; explicit canonical output and EMPTY marker make exact-output judging unambiguous."
+    },
+    "dp-longest-common-substring": {
+      "module": "dp",
+      "sourcePath": "19_DP/4_DP_Strings/27_LongestCommonSubstring.cpp",
+      "statement": "Find the maximum length of a contiguous block of characters that occurs in both strings.",
+      "input": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string.",
+      "output": "Print the maximum common substring length.",
+      "constraints": "0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "examples": [
+        {
+          "input": "abcjklp\nacjkp\n",
+          "expected": "3",
+          "explanation": "The contiguous block cjk occurs in both."
+        },
+        {
+          "input": "abcde\nace\n",
+          "expected": "1",
+          "explanation": "The shared sequence ace is not contiguous in abcde."
+        },
+        {
+          "input": "-\nabc\n",
+          "expected": "0",
+          "explanation": "No nonempty block is possible."
+        }
+      ],
+      "hints": [
+        "Define the state as the length of a matching suffix ending at a specific pair of indices.",
+        "A mismatch resets the state to zero; track the maximum across all states."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "D(i,j) is the length of the longest common suffix of the first i and j letters.",
+          "steps": [
+            "Initialize the boundaries: D(0,j)=D(i,0)=0.",
+            "For each unseen state: If the last characters match, use 1+D(i−1,j−1); otherwise use 0.",
+            "Cache the result; return the maximum over all states."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "D(i,j) is the length of the longest common suffix of the first i and j letters.",
+          "steps": [
+            "Initialize the empty-prefix boundaries.",
+            "Fill rows and columns in ascending prefix order: If the last characters match, use 1+D(i−1,j−1); otherwise use 0.",
+            "Return the maximum over all states."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1))"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Use two rows and reset the current state on every mismatch.",
+          "steps": [
+            "Initialize the boundary row.",
+            "Compute each new row from the valid earlier states, then replace the previous row.",
+            "Use the final row to return the maximum over all states."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O(m+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For a=abcde,b=ace, matching a,a creates a state of length 1.",
+        "At c,c, previous positions do not match, so the new state is 1, not 2.",
+        "At e,e the state is also 1; maximum 1."
+      ],
+      "mistakes": [
+        "Do not use max(up,left) on a mismatch.",
+        "Do not return only the final table cell.",
+        "Do not preserve a stale current-row state after a mismatch."
+      ],
+      "prerequisites": [
+        "LCS",
+        "Contiguous substring",
+        "Rolling rows"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    vector<int> prev(b.size()+1,0),cur(b.size()+1,0);\n    int best=0;\n    for(char x:a){\n        for(size_t j=1;j<=b.size();++j){\n            cur[j]=(x==b[j-1])?prev[j-1]+1:0;\n            best=max(best,cur[j]);\n        }\n        prev.swap(cur);\n    }\n    cout << best;\n    return 0;\n}\n"
+    },
+    "dp-longest-palindromic-subsequence": {
+      "module": "dp",
+      "sourcePath": "19_DP/4_DP_Strings/28_LongestPalindromicSubsequence.cpp",
+      "statement": "Find the largest number of characters that can be retained in order to form a palindrome. A palindrome reads identically in reverse.",
+      "input": "Read one string a. Use the token - for an empty string.",
+      "output": "Print the maximum palindromic subsequence length.",
+      "constraints": "0 ≤ n=|a| ≤ 1000; contains only lowercase English letters (a–z), apart from the empty token.",
+      "examples": [
+        {
+          "input": "bbbab\n",
+          "expected": "4",
+          "explanation": "Four b characters form bbbb."
+        },
+        {
+          "input": "cbbd\n",
+          "expected": "2",
+          "explanation": "The two b characters form bb."
+        },
+        {
+          "input": "-\n",
+          "expected": "0",
+          "explanation": "An empty sequence is a palindrome of length zero."
+        }
+      ],
+      "hints": [
+        "For length only, LPS(a) equals LCS(a, reverse(a)).",
+        "Alternatively compare the two ends of each substring using interval DP."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "Compute LCS(a, reverse(a)); its length equals the longest palindromic subsequence length.",
+          "steps": [
+            "Initialize the boundaries: L(0,j)=L(i,0)=0.",
+            "For each unseen state: If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Cache the result; return that length."
+          ],
+          "time": "O((n+1)²)",
+          "space": "O((n+1)²) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "Compute LCS(a, reverse(a)); its length equals the longest palindromic subsequence length.",
+          "steps": [
+            "Initialize the empty-prefix boundaries.",
+            "Fill rows and columns in ascending prefix order: If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Return that length."
+          ],
+          "time": "O((n+1)²)",
+          "space": "O((n+1)²)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Use previous and current rows, keeping the old diagonal and above plus the new left state.",
+          "steps": [
+            "Initialize the boundary row.",
+            "Compute each new row from the valid earlier states, then replace the previous row.",
+            "Use the final row to return that length."
+          ],
+          "time": "O((n+1)²)",
+          "space": "O(n+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Reverse bbbab to babbb.",
+        "The sequences bbbb and bab occur as palindromic subsequences.",
+        "The LCS length is 4, and bbbb witnesses that optimum."
+      ],
+      "mistakes": [
+        "Do not solve longest palindromic substring instead.",
+        "The LCS-length identity is valid, but an arbitrary reconstructed LCS need not itself be palindromic.",
+        "Handle the empty string."
+      ],
+      "prerequisites": [
+        "LCS length",
+        "Palindromes",
+        "Reversal"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nint lcsLength(const string& a,const string& b){\n    vector<int> prev(b.size()+1,0),cur(b.size()+1,0);\n    for(char x:a){\n        cur[0]=0;\n        for(size_t j=1;j<=b.size();++j)\n            cur[j]=(x==b[j-1])?prev[j-1]+1:max(prev[j],cur[j-1]);\n        prev.swap(cur);\n    }\n    return prev.back();\n}\n\nint main(){\n    string a;cin >> a;\n    if(a==\"-\")a.clear();\n    string b(a.rbegin(),a.rend());\n    cout << lcsLength(a,b);\n    return 0;\n}\n"
+    },
+    "dp-min-insertions-palindrome": {
+      "module": "dp",
+      "sourcePath": "19_DP/4_DP_Strings/29_MinInsertionToMakeStringPalindrome.cpp",
+      "statement": "Insert individual lowercase letters at any positions until the string becomes a palindrome. Find the minimum number of insertions; deletion and replacement are not allowed.",
+      "input": "Read one string a. Use the token - for an empty string.",
+      "output": "Print the minimum number of insertions.",
+      "constraints": "0 ≤ n=|a| ≤ 1000; contains only lowercase English letters (a–z), apart from the empty token.",
+      "examples": [
+        {
+          "input": "mbadm\n",
+          "expected": "2",
+          "explanation": "Insert two letters to obtain mbdadbm."
+        },
+        {
+          "input": "zzazz\n",
+          "expected": "0",
+          "explanation": "The string already reads the same backward."
+        },
+        {
+          "input": "abc\n",
+          "expected": "2",
+          "explanation": "For example abcba contains the original abc in order."
+        }
+      ],
+      "hints": [
+        "Retain a longest palindromic subsequence as the center structure.",
+        "The remaining n−LPS characters need mirrored partners."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "Use LCS(a, reverse(a)) to obtain LPS(a).",
+          "steps": [
+            "Initialize the boundaries: L(0,j)=L(i,0)=0.",
+            "For each unseen state: If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Cache the result; return n−LPS(a)."
+          ],
+          "time": "O((n+1)²)",
+          "space": "O((n+1)²) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "Use LCS(a, reverse(a)) to obtain LPS(a).",
+          "steps": [
+            "Initialize the empty-prefix boundaries.",
+            "Fill rows and columns in ascending prefix order: If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Return n−lps(a)."
+          ],
+          "time": "O((n+1)²)",
+          "space": "O((n+1)²)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Use previous and current rows, keeping the old diagonal and above plus the new left state.",
+          "steps": [
+            "Initialize the boundary row.",
+            "Compute each new row from the valid earlier states, then replace the previous row.",
+            "Use the final row to return n−LPS(a)."
+          ],
+          "time": "O((n+1)²)",
+          "space": "O(n+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For mbadm, reverse is mdabm.",
+        "The longest palindromic subsequence has length 3, such as mam.",
+        "The minimum insertions are 5−3=2."
+      ],
+      "mistakes": [
+        "Do not allow deletions or replacements.",
+        "Do not use the longest palindromic substring length.",
+        "For a palindrome the result must be zero."
+      ],
+      "prerequisites": [
+        "Longest palindromic subsequence",
+        "LCS reduction",
+        "Insertion operations"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nint lcsLength(const string& a,const string& b){\n    vector<int> prev(b.size()+1,0),cur(b.size()+1,0);\n    for(char x:a){\n        cur[0]=0;\n        for(size_t j=1;j<=b.size();++j)\n            cur[j]=(x==b[j-1])?prev[j-1]+1:max(prev[j],cur[j-1]);\n        prev.swap(cur);\n    }\n    return prev.back();\n}\n\nint main(){\n    string a;cin >> a;\n    if(a==\"-\")a.clear();\n    string b(a.rbegin(),a.rend());\n    cout << static_cast<int>(a.size())-lcsLength(a,b);\n    return 0;\n}\n"
+    },
+    "dp-min-deletions-equal": {
+      "module": "dp",
+      "sourcePath": "19_DP/4_DP_Strings/30_MinDelationToMakeSameString.cpp",
+      "statement": "Delete single characters from either string until the remaining strings are identical. Minimize the total count of deletions.",
+      "input": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string.",
+      "output": "Print the minimum number of deletions.",
+      "constraints": "0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "examples": [
+        {
+          "input": "sea\neat\n",
+          "expected": "2",
+          "explanation": "Delete s from sea and t from eat, leaving ea."
+        },
+        {
+          "input": "abc\nxyz\n",
+          "expected": "6",
+          "explanation": "All characters must be deleted."
+        },
+        {
+          "input": "abc\nabc\n",
+          "expected": "0",
+          "explanation": "The strings are already equal."
+        }
+      ],
+      "hints": [
+        "The common final string must be a subsequence of both inputs.",
+        "Maximize retained characters: length LCS gives n+m−2·LCS deletions."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "L(i,j) is the longest common subsequence length of prefixes a[0..i) and b[0..j).",
+          "steps": [
+            "Initialize the boundaries: L(0,j)=L(i,0)=0.",
+            "For each unseen state: If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Cache the result; return n+m−2L(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "L(i,j) is the longest common subsequence length of prefixes a[0..i) and b[0..j).",
+          "steps": [
+            "Initialize the empty-prefix boundaries.",
+            "Fill rows and columns in ascending prefix order: If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Return n+m−2l(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1))"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Use previous and current rows, keeping the old diagonal and above plus the new left state.",
+          "steps": [
+            "Initialize the boundary row.",
+            "Compute each new row from the valid earlier states, then replace the previous row.",
+            "Use the final row to return n+m−2L(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O(m+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For sea and eat, ea is a common subsequence of length 2.",
+        "Each string has length 3, so each requires one deletion.",
+        "The total is 3+3−2·2=2."
+      ],
+      "mistakes": [
+        "Do not delete from just one string.",
+        "Do not use substitutions.",
+        "Subtract twice the LCS length, because both strings retain it."
+      ],
+      "prerequisites": [
+        "LCS length",
+        "Subsequence transformations",
+        "Optimization"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nint lcsLength(const string& a,const string& b){\n    vector<int> prev(b.size()+1,0),cur(b.size()+1,0);\n    for(char x:a){\n        cur[0]=0;\n        for(size_t j=1;j<=b.size();++j)\n            cur[j]=(x==b[j-1])?prev[j-1]+1:max(prev[j],cur[j-1]);\n        prev.swap(cur);\n    }\n    return prev.back();\n}\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    cout << static_cast<int>(a.size()+b.size())-2*lcsLength(a,b);\n    return 0;\n}\n"
+    },
+    "dp-convert-insert-delete": {
+      "module": "dp",
+      "sourcePath": "19_DP/4_DP_Strings/31_ConvertStringAtoB.cpp",
+      "statement": "Transform a into b using only single-character insertions and deletions. Minimize the total number of operations.",
+      "input": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string.",
+      "output": "Print the minimum number of operations (sum of insertions and deletions).",
+      "constraints": "0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "examples": [
+        {
+          "input": "heap\npea\n",
+          "expected": "3",
+          "explanation": "Keep ea; delete h and the last p, then insert p at the front."
+        },
+        {
+          "input": "-\nabc\n",
+          "expected": "3",
+          "explanation": "Insert a, b and c."
+        },
+        {
+          "input": "abc\nadc\n",
+          "expected": "2",
+          "explanation": "Delete b and insert d; replacement is not allowed."
+        }
+      ],
+      "hints": [
+        "Retain an LCS: delete n−L, insert m−L.",
+        "Unlike edit distance, replacing one character is two operations here."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "L(i,j) is the longest common subsequence length of prefixes a[0..i) and b[0..j).",
+          "steps": [
+            "Initialize the boundaries: L(0,j)=L(i,0)=0.",
+            "For each unseen state: If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Cache the result; return (n−L(n,m))+(m−L(n,m))."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "L(i,j) is the longest common subsequence length of prefixes a[0..i) and b[0..j).",
+          "steps": [
+            "Initialize the empty-prefix boundaries.",
+            "Fill rows and columns in ascending prefix order: If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Return (n−l(n,m))+(m−l(n,m))."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1))"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Use previous and current rows, keeping the old diagonal and above plus the new left state.",
+          "steps": [
+            "Initialize the boundary row.",
+            "Compute each new row from the valid earlier states, then replace the previous row.",
+            "Use the final row to return (n−L(n,m))+(m−L(n,m))."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O(m+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For heap→pea, the shared sequence ea has length 2.",
+        "Delete two characters from heap, leaving ea.",
+        "Insert one p to obtain pea, for a total of 3."
+      ],
+      "mistakes": [
+        "Do not count a substitution as a single operation.",
+        "Although the total is symmetric, the insertion and deletion counts depend on direction.",
+        "Keep relative order; matching letter frequencies alone is insufficient."
+      ],
+      "prerequisites": [
+        "LCS length",
+        "Insert/delete distance",
+        "Sequence alignment"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nint lcsLength(const string& a,const string& b){\n    vector<int> prev(b.size()+1,0),cur(b.size()+1,0);\n    for(char x:a){\n        cur[0]=0;\n        for(size_t j=1;j<=b.size();++j)\n            cur[j]=(x==b[j-1])?prev[j-1]+1:max(prev[j],cur[j-1]);\n        prev.swap(cur);\n    }\n    return prev.back();\n}\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    cout << static_cast<int>(a.size()+b.size())-2*lcsLength(a,b);\n    return 0;\n}\n"
+    },
+    "dp-shortest-common-supersequence": {
+      "module": "dp",
+      "sourcePath": "19_DP/4_DP_Strings/32_ShortestCommonSupersequence.cpp",
+      "statement": "Construct a shortest string that contains both input strings as subsequences. For deterministic judging, use the LCS prefix table and begin at (n,m). If characters match, emit the common character once and move diagonally. Otherwise move up and emit a[i−1] only if L(i−1,j)>L(i,j−1); on equality or a larger left value, emit b[j−1] and move left. Emit the remaining prefix of either string in reverse order, then reverse the full result.",
+      "input": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string.",
+      "output": "Print the canonical shortest supersequence, or EMPTY if both strings are empty.",
+      "constraints": "0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "examples": [
+        {
+          "input": "abac\ncab\n",
+          "expected": "cabac",
+          "explanation": "Both abac and cab occur in cabac, and the optimal length is 5."
+        },
+        {
+          "input": "a\nb\n",
+          "expected": "ab",
+          "explanation": "Equal LCS-neighbor lengths require a left move, emitting b backward before a."
+        },
+        {
+          "input": "-\nabc\n",
+          "expected": "abc",
+          "explanation": "The only shortest result is abc."
+        }
+      ],
+      "hints": [
+        "A shortest result has length n+m−LCS; shared matches appear only once.",
+        "At a mismatch, emit the character you skip in the LCS walk."
+      ],
+      "approaches": [
+        {
+          "name": "Recursive string reconstruction",
+          "idea": "Return an optimal string for each prefix pair directly.",
+          "steps": [
+            "Return the other prefix when one prefix is empty.",
+            "On a match, recurse diagonally and append the common character; otherwise compare branches by minimum length and choose left on ties.",
+            "Return the constructed string; this repeats subproblems and copies strings."
+          ],
+          "time": "O((n+m)·2^(n+m)) upper bound",
+          "space": "O((n+m)²) upper bound including temporary strings"
+        },
+        {
+          "name": "Memoized lengths with reconstruction",
+          "idea": "L(i,j) is the longest common subsequence length of prefixes a[0..i) and b[0..j).",
+          "steps": [
+            "Compute L(n,m) through cached prefix states, obtaining other required lengths on demand.",
+            "Trace matching diagonals; for mismatches choose up only for strictly larger L above, else left, and emit the skipped character in the supersequence.",
+            "At an empty prefix, append remaining prefix characters, then reverse."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1)) table + O(n+m) stack/output"
+        },
+        {
+          "name": "Bottom-up length table and backtracking",
+          "idea": "Store lengths, not entire partial strings.",
+          "steps": [
+            "Fill the prefix length table using If a[i−1]=b[j−1], use 1+L(i−1,j−1); otherwise use max(L(i−1,j),L(i,j−1)).",
+            "Walk from (n,m) with the stated deterministic tie policy; emit the skipped character in the supersequence at mismatches.",
+            "When reaching a boundary, append remaining prefix characters, then reverse."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1)) table + O(n+m) output"
+        }
+      ],
+      "dryRun": [
+        "With a=a,b=b, L(1,1)=0 and both neighbors tie.",
+        "Move left, emitting b in reverse construction.",
+        "Append the remaining a; reverse ba to get ab."
+      ],
+      "mistakes": [
+        "Do not return only the LCS.",
+        "Do not forget the unmatched prefix of the nonempty string.",
+        "Follow the left-on-tie rule; a different equally short answer is not canonical."
+      ],
+      "prerequisites": [
+        "LCS table",
+        "Backtracking",
+        "Subsequence containment"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\nvector<vector<int>> lcsTable(const string& a,const string& b){\n    vector<vector<int>> d(a.size()+1,vector<int>(b.size()+1,0));\n    for(size_t i=1;i<=a.size();++i)\n        for(size_t j=1;j<=b.size();++j)\n            d[i][j]=(a[i-1]==b[j-1])?1+d[i-1][j-1]:max(d[i-1][j],d[i][j-1]);\n    return d;\n}\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    auto d=lcsTable(a,b);\n    size_t i=a.size(),j=b.size();\n    string result;\n    while(i&&j){\n        if(a[i-1]==b[j-1]){result+=a[i-1];--i;--j;}\n        else if(d[i-1][j]>d[i][j-1]){result+=a[i-1];--i;}\n        else{result+=b[j-1];--j;}\n    }\n    while(i)result+=a[--i];\n    while(j)result+=b[--j];\n    reverse(result.begin(),result.end());\n    cout << (result.empty()?\"EMPTY\":result);\n    return 0;\n}\n",
+      "sourceCaution": "Original permits any optimum but uses a left-on-tie example implementation. Arena explicitly specifies that policy for deterministic exact-output grading."
+    },
+    "dp-distinct-subsequences": {
+      "module": "dp",
+      "sourcePath": "19_DP/4_DP_Strings/33_Distinctsubsequences.cpp",
+      "statement": "Count the increasing sequences of indices in a whose characters spell b exactly. Two choices of indices count separately even when the resulting text is identical.",
+      "input": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string.",
+      "output": "Print the number of choices modulo 1,000,000,007.",
+      "constraints": "0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "examples": [
+        {
+          "input": "rabbbit\nrabbit\n",
+          "expected": "3",
+          "explanation": "Choose two of the three consecutive b positions."
+        },
+        {
+          "input": "babgbag\nbag\n",
+          "expected": "5",
+          "explanation": "Five different increasing triples spell bag."
+        },
+        {
+          "input": "abc\n-\n",
+          "expected": "1",
+          "explanation": "Choosing no positions is the unique way to form the empty string."
+        }
+      ],
+      "hints": [
+        "For each source character, skipping is always allowed; taking requires a match with the next target character.",
+        "With one array, update target lengths in descending order to avoid taking a source index twice."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "C(i,j) counts ways to form the first j target letters using the first i source letters.",
+          "steps": [
+            "Initialize the boundaries: C(i,0)=1 and C(0,j>0)=0.",
+            "For each unseen state: Start with C(i−1,j); if the last letters match, add C(i−1,j−1) modulo M.",
+            "Cache the result; return C(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "C(i,j) counts ways to form the first j target letters using the first i source letters.",
+          "steps": [
+            "Initialize the empty-prefix boundaries.",
+            "Fill rows and columns in ascending prefix order: Start with C(i−1,j); if the last letters match, add C(i−1,j−1) modulo M.",
+            "Return c(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1))"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Keep one array; for each source character, iterate target indices from m down to 1.",
+          "steps": [
+            "Initialize the boundary row.",
+            "Compute each new row from the valid earlier states, then replace the previous row.",
+            "Use the final row to return C(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O(m+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For source aaa,target aa, start [1,0,0].",
+        "After first a: [1,1,0]; after second a: [1,2,1].",
+        "After third a: [1,3,3]; three index pairs form aa."
+      ],
+      "mistakes": [
+        "Do not deduplicate equal resulting strings.",
+        "Do not use ascending target updates in one array.",
+        "The empty target contributes exactly one choice; apply modulo after each addition."
+      ],
+      "prerequisites": [
+        "Subsequence counting",
+        "0/1 transitions",
+        "Modulo arithmetic"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    constexpr ll M=1000000007;\n    vector<ll> dp(b.size()+1,0);\n    dp[0]=1;\n    for(char x:a)\n        for(size_t j=b.size();j>0;--j)\n            if(x==b[j-1])dp[j]=(dp[j]+dp[j-1])%M;\n    cout << dp.back();\n    return 0;\n}\n",
+      "sourceCaution": "Original uses integer return values and unbounded count additions. The arena contract explicitly returns modulo M to prevent overflow."
+    },
+    "dp-edit-distance": {
+      "module": "dp",
+      "sourcePath": "19_DP/4_DP_Strings/34_EditDistance.cpp",
+      "statement": "Transform a into b with unit-cost single-character insertions, deletions or replacements. Find the minimum number of operations.",
+      "input": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string.",
+      "output": "Print the minimum edit distance.",
+      "constraints": "0 ≤ n=|a|, m=|b| ≤ 1000; strings contain only lowercase English letters (a–z), apart from the empty token.",
+      "examples": [
+        {
+          "input": "horse\nros\n",
+          "expected": "3",
+          "explanation": "Replace h with r, delete the original r, then delete e."
+        },
+        {
+          "input": "abc\nadc\n",
+          "expected": "1",
+          "explanation": "Replace b with d."
+        },
+        {
+          "input": "-\nabc\n",
+          "expected": "3",
+          "explanation": "Insert three letters."
+        }
+      ],
+      "hints": [
+        "Initialize converting an empty prefix to a nonempty prefix by its length.",
+        "On a mismatch take the minimum among insertion, deletion and replacement."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "E(i,j) is the minimum operations to convert the first i letters of a into the first j letters of b.",
+          "steps": [
+            "Initialize the boundaries: E(i,0)=i and E(0,j)=j.",
+            "For each unseen state: On a match use E(i−1,j−1); otherwise use 1+min(E(i−1,j),E(i,j−1),E(i−1,j−1)).",
+            "Cache the result; return E(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "E(i,j) is the minimum operations to convert the first i letters of a into the first j letters of b.",
+          "steps": [
+            "Initialize the empty-prefix boundaries.",
+            "Fill rows and columns in ascending prefix order: On a match use E(i−1,j−1); otherwise use 1+min(E(i−1,j),E(i,j−1),E(i−1,j−1)).",
+            "Return e(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1))"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Use previous and current rows, keeping the old diagonal and above plus the new left state.",
+          "steps": [
+            "Initialize the boundary row.",
+            "Compute each new row from the valid earlier states, then replace the previous row.",
+            "Use the final row to return E(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O(m+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For abc→adc, matching a costs zero.",
+        "The middle mismatch b vs d permits one replacement.",
+        "Matching c then costs nothing further; distance 1."
+      ],
+      "mistakes": [
+        "Do not use only the LCS distance when replacement is allowed.",
+        "Do not initialize the first row and column to all zeroes.",
+        "A matching pair costs zero, not one."
+      ],
+      "prerequisites": [
+        "Prefix DP",
+        "Minimum recurrence",
+        "Sequence alignment"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    vector<int> prev(b.size()+1),cur(b.size()+1);\n    for(size_t j=0;j<=b.size();++j)prev[j]=static_cast<int>(j);\n    for(size_t i=1;i<=a.size();++i){\n        cur[0]=static_cast<int>(i);\n        for(size_t j=1;j<=b.size();++j)\n            cur[j]=(a[i-1]==b[j-1])?prev[j-1]:1+min({prev[j],cur[j-1],prev[j-1]});\n        prev.swap(cur);\n    }\n    cout << prev.back();\n    return 0;\n}\n"
+    },
+    "dp-wildcard-matching": {
+      "module": "dp",
+      "sourcePath": "19_DP/4_DP_Strings/35_WildcardMatching.cpp",
+      "statement": "Decide whether the entire text a matches pattern b. A lowercase letter matches itself, ? matches exactly one letter, and * matches any sequence of zero or more letters.",
+      "input": "Read two whitespace-separated strings a and b, in that order. Use the token - for an empty string.",
+      "output": "Print YES if the whole text matches, otherwise NO.",
+      "constraints": "0 ≤ n=|a|, m=|b| ≤ 1000; a uses lowercase letters, b uses lowercase letters plus ? and *; token - means empty.",
+      "examples": [
+        {
+          "input": "adceb\n*a*b\n",
+          "expected": "YES",
+          "explanation": "The first star can be empty and the second covers dce."
+        },
+        {
+          "input": "acdcb\na*c?b\n",
+          "expected": "NO",
+          "explanation": "No allocation to the star permits the final c?b suffix."
+        },
+        {
+          "input": "-\n***\n",
+          "expected": "YES",
+          "explanation": "All stars can match empty sequences."
+        }
+      ],
+      "hints": [
+        "The first pattern row is true only for prefixes consisting exclusively of stars.",
+        "A star can consume one letter (stay on star) or consume zero (skip star)."
+      ],
+      "approaches": [
+        {
+          "name": "Top-down memoization",
+          "idea": "W(i,j) means the first i text letters match the first j pattern symbols.",
+          "steps": [
+            "Initialize the boundaries: W(0,0)=true, W(i>0,0)=false, W(0,j) is true only for all-star prefixes.",
+            "For each unseen state: For a letter match or ?, use W(i−1,j−1); for *, use W(i−1,j) OR W(i,j−1); otherwise false.",
+            "Cache the result; return W(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1)) table plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "W(i,j) means the first i text letters match the first j pattern symbols.",
+          "steps": [
+            "Initialize the empty-prefix boundaries.",
+            "Fill rows and columns in ascending prefix order: For a letter match or ?, use W(i−1,j−1); for *, use W(i−1,j) OR W(i,j−1); otherwise false.",
+            "Return w(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O((n+1)(m+1))"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Use previous and current rows, keeping the old diagonal and above plus the new left state.",
+          "steps": [
+            "Initialize the boundary row.",
+            "Compute each new row from the valid earlier states, then replace the previous row.",
+            "Use the final row to return W(n,m)."
+          ],
+          "time": "O((n+1)(m+1))",
+          "space": "O(m+1) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For text ab, pattern a*, empty text matches neither a nor a*.",
+        "After text a, a matches and then * can be empty, so both pattern prefixes match.",
+        "After text ab, the star consumes b via W(1,2); full match YES."
+      ],
+      "mistakes": [
+        "Do not treat ? as an optional character.",
+        "Do not let * match only one character.",
+        "Do not accept a partial match; return the state for both complete inputs."
+      ],
+      "prerequisites": [
+        "Boolean DP",
+        "String patterns",
+        "Prefix boundaries"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    string a,b;cin >> a >> b;\n    if(a==\"-\")a.clear();\n    if(b==\"-\")b.clear();\n    vector<char> prev(b.size()+1,0),cur(b.size()+1,0);\n    prev[0]=1;\n    for(size_t j=1;j<=b.size();++j)prev[j]=prev[j-1]&&b[j-1]=='*';\n    for(char x:a){\n        cur[0]=0;\n        for(size_t j=1;j<=b.size();++j){\n            char p=b[j-1];\n            if(p=='*')cur[j]=prev[j]||cur[j-1];\n            else cur[j]=(p=='?'||p==x)&&prev[j-1];\n        }\n        prev.swap(cur);\n    }\n    cout << (prev.back()?\"YES\":\"NO\");\n    return 0;\n}\n",
+      "sourceCaution": "Text is restricted to lowercase characters and only the pattern contains wildcards. All-star prefixes are initialized in linear time."
+    }
+  }
+}

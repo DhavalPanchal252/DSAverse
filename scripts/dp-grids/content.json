@@ -1,0 +1,727 @@
+{
+  "problems": [
+    {
+      "id": "dp-ninjas-training",
+      "title": "Ninja’s training — daily activity DP",
+      "level": "Intermediate",
+      "description": "Choose exactly one of three activities each day, never repeating the previous day’s activity, to maximize total points.",
+      "contract": "Read n followed by n rows of three activity scores. Print the maximum total score. 0 ≤ n ≤ 100,000; −10^9 ≤ each value ≤ 10^9. For n=0 print 0.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<vector<ll>> a(n,vector<ll>(3));\n    for(auto& row:a)for(ll& x:row)cin >> x;\n    // TODO: Choose exactly one of three activities each day, never repeating the previous day’s activity, to maximize total points.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n10 40 70\n20 50 80\n30 60 90\n",
+          "expected": "210"
+        },
+        {
+          "input": "2\n-7 -2 -9\n-3 -8 -6\n",
+          "expected": "-5"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "dp-unique-paths",
+      "title": "Unique paths — grid counting",
+      "level": "Foundation",
+      "description": "Count paths from the top-left to bottom-right of an r by c grid using only moves one cell right or down.",
+      "contract": "Read two integers r and c. Print the number of paths modulo 1,000,000,007. 1 ≤ r,c ≤ 500; r·c ≤ 250,000.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    // TODO: Count paths from the top-left to bottom-right of an r by c grid using only moves one cell right or down.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 7\n",
+          "expected": "28"
+        },
+        {
+          "input": "1 5\n",
+          "expected": "1"
+        },
+        {
+          "input": "20 20\n",
+          "expected": "345263555"
+        }
+      ]
+    },
+    {
+      "id": "dp-unique-paths-obstacles",
+      "title": "Unique paths II — obstacles",
+      "level": "Intermediate",
+      "description": "Count top-left to bottom-right paths moving only right or down through open cells. Cells marked 1 are blocked; cells marked 0 are open.",
+      "contract": "Read r and c followed by r rows of c binary entries. Print the number of paths modulo 1,000,000,007. 1 ≤ r,c ≤ 500; r·c ≤ 250,000. Entries are 0 or 1.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    vector<vector<ll>> a(r,vector<ll>(c));\n    for(auto& row:a)for(ll& x:row)cin >> x;\n    // TODO: Count top-left to bottom-right paths moving only right or down through open cells. Cells marked 1 are blocked; cells marked 0 are open.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 3\n0 0 0\n0 1 0\n0 0 0\n",
+          "expected": "2"
+        },
+        {
+          "input": "1 1\n1\n",
+          "expected": "0"
+        },
+        {
+          "input": "1 4\n0 0 0 0\n",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": "dp-minimum-path-sum",
+      "title": "Minimum path sum — weighted grid",
+      "level": "Intermediate",
+      "description": "Minimize the sum of cell values on a path from top-left to bottom-right, moving only right or down. Include both endpoints.",
+      "contract": "Read r and c followed by the r by c grid. Print the smallest possible sum. 1 ≤ r,c ≤ 500; r·c ≤ 250,000. −10^9 ≤ each value ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    vector<vector<ll>> a(r,vector<ll>(c));\n    for(auto& row:a)for(ll& x:row)cin >> x;\n    // TODO: Minimize the sum of cell values on a path from top-left to bottom-right, moving only right or down. Include both endpoints.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3 3\n1 3 1\n1 5 1\n4 2 1\n",
+          "expected": "7"
+        },
+        {
+          "input": "2 2\n-4 -5\n2 -3\n",
+          "expected": "-12"
+        },
+        {
+          "input": "1 3\n1000000000 1000000000 1000000000\n",
+          "expected": "3000000000"
+        }
+      ]
+    },
+    {
+      "id": "dp-triangle-minimum-path",
+      "title": "Triangle — minimum path sum",
+      "level": "Intermediate",
+      "description": "Find the minimum sum from the top of a triangular array to any cell in the final row. From (i,j) move to (i+1,j) or (i+1,j+1).",
+      "contract": "Read n followed by n rows; row i (0-indexed) has i+1 values. Print the minimum path sum. 1 ≤ n ≤ 500; −10^9 ≤ each value ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<vector<ll>> a(n);\n    for(int i=0;i<n;++i){\n        a[i].resize(i+1);\n        for(ll& x:a[i])cin >> x;\n    }\n    // TODO: Find the minimum sum from the top of a triangular array to any cell in the final row. From (i,j) move to (i+1,j) or (i+1,j+1).\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4\n2\n3 4\n6 5 7\n4 1 8 3\n",
+          "expected": "11"
+        },
+        {
+          "input": "1\n-10\n",
+          "expected": "-10"
+        },
+        {
+          "input": "3\n1\n2 -4\n10 10 -9\n",
+          "expected": "-12"
+        }
+      ]
+    },
+    {
+      "id": "dp-minimum-falling-path",
+      "title": "Minimum falling path sum",
+      "level": "Intermediate",
+      "description": "Choose a starting column in the top row of a square matrix and reach any bottom-row column. Each step moves one row down and changes column by −1, 0, or +1 within bounds. Minimize the sum of visited values.",
+      "contract": "Read n followed by n rows of n integers. Print the minimum falling path sum. 1 ≤ n ≤ 500; −10^9 ≤ each value ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<vector<ll>> a(n,vector<ll>(n));\n    for(auto& row:a)for(ll& x:row)cin >> x;\n    // TODO: Choose a starting column in the top row of a square matrix and reach any bottom-row column. Each step moves one row down and changes column by −1, 0, or +1 within bounds. Minimize the sum of visited values.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "3\n2 1 3\n6 5 4\n7 8 9\n",
+          "expected": "13"
+        },
+        {
+          "input": "2\n-19 57\n-40 -5\n",
+          "expected": "-59"
+        },
+        {
+          "input": "1\n1000000000\n",
+          "expected": "1000000000"
+        }
+      ]
+    },
+    {
+      "id": "dp-cherry-pickup-2",
+      "title": "Cherry pickup II — two-robot grid DP",
+      "level": "Advanced",
+      "description": "Two robots start at (0,0) and (0,c−1). On each step both descend one row with independent column changes −1, 0, or +1 within bounds. Maximize the sum collected from visited cells, counting a shared cell once. Both must reach the bottom row.",
+      "contract": "Read r and c followed by r rows of c integer cell values. Print the maximum total collection. 1 ≤ r,c ≤ 70; −10^9 ≤ each value ≤ 10^9.",
+      "starter": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    vector<vector<ll>> a(r,vector<ll>(c));\n    for(auto& row:a)for(ll& x:row)cin >> x;\n    // TODO: Two robots start at (0,0) and (0,c−1). On each step both descend one row with independent column changes −1, 0, or +1 within bounds. Maximize the sum collected from visited cells, counting a shared cell once. Both must reach the bottom row.\n    return 0;\n}\n",
+      "samples": [
+        {
+          "input": "4 3\n3 1 1\n2 5 1\n1 5 5\n2 1 1\n",
+          "expected": "24"
+        },
+        {
+          "input": "3 1\n5\n-8\n4\n",
+          "expected": "1"
+        },
+        {
+          "input": "2 2\n-3 -7\n-5 -2\n",
+          "expected": "-12"
+        }
+      ]
+    }
+  ],
+  "editorials": {
+    "dp-ninjas-training": {
+      "module": "dp",
+      "sourcePath": "19_DP/2_DP_2D_3D_Grids/7_NinjasTraining.cpp",
+      "statement": "Choose exactly one of three activities each day, never repeating the previous day’s activity, to maximize total points.",
+      "input": "Read n followed by n rows of three activity scores.",
+      "output": "Print the maximum total score.",
+      "constraints": "0 ≤ n ≤ 100,000; −10^9 ≤ each value ≤ 10^9. For n=0 print 0.",
+      "examples": [
+        {
+          "input": "3\n10 40 70\n20 50 80\n30 60 90\n",
+          "expected": "210",
+          "explanation": "Choose activities 3, 2, 3 to earn 70+50+90."
+        },
+        {
+          "input": "2\n-7 -2 -9\n-3 -8 -6\n",
+          "expected": "-5",
+          "explanation": "Choose activity 2 then 1; a task must be completed daily."
+        },
+        {
+          "input": "0\n",
+          "expected": "0",
+          "explanation": "No training days means zero total points."
+        }
+      ],
+      "hints": [
+        "Use a state ending at a particular activity, not one global best score.",
+        "If today is activity t, yesterday can be either of the other two activities."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "dp[d][t] is the best score through day d ending in activity t.",
+          "steps": [
+            "Identify the base: dp[0][t]=points[0][t] (empty schedule gives 0).",
+            "For each unseen state, take points[d][t]+max(dp[d−1][u]) over u≠t.",
+            "Cache its result and return max of the last day states"
+          ],
+          "time": "O(n)",
+          "space": "O(n) plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "dp[d][t] is the best score through day d ending in activity t.",
+          "steps": [
+            "Initialize states using dp[0][t]=points[0][t] (empty schedule gives 0).",
+            "Fill the table in increasing day order; take points[d][t]+max(dp[d−1][u]) over u≠t.",
+            "Return max of the last day states."
+          ],
+          "time": "O(n)",
+          "space": "O(n)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Three ending-activity scores from yesterday suffice; store a separate three-entry next layer.",
+          "steps": [
+            "Initialize the boundary layer according to the base case.",
+            "Traverse in increasing day order, calculating each next layer from valid dependencies.",
+            "Retain only the necessary layer(s); return max of the last day states"
+          ],
+          "time": "O(n)",
+          "space": "O(1) DP space"
+        }
+      ],
+      "dryRun": [
+        "Day 1 ends with scores [10,40,70].",
+        "Day 2 ends with [90,120,120].",
+        "Day 3 ends with [150,180,210]; maximum 210."
+      ],
+      "mistakes": [
+        "Do not greedily choose the largest available activity each day.",
+        "Do not allow skipping a day when scores are negative.",
+        "Update all three states before replacing the old row."
+      ],
+      "prerequisites": [
+        "1D DP",
+        "Maximum recurrence",
+        "State design"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<vector<ll>> a(n,vector<ll>(3));\n    for(auto& row:a)for(ll& x:row)cin >> x;\n    if(n==0){cout << 0;return 0;}\n    vector<ll> prev=a[0],cur(3);\n    for(int d=1;d<n;++d){\n        for(int t=0;t<3;++t)\n            cur[t]=a[d][t]+max(prev[(t+1)%3],prev[(t+2)%3]);\n        prev.swap(cur);\n    }\n    cout << *max_element(prev.begin(),prev.end());\n    return 0;\n}\n",
+      "sourceCaution": "Uses three ending-activity states instead of the source four forbidden-activity states. Signed scores and no-skipping are explicitly supported."
+    },
+    "dp-unique-paths": {
+      "module": "dp",
+      "sourcePath": "19_DP/2_DP_2D_3D_Grids/8_UniquePath.cpp",
+      "statement": "Count paths from the top-left to bottom-right of an r by c grid using only moves one cell right or down.",
+      "input": "Read two integers r and c.",
+      "output": "Print the number of paths modulo 1,000,000,007.",
+      "constraints": "1 ≤ r,c ≤ 500; r·c ≤ 250,000.",
+      "examples": [
+        {
+          "input": "3 7\n",
+          "expected": "28",
+          "explanation": "Two down and six right moves can be interleaved in C(8,2)=28 ways."
+        },
+        {
+          "input": "1 5\n",
+          "expected": "1",
+          "explanation": "Only the horizontal route is possible."
+        },
+        {
+          "input": "20 20\n",
+          "expected": "345263555",
+          "explanation": "C(38,19)=35345263800; reduce modulo 1,000,000,007."
+        }
+      ],
+      "hints": [
+        "The last move into a cell is from above or from the left.",
+        "The starting cell contributes one empty path. Apply modulo after each sum."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "dp[i][j] counts paths ending at cell (i,j).",
+          "steps": [
+            "Identify the base: dp[0][0]=1; nonexistent predecessors contribute 0.",
+            "For each unseen state, add the valid top and left counts modulo 1,000,000,007.",
+            "Cache its result and return dp[r−1][c−1]"
+          ],
+          "time": "O(rc)",
+          "space": "O(rc) plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "dp[i][j] counts paths ending at cell (i,j).",
+          "steps": [
+            "Initialize states using dp[0][0]=1; nonexistent predecessors contribute 0.",
+            "Fill the table in row-major order; add the valid top and left counts modulo 1,000,000,007.",
+            "Return dp[r−1][c−1]."
+          ],
+          "time": "O(rc)",
+          "space": "O(rc)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "A rolling vector holds the previous row above the current cell and the updated current row to its left.",
+          "steps": [
+            "Initialize the boundary layer according to the base case.",
+            "Traverse in row-major order, calculating each next layer from valid dependencies.",
+            "Retain only the necessary layer(s); return dp[r−1][c−1]"
+          ],
+          "time": "O(rc)",
+          "space": "O(c) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For a 3×3 grid, row 0 is [1,1,1].",
+        "Row 1 becomes [1,2,3].",
+        "Row 2 becomes [1,3,6]; six paths."
+      ],
+      "mistakes": [
+        "Do not count diagonal moves.",
+        "Do not start the first cell at zero.",
+        "Avoid unbounded 32-bit path counts; reduce each state modulo M."
+      ],
+      "prerequisites": [
+        "Grid indexing",
+        "Counting recurrence",
+        "Modulo arithmetic"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    constexpr ll M=1000000007;\n    vector<ll> dp(c,0);\n    dp[0]=1;\n    for(int i=0;i<r;++i)\n        for(int j=1;j<c;++j)dp[j]=(dp[j]+dp[j-1])%M;\n    cout << dp.back();\n    return 0;\n}\n",
+      "sourceCaution": "Original source uses int counts with overflow risk. The arena explicitly requests modulo 1,000,000,007 for large grids; small answers are unchanged."
+    },
+    "dp-unique-paths-obstacles": {
+      "module": "dp",
+      "sourcePath": "19_DP/2_DP_2D_3D_Grids/9_UniquePaths2.cpp",
+      "statement": "Count top-left to bottom-right paths moving only right or down through open cells. Cells marked 1 are blocked; cells marked 0 are open.",
+      "input": "Read r and c followed by r rows of c binary entries.",
+      "output": "Print the number of paths modulo 1,000,000,007.",
+      "constraints": "1 ≤ r,c ≤ 500; r·c ≤ 250,000. Entries are 0 or 1.",
+      "examples": [
+        {
+          "input": "3 3\n0 0 0\n0 1 0\n0 0 0\n",
+          "expected": "2",
+          "explanation": "The middle obstacle leaves only the outer perimeter routes."
+        },
+        {
+          "input": "1 1\n1\n",
+          "expected": "0",
+          "explanation": "The start and end are both blocked."
+        },
+        {
+          "input": "1 4\n0 0 0 0\n",
+          "expected": "1",
+          "explanation": "All four cells are open and there is only one route."
+        }
+      ],
+      "hints": [
+        "Reset the path count of a blocked cell to zero, even if it had many paths from above.",
+        "Use 1 at the start only if the start is open."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "dp[i][j] counts legal paths ending at (i,j).",
+          "steps": [
+            "Identify the base: blocked cells have count 0; an open start has count 1.",
+            "For each unseen state, for other open cells add valid top and left counts modulo M.",
+            "Cache its result and return the destination count"
+          ],
+          "time": "O(rc)",
+          "space": "O(rc) plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "dp[i][j] counts legal paths ending at (i,j).",
+          "steps": [
+            "Initialize states using blocked cells have count 0; an open start has count 1.",
+            "Fill the table in row-major order; for other open cells add valid top and left counts modulo M.",
+            "Return the destination count."
+          ],
+          "time": "O(rc)",
+          "space": "O(rc)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Maintain dp[j] as the old above count until updated, while dp[j−1] is the new left count.",
+          "steps": [
+            "Initialize the boundary layer according to the base case.",
+            "Traverse in row-major order, calculating each next layer from valid dependencies.",
+            "Retain only the necessary layer(s); return the destination count"
+          ],
+          "time": "O(rc)",
+          "space": "O(c) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For the sample, the first row is [1,1,1].",
+        "The middle row is [1,0,1] because the center is blocked.",
+        "The final row is [1,1,2]; the answer is 2."
+      ],
+      "mistakes": [
+        "Do not propagate through blocked cells.",
+        "Do not assume either endpoint is open.",
+        "In one-row DP, reset dp[j] to zero on every obstacle."
+      ],
+      "prerequisites": [
+        "Unique paths",
+        "Obstacle handling",
+        "Rolling DP"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    vector<vector<ll>> a(r,vector<ll>(c));\n    for(auto& row:a)for(ll& x:row)cin >> x;\n    constexpr ll M=1000000007;\n    vector<ll> dp(c,0);\n    dp[0]=1;\n    for(int i=0;i<r;++i){\n        for(int j=0;j<c;++j){\n            if(a[i][j]==1)dp[j]=0;\n            else if(j>0)dp[j]=(dp[j]+dp[j-1])%M;\n        }\n    }\n    cout << dp.back();\n    return 0;\n}\n",
+      "sourceCaution": "Uses the source’s 0=open, 1=blocked convention. Counts are explicitly modulo 1,000,000,007 rather than overflowing int."
+    },
+    "dp-minimum-path-sum": {
+      "module": "dp",
+      "sourcePath": "19_DP/2_DP_2D_3D_Grids/10_MinimumPathSum.cpp",
+      "statement": "Minimize the sum of cell values on a path from top-left to bottom-right, moving only right or down. Include both endpoints.",
+      "input": "Read r and c followed by the r by c grid.",
+      "output": "Print the smallest possible sum.",
+      "constraints": "1 ≤ r,c ≤ 500; r·c ≤ 250,000. −10^9 ≤ each value ≤ 10^9.",
+      "examples": [
+        {
+          "input": "3 3\n1 3 1\n1 5 1\n4 2 1\n",
+          "expected": "7",
+          "explanation": "Right, right, down, down visits values 1+3+1+1+1."
+        },
+        {
+          "input": "2 2\n-4 -5\n2 -3\n",
+          "expected": "-12",
+          "explanation": "Right then down costs −4−5−3."
+        },
+        {
+          "input": "1 3\n1000000000 1000000000 1000000000\n",
+          "expected": "3000000000",
+          "explanation": "A single row requires all three values; the sum exceeds 32-bit."
+        }
+      ],
+      "hints": [
+        "Choose the minimum accumulated cost from above and left, not the minimum neighboring cell.",
+        "Negative values are valid because the movement graph is acyclic."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "dp[i][j] is the minimum sum of a path ending at (i,j).",
+          "steps": [
+            "Identify the base: dp[0][0]=a[0][0]; first row and column have one predecessor.",
+            "For each unseen state, add a[i][j] to the minimum of valid top and left accumulated sums.",
+            "Cache its result and return dp[r−1][c−1]"
+          ],
+          "time": "O(rc)",
+          "space": "O(rc) plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "dp[i][j] is the minimum sum of a path ending at (i,j).",
+          "steps": [
+            "Initialize states using dp[0][0]=a[0][0]; first row and column have one predecessor.",
+            "Fill the table in row-major order; add a[i][j] to the minimum of valid top and left accumulated sums.",
+            "Return dp[r−1][c−1]."
+          ],
+          "time": "O(rc)",
+          "space": "O(rc)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "One row is sufficient because above is the old dp[j] and left is already updated.",
+          "steps": [
+            "Initialize the boundary layer according to the base case.",
+            "Traverse in row-major order, calculating each next layer from valid dependencies.",
+            "Retain only the necessary layer(s); return dp[r−1][c−1]"
+          ],
+          "time": "O(rc)",
+          "space": "O(c) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For the positive sample, row 0 costs [1,4,5].",
+        "Row 1 costs [2,7,6].",
+        "Row 2 costs [6,8,7]; minimum sum is 7."
+      ],
+      "mistakes": [
+        "Do not use zero for off-grid predecessors.",
+        "Count the starting cell and destination exactly once.",
+        "Use signed 64-bit accumulation; no finite magic penalty is necessary."
+      ],
+      "prerequisites": [
+        "Grid DP",
+        "Shortest path on DAG",
+        "64-bit arithmetic"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    vector<vector<ll>> a(r,vector<ll>(c));\n    for(auto& row:a)for(ll& x:row)cin >> x;\n    vector<ll> dp(c,0);\n    for(int i=0;i<r;++i){\n        for(int j=0;j<c;++j){\n            if(i==0&&j==0)dp[j]=a[i][j];\n            else if(i==0)dp[j]=dp[j-1]+a[i][j];\n            else if(j==0)dp[j]+=a[i][j];\n            else dp[j]=min(dp[j],dp[j-1])+a[i][j];\n        }\n    }\n    cout << dp.back();\n    return 0;\n}\n",
+      "sourceCaution": "Explicit boundary cases replace the source finite invalid-path penalty and support signed cells."
+    },
+    "dp-triangle-minimum-path": {
+      "module": "dp",
+      "sourcePath": "19_DP/2_DP_2D_3D_Grids/11_Triangle.cpp",
+      "statement": "Find the minimum sum from the top of a triangular array to any cell in the final row. From (i,j) move to (i+1,j) or (i+1,j+1).",
+      "input": "Read n followed by n rows; row i (0-indexed) has i+1 values.",
+      "output": "Print the minimum path sum.",
+      "constraints": "1 ≤ n ≤ 500; −10^9 ≤ each value ≤ 10^9.",
+      "examples": [
+        {
+          "input": "4\n2\n3 4\n6 5 7\n4 1 8 3\n",
+          "expected": "11",
+          "explanation": "Follow 2→3→5→1."
+        },
+        {
+          "input": "1\n-10\n",
+          "expected": "-10",
+          "explanation": "A single cell is both the start and finish."
+        },
+        {
+          "input": "3\n1\n2 -4\n10 10 -9\n",
+          "expected": "-12",
+          "explanation": "Follow 1→−4→−9."
+        }
+      ],
+      "hints": [
+        "A state can mean minimum remaining sum from a cell, rather than cost to reach it.",
+        "Both children of every non-bottom cell exist in the next row."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "dp[i][j] is the minimum remaining path cost starting at (i,j).",
+          "steps": [
+            "Identify the base: dp[n−1][j]=a[n−1][j].",
+            "For each unseen state, compute a[i][j]+min(dp[i+1][j],dp[i+1][j+1]).",
+            "Cache its result and return dp[0][0]"
+          ],
+          "time": "O(n²)",
+          "space": "O(n²) plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "dp[i][j] is the minimum remaining path cost starting at (i,j).",
+          "steps": [
+            "Initialize states using dp[n−1][j]=a[n−1][j].",
+            "Fill the table in bottom-to-top row order; compute a[i][j]+min(dp[i+1][j],dp[i+1][j+1]).",
+            "Return dp[0][0]."
+          ],
+          "time": "O(n²)",
+          "space": "O(n²)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Keep the bottom row as dp and overwrite left to right; dp[j+1] is still from the next row.",
+          "steps": [
+            "Initialize the boundary layer according to the base case.",
+            "Traverse in bottom-to-top row order, calculating each next layer from valid dependencies.",
+            "Retain only the necessary layer(s); return dp[0][0]"
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "Start with bottom row [4,1,8,3].",
+        "Row 2 reduces to [7,6,10], then row 1 to [9,10].",
+        "Root is 2+min(9,10)=11."
+      ],
+      "mistakes": [
+        "Do not treat the triangle as an n×n rectangle of zero-padded cells.",
+        "When updating in place from bottom to top, traverse columns in increasing order.",
+        "The final path may terminate at any bottom-row cell."
+      ],
+      "prerequisites": [
+        "Ragged vectors",
+        "Minimum recurrence",
+        "Reverse tabulation"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<vector<ll>> a(n);\n    for(int i=0;i<n;++i){\n        a[i].resize(i+1);\n        for(ll& x:a[i])cin >> x;\n    }\n    vector<ll> dp=a.back();\n    for(int i=n-2;i>=0;--i)\n        for(int j=0;j<=i;++j)dp[j]=a[i][j]+min(dp[j],dp[j+1]);\n    cout << dp[0];\n    return 0;\n}\n"
+    },
+    "dp-minimum-falling-path": {
+      "module": "dp",
+      "sourcePath": "19_DP/2_DP_2D_3D_Grids/12_MinimumFallingPathSum.cpp",
+      "statement": "Choose a starting column in the top row of a square matrix and reach any bottom-row column. Each step moves one row down and changes column by −1, 0, or +1 within bounds. Minimize the sum of visited values.",
+      "input": "Read n followed by n rows of n integers.",
+      "output": "Print the minimum falling path sum.",
+      "constraints": "1 ≤ n ≤ 500; −10^9 ≤ each value ≤ 10^9.",
+      "examples": [
+        {
+          "input": "3\n2 1 3\n6 5 4\n7 8 9\n",
+          "expected": "13",
+          "explanation": "One optimum is 1→5→7."
+        },
+        {
+          "input": "2\n-19 57\n-40 -5\n",
+          "expected": "-59",
+          "explanation": "Start at −19 and descend to −40."
+        },
+        {
+          "input": "1\n1000000000\n",
+          "expected": "1000000000",
+          "explanation": "The only possible path consists of that cell."
+        }
+      ],
+      "hints": [
+        "All top-row columns are valid starting states.",
+        "For each cell consider up-left, up and up-right valid predecessors."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "dp[i][j] is the minimum falling sum ending at (i,j).",
+          "steps": [
+            "Identify the base: dp[0][j]=a[0][j] for all j.",
+            "For each unseen state, add the cell to the minimum cost among valid predecessor columns j−1,j,j+1.",
+            "Cache its result and return the minimum state in the last row"
+          ],
+          "time": "O(n²)",
+          "space": "O(n²) plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "dp[i][j] is the minimum falling sum ending at (i,j).",
+          "steps": [
+            "Initialize states using dp[0][j]=a[0][j] for all j.",
+            "Fill the table in top-to-bottom row order; add the cell to the minimum cost among valid predecessor columns j−1,j,j+1.",
+            "Return the minimum state in the last row."
+          ],
+          "time": "O(n²)",
+          "space": "O(n²)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Use separate previous and current rows so no predecessor is overwritten while still needed.",
+          "steps": [
+            "Initialize the boundary layer according to the base case.",
+            "Traverse in top-to-bottom row order, calculating each next layer from valid dependencies.",
+            "Retain only the necessary layer(s); return the minimum state in the last row"
+          ],
+          "time": "O(n²)",
+          "space": "O(n) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "For the positive sample, day-zero costs are [2,1,3].",
+        "The next row costs [7,6,5].",
+        "The bottom row costs [13,13,14]; return 13."
+      ],
+      "mistakes": [
+        "Check diagonal columns before accessing them.",
+        "Do not restrict start or finish to a corner.",
+        "Avoid in-place row updates that overwrite diagonal predecessors."
+      ],
+      "prerequisites": [
+        "Grid DP",
+        "Three-way transitions",
+        "Rolling rows"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int n;cin >> n;\n    vector<vector<ll>> a(n,vector<ll>(n));\n    for(auto& row:a)for(ll& x:row)cin >> x;\n    vector<ll> prev=a[0],cur(n);\n    for(int i=1;i<n;++i){\n        for(int j=0;j<n;++j){\n            ll best=prev[j];\n            if(j>0)best=min(best,prev[j-1]);\n            if(j+1<n)best=min(best,prev[j+1]);\n            cur[j]=a[i][j]+best;\n        }\n        prev.swap(cur);\n    }\n    cout << *min_element(prev.begin(),prev.end());\n    return 0;\n}\n",
+      "sourceCaution": "Uses only valid predecessors, avoiding finite off-grid sentinels with signed cell values."
+    },
+    "dp-cherry-pickup-2": {
+      "module": "dp",
+      "sourcePath": "19_DP/2_DP_2D_3D_Grids/13_CherryPickup2.cpp",
+      "statement": "Two robots start at (0,0) and (0,c−1). On each step both descend one row with independent column changes −1, 0, or +1 within bounds. Maximize the sum collected from visited cells, counting a shared cell once. Both must reach the bottom row.",
+      "input": "Read r and c followed by r rows of c integer cell values.",
+      "output": "Print the maximum total collection.",
+      "constraints": "1 ≤ r,c ≤ 70; −10^9 ≤ each value ≤ 10^9.",
+      "examples": [
+        {
+          "input": "4 3\n3 1 1\n2 5 1\n1 5 5\n2 1 1\n",
+          "expected": "24",
+          "explanation": "An optimum uses columns (0,2)→(0,1)→(1,2)→(0,1), earning 4+7+10+3."
+        },
+        {
+          "input": "3 1\n5\n-8\n4\n",
+          "expected": "1",
+          "explanation": "Both robots share every cell, counted once: 5−8+4."
+        },
+        {
+          "input": "2 2\n-3 -7\n-5 -2\n",
+          "expected": "-12",
+          "explanation": "The start collects −10; both can share the −2 cell on the next row."
+        }
+      ],
+      "hints": [
+        "Tracking only one robot loses information about shared cells.",
+        "At each state there are at most nine joint moves; skip out-of-range moves.",
+        "Even negative rows must be visited: never use zero as a free invalid route."
+      ],
+      "approaches": [
+        {
+          "name": "Memoized recursion",
+          "idea": "dp[i][j][k] is the maximum remaining collection from row i with robot columns j and k.",
+          "steps": [
+            "Identify the base: the last row equals a[i][j]+(j==k?0:a[i][k]).",
+            "For each unseen state, add current-row reward to the maximum among valid next column pairs.",
+            "Cache its result and return dp[0][0][c−1]"
+          ],
+          "time": "O(rc²) (9 transitions per state)",
+          "space": "O(rc²) plus recursion stack"
+        },
+        {
+          "name": "Bottom-up tabulation",
+          "idea": "dp[i][j][k] is the maximum remaining collection from row i with robot columns j and k.",
+          "steps": [
+            "Initialize states using the last row equals a[i][j]+(j==k?0:a[i][k]).",
+            "Fill the table in bottom-to-top row order; add current-row reward to the maximum among valid next column pairs.",
+            "Return dp[0][0][c−1]."
+          ],
+          "time": "O(rc²) (9 transitions per state)",
+          "space": "O(rc²)"
+        },
+        {
+          "name": "Space-optimized tabulation",
+          "idea": "Only the next row’s c×c layer matters; maintain two c×c layers.",
+          "steps": [
+            "Initialize the boundary layer according to the base case.",
+            "Traverse in bottom-to-top row order, calculating each next layer from valid dependencies.",
+            "Retain only the necessary layer(s); return dp[0][0][c−1]"
+          ],
+          "time": "O(rc²) (9 transitions per state)",
+          "space": "O(c²) auxiliary"
+        }
+      ],
+      "dryRun": [
+        "On the sample last row, state (0,1) has reward 2+1=3; state (0,0) has reward 2.",
+        "For row 2 at columns (1,2), the best suffix is 5+5+3=13.",
+        "For row 1 at (0,1), best suffix is 2+5+13=20. At row 0 (0,2), add 3+1 to obtain 24."
+      ],
+      "mistakes": [
+        "Count coincident cells once, including the initial cell when c=1.",
+        "Explore all nine legal pairs rather than choosing each robot greedily.",
+        "Use signed 64-bit scores and only legal moves; negative values do not justify stopping early."
+      ],
+      "prerequisites": [
+        "3D state design",
+        "Grid DP",
+        "Joint transitions"
+      ],
+      "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <limits>\nusing namespace std;\nusing ll = long long;\n\nint main(){\n    int r,c;cin >> r >> c;\n    vector<vector<ll>> a(r,vector<ll>(c));\n    for(auto& row:a)for(ll& x:row)cin >> x;\n    vector<vector<ll>> next(c,vector<ll>(c)),cur(c,vector<ll>(c));\n    for(int j=0;j<c;++j)for(int k=0;k<c;++k)\n        next[j][k]=a[r-1][j]+(j==k?0:a[r-1][k]);\n    for(int i=r-2;i>=0;--i){\n        for(int j=0;j<c;++j)for(int k=0;k<c;++k){\n            ll best=next[j][k];\n            for(int dj=-1;dj<=1;++dj)for(int dk=-1;dk<=1;++dk){\n                int u=j+dj,v=k+dk;\n                if(u>=0&&u<c&&v>=0&&v<c)best=max(best,next[u][v]);\n            }\n            cur[j][k]=a[i][j]+(j==k?0:a[i][k])+best;\n        }\n        next.swap(cur);\n    }\n    cout << next[0][c-1];\n    return 0;\n}\n",
+      "sourceCaution": "Supports signed rewards beyond the source finite sentinel range. Invalid transitions are excluded, and shared cells including the start are counted once."
+    }
+  }
+}
