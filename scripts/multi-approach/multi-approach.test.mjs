@@ -82,8 +82,8 @@ test('all editorial approaches accounted for; only reviewed mappings get source-
    }
  }
  assert.equal(authored,822)
- assert.equal(mapped,749)
- assert.equal(Object.keys(reviewedApproaches).length,437)
+ assert.equal(mapped,761)
+ assert.equal(Object.keys(reviewedApproaches).length,446)
 })
 test('complexity cautions are source-specific rather than trusting names or comments',()=>{
  const two=lessonApproaches('two-sum',editorials['two-sum'])

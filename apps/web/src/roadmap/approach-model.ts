@@ -3,7 +3,7 @@ import { reviewedApproaches } from './reviewed-approaches'
 export const sourceCommit='009e6e3b07aae942da0d1e125a3a70ccf652648f'
 export type SourceRange={name:string;start:number;end:number}
 export type ReviewedApproach={
- id:string;name:string;sourceName:string;start:number;end:number;time:string;space:string;idea:string;timeWhy:string;spaceWhy:string;note:string;steps?:string[];editorialIndex?:number;helpers?:SourceRange[];relatedUtilities?:SourceRange[];sourceKind?:'definition'|'structure'|'demo';memberOperations?:SourceRange[];relatedOnly?:boolean
+ id:string;name:string;sourceName:string;start:number;end:number;time:string;space:string;idea:string;timeWhy:string;spaceWhy:string;note:string;steps?:string[];editorialIndex?:number;helpers?:SourceRange[];relatedUtilities?:SourceRange[];sourceKind?:'definition'|'structure'|'demo'|'program';memberOperations?:SourceRange[];relatedOnly?:boolean
 }
 export type ApproachOption={
  id:string;name:string;idea:string;steps:string[];time:string;space:string;source?:ReviewedApproach
