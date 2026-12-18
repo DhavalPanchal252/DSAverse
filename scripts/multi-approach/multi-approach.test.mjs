@@ -9,7 +9,7 @@ registerHooks({resolve(s,c,n){
  return n(s,c)
 }})
 const {problems,editorials}=await import('../../apps/web/src/arena/problems.ts')
-const {lessonApproaches,selectedApproach,parseOriginal,sourceLines,sourceUrl,sourceCommit}=await import('../../apps/web/src/roadmap/approach-model.ts')
+const {lessonApproaches,selectedApproach,defaultCodeMode,parseOriginal,sourceLines,sourceUrl,sourceCommit}=await import('../../apps/web/src/roadmap/approach-model.ts')
 const {reviewedApproaches}=await import('../../apps/web/src/roadmap/reviewed-approaches.ts')
 const {formatSolution,sameSolutionTokens,solutionLines}=await import('../../apps/web/src/roadmap/solution-model.ts')
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8')
@@ -71,16 +71,19 @@ test('all editorial approaches accounted for; only reviewed mappings get source-
      assert.ok(r,p.id)
      assert.ok(src.timeWhy&&src.spaceWhy&&src.idea,src.id)
      const excerpt=sourceLines(r.code,src.start,src.end)
-     for(const name of src.sourceName.split(' + '))assert.match(excerpt,new RegExp('\\b'+name+'\\s*\\('))
-     assert.ok(excerpt.trimEnd().endsWith('}'))
+     if(src.sourceKind==='structure'){assert.match(excerpt,new RegExp('\\b(?:struct|class)\\s+'+src.sourceName+'\\s*\\{'));assert.ok(excerpt.trimEnd().endsWith('};'))}
+     else for(const name of src.sourceName.split(' + '))assert.match(excerpt,new RegExp('\\b'+name+'\\s*\\('))
+     if(src.sourceKind==='definition'){assert.match(excerpt,/^class Node\s*\{/);assert.ok(excerpt.trimEnd().endsWith('};'))}
+     else if(src.sourceKind!=='structure')assert.ok(excerpt.trimEnd().endsWith('}'))
      assert.ok(sourceUrl(r.path,src).endsWith('#L'+src.start+'-L'+src.end))
      assert.ok(sameSolutionTokens(excerpt,formatSolution(excerpt)))
-     if(src.editorialIndex!==undefined)assert.deepEqual(o.steps,ed.approaches[src.editorialIndex].steps)
+     if(src.steps)assert.deepEqual(o.steps,src.steps)
+     else if(src.editorialIndex!==undefined)assert.deepEqual(o.steps,ed.approaches[src.editorialIndex].steps)
    }
  }
  assert.equal(authored,822)
- assert.equal(mapped,40)
- assert.equal(Object.keys(reviewedApproaches).length,16)
+ assert.equal(mapped,749)
+ assert.equal(Object.keys(reviewedApproaches).length,437)
 })
 test('complexity cautions are source-specific rather than trusting names or comments',()=>{
  const two=lessonApproaches('two-sum',editorials['two-sum'])

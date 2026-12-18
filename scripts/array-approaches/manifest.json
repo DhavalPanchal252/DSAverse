@@ -1,0 +1,35 @@
+{
+  "files": {
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": "042e3675ca5d4c0ac8c2f7a1b0890baec38a297f3c17dd2e71050767090bf73b",
+      "after": "43314cb7716e19c3bf31598c63c2b602bc85e6085f1d7d26e56891cd136eaa30"
+    },
+    "apps/web/src/roadmap/approach-model.ts": {
+      "before": "996a3328217af48a142a3c0942f86ec05781f13afa2292f314c8b4f293177aef",
+      "after": "d06e139e8493165cc4a30c66ed7fecb3b5bc7261afee1d93dc883052a3d0f3b2"
+    },
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "dc821acaf67eba7d7e536430060b57e29c6848e9c61077436b44823e9a594372",
+      "after": "05b536c231a1aa8927c729dbb74ca25b529bbf72c57e124ec735cde9a3008e6b"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "ebe3501af17b8cb11dc414d48f97aa423d92b90518ab9d079e78e577ea06226c",
+      "after": "343adf5c98367336ac47b2bf9ebd3cd7d676ad23c030886b18be51f7e44c545f"
+    },
+    "scripts/array-approaches/arrays-review.test.mjs": {
+      "before": null,
+      "after": "2a3c6cdcac2f02f9928a44d283377a24373359e3ad8288164a908c4648c3f3da"
+    },
+    "scripts/array-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "9d520b3b89f2a08795f4257bdb4c0d4f443cf842d510a0db949eec8f0894211d"
+    },
+    "scripts/array-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "50f45be7943013a2dbcd8a010e14a9d43c8e337c62aa751fcb496d02c9e67e13"
+    }
+  },
+  "required": {
+    "apps/web/public/approach-sources/arrays.json": "2aaef17dc32284c9a04809e77f5cc86e27a9ba480fb2ab6b9326ebabf346f2a0"
+  }
+}

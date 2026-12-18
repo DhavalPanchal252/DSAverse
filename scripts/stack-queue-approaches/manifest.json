@@ -1,0 +1,39 @@
+{
+  "files": {
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "6f201fcecffd9c2cdc95627a66e8a3ba686d9d4fa062107493fb8c9d339768d2",
+      "after": "c12727973e4c7610a3dca51551d9047df167fc2a430c6e68320038c1475ac9c1"
+    },
+    "apps/web/src/roadmap/approach-model.ts": {
+      "before": "b57335955ec3fb4af37c222f0c76b1d5e0631674d11ea12b59563153ff1a3934",
+      "after": "7827690d7851265b4f712eed3ee6dfede150196c4a9bd9b88159076eff966027"
+    },
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": "05dec60b8440787d0ab0c80eb4d43042c1c064bbb364ceb7923835b108059e91",
+      "after": "63b3380253a310a62a81fdc1a67ab3c8669316ab8cfad1073372901a1635c689"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "1504fa2a3e794a5bf950427d64c3b5673a0644f23cb8b2aaeca5f9d3d79f4b2b",
+      "after": "ce73411ca49259ef327a7631b49ef76c3d4ebf4fed9dd314df675a317eb2718b"
+    },
+    "scripts/stack-queue-approaches/stack-review.test.mjs": {
+      "before": null,
+      "after": "cbf21d3b7b88a7eb8dbc991f8cb970650f59133f2de63aa6abb6f81cfe1afd5e"
+    },
+    "scripts/stack-queue-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "df0525fbc005f7ed2ee05115298e31388999fd6a198eb1bbf807924561079d0c"
+    },
+    "scripts/stack-queue-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "7d4c1f1d01b3b00d24505a92b2ba9d7912244db167b944002fa9c74538dc4842"
+    },
+    "apps/web/src/account/Workspace.tsx": {
+      "before": "c8aa53e76fef93bdfb78315a7b1208289e68cb639825b3132e94001aadee606f",
+      "after": "9920aaeae599b8e966336732e64a850c33ff2a97253168b3acc40ed924da8b90"
+    }
+  },
+  "required": {
+    "apps/web/public/approach-sources/stack-queue.json": "112a5f34086cb3d44a329e379c82882db931493e63bac3ec346954843374dc7e"
+  }
+}

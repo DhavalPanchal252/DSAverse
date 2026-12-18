@@ -10,7 +10,7 @@ const Context=createContext<Workspace|null>(null)
 function storage():Storage{
  try{return window.localStorage}catch{
    // Preserve the live session when storage is denied; ProgressStore reports failures.
-   return {get length(){throw Error('Storage unavailable')},clear(){throw Error('Storage unavailable')},getItem(){throw Error('Storage unavailable')},key(){throw Error('Storage unavailable')},removeItem(){throw Error('Storage unavailable')},setItem(){throw Error('Storage unavailable')}}
+   return {get length():number{throw Error('Storage unavailable')},clear(){throw Error('Storage unavailable')},getItem(){throw Error('Storage unavailable')},key(){throw Error('Storage unavailable')},removeItem(){throw Error('Storage unavailable')},setItem(){throw Error('Storage unavailable')}}
  }
 }
 export function WorkspaceProvider({children}:{children:ReactNode}){

@@ -1,0 +1,39 @@
+{
+  "files": {
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": "43314cb7716e19c3bf31598c63c2b602bc85e6085f1d7d26e56891cd136eaa30",
+      "after": "15f12b73b8db25aef24557b1539d03527189074a5a03c4fa8114a47b59c40325"
+    },
+    "apps/web/src/roadmap/approach-model.ts": {
+      "before": "d06e139e8493165cc4a30c66ed7fecb3b5bc7261afee1d93dc883052a3d0f3b2",
+      "after": "e528964e78b8b7048ad94d67f99b385b15208f040471ce33e120b13c3522dee1"
+    },
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "05b536c231a1aa8927c729dbb74ca25b529bbf72c57e124ec735cde9a3008e6b",
+      "after": "f7f8ce96fde9297ab8a44e398e17ed09cb972f530999b78e5c33782ba3caee5d"
+    },
+    "apps/web/src/arena/problems.ts": {
+      "before": "0691900c4616ded3ea2a491de1cd796959808868667ddecba3c6f80f81df2554",
+      "after": "c93c3685d1ea2f88070396eef036d6c0ba26144a31363cb9d9d4cd2661700fbf"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "343adf5c98367336ac47b2bf9ebd3cd7d676ad23c030886b18be51f7e44c545f",
+      "after": "e7dcc52816348e0f4a1677ba4e21e6b449784e19f5f1b802eb876d5cf68d1deb"
+    },
+    "scripts/binary-search-approaches/binary-review.test.mjs": {
+      "before": null,
+      "after": "18c68edf45df502eeb68a2e7d06c5c60b9aae68a265577e557a968560d830abe"
+    },
+    "scripts/binary-search-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "366769577c5dcf29a1c33832ab6b3685d373440b70bba69a2c0d04d87729f537"
+    },
+    "scripts/binary-search-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "8d88ba4cef185bd0118c1fe2165257df5ab93095a6ba8e31f817f128348b3418"
+    }
+  },
+  "required": {
+    "apps/web/public/approach-sources/binary-search.json": "22d77aefa73e15071ddacfe2c15485f2bc3dc9d758a96a1149cde6cbc8a57861"
+  }
+}

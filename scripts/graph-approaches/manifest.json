@@ -1,0 +1,28 @@
+{
+  "files": {
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "edc27c5a46f8c4e2e71e787e645dece8ab03fb31693adcc6c706fd5d1471c746",
+      "after": "e46c0648ea28a0b6c3dcd782936e0feb5983582035f0b4bcc40a1a067f04a249"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "f6484dddc86472a653807c06ff8b695d939217a6a01a090342eccaeb6149690e",
+      "after": "b651b1bf80e1cf5492ae4d3064d99a1a20e53ee8185556b1c0e536f1562ee2f5"
+    },
+    "scripts/graph-approaches/graph-review.test.mjs": {
+      "before": null,
+      "after": "b4e8c6867745b98f6eec6b47775d494959adc723273aaba91fc0f2eb5b6abc7e"
+    },
+    "scripts/graph-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "f52798f2fe77d22c328022f8ab69cea5fb9174023c3bda0f403cf9058d13addf"
+    },
+    "scripts/graph-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "4b5f990e3e4c7d1d5c9116050641e3d1a323e40c83cb3a19b90931d31baadb73"
+    }
+  },
+  "required": {
+    "apps/web/src/roadmap/approach-model.ts": "a7621ac2b9a8f57b3096dce121e4b4585029be986b4a6c4c957720ae3f588820",
+    "apps/web/public/approach-sources/graphs.json": "cfeaac23984b6489277fa848bd100b353e4f3c806c2bd80cfa0872910f3935b8"
+  }
+}

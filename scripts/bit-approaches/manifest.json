@@ -1,0 +1,35 @@
+{
+  "files": {
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "c12727973e4c7610a3dca51551d9047df167fc2a430c6e68320038c1475ac9c1",
+      "after": "98a7b4788962188269ea9a75f89414fdc008e61f4ce0cf2d133976ee52e19833"
+    },
+    "apps/web/src/roadmap/approach-model.ts": {
+      "before": "7827690d7851265b4f712eed3ee6dfede150196c4a9bd9b88159076eff966027",
+      "after": "0959db75725940569f43a752e1fd53e2898cf813f62e5d97fbf5bbdd4e3bdf1b"
+    },
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": "63b3380253a310a62a81fdc1a67ab3c8669316ab8cfad1073372901a1635c689",
+      "after": "442add9c774260259f0f656987d863eff9897ff9fd1d6c08cd982d4d4abc7907"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "ce73411ca49259ef327a7631b49ef76c3d4ebf4fed9dd314df675a317eb2718b",
+      "after": "d447a1b17c63bc54a90b0e8f1afc9212d32c18930bad71a40f6c313141b86e8d"
+    },
+    "scripts/bit-approaches/bit-review.test.mjs": {
+      "before": null,
+      "after": "2dc72e00bb1b1835f95d769a8f5e7647b633ffc8b400374becfa0ddae0b4237a"
+    },
+    "scripts/bit-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "e269e318c5d900e93d73e4a8de01790e5c8d80fdfb62624d81161259899f9aae"
+    },
+    "scripts/bit-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "95a9b1e2c3eb5cecd12e02c250afaa043fbb0577041d0bf2426edb7ef2b78538"
+    }
+  },
+  "required": {
+    "apps/web/public/approach-sources/bit-manipulation.json": "e8f57f349e85425c40030405ffe77bb8fbcb7bb15ecd028a0e73946ea761eb12"
+  }
+}

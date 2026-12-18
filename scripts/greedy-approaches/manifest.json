@@ -1,0 +1,27 @@
+{
+  "files": {
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "f53584a6403f9ef99b78a2764088378d2516271883e0499d55dfb540e6bbd1da",
+      "after": "21ee91193a7e375f7e70f7ce199f5f04054cb22e46c43009a8b6bb5edbd75ac1"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "679404ab36b852026ffffd2a32134ba0f961ec4261e20fe1c811795fdbd4307f",
+      "after": "e0532e6555faf603cdbe45219184f5e2afd37cf5b2f7c4dda76ab70c0a86694f"
+    },
+    "scripts/greedy-approaches/greedy-review.test.mjs": {
+      "before": null,
+      "after": "f66f46eb02c964236c261e22bdc4a26b3b2e18804af05909b0b5417f43644969"
+    },
+    "scripts/greedy-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "91e235de44163c4a8d109b61b9180963b8caf4bc045fea1e6fe8e51395add341"
+    },
+    "scripts/greedy-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "930ef2d971f96528b106134ad680b3419936716c2de97142876175baa2852990"
+    }
+  },
+  "required": {
+    "apps/web/public/approach-sources/greedy.json": "a0206b0e6bcd29a10b32bba919763a5bc6128f6a7dd403878bd90a9938e4009b"
+  }
+}

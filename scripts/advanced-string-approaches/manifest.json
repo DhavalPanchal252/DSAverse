@@ -1,0 +1,44 @@
+{
+  "files": {
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "a465c17fef94afa324310a05a22c66a18b1fcee327d75ec2427c075355074439",
+      "after": "77f6279f564a934a1e0c35fdca40c9f5e24beb2c65e19fa3b6b9c505eadfe947"
+    },
+    "apps/web/src/roadmap/approach-model.ts": {
+      "before": "e528964e78b8b7048ad94d67f99b385b15208f040471ce33e120b13c3522dee1",
+      "after": "25ec443cb7d64eae763403b1cecf2f4e24dfc90eca567655a19d91eeb6f4385f"
+    },
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": "15f12b73b8db25aef24557b1539d03527189074a5a03c4fa8114a47b59c40325",
+      "after": "c727a1c13c70a6fdd435384cff9fc910a6aacf2467b84f94ad12d5fe9917b1f3"
+    },
+    "apps/web/src/arena/problems.ts": {
+      "before": "abc3bc6571088dcd6b0daa04e98fa9df4a20cff3382b1e7e3146d4530c5e1d0c",
+      "after": "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55"
+    },
+    "scripts/advanced-strings/content.json": {
+      "before": "3d9c8321c2da7b8129441e8590256b0830a9f74a001919758d9a9500b1cdb921",
+      "after": "957d2e2632b8ccd2599bb67ea2042d13b10180a1be42d7fc8f6a1f9d68d2357c"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "506216ef5e5c2a466f721fceedee2f77d09adcc99f6b6ea7b61bd1a016b66b26",
+      "after": "3db658561fec9724840d1134107884117ba5be136de4df59606d7cb19ebb276a"
+    },
+    "scripts/advanced-string-approaches/advanced-review.test.mjs": {
+      "before": null,
+      "after": "9ab877420e5bc6b47b8cde0865d87910b6c7c6a66b615bb3870cb55067fce01a"
+    },
+    "scripts/advanced-string-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "e21304b0c6dcb5b78a8b69c16b30bd316c917d2cb60ad6c7a470c9d7e35e6f9c"
+    },
+    "scripts/advanced-string-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "b4ca0bacb8f5aea21bfb3eed3acea195dfad6dfa4d20e9f3709592fb5736a582"
+    }
+  },
+  "required": {
+    "apps/web/public/approach-sources/advanced-strings.json": "cb2ab9af4d6cc21d1ab44b8d1604c4869599a4a9867237033e69392fa1817cb3",
+    "scripts/advanced-strings/extra-cases.json": "e6a52472e5596512186451a7e4169d965ede06ff5b460ff24592dc2ebc45a416"
+  }
+}

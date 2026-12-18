@@ -1,0 +1,27 @@
+{
+  "files": {
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "21ee91193a7e375f7e70f7ce199f5f04054cb22e46c43009a8b6bb5edbd75ac1",
+      "after": "f358cd234701a51f885d95d58cc520104bf8764715075c398e3ee966b0ad69fc"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "e0532e6555faf603cdbe45219184f5e2afd37cf5b2f7c4dda76ab70c0a86694f",
+      "after": "705504fb4af94009130bee9926bc78cb925e86abfdf2efa819fe5ab6ab57e0ac"
+    },
+    "scripts/tree-approaches/tree-review.test.mjs": {
+      "before": null,
+      "after": "ccb27a50fdfa382be84d1327bbbe3944a6f9cd9097bc7cd84ce8bb26504cf31c"
+    },
+    "scripts/tree-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "cfaca021323be71042eac585092c3e9f147c46c67f3d59593e4d4752fa6295c0"
+    },
+    "scripts/tree-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "12095cf0b5d32edf68957a922a4c92b5f2ab26bc9f56b4f9440dcdc7514b790a"
+    }
+  },
+  "required": {
+    "apps/web/public/approach-sources/binary-trees.json": "72362f3a4f58c376444f04f54bea8aa791f4e10d7c80be6df53e73184e481512"
+  }
+}

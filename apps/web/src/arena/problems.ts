@@ -13167,7 +13167,7 @@ Object.assign(editorials, {
       "Do not confuse strict > with ≥."
     ],
     "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint bound(const vector<int>& a, int k, bool upper) {\n    int l=0, r=static_cast<int>(a.size());\n    while(l<r){\n        int m=l+(r-l)/2;\n        if(a[m]<k || (upper && a[m]==k)) l=m+1;\n        else r=m;\n    }\n    return l;\n}\n\nint main() {\n    int n; cin >> n;\n    vector<int> a(n);\n    for(int& x : a) cin >> x;\n    int k; cin >> k;\n    cout << bound(a,k,false);\n    return 0;\n}\n",
-    "sourceCaution": "The original insert-position file is empty; this is a new lower-bound exercise."
+    "sourceCaution": "The original insert-position file contains only a comment referring to lower_bound; this exercise supplies an independent lower-bound implementation."
   },
   "bs-floor": {
     "module": "binary-search",
@@ -14757,7 +14757,7 @@ Object.assign(editorials, {
       "Do not round to nearest; this contract requires rounding upward."
     ],
     "solution": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <numeric>\n#include <iomanip>\n#include <limits>\nusing namespace std;\n\n\nint main() {\n    int n; long long k; cin>>n>>k;\n    vector<long long> a(n);\n    for(auto& x:a) cin>>x;\n    constexpr long long scale=1000000;\n    long long l=1,r=(a.back()-a.front())*scale;\n    while(l<r){long long d=l+(r-l)/2,needed=0;\n        for(int i=1;i<n;++i){needed+=((a[i]-a[i-1])*scale-1)/d;if(needed>k)break;}\n        if(needed<=k)r=d;else l=d+1;}\n    cout<<l/scale<<'.'<<setw(6)<<setfill('0')<<l%scale;\n    return 0;\n}\n",
-    "sourceCaution": "The original source is empty. This new exercise chooses exact grid rounding for token-based grading."
+    "sourceCaution": "The original gas-station file contains only a comment indicating the topic remains to learn. This independent exercise chooses exact grid rounding for token-based grading."
   },
   "bs-median-two-sorted": {
     "module": "binary-search",
@@ -15641,7 +15641,7 @@ Object.assign(editorials, {
       "Do not return a substring that appears in the middle of a word."
     ],
     "solution": "#include <iostream>\n#include <string>\n#include <vector>\n#include <array>\n#include <algorithm>\n#include <limits>\n#include <cctype>\nusing namespace std;\n\n\nint main() {\n    int n; cin>>n; cin.ignore(numeric_limits<streamsize>::max(),'\\n');\n    vector<string> a(n); for(auto& x:a)getline(cin,x);\n    if(a.empty()){cout<<\"NONE\";return 0;}\n    size_t len=a[0].size();\n    for(int i=1;i<n;++i){\n        len=min(len,a[i].size());size_t j=0;\n        while(j<len&&a[0][j]==a[i][j])++j;\n        len=j;\n    }\n    cout<<(len?a[0].substr(0,len):\"NONE\");\n    return 0;\n}\n",
-    "sourceCaution": "Avoids indexing the shorter sorted endpoint; also supports empty words."
+    "sourceCaution": "Avoids sorting the input and handles n=0 and empty words. For a nonempty correctly sorted vector, the last word cannot be a proper prefix of the first, so the original endpoint comparison encounters any earlier mismatch before the shorter word ends."
   },
   "strings-isomorphic": {
     "module": "strings",
@@ -43555,11 +43555,7 @@ Object.assign(editorials, {
         "idea": "Test each start in one copy.",
         "steps": [
           "Compare b against a cyclically at each offset.",
-          "For successful match compute ceil((offset+",
-          "b",
-          ")/",
-          "a",
-          ").",
+          "For a successful match compute ceil((offset+length(b))/length(a)).",
           "Return smallest result or -1."
         ],
         "time": "O(|a|·|b|)",
@@ -43569,11 +43565,7 @@ Object.assign(editorials, {
         "name": "Verified hash search",
         "idea": "Test at most two candidate repeat counts.",
         "steps": [
-          "Build ceil(",
-          "b",
-          "/",
-          "a",
-          ") copies.",
+          "Build ceil(length(b)/length(a)) copies.",
           "Run verified Rabin–Karp.",
           "If absent append one copy and check again."
         ],
@@ -43585,14 +43577,8 @@ Object.assign(editorials, {
         "idea": "Scan the infinite periodic text up to a finite sufficient limit.",
         "steps": [
           "Build LPS of b.",
-          "Read a[i mod ",
-          "a",
-          "] up to ",
-          "a",
-          "+",
-          "b",
-          "−1 positions.",
-          "Return copy containing the earliest match end."
+          "Read a[i mod length(a)] for at most length(a)+length(b)−1 positions.",
+          "Return the copy count containing the earliest match end."
         ],
         "time": "O(|a|+|b|)",
         "space": "O(|b|)"

@@ -768,11 +768,7 @@
           "idea": "Test each start in one copy.",
           "steps": [
             "Compare b against a cyclically at each offset.",
-            "For successful match compute ceil((offset+",
-            "b",
-            ")/",
-            "a",
-            ").",
+            "For a successful match compute ceil((offset+length(b))/length(a)).",
             "Return smallest result or -1."
           ],
           "time": "O(|a|·|b|)",
@@ -782,11 +778,7 @@
           "name": "Verified hash search",
           "idea": "Test at most two candidate repeat counts.",
           "steps": [
-            "Build ceil(",
-            "b",
-            "/",
-            "a",
-            ") copies.",
+            "Build ceil(length(b)/length(a)) copies.",
             "Run verified Rabin–Karp.",
             "If absent append one copy and check again."
           ],
@@ -798,14 +790,8 @@
           "idea": "Scan the infinite periodic text up to a finite sufficient limit.",
           "steps": [
             "Build LPS of b.",
-            "Read a[i mod ",
-            "a",
-            "] up to ",
-            "a",
-            "+",
-            "b",
-            "−1 positions.",
-            "Return copy containing the earliest match end."
+            "Read a[i mod length(a)] for at most length(a)+length(b)−1 positions.",
+            "Return the copy count containing the earliest match end."
           ],
           "time": "O(|a|+|b|)",
           "space": "O(|b|)"

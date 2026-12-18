@@ -1,0 +1,33 @@
+{
+  "files": {
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "f7f8ce96fde9297ab8a44e398e17ed09cb972f530999b78e5c33782ba3caee5d",
+      "after": "a465c17fef94afa324310a05a22c66a18b1fcee327d75ec2427c075355074439"
+    },
+    "apps/web/src/arena/problems.ts": {
+      "before": "c93c3685d1ea2f88070396eef036d6c0ba26144a31363cb9d9d4cd2661700fbf",
+      "after": "abc3bc6571088dcd6b0daa04e98fa9df4a20cff3382b1e7e3146d4530c5e1d0c"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "e7dcc52816348e0f4a1677ba4e21e6b449784e19f5f1b802eb876d5cf68d1deb",
+      "after": "506216ef5e5c2a466f721fceedee2f77d09adcc99f6b6ea7b61bd1a016b66b26"
+    },
+    "scripts/strings-approaches/strings-review.test.mjs": {
+      "before": null,
+      "after": "02c90eccb894eac8743290afbf5c87631c746bfb5d2a24afdc1196f7b9150397"
+    },
+    "scripts/strings-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "83c81f81138af0dfe3fb231cce6b9ff1bea8ad7221597368dc4e4964a0949bd1"
+    },
+    "scripts/strings-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "94bef3be2d2395e7c63f46f0784d749a82d853be1642692daa53eabdcbed1411"
+    }
+  },
+  "required": {
+    "apps/web/public/approach-sources/strings.json": "6afaa6468ac0f615fd04a37c42385d7ba7484aae6dcc6a92fcbb6cbd356a84ed",
+    "apps/web/src/roadmap/approach-model.ts": "e528964e78b8b7048ad94d67f99b385b15208f040471ce33e120b13c3522dee1",
+    "apps/web/src/roadmap/LessonPage.tsx": "15f12b73b8db25aef24557b1539d03527189074a5a03c4fa8114a47b59c40325"
+  }
+}

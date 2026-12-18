@@ -10,7 +10,7 @@ import { adjacentLessonTab, lessonNavigation, lessonTabs, tokenizeCpp } from './
 import type { LessonTab } from './lesson-model'
 import type { SheetRow } from './model'
 import { formatSolution, solutionLines } from './solution-model'
-import { lessonApproaches, selectedApproach, parseOriginal, sourceLines, sourceUrl } from './approach-model'
+import { lessonApproaches, selectedApproach, defaultCodeMode, sharedHelperSelections, relatedUtilitySelections, memberOperationSelections, isCommentOnlySource, parseOriginal, sourceLines, sourceUrl } from './approach-model'
 import type { ApproachOption, OriginalSource, SourceRange } from './approach-model'
 import './lesson-page.css'
 
@@ -90,9 +90,9 @@ function EditorialContent({editorial,options,onSolution}:{editorial:Editorial;op
  return <>
    <Section id="lesson-approaches" title="Approaches">
      <div className="lesson-approaches">{options.map(approach=><article className="lesson-approach" key={approach.id}>
-       <div className="lesson-approach-heading"><h3>{approach.name}</h3><small>{approach.source?'GitHub implementation':'Editorial method'}</small></div>
+       <div className="lesson-approach-heading"><h3>{approach.name}</h3><small>{approach.source?(approach.source.sourceKind==='definition'?'GitHub node definition':approach.source.sourceKind==='structure'?'GitHub data structure':approach.source.sourceKind==='demo'?'GitHub demonstration':'GitHub implementation'):'Editorial method'}</small></div>
        <ApproachAnalysis approach={approach}/>
-       <button className="lesson-approach-link" type="button" onClick={()=>onSolution(approach.id)}>View {approach.source?'implementation':'solution options'} <LessonIcon name="arrow"/></button>
+       <button className="lesson-approach-link" type="button" onClick={()=>onSolution(approach.id)}>View {approach.source?(approach.source.sourceKind==='definition'?'definition':approach.source.sourceKind==='structure'?'data structure':approach.source.sourceKind==='demo'?'demonstration':'implementation'):'solution options'} <LessonIcon name="arrow"/></button>
      </article>)}</div>
      <p className="lesson-note-text">Auxiliary space excludes input storage unless stated otherwise. GitHub implementation notes describe the original code, not the Arena contract.</p>
    </Section>
@@ -173,12 +173,12 @@ function SolutionContent({problemId,editorial,options,approach,onApproach}:{prob
      </article>
    </Section>}
    <Section id="lesson-solution" title="C++ solution">
-     <SourceCodePanel key={approach?.id??'reference'} source={source} approach={approach} editorial={editorial} onRetry={()=>setRetry(n=>n+1)}/>
+     <SourceCodePanel key={approach?.id??'reference'} source={source} approach={approach} options={options} editorial={editorial} onRetry={()=>setRetry(n=>n+1)}/>
    </Section>
    {options.length>1&&<Section id="lesson-approach-comparison" title="Compare approaches">
      <div className="lesson-comparison-scroll" tabIndex={0} aria-label="Approach complexity comparison">
        <table className="lesson-comparison"><thead><tr><th scope="col">Approach</th><th scope="col">Time</th><th scope="col">Auxiliary space</th></tr></thead><tbody>
-         {options.map(option=><tr key={option.id} className={option.id===approach?.id?'is-current':undefined}><th scope="row"><button type="button" className="lesson-approach-link" onClick={()=>{onApproach(option.id);document.getElementById('lesson-approach-selector')?.scrollIntoView({block:'start',behavior:'auto'});document.getElementById('lesson-approach-selector')?.focus({preventScroll:true})}}>{option.name}</button><small>{option.source?'GitHub implementation':'Editorial method'}</small></th><td>{option.time}</td><td>{option.space}</td></tr>)}
+         {options.map(option=><tr key={option.id} className={option.id===approach?.id?'is-current':undefined}><th scope="row"><button type="button" className="lesson-approach-link" onClick={()=>{onApproach(option.id);document.getElementById('lesson-approach-selector')?.scrollIntoView({block:'start',behavior:'auto'});document.getElementById('lesson-approach-selector')?.focus({preventScroll:true})}}>{option.name}</button><small>{option.source?(option.source.sourceKind==='definition'?'GitHub node definition':option.source.sourceKind==='structure'?'GitHub data structure':option.source.sourceKind==='demo'?'GitHub demonstration':'GitHub implementation'):'Editorial method'}</small></th><td>{option.time}</td><td>{option.space}</td></tr>)}
        </tbody></table>
      </div>
      <p className="lesson-note-text">Compare assumptions, input copies and correctness notes before choosing a method.</p>
@@ -186,14 +186,22 @@ function SolutionContent({problemId,editorial,options,approach,onApproach}:{prob
  </>
 }
 
-function SourceCodePanel({source,approach,editorial,onRetry}:{source:SourceState;approach:ApproachOption|undefined;editorial:Editorial;onRetry:()=>void}){
- const [mode,setMode]=useState<'source'|'reference'>(editorial.sourcePath?'source':'reference')
+function SourceCodePanel({source,approach,options,editorial,onRetry}:{source:SourceState;approach:ApproachOption|undefined;options:ApproachOption[];editorial:Editorial;onRetry:()=>void}){
+ const [mode,setMode]=useState<'source'|'reference'>(()=>defaultCodeMode(editorial.sourcePath,approach,options))
  const [selection,setSelection]=useState(approach?.source?'matched':'full')
  const original=source.kind==='ready'?source.source:undefined
  const mapped=approach?.source
  const range:SourceRange|undefined=selection==='matched'&&mapped?{name:mapped.sourceName,start:mapped.start,end:mapped.end}:selection.startsWith('function-')?original?.functions[Number(selection.slice(9))]:undefined
  const rangeValid=range&&original&&range.start>=1&&range.end>=range.start&&range.end<=original.code.split('\n').length
  const linked=!!(mapped&&range&&rangeValid&&range.start===mapped.start&&range.end===mapped.end)
+ const helperOptions=sharedHelperSelections(original,mapped)
+ const utilityOptions=relatedUtilitySelections(original,mapped)
+ const memberOptions=memberOperationSelections(original,mapped)
+ const memberSelected=!!(rangeValid&&memberOptions.some(m=>m.fn.start===range?.start&&m.fn.end===range?.end))
+ const helperIndexes=new Set([...helperOptions,...utilityOptions,...memberOptions].map(h=>h.index))
+ const selectedHelper=!!(rangeValid&&helperOptions.some(h=>h.fn.start===range?.start&&h.fn.end===range?.end))
+ const selectedUtility=!!(rangeValid&&utilityOptions.some(h=>h.fn.start===range?.start&&h.fn.end===range?.end))
+ const otherFunctions=original?.functions.map((fn,index)=>({fn,index})).filter(({fn,index})=>!(mapped&&fn.start===mapped.start&&fn.end===mapped.end)&&!helperIndexes.has(index))??[]
  return <>
    {editorial.sourcePath&&<div className="lesson-code-modes" role="group" aria-label="Code source">
      <button type="button" aria-pressed={mode==='source'} onClick={()=>setMode('source')}>GitHub source</button>
@@ -208,12 +216,15 @@ function SourceCodePanel({source,approach,editorial,onRetry}:{source:SourceState
      </div>
      <label className="lesson-source-picker">Source selection
        <select value={selection} onChange={e=>setSelection(e.target.value)}>
-         {mapped&&<option value="matched">{mapped.sourceName} (reviewed mapping)</option>}
+         {mapped&&<option value="matched">{mapped.sourceName} ({mapped.sourceKind==='definition'?'reviewed definition':mapped.sourceKind==='structure'?'reviewed data structure':mapped.sourceKind==='demo'?'reviewed demonstration':'reviewed mapping'})</option>}
          <option value="full">Full original file</option>
-         {!!original.functions.length&&<optgroup label="Detected functions and helpers">{original.functions.map((fn,i)=>mapped&&fn.start===mapped.start&&fn.end===mapped.end?null:<option key={i} value={`function-${i}`}>{fn.name} · lines {fn.start}–{fn.end}</option>)}</optgroup>}
+         {!!memberOptions.length&&<optgroup label="Member operations">{memberOptions.map(({fn,index})=><option key={index} value={`function-${index}`}>{fn.name} · lines {fn.start}–{fn.end}</option>)}</optgroup>}
+         {!!helperOptions.length&&<optgroup label="Required helpers for this approach">{helperOptions.map(({fn,index})=><option key={index} value={`function-${index}`}>{fn.name} · lines {fn.start}–{fn.end}</option>)}</optgroup>}
+         {!!utilityOptions.length&&<optgroup label="Related original utilities">{utilityOptions.map(({fn,index})=><option key={index} value={`function-${index}`}>{fn.name} · lines {fn.start}–{fn.end}</option>)}</optgroup>}
+         {!!otherFunctions.length&&<optgroup label="Other detected functions and helpers">{otherFunctions.map(({fn,index})=><option key={index} value={`function-${index}`}>{fn.name} · lines {fn.start}–{fn.end}</option>)}</optgroup>}
        </select>
      </label>
-     {linked?<p className="lesson-note-text">Exact original excerpt, lines {range!.start}–{range!.end}. Excerpts may require helpers from the full source; they are not automatically Arena-ready.</p>:<p className="lesson-note-text">Original repository code. The selected editorial complexity is not mapped to this code selection. Detected function names alone do not establish correctness or complexity.</p>}
+     {isCommentOnlySource(original.code)?<p className="lesson-source-note">The original file contains comments only, not a C++ implementation. Choose Practice reference for runnable code.</p>:linked?<p className="lesson-note-text">Exact original excerpt, lines {range!.start}–{range!.end}. {mapped?.sourceKind==='demo'?'This original main function is a fixed demonstration, not a parameterized Arena solution. Choose Practice reference for the input/output contract.':memberOptions.length>0?'Use Source selection to inspect individual member operations; the analysis covers the whole data structure.':helperOptions.length>0?<>Use Source selection to inspect {helperOptions.map(h=>h.fn.name).join(', ')}; the analysis includes their costs. Use Full original file for any global constants and the driver.</>:'Excerpts may require helpers from the full source; they are not automatically Arena-ready.'}</p>:memberSelected?<p className="lesson-note-text">Member of the selected data structure. See the complete class for state, constructors and operation dependencies; the analysis distinguishes each operation’s cost.</p>:selectedHelper?<p className="lesson-note-text">Required helper for the selected implementation. The displayed complexity describes the complete method, including its helper calls.</p>:selectedUtility?<p className="lesson-note-text">Related utility, not a required call in this implementation. The displayed complexity belongs to the selected approach, not this standalone utility.</p>:<p className="lesson-note-text">Original repository code. The selected editorial complexity is not mapped to this code selection. Detected function names alone do not establish correctness or complexity.</p>}
      {range&&!rangeValid?<p role="alert">This source range is unavailable. Select the full original file.</p>:original.code.length===0?<p className="lesson-source-note">The original GitHub file is empty. Use the practice reference.</p>:<SolutionCodeViewer key={selection} code={rangeValid?sourceLines(original.code,range!.start,range!.end):original.code} firstLine={rangeValid?range!.start:1}/>}
    </>}
  </>

@@ -1,0 +1,27 @@
+{
+  "files": {
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "aab06ea17c15c9674b3a6388bd0d00f130a9e74cb68197246ca8a496efbf6345",
+      "after": "f53584a6403f9ef99b78a2764088378d2516271883e0499d55dfb540e6bbd1da"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "3b6221aaae06fbfd6f3e60b4b7044e9b9c0f1ff08929e1a95c7bdc9d887dd3b4",
+      "after": "679404ab36b852026ffffd2a32134ba0f961ec4261e20fe1c811795fdbd4307f"
+    },
+    "scripts/heap-approaches/heap-review.test.mjs": {
+      "before": null,
+      "after": "421ec962022ed34837bddb0ad89463fbbe671f8a12522d35a1103aeca2a91293"
+    },
+    "scripts/heap-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "d78b7ca26bd7a2d2811c3547c52ee990e5ef3ece9284d74f24e3b90748ae19c3"
+    },
+    "scripts/heap-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "f50f1e521b48720db563caeacd19a012590d6d098ae360996218d78a4e988f98"
+    }
+  },
+  "required": {
+    "apps/web/public/approach-sources/heaps.json": "be170c547bb0da496679b30c68eca816aa3b10a70c6df48ffd54a269c71407a0"
+  }
+}
