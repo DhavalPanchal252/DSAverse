@@ -1,0 +1,60 @@
+{
+  "version": "53.3.24",
+  "files": {
+    "README_MILESTONE_53_3_24.md": {
+      "before": null,
+      "after": "8c05b8647f79fee261a803f052e8269e51131c10b3651ee28ae26ed7da00fc6b"
+    },
+    "apps/web/src/roadmap/approach-model.ts": {
+      "before": "aec516e2733bdb1c6dc097f48cf30e11ec2d34e0d970091b2c3518f6de80adb1",
+      "after": "30bc990517465cf2526d1d15e1776f3e8a55cdcb84dd88fea1db3af392a938e9"
+    },
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": "442add9c774260259f0f656987d863eff9897ff9fd1d6c08cd982d4d4abc7907",
+      "after": "ecfa4c89de1a1e80c0ed769f7eb56d1cdc9bb10f24f1aab59afa49d8064f0099"
+    },
+    "scripts/array-approaches/arrays-review.test.mjs": {
+      "before": "2a3c6cdcac2f02f9928a44d283377a24373359e3ad8288164a908c4648c3f3da",
+      "after": "b6041de62f727eb59c983225afd3c3b5ed70838c5a31fea41f72558d9f4d85fd"
+    },
+    "scripts/curriculum-audit/curriculum-audit.test.mjs": {
+      "before": null,
+      "after": "bd8bfe8cc85a75944030e351702e610c841b671e5481d122902d6caedba2ced9"
+    },
+    "scripts/curriculum-audit/native-reference-check.mjs": {
+      "before": null,
+      "after": "5f27d16d8b8c11945d7b22adc7008c6a697501de3e3608a70abab9a5b6727edd"
+    }
+  },
+  "required": {
+    "apps/web/src/arena/problems.ts": "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55",
+    "apps/web/src/roadmap/reviewed-approaches.ts": "d73451b62761d272d12ff6a4c22d38f55c9e642d99615c4f172e2f1f6459596b",
+    "apps/web/src/roadmap/solution-model.ts": "25d67f32317d5333f2dd50a1c24e51e3d4968d8c4cc34d63f396d7d7b235efda",
+    "apps/web/src/roadmap/lesson-model.ts": "41fca6e8f14f5db0eb1b1365f2e9ccf3d644ec2d5f3d15dbf50891c04fc3855a",
+    "apps/web/src/roadmap/RoadmapSheet.tsx": "cd40cdfe5040131c83fc7677fe9b12cd3ccaa4c750dc00062273e1159722b102",
+    "apps/web/src/roadmap/lesson-page.css": "f6294e0d896cb08aaeb306199e5b3fa8fc199b99c0a9060ecb6777b72e7dc729",
+    "scripts/multi-approach/multi-approach.test.mjs": "672efbf1dd170ac962cb26291d34d01ca83d3990606ba164207a2579b00e2631",
+    "scripts/binary-search-approaches/binary-review.test.mjs": "18c68edf45df502eeb68a2e7d06c5c60b9aae68a265577e557a968560d830abe",
+    "scripts/advanced-strings/all-source-map.json": "0528574bd03ece12149f98f74101280d4d1f80dc421a0c096f486c7b86c1089e",
+    "apps/web/public/approach-sources/advanced-strings.json": "cb2ab9af4d6cc21d1ab44b8d1604c4869599a4a9867237033e69392fa1817cb3",
+    "apps/web/public/approach-sources/arrays.json": "2aaef17dc32284c9a04809e77f5cc86e27a9ba480fb2ab6b9326ebabf346f2a0",
+    "apps/web/public/approach-sources/basics.json": "80864c76dd738a572ad210da8d23431c7405330cb2646bfb070b187cbe2dec1a",
+    "apps/web/public/approach-sources/binary-search.json": "22d77aefa73e15071ddacfe2c15485f2bc3dc9d758a96a1149cde6cbc8a57861",
+    "apps/web/public/approach-sources/binary-trees.json": "72362f3a4f58c376444f04f54bea8aa791f4e10d7c80be6df53e73184e481512",
+    "apps/web/public/approach-sources/bit-manipulation.json": "e8f57f349e85425c40030405ffe77bb8fbcb7bb15ecd028a0e73946ea761eb12",
+    "apps/web/public/approach-sources/bst.json": "4f62ced92b871d90980b4903dc1ee50eed377cd19e04fb1e3a4229eae8afc524",
+    "apps/web/public/approach-sources/dp.json": "5e95d9caedc16990062c8913d2089ef101b40b2d1cb1dba5d92101ce6dbf6570",
+    "apps/web/public/approach-sources/graphs.json": "cfeaac23984b6489277fa848bd100b353e4f3c806c2bd80cfa0872910f3935b8",
+    "apps/web/public/approach-sources/greedy.json": "a0206b0e6bcd29a10b32bba919763a5bc6128f6a7dd403878bd90a9938e4009b",
+    "apps/web/public/approach-sources/hashing.json": "d38ae1987d8ef0af0373e606fbc8e2293e1a727ad5779ef9b57f6f80c2e55076",
+    "apps/web/public/approach-sources/heaps.json": "be170c547bb0da496679b30c68eca816aa3b10a70c6df48ffd54a269c71407a0",
+    "apps/web/public/approach-sources/linked-lists.json": "91ec9f5af6e3052267fa32c6310991eef73a37227f52bd7146ccb7ab457d7824",
+    "apps/web/public/approach-sources/maths.json": "2d5ada2ccab192991d10974481c2c32d3360a6029ba1e7cf9d95559b9245fd0d",
+    "apps/web/public/approach-sources/recursion.json": "da8a7ddfe034c37daad8ebcb30a9ed96372c3de5651ba751c5534b7192a74fed",
+    "apps/web/public/approach-sources/sliding-window.json": "604f46a2ff0b6cdeca2ec07204b5f056116c42946638fbfa09d8326bf80cd968",
+    "apps/web/public/approach-sources/sorting.json": "40b05706c8b6b4c96a9e0ecd374e6cf25c66b270b5c0e4d8162f64de577f23e1",
+    "apps/web/public/approach-sources/stack-queue.json": "112a5f34086cb3d44a329e379c82882db931493e63bac3ec346954843374dc7e",
+    "apps/web/public/approach-sources/stl.json": "916c71b62ba4b0818f5af44b2d21b70f3715889a9a5d63d24dfd5bfb25505cf7",
+    "apps/web/public/approach-sources/strings.json": "6afaa6468ac0f615fd04a37c42385d7ba7484aae6dcc6a92fcbb6cbd356a84ed"
+  }
+}

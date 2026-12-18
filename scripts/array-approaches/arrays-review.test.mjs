@@ -91,7 +91,7 @@ test('unmatched editorial choices in reviewed lessons default to independent ref
  for(const p of lessons){
   const ed=editorials[p.id],options=lessonApproaches(p.id,ed)
   for(const option of options){
-   const expected=!ed.sourcePath||(!option.source&&options.some(x=>x.source))?'reference':'source'
+   const expected=ed.sourcePath&&option.source?'source':'reference'
    assert.equal(defaultCodeMode(ed.sourcePath,option,options),expected)
   }
  }

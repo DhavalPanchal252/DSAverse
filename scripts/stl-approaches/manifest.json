@@ -1,0 +1,37 @@
+{
+  "version": "53.3.22",
+  "files": {
+    "README_MILESTONE_53_3_22.md": {
+      "before": null,
+      "after": "adda40c810a479ee0033629e2dc41bfef8fec1bcc923a27d0bf46b6b7a8e9a13"
+    },
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "5268e1b23b18982420856291f04cbc6474927326572df42f38564b9e9d84d69e",
+      "after": "d7fe1ca15fa1e6b1a7407df7b8159bb96723ec55f981e85786c6daf13cae9c78"
+    },
+    "scripts/stl-approaches/stl-review.test.mjs": {
+      "before": null,
+      "after": "36d8b38b5bffb4ec0bf5f74fb0796dc06286262e35ba164a7db0fd30af8eb3aa"
+    },
+    "scripts/stl-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "0d2b027a70dd2374b520ce8ff9f309b7fb22c9ba1a06f0c6b9495e53799efd5c"
+    },
+    "scripts/stl-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "3d33de1441c73c1a91f04fcee3e58092c48a0826f41644e2e08ca321a72e7014"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "9d3ad2ce12ba9f521ad7f0c5b61b3055187b93b38dcf34712f1d5c4d8b7cd6c7",
+      "after": "907423269b2b6a48e9acf99d771733777ecf1e8f9146b87578bf2a9cef07c8dc"
+    }
+  },
+  "required": {
+    "apps/web/src/arena/problems.ts": "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55",
+    "apps/web/src/roadmap/approach-model.ts": "aec516e2733bdb1c6dc097f48cf30e11ec2d34e0d970091b2c3518f6de80adb1",
+    "apps/web/public/approach-sources/stl.json": "916c71b62ba4b0818f5af44b2d21b70f3715889a9a5d63d24dfd5bfb25505cf7",
+    "scripts/stl/content.json": "6f9354364908d69348085ded5738307cf2351476cc30d35d04be10447238f7ad",
+    "scripts/stl/stl.test.mjs": "491683a6ff6dcf3dad2297f86397d2188ef942423b731acaa429611d85c2eb4c",
+    "scripts/advanced-strings/all-source-map.json": "0528574bd03ece12149f98f74101280d4d1f80dc421a0c096f486c7b86c1089e"
+  }
+}

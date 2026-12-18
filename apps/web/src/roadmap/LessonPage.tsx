@@ -10,8 +10,8 @@ import { adjacentLessonTab, lessonNavigation, lessonTabs, tokenizeCpp } from './
 import type { LessonTab } from './lesson-model'
 import type { SheetRow } from './model'
 import { formatSolution, solutionLines } from './solution-model'
-import { lessonApproaches, selectedApproach, defaultCodeMode, sharedHelperSelections, relatedUtilitySelections, memberOperationSelections, isCommentOnlySource, parseOriginal, sourceLines, sourceUrl } from './approach-model'
-import type { ApproachOption, OriginalSource, SourceRange } from './approach-model'
+import { lessonApproaches, selectedApproach, defaultCodeMode, exceptionalSourceAudit, sharedHelperSelections, relatedUtilitySelections, memberOperationSelections, isCommentOnlySource, parseOriginal, sourceLines, sourceUrl } from './approach-model'
+import type { ApproachOption, ExceptionalSourceAudit, OriginalSource, SourceRange } from './approach-model'
 import './lesson-page.css'
 
 const tabLabels:Record<LessonTab,string>={statement:'Statement',hints:'Hints',editorial:'Editorial',solution:'Solution'}
@@ -86,7 +86,11 @@ function ApproachAnalysis({approach}:{approach:ApproachOption}){
  </>
 }
 
-function EditorialContent({editorial,options,onSolution}:{editorial:Editorial;options:ApproachOption[];onSolution:(id?:string)=>void}){
+function SourceAuditNotice({audit}:{audit:ExceptionalSourceAudit}){
+ return <div className="lesson-source-note"><p className="lesson-prose"><strong>{audit.title}.</strong> {audit.detail}</p></div>
+}
+
+function EditorialContent({editorial,options,audit,onSolution}:{editorial:Editorial;options:ApproachOption[];audit:ExceptionalSourceAudit|undefined;onSolution:(id?:string)=>void}){
  return <>
    <Section id="lesson-approaches" title="Approaches">
      <div className="lesson-approaches">{options.map(approach=><article className="lesson-approach" key={approach.id}>
@@ -98,7 +102,7 @@ function EditorialContent({editorial,options,onSolution}:{editorial:Editorial;op
    </Section>
    <Section id="lesson-dry-run" title="Dry run"><ol className="lesson-step-list lesson-dry-run">{editorial.dryRun.map((step,i)=><li key={i}>{step.includes('\n')?<><span>{step.slice(0,step.indexOf('\n'))}</span><pre tabIndex={0} className="lesson-dry-code">{step.slice(step.indexOf('\n')+1)}</pre></>:step}</li>)}</ol></Section>
    <Section id="lesson-mistakes" title="Common mistakes"><ul className="lesson-mistakes">{editorial.mistakes.map((mistake,i)=><li key={i}>{mistake}</li>)}</ul></Section>
-   {editorial.sourceCaution&&<Section id="lesson-source-notes" title="Original source notes"><div className="lesson-source-note"><p className="lesson-prose">{editorial.sourceCaution}</p></div></Section>}
+   {(audit||editorial.sourceCaution)&&<Section id="lesson-source-notes" title="Original source notes">{audit?<SourceAuditNotice audit={audit}/>:<div className="lesson-source-note"><p className="lesson-prose">{editorial.sourceCaution}</p></div>}</Section>}
    <div className="lesson-editorial-end"><button className="btn secondary" type="button" onClick={()=>onSolution()}>View C++ solution <LessonIcon name="arrow"/></button></div>
  </>
 }
@@ -173,7 +177,7 @@ function SolutionContent({problemId,editorial,options,approach,onApproach}:{prob
      </article>
    </Section>}
    <Section id="lesson-solution" title="C++ solution">
-     <SourceCodePanel key={approach?.id??'reference'} source={source} approach={approach} options={options} editorial={editorial} onRetry={()=>setRetry(n=>n+1)}/>
+     <SourceCodePanel key={approach?.id??'reference'} source={source} approach={approach} options={options} editorial={editorial} audit={exceptionalSourceAudit(problemId)} onRetry={()=>setRetry(n=>n+1)}/>
    </Section>
    {options.length>1&&<Section id="lesson-approach-comparison" title="Compare approaches">
      <div className="lesson-comparison-scroll" tabIndex={0} aria-label="Approach complexity comparison">
@@ -186,7 +190,7 @@ function SolutionContent({problemId,editorial,options,approach,onApproach}:{prob
  </>
 }
 
-function SourceCodePanel({source,approach,options,editorial,onRetry}:{source:SourceState;approach:ApproachOption|undefined;options:ApproachOption[];editorial:Editorial;onRetry:()=>void}){
+function SourceCodePanel({source,approach,options,editorial,audit,onRetry}:{source:SourceState;approach:ApproachOption|undefined;options:ApproachOption[];editorial:Editorial;audit:ExceptionalSourceAudit|undefined;onRetry:()=>void}){
  const [mode,setMode]=useState<'source'|'reference'>(()=>defaultCodeMode(editorial.sourcePath,approach,options))
  const [selection,setSelection]=useState(approach?.source?'matched':'full')
  const original=source.kind==='ready'?source.source:undefined
@@ -208,13 +212,14 @@ function SourceCodePanel({source,approach,options,editorial,onRetry}:{source:Sou
      <button type="button" aria-pressed={mode==='reference'} onClick={()=>setMode('reference')}>Practice reference</button>
    </div>}
    {mode==='reference'?<>
+     {audit&&<SourceAuditNotice audit={audit}/>}
      <p className="lesson-note-text">Runnable reference for the Arena input/output contract. It is not a separate implementation of every approach.</p>
      <SolutionCodeViewer key="practice-reference" code={editorial.solution} initialView="formatted"/>
    </>:source.kind==='loading'?<p className="lesson-note-text" role="status">Loading pinned GitHub source…</p>:source.kind==='error'?<div className="lesson-source-note" role="status"><p>Original source could not be loaded. The practice reference is still available.</p><button className="btn secondary" onClick={onRetry} type="button">Retry</button></div>:!original?<p className="lesson-note-text">No GitHub source for this lesson.</p>:<>
      <div className="lesson-source-meta">
        <span title={original.path}>{original.path}</span><a href={sourceUrl(original.path,rangeValid?range:undefined)} target="_blank" rel="noopener noreferrer">Open on GitHub <LessonIcon name="external"/></a>
      </div>
-     <label className="lesson-source-picker">Source selection
+     {original.code.length>0&&!isCommentOnlySource(original.code)&&<label className="lesson-source-picker">Source selection
        <select value={selection} onChange={e=>setSelection(e.target.value)}>
          {mapped&&<option value="matched">{mapped.sourceName} ({mapped.sourceKind==='definition'?'reviewed definition':mapped.sourceKind==='structure'?'reviewed data structure':mapped.sourceKind==='demo'?'reviewed demonstration':'reviewed mapping'})</option>}
          <option value="full">Full original file</option>
@@ -223,18 +228,18 @@ function SourceCodePanel({source,approach,options,editorial,onRetry}:{source:Sou
          {!!utilityOptions.length&&<optgroup label="Related original utilities">{utilityOptions.map(({fn,index})=><option key={index} value={`function-${index}`}>{fn.name} · lines {fn.start}–{fn.end}</option>)}</optgroup>}
          {!!otherFunctions.length&&<optgroup label="Other detected functions and helpers">{otherFunctions.map(({fn,index})=><option key={index} value={`function-${index}`}>{fn.name} · lines {fn.start}–{fn.end}</option>)}</optgroup>}
        </select>
-     </label>
-     {isCommentOnlySource(original.code)?<p className="lesson-source-note">The original file contains comments only, not a C++ implementation. Choose Practice reference for runnable code.</p>:linked?<p className="lesson-note-text">Exact original excerpt, lines {range!.start}–{range!.end}. {mapped?.sourceKind==='demo'?'This original main function is a fixed demonstration, not a parameterized Arena solution. Choose Practice reference for the input/output contract.':memberOptions.length>0?'Use Source selection to inspect individual member operations; the analysis covers the whole data structure.':helperOptions.length>0?<>Use Source selection to inspect {helperOptions.map(h=>h.fn.name).join(', ')}; the analysis includes their costs. Use Full original file for any global constants and the driver.</>:'Excerpts may require helpers from the full source; they are not automatically Arena-ready.'}</p>:memberSelected?<p className="lesson-note-text">Member of the selected data structure. See the complete class for state, constructors and operation dependencies; the analysis distinguishes each operation’s cost.</p>:selectedHelper?<p className="lesson-note-text">Required helper for the selected implementation. The displayed complexity describes the complete method, including its helper calls.</p>:selectedUtility?<p className="lesson-note-text">Related utility, not a required call in this implementation. The displayed complexity belongs to the selected approach, not this standalone utility.</p>:<p className="lesson-note-text">Original repository code. The selected editorial complexity is not mapped to this code selection. Detected function names alone do not establish correctness or complexity.</p>}
-     {range&&!rangeValid?<p role="alert">This source range is unavailable. Select the full original file.</p>:original.code.length===0?<p className="lesson-source-note">The original GitHub file is empty. Use the practice reference.</p>:<SolutionCodeViewer key={selection} code={rangeValid?sourceLines(original.code,range!.start,range!.end):original.code} firstLine={rangeValid?range!.start:1}/>}
+     </label>}
+     {original.code.length===0?null:isCommentOnlySource(original.code)?<>{audit?<SourceAuditNotice audit={audit}/>:<p className="lesson-source-note">The original file contains comments only, not a C++ implementation.</p>}<p className="lesson-note-text">Choose Practice reference for runnable code.</p></>:linked?<p className="lesson-note-text">Exact original excerpt, lines {range!.start}–{range!.end}. {mapped?.sourceKind==='demo'?'This original main function is a fixed demonstration, not a parameterized Arena solution. Choose Practice reference for the input/output contract.':memberOptions.length>0?'Use Source selection to inspect individual member operations; the analysis covers the whole data structure.':helperOptions.length>0?<>Use Source selection to inspect {helperOptions.map(h=>h.fn.name).join(', ')}; the analysis includes their costs. Use Full original file for any global constants and the driver.</>:'Excerpts may require helpers from the full source; they are not automatically Arena-ready.'}</p>:memberSelected?<p className="lesson-note-text">Member of the selected data structure. See the complete class for state, constructors and operation dependencies; the analysis distinguishes each operation’s cost.</p>:selectedHelper?<p className="lesson-note-text">Required helper for the selected implementation. The displayed complexity describes the complete method, including its helper calls.</p>:selectedUtility?<p className="lesson-note-text">Related utility, not a required call in this implementation. The displayed complexity belongs to the selected approach, not this standalone utility.</p>:<p className="lesson-note-text">Original repository code. The selected editorial complexity is not mapped to this code selection. Detected function names alone do not establish correctness or complexity.</p>}
+     {range&&!rangeValid?<p role="alert">This source range is unavailable. Select the full original file.</p>:original.code.length===0?<>{audit?<SourceAuditNotice audit={audit}/>:<p className="lesson-source-note">The original GitHub file is empty.</p>}<p className="lesson-note-text">Choose Practice reference for runnable code.</p></>:<SolutionCodeViewer key={selection} code={rangeValid?sourceLines(original.code,range!.start,range!.end):original.code} firstLine={rangeValid?range!.start:1}/>}
    </>}
  </>
 }
 
-function LessonContents({tab,editorial}:{tab:LessonTab;editorial:Editorial}){
+function LessonContents({tab,editorial,audit}:{tab:LessonTab;editorial:Editorial;audit:ExceptionalSourceAudit|undefined}){
  const links=tab==='statement'?
    [['lesson-statement','Problem statement'],['lesson-prerequisites','Prerequisites'],['lesson-input','Input format'],['lesson-output','Output format'],['lesson-constraints','Constraints'],['lesson-examples','Examples']]:
    tab==='hints'?[['lesson-hints','Progressive hints']]:
-   [['lesson-approaches','Approaches'],['lesson-dry-run','Dry run'],['lesson-mistakes','Common mistakes'],...(editorial.sourceCaution?[['lesson-source-notes','Original source notes']]:[])]
+   [['lesson-approaches','Approaches'],['lesson-dry-run','Dry run'],['lesson-mistakes','Common mistakes'],...(audit||editorial.sourceCaution?[['lesson-source-notes','Original source notes']]:[])]
  return <nav className="lesson-contents" aria-label="On this page"><h2>On this page</h2>{links.map(([id,title])=><a key={id} href={`#${id}`}>{title}</a>)}</nav>
 }
 
@@ -250,6 +255,7 @@ function LessonNeighbor({row,direction}:{row:SheetRow|undefined;direction:'previ
 export function LessonPage({problem,editorial,initialTab:tab,initialApproach,onTabChange}:{problem:Problem;editorial:Editorial;initialTab:LessonTab;initialApproach:string|null;onTabChange:(tab:LessonTab,approach?:string)=>void}){
  const options=useMemo(()=>lessonApproaches(problem.id,editorial),[problem.id,editorial])
  const approach=selectedApproach(options,initialApproach)
+ const audit=exceptionalSourceAudit(problem.id)
  const {sheet,state,loading,storageError}=useLearning()
  const location=useLocation()
  const {store}=useWorkspace()
@@ -313,7 +319,7 @@ export function LessonPage({problem,editorial,initialTab:tab,initialApproach,onT
            {lessonTabs.map(t=><button type="button" key={t} role="tab" ref={node=>{tabRefs.current[t]=node}} id={`${labelId}-tab-${t}`} aria-controls={`${labelId}-panel-${t}`} aria-selected={tab===t} tabIndex={tab===t?0:-1} onClick={()=>activate(t)} onKeyDown={event=>onTabKey(event,t)}>{tabLabels[t]}{t==='hints'&&<span className="lesson-tab-count">{editorial.hints.length}</span>}</button>)}
          </div>
          {lessonTabs.map(t=><div key={t} id={`${labelId}-panel-${t}`} role="tabpanel" aria-labelledby={`${labelId}-tab-${t}`} hidden={tab!==t} tabIndex={tab===t?0:undefined} className="lesson-tab-panel">
-           {tab===t&&(t==='statement'?<Statement editorial={editorial}/>:t==='hints'?<Hints editorial={editorial}/>:t==='editorial'?<EditorialContent editorial={editorial} options={options} onSolution={id=>activateAndFocus('solution',id)}/>:<SolutionContent problemId={problem.id} editorial={editorial} options={options} approach={approach} onApproach={id=>activate('solution',id)}/>)}
+           {tab===t&&(t==='statement'?<Statement editorial={editorial}/>:t==='hints'?<Hints editorial={editorial}/>:t==='editorial'?<EditorialContent editorial={editorial} options={options} audit={audit} onSolution={id=>activateAndFocus('solution',id)}/>:<SolutionContent problemId={problem.id} editorial={editorial} options={options} approach={approach} onApproach={id=>activate('solution',id)}/>)}
          </div>)}
        </div>
        {(navigation.previous?.problemId||navigation.next?.problemId)&&<nav className="lesson-neighbors" aria-label="Adjacent lessons">
@@ -322,7 +328,7 @@ export function LessonPage({problem,editorial,initialTab:tab,initialApproach,onT
        </nav>}
      </div>
      {(tab!=='solution'||hasResources)&&<aside className="lesson-rail">
-       {tab!=='solution'&&<LessonContents tab={tab} editorial={editorial}/>}
+       {tab!=='solution'&&<LessonContents tab={tab} editorial={editorial} audit={audit}/>}
        {hasResources&&<div className="lesson-resources"><h2>Study resources</h2>
          {resources.youtube&&<a href={resources.youtube} target="_blank" rel="noopener noreferrer" aria-label="Watch explanation on YouTube (opens in a new tab)"><LessonIcon name="play"/><span>YouTube explanation</span><LessonIcon name="external"/></a>}
          {resources.practice&&<a href={resources.practice.url} target="_blank" rel="noopener noreferrer" aria-label={`Practice on ${resources.practice.platform==='leetcode'?'LeetCode':'GeeksforGeeks'}${resources.practice.premium?' (Premium may be required)':''} (opens in a new tab)`}><LessonIcon name="code"/><span>{resources.practice.platform==='leetcode'?'LeetCode':'GeeksforGeeks'}{resources.practice.premium&&<small>Premium may be required</small>}</span><LessonIcon name="external"/></a>}

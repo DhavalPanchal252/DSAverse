@@ -3,12 +3,37 @@ import { reviewedApproaches } from './reviewed-approaches'
 export const sourceCommit='009e6e3b07aae942da0d1e125a3a70ccf652648f'
 export type SourceRange={name:string;start:number;end:number}
 export type ReviewedApproach={
- id:string;name:string;sourceName:string;start:number;end:number;time:string;space:string;idea:string;timeWhy:string;spaceWhy:string;note:string;steps?:string[];editorialIndex?:number;helpers?:SourceRange[];relatedUtilities?:SourceRange[];sourceKind?:'definition'|'structure'|'demo';memberOperations?:SourceRange[];relatedOnly?:boolean
+ id:string;name:string;sourceName:string;start:number;end:number;time:string;space:string;idea:string;timeWhy:string;spaceWhy:string;note:string;steps?:string[];editorialIndex?:number;helpers?:SourceRange[];relatedUtilities?:SourceRange[];sourceKind?:'definition'|'structure'|'demo'|'program';memberOperations?:SourceRange[];relatedOnly?:boolean
 }
 export type ApproachOption={
  id:string;name:string;idea:string;steps:string[];time:string;space:string;source?:ReviewedApproach
 }
 export type OriginalSource={path:string;sha:string;code:string;functions:SourceRange[]}
+// These are audited source exceptions, not selectable original implementations.
+export type ExceptionalSourceAudit={
+ kind:'no-source'|'empty'|'comment-only';path:string|null;sha:string|null;title:string;detail:string
+}
+export const exceptionalSourceAudits:Readonly<Record<string,ExceptionalSourceAudit>>={
+ 'array-sum':{
+  kind:'no-source',path:null,sha:null,title:'Independent Practice lesson',
+  detail:'This lesson has no pinned GitHub source path. The single-pass reference streams values into a running total; it is authored for Practice, not an original repository implementation.'
+ },
+ 'arrays-recursive-bubble-review':{
+  kind:'empty',path:'07_Arrays/6_bubble_recursion.cpp',sha:'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391',title:'Original source is empty',
+  detail:'The pinned file has zero bytes. This is an independent recursive bubble-sort review of the Sorting module: the reference bubbles a maximum to the right, recurses on a shorter prefix and stops early when no swaps occur.'
+ },
+ 'bs-insert-position':{
+  kind:'comment-only',path:'08_Binary_Search/4_searchInsertPosition.cpp',sha:'40383455ccc992dc29c5eb4d4ca7f8682fde9fc6',title:'Original contains comments only',
+  detail:'The original describes searching a distinct sorted array and refers to lower_bound without implementing it. The independent Practice reference finds the first index with value >= k, including duplicates, empty arrays and the past-the-end index n.'
+ },
+ 'bs-gas-stations':{
+  kind:'comment-only',path:'08_Binary_Search/25_minimizeMaxDistancetoGasStation.cpp',sha:'cd2caf2ff36e99c78751ddeb3c1c140dd2f99b69',title:'Original contains comments only',
+  detail:'The pinned comment records a topic still to learn. The independent Practice reference searches integer millionths for the first feasible maximum gap, rounding upward to exactly six decimal places, not to the nearest decimal.'
+ }
+}
+export function exceptionalSourceAudit(id:string):ExceptionalSourceAudit|undefined{
+ return Object.hasOwn(exceptionalSourceAudits,id)?exceptionalSourceAudits[id]:undefined
+}
 export function lessonApproaches(id:string,editorial:Editorial):ApproachOption[]{
  const reviewed=reviewedApproaches[id]??[]
  // Retain unmatched authored methods, including methods not implemented in the original source.
@@ -34,10 +59,10 @@ export function selectedApproach(options:ApproachOption[],id:string|null):Approa
  return options[0]
 }
 export function defaultCodeMode(sourcePath:string|null,approach:ApproachOption|undefined,options:ApproachOption[]):'source'|'reference'{
- // A reviewed lesson's unmatched editorial method must not default to an unrelated original function.
- if(!sourcePath)return 'reference'
- if(approach?.source)return 'source'
- return options.some(a=>!!a.source)?'reference':'source'
+ // Only a selected, reviewed original implementation opens in source mode.
+ // Independent methods and the four audited source exceptions open the Practice reference.
+ if(!sourcePath||!approach?.source)return 'reference'
+ return options.some(option=>option.id===approach.id&&option.source===approach.source)?'source':'reference'
 }
 // Helper ranges are separate from the primary excerpt so that unrelated variants
 // between a helper and selected implementation are never included in "matched".

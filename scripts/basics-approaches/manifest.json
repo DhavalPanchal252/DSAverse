@@ -1,0 +1,38 @@
+{
+  "version": "53.3.23",
+  "files": {
+    "README_MILESTONE_53_3_23.md": {
+      "before": null,
+      "after": "c5880505595007e46bfe33bd42d5ecbe5170b1688206f2eb05d0d30903e8f737"
+    },
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "d7fe1ca15fa1e6b1a7407df7b8159bb96723ec55f981e85786c6daf13cae9c78",
+      "after": "d73451b62761d272d12ff6a4c22d38f55c9e642d99615c4f172e2f1f6459596b"
+    },
+    "scripts/basics-approaches/basics-review.test.mjs": {
+      "before": null,
+      "after": "b5c6a8edbaba01bd605ec2c3d7320770354687919ce298a122354886be3fb7bc"
+    },
+    "scripts/basics-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "57c64ab350740386d7119bf010803df0da56aa049a4db80fc26caf41691f52b3"
+    },
+    "scripts/basics-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "0c2069d561b1feb703dee62adb66ce9f58e8545f23d3edc460b62821f3265643"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "907423269b2b6a48e9acf99d771733777ecf1e8f9146b87578bf2a9cef07c8dc",
+      "after": "672efbf1dd170ac962cb26291d34d01ca83d3990606ba164207a2579b00e2631"
+    }
+  },
+  "required": {
+    "apps/web/src/arena/problems.ts": "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55",
+    "apps/web/src/roadmap/approach-model.ts": "aec516e2733bdb1c6dc097f48cf30e11ec2d34e0d970091b2c3518f6de80adb1",
+    "apps/web/public/approach-sources/basics.json": "80864c76dd738a572ad210da8d23431c7405330cb2646bfb070b187cbe2dec1a",
+    "scripts/basics/content.json": "f5e5e3a245d9caf3fea11fdabc5ab22922909288c728a547ff39ce766323a32d",
+    "scripts/basics/pattern-cases.json": "c5b4b162762b110c6c900048aead80f09f4e1cf5435dd7b634705d66e73c1842",
+    "scripts/basics/basics.test.mjs": "0d8485b8bdca064052d21c168e34c6cd6e75aea0727fd5c26e99d28653b1feaa",
+    "scripts/advanced-strings/all-source-map.json": "0528574bd03ece12149f98f74101280d4d1f80dc421a0c096f486c7b86c1089e"
+  }
+}

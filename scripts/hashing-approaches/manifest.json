@@ -1,0 +1,37 @@
+{
+  "version": "53.3.21",
+  "files": {
+    "README_MILESTONE_53_3_21.md": {
+      "before": null,
+      "after": "c641e36cdf92a8aae6c9fa539801952a4d2240478f9b4d2284c429b105b2ed5c"
+    },
+    "apps/web/src/roadmap/reviewed-approaches.ts": {
+      "before": "6ac250e958ca72dd244561d0ac7240b17b2c94611a069866b479967d4bed5f90",
+      "after": "5268e1b23b18982420856291f04cbc6474927326572df42f38564b9e9d84d69e"
+    },
+    "scripts/hashing-approaches/hashing-review.test.mjs": {
+      "before": null,
+      "after": "8b77217ce13d642ff204f6f2fd8cb1ceb4480d55fd92e9a7606f80cc090a43d9"
+    },
+    "scripts/hashing-approaches/native-original-check.mjs": {
+      "before": null,
+      "after": "15a3edd71b8e4dd8d1a3669ac61c6690506901804fa33c97be4a3d5ba215a28a"
+    },
+    "scripts/hashing-approaches/native-reference-check.mjs": {
+      "before": null,
+      "after": "1792ff880d52274b4943a457690426b416f39dd6fc2220214192d04eed259148"
+    },
+    "scripts/multi-approach/multi-approach.test.mjs": {
+      "before": "055749f773a534155e607ee6eab7dec3a6a483b18b25e0a44360b372b6e1f1de",
+      "after": "9d3ad2ce12ba9f521ad7f0c5b61b3055187b93b38dcf34712f1d5c4d8b7cd6c7"
+    }
+  },
+  "required": {
+    "apps/web/src/arena/problems.ts": "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55",
+    "apps/web/src/roadmap/approach-model.ts": "aec516e2733bdb1c6dc097f48cf30e11ec2d34e0d970091b2c3518f6de80adb1",
+    "apps/web/public/approach-sources/hashing.json": "d38ae1987d8ef0af0373e606fbc8e2293e1a727ad5779ef9b57f6f80c2e55076",
+    "scripts/hash-sort/content.json": "f0826c48321485b8ee10b809412fd70ccef2e7b3ad87d53a046f080a27a8ee67",
+    "scripts/hash-sort/hash-sort.test.mjs": "86a3d6441cc22e4fbe0e396a05b5525590c2a47c4ccd7a4d277144607ec56458",
+    "scripts/advanced-strings/all-source-map.json": "0528574bd03ece12149f98f74101280d4d1f80dc421a0c096f486c7b86c1089e"
+  }
+}

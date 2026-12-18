@@ -17740,5 +17740,1558 @@ export const reviewedApproaches: Record<string, ReviewedApproach[]> = {
       "note": "Unstable due to nonadjacent exchanges. The practice reference skips self-swaps and uses vector storage instead of the nonstandard VLA in the original driver.",
       "editorialIndex": 0
     }
+  ],
+  "maths-count-digits": [
+    {
+      "id": "source-main",
+      "name": "Original program — repeated division",
+      "sourceName": "main",
+      "start": 4,
+      "end": 18,
+      "time": "Θ(d) for nonzero n; Θ(1) for zero",
+      "space": "Θ(1) auxiliary",
+      "idea": "Repeatedly divide the signed integer by ten and count removed digits.",
+      "steps": [
+        "Start count at zero and read the signed integer.",
+        "While n is nonzero, take its remainder, increment count, and divide n by ten.",
+        "Print count after the remaining integer reaches zero."
+      ],
+      "timeWhy": "Every division removes a decimal digit from a nonzero integer; the loop never runs for zero.",
+      "spaceWhy": "Only fixed-width input, count and remainder variables are allocated.",
+      "note": "The original prints 0 for input 0, whereas zero has one decimal digit. Signed division truncates toward zero, so negative values, including INT_MIN, need no abs conversion. Use the independent Practice reference for the full contract.",
+      "sourceKind": "program",
+      "relatedOnly": true
+    }
+  ],
+  "maths-reverse-number": [
+    {
+      "id": "source-main",
+      "name": "Original program — checked signed reversal",
+      "sourceName": "main",
+      "start": 4,
+      "end": 21,
+      "time": "O(d) worst case",
+      "space": "Θ(1) auxiliary",
+      "idea": "Append signed decimal remainders to a 32-bit accumulator only when the next multiplication and addition fit.",
+      "steps": [
+        "Initialize rev to zero and take n % 10 from the remaining signed input.",
+        "Divide n by ten and guard against crossing either signed 32-bit boundary before appending the digit.",
+        "Append rev*10+digit, then print rev when no digits remain."
+      ],
+      "timeWhy": "Each completed iteration removes one decimal digit; an overflow guard can terminate earlier.",
+      "spaceWhy": "The input, reversal and digit occupy a constant number of fixed-width integer variables.",
+      "note": "The boundary digits 7 and −8 assume 32-bit signed integers. For overflow, this original returns from main without printing anything, not 0 as Arena requires. The reference instead accumulates in a wide integer.",
+      "sourceKind": "program",
+      "relatedOnly": true
+    }
+  ],
+  "maths-palindrome": [
+    {
+      "id": "source-main",
+      "name": "Original program — reverse and compare",
+      "sourceName": "main",
+      "start": 4,
+      "end": 23,
+      "time": "O(d) worst case",
+      "space": "Θ(1) auxiliary",
+      "idea": "Reverse the signed decimal representation with overflow guards and compare the result with the saved original.",
+      "steps": [
+        "Save the input before removing any digits.",
+        "Build the signed reversal one digit at a time, checking both overflow boundaries.",
+        "Compare the saved input with the reversal and print the original textual verdict."
+      ],
+      "timeWhy": "Each digit is processed at most once, although the overflow guard may exit sooner.",
+      "spaceWhy": "The original value, working input, reversal and remainder use constant fixed-width storage.",
+      "note": "The original accepts symmetric negative inputs such as −121 and prints lowercase text rather than YES/NO. Overflow can produce no output. The reference rejects negatives and uses a wider accumulator.",
+      "sourceKind": "program",
+      "relatedOnly": true
+    }
+  ],
+  "maths-armstrong": [
+    {
+      "id": "source-isarmst",
+      "name": "Original — rounded floating-point powers",
+      "sourceName": "isArmst",
+      "start": 3,
+      "end": 17,
+      "time": "O(d) fixed-width arithmetic",
+      "space": "O(d) temporary digit string",
+      "idea": "Count decimal digits via to_string and sum rounded floating-point powers of individual digits.",
+      "steps": [
+        "Convert the nonnegative integer to a decimal string and record its length d.",
+        "Extract each digit using remainder and add round(pow(digit,d)) to sum.",
+        "Divide away the digit and compare the final sum with the original number."
+      ],
+      "timeWhy": "String conversion and at most d loop iterations dominate under the fixed-width arithmetic model; each iteration calls library pow and round.",
+      "spaceWhy": "The decimal conversion allocates a temporary string of length d; the running sum and other scalars occupy constant space.",
+      "note": "Floating-point rounding does not make conversion to int safe: a 10-digit input such as 1999999999 has digit powers exceeding INT_MAX, so the conversion can be undefined. Zero happens to return true. The exact wide-integer reference avoids both issues.",
+      "relatedOnly": true
+    }
+  ],
+  "maths-divisors": [
+    {
+      "id": "source-div",
+      "name": "Factor pairs — collect then sort in driver",
+      "sourceName": "div",
+      "start": 24,
+      "end": 39,
+      "time": "O(√n) function; O(√n + k log k) with driver sort",
+      "space": "O(k) returned vector; O(log k) typical sort stack",
+      "idea": "Enumerate small divisors and their paired large divisors without duplicating a square root.",
+      "steps": [
+        "Compute the integer bound floor(sqrt(n)) for a positive input.",
+        "For every i up to that bound, append i and append n/i only if the factors differ.",
+        "Return the collected vector; the original main sorts it before printing."
+      ],
+      "timeWhy": "There are floor(√n) divisibility probes. The driver separately sorts k=τ(n) returned factors; std::sort adds O(k log k) comparisons.",
+      "spaceWhy": "The function stores all k divisors in its returned vector. Apart from this output the function has O(1) auxiliary space; the driver sort typically uses logarithmic stack.",
+      "note": "The function alone returns discovery order, not sorted order. For n=36 it includes 6 only once. Unlike the independent two-pass Practice reference, the original stores and sorts factors."
+    }
+  ],
+  "maths-gcd": [
+    {
+      "id": "source-euclidiean",
+      "name": "Iterative Euclidean algorithm — modulo",
+      "sourceName": "euclidiean",
+      "start": 46,
+      "end": 54,
+      "time": "O(log(min(a,b)+1)+1) modulo operations",
+      "space": "Θ(1) auxiliary",
+      "idea": "Replace the larger positive value with its remainder modulo the smaller until one value is zero.",
+      "steps": [
+        "While both inputs are positive, identify the larger value.",
+        "Replace the larger value with its remainder modulo the other.",
+        "Return the nonzero remaining value, or zero if both are zero."
+      ],
+      "timeWhy": "Each modulo step preserves the gcd; at most two steps reduce the smaller-scale operand by at least half. Zero inputs take constant time.",
+      "spaceWhy": "Only two mutable fixed-width operands are needed; the loop uses no recursion or allocated container.",
+      "note": "This function handles nonnegative inputs including (0,0). The original full file does not compile because main calls undefined GCD instead of gcd; use the excerpt with suitable includes or the independent Practice reference.",
+      "editorialIndex": 1
+    },
+    {
+      "id": "source-gcd",
+      "name": "Recursive Euclidean algorithm",
+      "sourceName": "gcd",
+      "start": 16,
+      "end": 20,
+      "time": "O(log(min(a,b)+1)+1) modulo operations",
+      "space": "O(log(min(a,b)+1)+1) stack",
+      "idea": "Recursively call gcd(b,a%b) until the second operand becomes zero.",
+      "steps": [
+        "Check whether b is zero; if so, return a.",
+        "Compute a % b, then recurse with b and the remainder.",
+        "Return the recursive result unchanged to the caller."
+      ],
+      "timeWhy": "The gcd invariant follows from divisibility of a and b being equivalent to divisibility of b and a%b; the remainder sequence has logarithmic worst-case length.",
+      "spaceWhy": "Each recursive call stores constant-sized arguments and return state. Without assuming tail-call elimination, stack depth follows the number of modulo steps.",
+      "note": "Correct for nonnegative inputs, including (0,0); the driver misspells the name as GCD, so its full file does not compile. The Practice reference is iterative and has constant auxiliary space."
+    },
+    {
+      "id": "source-better",
+      "name": "Descending divisor scan — positive inputs only",
+      "sourceName": "better",
+      "start": 22,
+      "end": 34,
+      "time": "O(min(a,b)) worst case for positive inputs",
+      "space": "Θ(1) auxiliary",
+      "idea": "Try candidate divisors from the smaller positive operand downward, returning the first common divisor.",
+      "steps": [
+        "Initialize the candidate to min(a,b) and gcd to one.",
+        "Test both operands for divisibility and stop at the first match.",
+        "Return the found divisor, or the initial value if no loop iteration occurs."
+      ],
+      "timeWhy": "The search makes at most min(a,b) tests and can stop much earlier if a large common divisor is found.",
+      "spaceWhy": "Only the candidate, gcd and two scalar inputs are stored.",
+      "note": "For positive operands the descending order guarantees maximality. With either operand zero, no iterations occur and it incorrectly returns 1 (except when the expected result is 1). The authored descending approach handles zero separately; the original driver also fails to compile.",
+      "relatedOnly": true
+    },
+    {
+      "id": "source-brutforce",
+      "name": "Ascending divisor scan — positive inputs only",
+      "sourceName": "brutforce",
+      "start": 4,
+      "end": 15,
+      "time": "Θ(min(a,b)) for positive inputs",
+      "space": "Θ(1) auxiliary",
+      "idea": "Visit every possible common divisor from one upward and retain the largest discovered divisor.",
+      "steps": [
+        "Initialize gcd to one for positive operands.",
+        "Scan each candidate through min(a,b) and test both remainders.",
+        "Replace gcd on every match, then return the last match."
+      ],
+      "timeWhy": "Unlike the descending loop, this function checks every candidate even if a large gcd is found early.",
+      "spaceWhy": "Only the current candidate and latest common divisor are kept alongside the two operands.",
+      "note": "The initial value 1 is wrong for (0,0) and for (0,b) when b ≠ 1. It is correct for positive operands within Arena bounds; the full source driver still has undefined GCD.",
+      "relatedOnly": true
+    }
+  ],
+  "maths-prime": [
+    {
+      "id": "source-isprime",
+      "name": "Square-root trial division",
+      "sourceName": "isPrime",
+      "start": 4,
+      "end": 15,
+      "time": "O(√n) worst case for n≥2",
+      "space": "Θ(1) auxiliary",
+      "idea": "Reject values below two and check possible divisors up to the square root.",
+      "steps": [
+        "Return false for n≤1 and true for n=2.",
+        "For every i from two through sqrt(n), reject if n%i equals zero.",
+        "Return true if no divisor is found."
+      ],
+      "timeWhy": "Any composite n has a factor at most √n. A prime needs all trial divisions; a composite may terminate after the first divisor.",
+      "spaceWhy": "The function stores only n and a loop counter, with no collection or recursive calls.",
+      "note": "The original repeatedly evaluates floating-point sqrt rather than the integer-safe i<=n/i used in the reference. Its main prints Prime or Not Prime instead of YES/NO.",
+      "editorialIndex": 1
+    }
+  ],
+  "maths-prime-factorization": [
+    {
+      "id": "source-primefac",
+      "name": "Shrinking remainder — collect unique primes",
+      "sourceName": "primeFac",
+      "start": 17,
+      "end": 42,
+      "time": "O(√N) worst case (N = original input)",
+      "space": "O(k) returned vector; O(1) auxiliary",
+      "idea": "Find trial divisors against a shrinking remainder and remove every copy of each discovered prime.",
+      "steps": [
+        "Test i starting at two while i≤sqrt(remaining n).",
+        "When i divides the remainder, append i once and divide out all its powers.",
+        "Append a final remaining value greater than one and return the vector."
+      ],
+      "timeWhy": "The outer loop never exceeds √N trials and each successful division at least halves the remainder, so stripping factors adds at most O(log N) divisions.",
+      "spaceWhy": "The returned vector contains k distinct prime factors; all other variables use constant auxiliary space.",
+      "note": "For positive inputs the final nonunit remainder is prime. The function returns an empty vector for 1. The example driver hard-codes 84 and labels the output; the Practice reference reads input, streams factors, and prints NONE for 1."
+    }
+  ],
+  "maths-sieve": [
+    {
+      "id": "source-countprimes",
+      "name": "Sieve of Eratosthenes — mark multiples",
+      "sourceName": "countPrimes",
+      "start": 17,
+      "end": 48,
+      "time": "O(n log log n) for large n; Θ(1) for n≤2",
+      "space": "O(n) bits for vector<bool>",
+      "idea": "Mark composite indices below n, beginning at each prime’s square, then count the remaining candidates.",
+      "steps": [
+        "Return zero for n≤2; otherwise initialize n flags and clear indices zero and one.",
+        "For each still-prime i with i*i<n, clear multiples from i*i through n−1.",
+        "Scan indices two through n−1 and count flags still true."
+      ],
+      "timeWhy": "Flag initialization and the final scan are linear; composite marking over primes contributes O(n log log n) total visits.",
+      "spaceWhy": "The packed vector<bool> stores n logical flags, O(n) bits, plus fixed-width indices and a count.",
+      "note": "The upper endpoint n is strictly excluded. int multiplication i*i is safe within the stated Arena limit of 1,000,000; widen or guard it for much larger inputs. The driver hard-codes n=10 and prints a label rather than reading a case.",
+      "editorialIndex": 1
+    }
+  ],
+  "hashing-linear-frequency": [
+    {
+      "id": "source-hashh",
+      "name": "Linear scan — one integer query",
+      "sourceName": "hashh",
+      "start": 7,
+      "end": 14,
+      "time": "Θ(n) per query; Θ(nq) across q positive queries",
+      "space": "Θ(1) auxiliary (excluding input array)",
+      "idea": "Count every array position equal to the requested integer, without precomputing a frequency structure.",
+      "steps": [
+        "Start a counter at zero for the requested key.",
+        "Visit each of the n positions and increment only when its value matches.",
+        "Return the counter, including zero if there is no match."
+      ],
+      "timeWhy": "The loop scans all n elements for each key; repeating the function q times performs nq equality checks regardless of matches.",
+      "spaceWhy": "The array is passed as a pointer and is not copied; the function stores only the counter, loop index and scalar arguments.",
+      "note": "The function handles arbitrary signed integer keys within the lesson bounds. The original driver uses a nonstandard C++ variable-length array (VLA) and hard-codes key 2 rather than reading multiple queries; the independent Arena reference accepts q explicit keys.",
+      "editorialIndex": 0
+    }
+  ],
+  "hashing-integer-table": [
+    {
+      "id": "source-main",
+      "name": "Direct-address table — 13 integer counters",
+      "sourceName": "main",
+      "start": 4,
+      "end": 37,
+      "time": "Θ(n + q + 13)",
+      "space": "Θ(13) auxiliary; Θ(n) input VLA",
+      "idea": "Read a bounded array, build a frequency counter for each integer from 0 to 12, then answer queries by indexing.",
+      "steps": [
+        "Read n integers into the original local array.",
+        "Zero-initialize 13 counters and increment hash[a[i]] once per input value.",
+        "Read q query keys and print the stored counter at each key index."
+      ],
+      "timeWhy": "Reading and counting inputs takes two linear passes, initialization touches 13 counters, and each query performs constant-time indexing and output.",
+      "spaceWhy": "The fixed table needs exactly 13 integer counters, independent of n and q; the original driver also stores n input integers in its VLA.",
+      "note": "All values AND queries must be in [0,12]; other indices are out of bounds. This is direct addressing, not a collision-resolving hash table. The original uses a nonstandard C++ variable-length array (VLA); the standard Practice reference uses vector and array.",
+      "sourceKind": "program",
+      "editorialIndex": 0
+    }
+  ],
+  "hashing-character-scan": [
+    {
+      "id": "source-hashh",
+      "name": "Linear scan — string passed by value",
+      "sourceName": "hashh",
+      "start": 7,
+      "end": 14,
+      "time": "Θ(n + 1) per query; Θ(q(n + 1)) across q queries",
+      "space": "O(n + 1) input copy per call",
+      "idea": "Take a copy of the input string and scan every character for a case-sensitive match.",
+      "steps": [
+        "Receive the queried character and copy the source string parameter.",
+        "Initialize the frequency counter and compare each character to the query.",
+        "Return the number of matching characters, or zero for an empty line or absent key."
+      ],
+      "timeWhy": "For a normal call with an lvalue string, the value-parameter copy and the n character comparisons both take linear time; even an empty line has constant call overhead.",
+      "spaceWhy": "The by-value string parameter can allocate storage for n characters (small-string optimization is implementation-dependent); the loop itself uses constant scalar space.",
+      "note": "The original driver reads one non-whitespace character after getline, not q queries. The count is case-sensitive and compares bytes, not Unicode code points. The authored and Practice approach scans the existing string without a copy, so its auxiliary space differs.",
+      "relatedOnly": true
+    }
+  ],
+  "hashing-character-table": [
+    {
+      "id": "source-main",
+      "name": "Direct-address byte table — 256 counters",
+      "sourceName": "main",
+      "start": 4,
+      "end": 34,
+      "time": "Θ(n + q + 256)",
+      "space": "Θ(256) auxiliary (excluding input string)",
+      "idea": "Count characters using their byte values as direct indices, then answer each query without rescanning the line.",
+      "steps": [
+        "Read the entire first line, including embedded spaces, using getline.",
+        "Zero-initialize 256 counters and increment hash[a[i]] for each character.",
+        "Read q non-whitespace query characters and print their counters directly."
+      ],
+      "timeWhy": "Initialization touches 256 counters, the text is scanned once, and each query performs one array lookup and output.",
+      "spaceWhy": "The table has a fixed 256 int entries plus constant scalar state; the input string holds n bytes separately.",
+      "note": "There is no case folding: A and a use different indices. Printable ASCII is safe under the lesson contract. Outside ASCII, signed char values can be negative and cause out-of-bounds indexing; the Practice reference casts to unsigned char. This counts bytes rather than Unicode code points.",
+      "sourceKind": "program",
+      "editorialIndex": 0
+    }
+  ],
+  "hashing-map-frequency": [
+    {
+      "id": "source-main",
+      "name": "Original hash map — insertion on unknown queries",
+      "sourceName": "main",
+      "start": 4,
+      "end": 38,
+      "time": "Expected amortized O(n + q); worst O((n + q)·v)",
+      "space": "O(v) map entries plus Θ(n) input VLA",
+      "idea": "Build an unordered frequency map, print its initial entries, and use operator[] to answer each query.",
+      "steps": [
+        "Read the array and increment mp[value] for each input position.",
+        "Visit all u existing map entries and print key-to-count diagnostics in unspecified order.",
+        "Read each query and print mp[key], which default-inserts a zero count when the key is absent."
+      ],
+      "timeWhy": "With ordinary hashing, inserts and lookups are expected amortized constant time, plus a linear u-entry diagnostic pass. In a collision-heavy worst case, each operation can scan up to v distinct stored keys, where v includes queried misses.",
+      "spaceWhy": "The map may grow to v = distinct keys in both data and queries, including absent keys inserted with value zero. Unlike find-based lookup, repeated distinct misses grow memory; the original VLA separately stores n inputs.",
+      "note": "The original comment claiming sorted output is incorrect: unordered_map iteration order is unspecified. Extra key->count lines violate the Arena output contract. Missing queries mutate the map via operator[]; the independent reference uses find and retains only distinct input keys. Original driver uses a nonstandard C++ VLA.",
+      "sourceKind": "program",
+      "relatedOnly": true
+    }
+  ],
+  "hashing-frequency-extrema": [
+    {
+      "id": "source-main",
+      "name": "Ordered map — strict extrema updates",
+      "sourceName": "main",
+      "start": 4,
+      "end": 51,
+      "time": "O(n log(u + 1) + u)",
+      "space": "O(u) map entries plus Θ(n) input VLA",
+      "idea": "Count occurrences in sorted key order, then scan for maximum and minimum frequencies, retaining the first key on equal counts.",
+      "steps": [
+        "Read n values and count each with a std::map keyed by integer value.",
+        "Print the u map entries, then initialize extreme frequencies and scan keys in ascending order.",
+        "Update the highest key only for a larger frequency and the lowest only for a smaller one; finally print their labeled results."
+      ],
+      "timeWhy": "Each map increment costs logarithmic time in the current number of distinct keys (at most u), and the diagnostic and selection passes each visit u entries.",
+      "spaceWhy": "The ordered map stores u distinct key/count entries; the loop uses constant additional variables, while the original VLA stores n input integers.",
+      "note": "For a nonempty array, strict comparisons on ascending map keys choose the smallest integer for BOTH ties. The sentinel −1 is not inherently invalid as an input key: both extrema are assigned during the nonempty scan. Empty input is excluded. Debug lines and labeled extrema do not match the Arena contract; use the independent reference. Original VLA is nonstandard C++.",
+      "sourceKind": "program",
+      "relatedOnly": true
+    }
+  ],
+  "stl-deque": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — deque at both ends",
+      "sourceName": "main",
+      "start": 4,
+      "end": 26,
+      "time": "Θ(1) fixed demo; O(n) traversal if generalized",
+      "space": "Θ(1) fixed demo; O(n) deque storage if generalized",
+      "idea": "Demonstrate inserting at both ends of a deque and inspecting its endpoints.",
+      "steps": [
+        "Append 7 then 4 to the initially empty deque.",
+        "Prepend 2 and then 5, yielding 5 2 7 4.",
+        "Print the deque, its front and back, and the deque again."
+      ],
+      "timeWhy": "The four insertions at the ends and two endpoint reads take constant time each. Printing traverses the four elements twice; for n stored elements traversal costs O(n).",
+      "spaceWhy": "The example stores four integers in a deque. Generalized storage scales with the number of held elements; the loop uses constant auxiliary state.",
+      "note": "This is a fixed demonstration, not the Arena input/output contract. Deque supports random access and efficient single-element end insertion/removal; middle insertion is not constant. References and iterators have different invalidation rules.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-iterator-begin": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — vector iterator from begin",
+      "sourceName": "main",
+      "start": 4,
+      "end": 17,
+      "time": "Θ(1) iterator operations; Θ(1) fixed demo",
+      "space": "Θ(1) fixed demo; O(1) iterator state",
+      "idea": "Move a random-access vector iterator forward and dereference valid positions.",
+      "steps": [
+        "Create the vector containing 10, 20, 30 and 40.",
+        "Initialize the iterator at begin, increment once, and print 20.",
+        "Advance two more elements and dereference to print 40."
+      ],
+      "timeWhy": "The vector has four fixed entries. Random-access iterator increment, += with a valid offset, and dereference are constant-time operations.",
+      "spaceWhy": "The fixed vector and one iterator occupy bounded storage. For a variable input vector, storage is O(n), with O(1) iterator state.",
+      "note": "Iterator arithmetic counts elements, not raw bytes. The past-the-end iterator is not dereferenceable; arithmetic outside the valid range is undefined. The Practice reference reads n and a valid offset k.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-iterator-end": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — vector iterator from end",
+      "sourceName": "main",
+      "start": 4,
+      "end": 16,
+      "time": "Θ(1) iterator operations; Θ(1) fixed demo",
+      "space": "Θ(1) fixed demo; O(1) iterator state",
+      "idea": "Start past the final vector element and move backward before dereferencing.",
+      "steps": [
+        "Create the fixed vector containing four integers.",
+        "Initialize the iterator to end and decrement to the last element, 40.",
+        "Subtract two positions and dereference the second element, 20."
+      ],
+      "timeWhy": "Each vector iterator decrement, random-access offset subtraction, and valid dereference is constant time; no traversal is performed.",
+      "spaceWhy": "The demonstration holds four integers and one iterator. General variable-length vector storage would be O(n) while iterator state stays O(1).",
+      "note": "end() is a sentinel, not a valid element or necessarily a literal raw memory address. Decrementing an empty vector end is invalid, and valid offsets must stay within bounds. The Arena requires nonempty input.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-iterator-loop": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — explicit and range-based traversal",
+      "sourceName": "main",
+      "start": 5,
+      "end": 23,
+      "time": "Θ(1) fixed demo; Θ(n) for n elements",
+      "space": "Θ(1) fixed demo; O(n) vector storage if generalized",
+      "idea": "Traverse the same vector twice, first using an explicit iterator and then a range-based for loop.",
+      "steps": [
+        "Initialize the five-element vector in increasing order.",
+        "Move from begin to end and print each dereferenced iterator.",
+        "Print a newline, then iterate by value and print the same sequence."
+      ],
+      "timeWhy": "Both loops visit each item once, so a variable vector of length n needs 2n visits plus output. The source uses only five fixed elements.",
+      "spaceWhy": "The vector stores its elements while either loop keeps one iterator or scalar copy. General auxiliary loop space is constant, excluding the vector.",
+      "note": "Range-based auto it here is a copied int, not a vector iterator. Both loops preserve the vector and the original demonstrates fixed values; the independent reference reads actual input.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-lists": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — doubly-linked list end insertion",
+      "sourceName": "main",
+      "start": 4,
+      "end": 18,
+      "time": "Θ(1) fixed demo; O(n) traversal if generalized",
+      "space": "Θ(1) fixed demo; O(n) list node storage if generalized",
+      "idea": "Create a linked list by inserting at its back and front.",
+      "steps": [
+        "Construct an empty list of integer nodes.",
+        "Append 2 and 4, then prepend 5 to create the logical order 5 2 4.",
+        "Traverse the nodes in their current order and print their values."
+      ],
+      "timeWhy": "Single-element insertion at either end is constant time; traversal visits each node once. The original always inserts three elements.",
+      "spaceWhy": "The container stores three nodes, each with value and linkage; generalized storage is O(n), with constant traversal state.",
+      "note": "std::list iterators are bidirectional, not random-access; moving k steps costs O(k). Insertion does not invalidate other element iterators; erasure invalidates erased elements. The original comments do not make all list and vector operation costs identical.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-lower-bound": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — ordered set bounds",
+      "sourceName": "main",
+      "start": 14,
+      "end": 32,
+      "time": "Θ(1) fixed demo; O(log(u+1)) per member lookup",
+      "space": "Θ(1) fixed demo; O(u) set storage if generalized",
+      "idea": "Use two ordered-set member searches and handle a missing bound using the end iterator.",
+      "steps": [
+        "Initialize a set holding the five distinct integers 1 through 5.",
+        "Find lower_bound(3), the first element not less than 3.",
+        "Find upper_bound(1), the first element greater than 1, and guard both dereferences."
+      ],
+      "timeWhy": "For u distinct entries, the ordered-set member bound searches take logarithmic time. Constructing the fixed initializer and performing two queries remains constant-sized.",
+      "spaceWhy": "The set holds five nodes and two iterators. A generalized set with u keys requires O(u) node storage and constant lookup state.",
+      "note": "The comment reversing the lower_bound inequality is wrong: lower_bound(x) returns the first key >= x, upper_bound(x) the first > x, not an index. end() indicates no bound. The fixed demo uses different query values; Arena asks both bounds for one query.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-map": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — ordered maps and pair keys",
+      "sourceName": "main",
+      "start": 4,
+      "end": 35,
+      "time": "Θ(1) fixed demo; O(log(u+1)) insertion/lookup, O(u) traversal",
+      "space": "Θ(1) fixed demo; O(u) map nodes if generalized",
+      "idea": "Demonstrate ordered key/value insertion, missing-key subscripting, lookup and lexicographic pair keys.",
+      "steps": [
+        "Insert integer-key entries 1, 5 and 2, and construct a separate pair-key map.",
+        "Read mapp[1] and mapp[6]; operator[] inserts key 6 with a zero value.",
+        "Find existing key 5 and iterate both maps in key order."
+      ],
+      "timeWhy": "Ordered map insertion, operator[] and find take logarithmic time in the distinct key count. Iteration is linear; all original operations use fixed-size maps.",
+      "spaceWhy": "The two maps own four integer-key entries and one pair-key entry after subscripting. Generalized storage is linear in the total distinct entries.",
+      "note": "std::map iteration is ordered by keys, not mapped values. operator[] inserts absent keys; find does not. Dereferencing find requires an end check unless presence is guaranteed, as key 5 is here. The Practice reference counts inputs and safely avoids adding missing query keys.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-maxelement": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — standard maximum element",
+      "sourceName": "main",
+      "start": 4,
+      "end": 10,
+      "time": "Θ(1) fixed demo; Θ(n) comparisons for n>1",
+      "space": "Θ(1) fixed demo; O(1) scan auxiliary",
+      "idea": "Use max_element over a half-open raw-array range and dereference the returned maximum iterator.",
+      "steps": [
+        "Initialize the six-element array with a known maximum of 20.",
+        "Call max_element(a,a+6) on the half-open range, comparing candidates.",
+        "Dereference the selected iterator and print its value."
+      ],
+      "timeWhy": "For a nonempty n-element range max_element makes exactly n−1 comparisons; the source has six entries and five comparisons.",
+      "spaceWhy": "The raw array has six fixed integers; the scan needs only constant auxiliary iterator/value state and returns an iterator.",
+      "note": "When several values tie, max_element returns the first maximal element. The empty range returns the end iterator, which must not be dereferenced. The Arena requires at least one input value.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-multisets": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — duplicate keys and three erase forms",
+      "sourceName": "main",
+      "start": 4,
+      "end": 63,
+      "time": "Θ(1) fixed demo; O(log(u+1)+k) key erase; O(log(u+1)+r) range erase",
+      "space": "Θ(1) fixed demo; O(u) multiset entries if generalized",
+      "idea": "Show that duplicate values coexist and distinguish removing every occurrence, one iterator, and a half-open range.",
+      "steps": [
+        "Insert three copies of 1 and remove all of them by key.",
+        "Reinsert three copies; find one iterator, guard it, and erase that single occurrence.",
+        "Advance a valid iterator two positions using std::next and erase the remaining half-open range."
+      ],
+      "timeWhy": "Here all containers stay tiny. For u stored elements, insertion/find cost O(log(u+1)), erase(iterator) amortized O(1), erase(key) O(log(u+1)+k) for k matches, and erase range O(log(u+1)+r); iterator advance costs O(r).",
+      "spaceWhy": "A multiset stores every occurrence in its own node, unlike a set; general storage is linear in the total number of entries, not the count of distinct values.",
+      "note": "std::next(first,2) is safe here because exactly two elements remain; moving beyond end is invalid. Erase(end()) is invalid, although end is allowed as a range endpoint. The example uses diagnostics and fixed values; the reference uses erase-one then erase-all for input queries.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-pairs": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — pairs and nested pairs",
+      "sourceName": "main",
+      "start": 4,
+      "end": 23,
+      "time": "Θ(1) fixed demo; Θ(1) member access",
+      "space": "Θ(1) fixed demo; O(n) for n pairs if generalized",
+      "idea": "Show access to the first and second members of several pair types and a pair stored inside another pair.",
+      "steps": [
+        "Create pair<int,int> containing 2 and 3 and print each member.",
+        "Create a nested pair and a mixed char/int pair and access their members.",
+        "Use a valid array index to access the second member of the middle pair."
+      ],
+      "timeWhy": "Pair construction/copy for these fixed-size scalar members and direct member access take constant time; no search is needed.",
+      "spaceWhy": "The example has a constant number of scalar pairs and an array of three pairs. A collection of n such pairs uses O(n) storage.",
+      "note": "std::pair holds two separately typed members; nested pairs use a second member that is itself a pair. Raw-array indexing needs a valid index. Original output demonstrates member access but does not implement the Arena sum-of-selected-pair task.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-permutation": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — next_permutation",
+      "sourceName": "main",
+      "start": 4,
+      "end": 12,
+      "time": "Θ(1) fixed demo; O(L log L + P·L) generalized",
+      "space": "Θ(1) fixed demo; O(L) string, sort workspace implementation-dependent",
+      "idea": "Sort the fixed string then enumerate all permutations in ascending lexicographic order.",
+      "steps": [
+        "Initialize the string 123 and sort its digits in ascending order.",
+        "Print the current order as the first permutation.",
+        "Call next_permutation repeatedly, printing each successful next arrangement until false."
+      ],
+      "timeWhy": "Sorting costs O(L log L) comparisons for length L. A next_permutation call and printing cost O(L), repeated P times for the distinct arrangements; here L=3 and P=6.",
+      "spaceWhy": "The algorithm stores a single mutable string, not all permutations. next_permutation rearranges in place with constant auxiliary state; std::sort workspace depends on implementation.",
+      "note": "Starting sorted ensures the entire lexicographic sequence; repeated symbols produce distinct permutations once. When next_permutation returns false it resets to the first order. The fixed numeric example is not the lowercase string Arena input.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-popcount": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — GCC population count builtin",
+      "sourceName": "main",
+      "start": 4,
+      "end": 13,
+      "time": "Θ(1) fixed demo; O(n) for n fixed-width integers",
+      "space": "Θ(1) fixed demo; O(1) count state per value",
+      "idea": "Count the number of set bits in each of six positive, fixed-width integers.",
+      "steps": [
+        "Initialize the six-element integer array.",
+        "Pass each value to __builtin_popcount and count its one bits.",
+        "Print each count on its own line in the original array order."
+      ],
+      "timeWhy": "For a fixed integer width, the compiler builtin takes bounded time per value; six calls are constant work. For n fixed-width integers the loop is linear.",
+      "spaceWhy": "The fixed array and loop counter have bounded storage. Each popcount is a scalar operation with no input-sized auxiliary buffer.",
+      "note": "__builtin_popcount is a compiler-specific GCC/Clang extension operating on unsigned int after conversion, not a set or a portable C++ standard facility. The Arena uses C++20 std::popcount on unsigned inputs and reads arbitrary values in bounds.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-priorityqueue": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — min and max priority queues",
+      "sourceName": "main",
+      "start": 4,
+      "end": 33,
+      "time": "Θ(1) fixed demo; amortized O(log(n+1)) push, O(log(n+1)) pop; O(1) top",
+      "space": "Θ(1) fixed demo; O(n) heap storage if generalized",
+      "idea": "Build a max heap and a min heap, then inspect and remove each extreme.",
+      "steps": [
+        "Push 5, 2 and 8 and emplace 10 into the default max priority queue.",
+        "Print its top, pop it, and print the new maximum.",
+        "Build a second queue with greater<int> and repeat for the two smallest values."
+      ],
+      "timeWhy": "Push/emplace use logarithmic heap comparisons plus amortized vector insertion; a reallocation can cost linear time. Pop takes logarithmic comparisons and top is constant; four items per heap are fixed.",
+      "spaceWhy": "Each queue uses a separate underlying vector holding its entries. With n values pushed to both heaps, the two vectors together use O(n) storage.",
+      "note": "Heap internal array order is not fully sorted; only top is guaranteed to be extreme. top and pop require nonempty heaps; the lesson requires at least two values for the two results. Duplicate entries count separately.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-queue": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — FIFO endpoints and mutation",
+      "sourceName": "main",
+      "start": 4,
+      "end": 21,
+      "time": "Θ(1) fixed demo; Θ(1) default-deque endpoint operations",
+      "space": "Θ(1) fixed demo; O(n) queue storage if generalized",
+      "idea": "Demonstrate FIFO insertion/removal and update the value at the back before popping the front.",
+      "steps": [
+        "Push 1 and 2 then emplace 4 into the queue.",
+        "Increase the back value by 5 and print the original front, 1.",
+        "Pop the front and print the new front 2 and new back 9."
+      ],
+      "timeWhy": "With the default deque backing container, push/emplace, pop, front and back each take constant time for this fixed sequence.",
+      "spaceWhy": "The queue holds at most three integer values in the source. A general queue containing n entries needs O(n) storage and constant scalar state.",
+      "note": "q.back() returns a reference so the addition changes the stored value rather than its position. Queue pop removes the front and returns no value. Empty queue endpoint access or pop is invalid; the Arena uses n>=2.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-sets": [
+    {
+      "id": "source-main",
+      "name": "Original demonstration — ordered set (unbuildable)",
+      "sourceName": "main",
+      "start": 4,
+      "end": 30,
+      "time": "Not runnable as written; O(log(u+1)) key operations when corrected",
+      "space": "Not runnable as written; O(u) set storage for u keys",
+      "idea": "Inspect the intended unique ordered-set operations and the original compile-time error rather than treating it as an executable solution.",
+      "steps": [
+        "Insert keys, including a duplicate 2 which an ordered set ignores.",
+        "Attempt find/count and the key-erasure example.",
+        "Inspect the intended iterator and half-open range erase examples, but note the repeated iterator declarations."
+      ],
+      "timeWhy": "The unchanged main redeclares auto it in the same scope and does not compile. For a corrected example, insertion/find/count and erase(key) are logarithmic for set; erase(iterator) is amortized constant and range erase costs O(log(u+1)+r).",
+      "spaceWhy": "The intended container has a constant number of nodes; scaling to u distinct keys requires O(u) node storage. The source has no successful execution because of redeclarations.",
+      "note": "Original compilation fails because auto it is redeclared in one scope. Later comments also misstate removal results: erase(2) leaves 1,3,4, then erasing 4 leaves 1,3. Finding erased keys yields end; never erase a non-dereferenceable iterator. The independent reference is runnable and handles empty output.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-sort": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — ascending and descending sort",
+      "sourceName": "main",
+      "start": 4,
+      "end": 24,
+      "time": "Θ(1) fixed demo; O(n log(n+1)) comparisons generalized",
+      "space": "Θ(1) fixed demo; generalized sort workspace implementation-dependent",
+      "idea": "Use std::sort twice on the same raw array, first with the default comparator and then with descending greater<int>.",
+      "steps": [
+        "Initialize the fixed unsorted six-element array.",
+        "Sort its half-open range in ascending order and print every element.",
+        "Sort the same range using greater<int> and print it again."
+      ],
+      "timeWhy": "The standard requires O(n log n) comparisons for std::sort, plus linear output on each pass. Two sorts and two traversals of six integers are fixed-sized operations.",
+      "spaceWhy": "The original array has six integers. General input storage is O(n); std::sort auxiliary space is implementation-dependent, typically logarithmic stack with an introsort implementation.",
+      "note": "std::sort is not stable, and both calls mutate the original array. End is exclusive. The reference reads values from input; the fixed original merely demonstrates sorting directions.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-sort-2": [
+    {
+      "id": "source-comp",
+      "name": "Comparator — second ascending, first descending",
+      "sourceName": "comp",
+      "start": 6,
+      "end": 15,
+      "time": "Θ(1) per comparison; O(n log(n+1)) sort comparisons",
+      "space": "Θ(1) per comparison; sort workspace implementation-dependent",
+      "idea": "Compare the second component first, and resolve equal second components by giving precedence to the larger first component.",
+      "steps": [
+        "Return true if the first pair has a smaller second component.",
+        "Return false if its second component is larger.",
+        "For equal second components, return whether its first component is strictly larger."
+      ],
+      "timeWhy": "The comparator performs at most three scalar comparisons and copies two fixed-size pairs; std::sort invokes it O(n log n) times for variable n.",
+      "spaceWhy": "Each call copies two fixed-size integer pairs, using constant space. The caller owns the input range; std::sort auxiliary storage is implementation-specific.",
+      "note": "A comparator returns whether the left item precedes the right, not whether the sorter must swap. Identical pairs compare false in both directions, giving strict weak ordering. The original driver sorts only three hard-coded pairs; the Arena reference accepts arbitrary input and uses const references.",
+      "editorialIndex": 0
+    }
+  ],
+  "stl-stack": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — copy, drain and swap a stack",
+      "sourceName": "main",
+      "start": 4,
+      "end": 28,
+      "time": "Θ(1) fixed demo; Θ(n) copy and drain if generalized",
+      "space": "Θ(1) fixed demo; O(n) additional stack copy if generalized",
+      "idea": "Preserve an original LIFO stack while printing a copied stack, then swap the two containers.",
+      "steps": [
+        "Push 1, 2, 3, 3 and 5 into the original stack.",
+        "Copy the stack, then repeatedly print the temporary top and pop until empty.",
+        "Inspect the original top, swap it with the empty temporary, then print the resulting sizes and empty state."
+      ],
+      "timeWhy": "Default deque-backed push/pop/top are constant-time operations. Copying n entries and draining the copy each take Θ(n); default-container swap is constant time with compatible allocators.",
+      "spaceWhy": "The original and temporary coexist with up to two sets of the same n entries. The fixed demo needs bounded storage; a generalized preservation copy adds Θ(n) space.",
+      "note": "The original prints top-to-bottom without initially consuming s, then swaps s with the empty copy, leaving s empty and temp holding the original elements. The Arena consumes one stack directly and does not require the copy or diagnostic output.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-unorderset": [
+    {
+      "id": "source-main",
+      "name": "Declaration-only demo — unordered_set",
+      "sourceName": "main",
+      "start": 4,
+      "end": 10,
+      "time": "Θ(1) fixed empty declaration; no operations run",
+      "space": "Θ(1) empty container; no input keys stored",
+      "idea": "Declare an empty hash-set container without performing any insertions or queries.",
+      "steps": [
+        "Enter the fixed main function without reading input.",
+        "Construct an empty unordered_set<int> named st.",
+        "Return without demonstrating membership, insertion, iteration or bounds."
+      ],
+      "timeWhy": "Only construction and destruction of an empty container occur. Membership complexity is not measured or implemented by this file; generalized expected constant-time hash-set lookup is a library property.",
+      "spaceWhy": "The original contains no stored keys, only empty-container state. A real unordered_set with u keys needs O(u) entries plus bucket storage.",
+      "note": "This declaration is not a solver. Unordered_set has no lower_bound or upper_bound, and iteration order is unspecified. Unlike an ordered set, expected hash lookup is constant time but worst case linear in stored keys. The independent reference supplies the actual membership algorithm.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-vector": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — vector construction and access",
+      "sourceName": "main",
+      "start": 4,
+      "end": 28,
+      "time": "Θ(1) fixed demo; amortized O(1) append, O(n) copy",
+      "space": "Θ(1) fixed demo; O(n) vector storage, O(n) for a copy",
+      "idea": "Append scalar and pair values, initialize repeated values, copy a vector, and inspect valid positions.",
+      "steps": [
+        "Append 1 and 2 to a vector using push_back and emplace_back.",
+        "Create a pair vector, a vector of five copies of 100, and copy the latter into v2.",
+        "Read indexed values and endpoints; both repeated-value vectors keep their own elements."
+      ],
+      "timeWhy": "End insertion is amortized constant but an individual growth reallocation costs linear time. Copying or repeated-value construction costs linear in the number of elements; all source sizes are fixed.",
+      "spaceWhy": "The demo owns four bounded vectors of scalars or pairs. A generalized vector and its independent copy each own O(n) storage.",
+      "note": "emplace_back is not inherently faster for int; it constructs in place and may be helpful for complex types. Growth can invalidate iterators/references on reallocation; front/back and operator[] require valid elements. Some pair-value comments do not match the actual literals.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-vector-insert": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — insertion, range copy, swap and clear",
+      "sourceName": "main",
+      "start": 4,
+      "end": 31,
+      "time": "Θ(1) fixed demo; O(n+k) insertion worst case, O(n) clear",
+      "space": "Θ(1) fixed demo; O(n+k) vector storage if generalized",
+      "idea": "Insert single and repeated values at positions and a range copied from a separate vector, then inspect container operations.",
+      "steps": [
+        "Start with two copies of 100 and insert 300 at the front, then two copies of 10 at index one.",
+        "Insert the two 50s from another vector at the beginning and print size and all entries.",
+        "Pop the last element, swap the vectors, print their sizes, clear the first vector and print its empty flag."
+      ],
+      "timeWhy": "Inserting k values shifts the suffix and may reallocate and move all n existing values, so worst case O(n+k). Traversal and clear are linear in size; pop_back and compatible-allocator swap are constant.",
+      "spaceWhy": "Vectors store their own elements, with capacity possibly exceeding size. Insertion can temporarily allocate replacement storage; final storage for n+k values is linear plus any separate source vector.",
+      "note": "Insert accepts a valid position including end, but reallocation invalidates all old iterators; without reallocation iterators at or after insertion are invalidated. The source range is from a separate vector. clear destroys elements without guaranteeing capacity release; the fixed diagnostics are not the Arena contract.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "stl-vector-erase": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — single and range erasure",
+      "sourceName": "main",
+      "start": 4,
+      "end": 24,
+      "time": "Θ(1) fixed demo; O(n) worst-case erase and traversal",
+      "space": "Θ(1) fixed demo; O(n) input vector, O(1) shifting auxiliary",
+      "idea": "Demonstrate erasing one vector element and erasing a half-open range in another vector.",
+      "steps": [
+        "Create {1,2,3,4} and erase the element at position one.",
+        "Print the remaining sequence 1,3,4.",
+        "Create {1,2,3,4,5,6}, erase indices [1,4), then print 1,5,6."
+      ],
+      "timeWhy": "Erasing destroys the selected elements and shifts the suffix by assignment; cost is linear in erased count plus following elements for a nonempty range. Each traversal also costs linear time in its remaining size.",
+      "spaceWhy": "The vectors own fixed-size input data in the demo. Erasing int elements shifts in place without a separate vector; capacity is not necessarily reduced.",
+      "note": "Range erase excludes its upper endpoint; equal valid iterators denote an empty range and erase nothing. Iterators/references at or after a nonempty erase point are invalidated. Erase(end()) is invalid for the single-element overload. Arena handles general ranges and empty output.",
+      "sourceKind": "demo",
+      "relatedOnly": true
+    }
+  ],
+  "cpp-basics-01": [
+    {
+      "id": "source-main",
+      "name": "Original program — token input and greeting",
+      "sourceName": "main",
+      "start": 7,
+      "end": 21,
+      "sourceKind": "program",
+      "time": "O(L) for name length L",
+      "space": "O(L) name storage",
+      "idea": "Read a single name token and an integer, then stream a greeting plus extra diagnostics.",
+      "steps": [
+        "Declare name as string and age as int.",
+        "Extract both using cin, which treats newlines as whitespace.",
+        "Print Hello, a newline, and the age sentence, then print the follow-up question."
+      ],
+      "timeWhy": "Reading and printing the name each visits L characters; the bounded age has constant-size representation.",
+      "spaceWhy": "The string owns L characters; the other variables require constant storage.",
+      "note": "The original breaks the greeting after Hello and appends how are you??. It therefore does not match the exact one-line Practice format. The input is standard input, not a file opened by the program.",
+      "relatedOnly": true
+    }
+  ],
+  "cpp-basics-02": [
+    {
+      "id": "source-main",
+      "name": "Original program — typed input and fixed precision",
+      "sourceName": "main",
+      "start": 5,
+      "end": 22,
+      "sourceKind": "program",
+      "time": "O(1) for bounded numeric input",
+      "space": "O(1)",
+      "idea": "Extract five types and apply fixed decimal formatting to the two floating-point values.",
+      "steps": [
+        "Read a as int, b as long, c as char, d as float and e as double.",
+        "Write the int, long and char on separate lines.",
+        "Apply fixed and setprecision(3) for d, then setprecision(9) for e."
+      ],
+      "timeWhy": "There are five fixed-size numeric or character inputs and five bounded outputs.",
+      "spaceWhy": "Five scalar values and the stream formatting state take constant space.",
+      "note": "long is platform-dependent: often 64-bit on Linux but 32-bit on Windows. A signed 64-bit input may set failbit on Windows. Practice uses long long for the promised int64 range. fixed precision counts digits after the decimal point.",
+      "relatedOnly": true
+    }
+  ],
+  "cpp-basics-03": [
+    {
+      "id": "source-main",
+      "name": "Original program — getline and token extraction",
+      "sourceName": "main",
+      "start": 4,
+      "end": 18,
+      "sourceKind": "program",
+      "time": "O(L) for total text length L",
+      "space": "O(L) string storage",
+      "idea": "Contrast reading a complete line with reading individual whitespace-delimited words.",
+      "steps": [
+        "Use getline(cin,in) before any formatted extraction to read the first line.",
+        "Print in immediately and read the next two words into s and a.",
+        "Print s after case 1: and both words after case 2:."
+      ],
+      "timeWhy": "Every input and printed text character is processed a bounded number of times.",
+      "spaceWhy": "Three strings retain the original sentence and the two extracted words.",
+      "note": "The source adds case 1: and case 2: labels that Practice does not request. Extraction stops at whitespace, not at a backspace; getline retains internal spaces.",
+      "relatedOnly": true
+    }
+  ],
+  "cpp-basics-04": [
+    {
+      "id": "source-main",
+      "name": "Original program — nested maximum comparisons",
+      "sourceName": "main",
+      "start": 4,
+      "end": 24,
+      "sourceKind": "program",
+      "time": "O(1)",
+      "space": "O(1)",
+      "idea": "Use a decision tree: first choose the larger of a and b, then compare it against c.",
+      "steps": [
+        "Extract three integers into a, b and c.",
+        "If a>b, compare a against c and print the larger.",
+        "Otherwise compare b against c; strict comparisons safely handle equal maxima."
+      ],
+      "timeWhy": "The nested branches perform exactly two comparisons after reading three bounded integers.",
+      "spaceWhy": "Only three input integers and no growing data structures are used.",
+      "note": "The selected value is the maximum even when values tie, but the source prints the largest number : label. Practice expects just the integer; its running-maximum reference is a different implementation.",
+      "relatedOnly": true
+    }
+  ],
+  "cpp-basics-05": [
+    {
+      "id": "source-main",
+      "name": "Direct indexed I/O — fixed arrays",
+      "sourceName": "main",
+      "start": 4,
+      "end": 24,
+      "sourceKind": "program",
+      "time": "O(1) fixed 5 and 2×3 sizes",
+      "space": "O(1) fixed arrays",
+      "idea": "Read one fixed array and one fixed matrix; mutate and inspect their zero-based positions.",
+      "steps": [
+        "Extract five scalars into arr[0] through arr[4].",
+        "Print arr[1], add five to it and print its new value.",
+        "Read all six cells of a in row-major order and print a[1][1]."
+      ],
+      "timeWhy": "The eleven extractions, one addition and three outputs are bounded. Generalizing would cost O(n+rc) for n array values and an r×c matrix.",
+      "spaceWhy": "The arrays contain exactly eleven integers total; all other state is constant.",
+      "note": "The source uses explicit indexed extraction rather than the reference range loops. Index 1 selects the second element, and a[1][1] selects the second row and column; the bounded exercise avoids overflow in +=5.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-06": [
+    {
+      "id": "source-main",
+      "name": "Direct string mutation — first character",
+      "sourceName": "main",
+      "start": 4,
+      "end": 16,
+      "sourceKind": "program",
+      "time": "O(L) for word length L",
+      "space": "O(1) auxiliary; O(L) string",
+      "idea": "Change the first character of the input word in place after printing its original value.",
+      "steps": [
+        "Read the nonempty word into str using formatted extraction.",
+        "Print the original word before editing any character.",
+        "Assign x to str[0] and print the modified word."
+      ],
+      "timeWhy": "The extraction and two outputs traverse the string; replacing the first character takes constant time.",
+      "spaceWhy": "The original string is mutated in place without any growing auxiliary buffer.",
+      "note": "The contract guarantees a nonempty ASCII word so index zero denotes an existing character. This mutation is not insertion, and token extraction does not accept spaces in the word.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-07": [
+    {
+      "id": "source-main",
+      "name": "Fixed demo — three loop forms",
+      "sourceName": "main",
+      "start": 4,
+      "end": 26,
+      "sourceKind": "demo",
+      "time": "Θ(1) fixed demo; O(n) generalized",
+      "space": "O(1)",
+      "idea": "Run three independent counters through 0 to 4 and print the same diagnostic sequence in each loop.",
+      "steps": [
+        "Use a for loop with initialization, condition and increment in its header.",
+        "Start io at zero and advance it explicitly in a while loop.",
+        "Start ii at zero, print and increment before testing the do-while condition."
+      ],
+      "timeWhy": "Each of the three loops executes exactly five iterations; a generalized n-iteration version makes three linear passes.",
+      "spaceWhy": "The program uses three integer counters and prints directly without storing the sequence.",
+      "note": "No input is read. The fixed demo prints Dhaval plus an index on each of fifteen lines, rather than three parameterized rows. A do-while executes at least once; Practice constrains n to be positive.",
+      "relatedOnly": true
+    }
+  ],
+  "cpp-basics-08": [
+    {
+      "id": "source-value",
+      "name": "Original helper — pass by value",
+      "sourceName": "value",
+      "start": 4,
+      "end": 8,
+      "time": "O(1) intended work; undefined behavior as written",
+      "space": "O(1) local scalar",
+      "idea": "Increment a local copy of an integer and print it, without changing the caller variable.",
+      "steps": [
+        "Pass the caller integer into the by-value parameter a.",
+        "Increment a, which is independent of the caller storage.",
+        "Print hello... followed by a, then reach the end without returning a value."
+      ],
+      "timeWhy": "Copying, incrementing and printing a bounded integer are constant work, but the missing return prevents a defined runtime guarantee.",
+      "spaceWhy": "The parameter is one copied integer; there is no growing allocation.",
+      "note": "Declared int but has no return statement: reaching its end is undefined behavior even if the caller ignores the result. The main fixes i=10. Practice uses a correctly returning incrementCopy function.",
+      "relatedOnly": true
+    },
+    {
+      "id": "source-reference",
+      "name": "Original helper — pass by reference",
+      "sourceName": "reference",
+      "start": 10,
+      "end": 14,
+      "time": "O(1) intended work; undefined behavior as written",
+      "space": "O(1) reference parameter",
+      "idea": "Alias the caller integer using int &i and increment it directly before printing.",
+      "steps": [
+        "Bind i to the same object owned by the caller.",
+        "Increment the referenced integer, attempting to update the caller value.",
+        "Print hello... and the integer, then reach the end of the non-void function."
+      ],
+      "timeWhy": "One bounded increment and one output is constant work, but falling through this int function is undefined behavior.",
+      "spaceWhy": "The reference aliases an existing scalar; no separate array or heap allocation is used.",
+      "note": "The function should be void or return an int; the original has no return statement. A reference changes the caller object, unlike pass by value, but the fixed demo must not be executed as a correctness test.",
+      "relatedOnly": true
+    }
+  ],
+  "cpp-basics-09": [
+    {
+      "id": "source-main",
+      "name": "Nested loops — solid square",
+      "sourceName": "main",
+      "start": 11,
+      "end": 24,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Use two zero-based loops with identical n bounds to stream n rows of n stars.",
+      "steps": [
+        "Read n and iterate i from zero to n−1.",
+        "For each i, iterate j from zero to n−1 and print a star followed by a space.",
+        "Write one newline after the inner loop."
+      ],
+      "timeWhy": "There are exactly n² star outputs followed by n newlines.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-10": [
+    {
+      "id": "source-main",
+      "name": "Nested loops — increasing star count",
+      "sourceName": "main",
+      "start": 10,
+      "end": 22,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Make the inner bound depend on the row index so each row gains one star.",
+      "steps": [
+        "Read n and iterate i from zero to n−1.",
+        "Run j from zero through i inclusive, printing a spaced star.",
+        "End each completed row with a newline."
+      ],
+      "timeWhy": "The total number of stars is 1+2+…+n=n(n+1)/2.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-11": [
+    {
+      "id": "source-main",
+      "name": "Column index — growing number triangle",
+      "sourceName": "main",
+      "start": 10,
+      "end": 23,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Print the one-based column index instead of a constant star.",
+      "steps": [
+        "Read n and iterate rows i from one through n.",
+        "For each row, restart j at one and print j through i.",
+        "Print a newline after each increasing sequence."
+      ],
+      "timeWhy": "The nested loops emit n(n+1)/2 integers; for bounded n each integer has constant width.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-12": [
+    {
+      "id": "source-main",
+      "name": "Row index — repeat the current number",
+      "sourceName": "main",
+      "start": 10,
+      "end": 19,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Use the row number as both the row length and its repeated value.",
+      "steps": [
+        "Read n and iterate i from one through n.",
+        "For j from one through i, print i rather than j.",
+        "After i copies of the row number, print a newline."
+      ],
+      "timeWhy": "The output contains n(n+1)/2 integers, counted by row length.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-13": [
+    {
+      "id": "source-main",
+      "name": "Descending counters — decreasing stars",
+      "sourceName": "main",
+      "start": 10,
+      "end": 22,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Count both outer and inner loops downward so row lengths shrink from n to one.",
+      "steps": [
+        "Read n and start the outer counter i at n.",
+        "For each positive i, count j down from i to one and print spaced stars.",
+        "Print a newline; then decrease i for the next shorter row."
+      ],
+      "timeWhy": "The row lengths sum to n(n+1)/2, regardless of countdown order.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-14": [
+    {
+      "id": "source-main",
+      "name": "Descending rows — ascending numbers",
+      "sourceName": "main",
+      "start": 10,
+      "end": 23,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Shrink the outer bound but restart the ascending inner counter at one for each row.",
+      "steps": [
+        "Read n and count i downward from n to one.",
+        "For each i, count j from one through i, printing j.",
+        "Print a newline before the next row becomes one item shorter."
+      ],
+      "timeWhy": "The n decreasing row lengths sum to n(n+1)/2 integers.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-15": [
+    {
+      "id": "source-main",
+      "name": "Three loops per row — centered pyramid",
+      "sourceName": "main",
+      "start": 11,
+      "end": 30,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Print left padding, an odd-length star run and matching right padding.",
+      "steps": [
+        "For zero-based row i, print n−i−1 leading spaces.",
+        "Print 2i+1 adjacent stars using the second loop.",
+        "Print n−i−1 trailing spaces and then the newline."
+      ],
+      "timeWhy": "Each of the n rows contains exactly 2n−1 characters before its newline.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source also emits right padding; the pattern grader ignores trailing spaces but preserves leading and internal spacing.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-16": [
+    {
+      "id": "source-main",
+      "name": "Original program — three-loop centered pyramid",
+      "sourceName": "main",
+      "start": 11,
+      "end": 36,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Use the same three-segment row construction as lesson 15, with N as the size variable.",
+      "steps": [
+        "Read N and loop over i from zero through N−1.",
+        "Print N−i−1 spaces, followed by 2i+1 stars.",
+        "Print N−i−1 trailing spaces and a newline before the next row."
+      ],
+      "timeWhy": "Each row prints 2N−1 characters; N rows give quadratic output.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The original repeats lesson 15’s three-loop construction. The authored alternative uses a single inner loop with a conditional choice and no trailing padding. Keep it as the default alternative; both produce equivalent graded output.",
+      "relatedOnly": true
+    }
+  ],
+  "cpp-basics-17": [
+    {
+      "id": "source-main",
+      "name": "Three loops per row — inverted pyramid",
+      "sourceName": "main",
+      "start": 9,
+      "end": 34,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Increase symmetric padding and decrease the number of contiguous stars by two per row.",
+      "steps": [
+        "Read N and loop over zero-based i from zero to N−1.",
+        "Print i leading spaces; count down from 2(N−i−1)+1 to one and print stars.",
+        "Print i trailing spaces and end the row."
+      ],
+      "timeWhy": "Every row has width 2N−1, so N rows require quadratic output.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source also emits right padding; the pattern grader ignores trailing spaces but preserves leading and internal spacing.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-18": [
+    {
+      "id": "source-main",
+      "name": "Two phases — centered star diamond",
+      "sourceName": "main",
+      "start": 10,
+      "end": 56,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Join a growing pyramid without its widest row to a full shrinking pyramid.",
+      "steps": [
+        "Run the growing loop i=0 through n−2, printing n−i−1 spaces, 2i+1 stars and matching right padding.",
+        "Start the shrinking loop at i=0, printing i spaces, 2(n−i−1)+1 stars and i trailing spaces.",
+        "End each row with a newline; the widest row occurs only at the start of the shrinking phase."
+      ],
+      "timeWhy": "The two phases print n−1 and n rows of width 2n−1 respectively.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source also emits right padding; the pattern grader ignores trailing spaces but preserves leading and internal spacing. Unlike the authored single reflected-width loop, the original has two independent row loops; n=1 skips the first phase."
+    }
+  ],
+  "cpp-basics-19": [
+    {
+      "id": "source-main",
+      "name": "Two phases — half diamond",
+      "sourceName": "main",
+      "start": 14,
+      "end": 31,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Concatenate increasing spaced-star rows with decreasing rows, excluding a second widest row.",
+      "steps": [
+        "Print rows i=0 through n−1 with i+1 stars using j≤i.",
+        "Restart i at n−1 and count down to one, printing i stars per row.",
+        "Write a newline after each row; the combined sequence has 2n−1 rows."
+      ],
+      "timeWhy": "The first phase emits n(n+1)/2 stars and the second n(n−1)/2, totaling n².",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks. The original uses two phases instead of the reference reflected-width loop."
+    }
+  ],
+  "cpp-basics-20": [
+    {
+      "id": "source-main",
+      "name": "Parity check — alternating binary triangle",
+      "sourceName": "main",
+      "start": 10,
+      "end": 26,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Use the parity of zero-based row plus column indices to select each printed bit.",
+      "steps": [
+        "Read n and loop over i from zero through n−1.",
+        "For each j from zero through i, test (i+j)%2; print 1 for even and 0 for odd.",
+        "End each row with a newline; adjacent columns and successive row starts alternate."
+      ],
+      "timeWhy": "The parity calculation takes constant work for each of n(n+1)/2 cells.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-21": [
+    {
+      "id": "source-main",
+      "name": "Mirror loops — number wings",
+      "sourceName": "main",
+      "start": 11,
+      "end": 31,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Print ascending digits, an even-width shrinking gap, and descending digits.",
+      "steps": [
+        "For row i from one through n, print j=1 through i without spaces.",
+        "Print exactly 2(n−i) spaces using the middle loop.",
+        "Count j from i down to one to mirror the digits; then print a newline."
+      ],
+      "timeWhy": "For n≤9, every row has exactly 2n characters and n rows are printed.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The contract limits n to 9 so each value is a single digit. For larger n the numeric values are multiple characters and the intended fixed visual width no longer holds.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-22": [
+    {
+      "id": "source-main",
+      "name": "Running counter — Floyd’s triangle",
+      "sourceName": "main",
+      "start": 10,
+      "end": 24,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Keep a single counter across all rows so the numbers never reset.",
+      "steps": [
+        "Initialize count to zero before the outer loop.",
+        "For row i from one through n, increment count before each of i outputs.",
+        "Print the row newline without resetting count."
+      ],
+      "timeWhy": "Exactly n(n+1)/2 increments and numeric outputs occur; integer width is bounded in the exercise.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks. The commented alternative char loop is not executed and is not a separate selectable implementation.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-23": [
+    {
+      "id": "source-main",
+      "name": "Restart character — growing alphabet triangle",
+      "sourceName": "main",
+      "start": 10,
+      "end": 24,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Reset a mutable character to A at the beginning of every row.",
+      "steps": [
+        "Read n and iterate row i from one to n.",
+        "Initialize count to A within the outer loop.",
+        "Print count then increment it i times with the inner loop; finish with a newline."
+      ],
+      "timeWhy": "Each row has i letters, giving n(n+1)/2 letter outputs.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks. The intended ASCII-style consecutive uppercase alphabet and n≤26 avoid extending the printed sequence beyond Z.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-24": [
+    {
+      "id": "source-main",
+      "name": "Restart character — decreasing alphabet triangle",
+      "sourceName": "main",
+      "start": 10,
+      "end": 24,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Count the row length downward while restarting the alphabet at A.",
+      "steps": [
+        "Read n and iterate i down from n to one.",
+        "Initialize count to A within each row.",
+        "Print and increment count i times, then write the newline."
+      ],
+      "timeWhy": "The decreasing lengths sum to n(n+1)/2 letters.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks. With n≤26, the printed letters stay within A through Z on the intended character encoding.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-25": [
+    {
+      "id": "source-main",
+      "name": "Shared row character — repeated alphabet triangle",
+      "sourceName": "main",
+      "start": 10,
+      "end": 26,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Keep a character outside the row loop and advance it only after completing a row.",
+      "steps": [
+        "Initialize count to A before visiting rows i=1 through n.",
+        "For each row print count i times without changing it inside the inner loop.",
+        "Increment count once, then terminate the row with a newline."
+      ],
+      "timeWhy": "The output requires n(n+1)/2 letters, with only n character increments.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks. The character is tied to the row rather than the column; n≤26 keeps printed ASCII letters uppercase.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-26": [
+    {
+      "id": "source-main",
+      "name": "Single letter loop — palindromic pyramid",
+      "sourceName": "main",
+      "start": 11,
+      "end": 41,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Advance one character to the middle of a row, then reverse its increment direction.",
+      "steps": [
+        "For zero-based row i print N−i−1 spaces and set ch to A.",
+        "Set breakpoint=(2i+1)/2, then print ch through 2i+1 iterations, incrementing before the breakpoint and decrementing afterwards.",
+        "Print N−i−1 trailing spaces and a newline."
+      ],
+      "timeWhy": "The three row segments total 2N−1 characters per row.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source also emits right padding; the pattern grader ignores trailing spaces but preserves leading and internal spacing. The ascending and descending letters are produced in a single loop (the reference uses separate loops); n≤26 keeps the printed sequence uppercase."
+    }
+  ],
+  "cpp-basics-27": [
+    {
+      "id": "source-main",
+      "name": "Related original — fixed E suffix triangle",
+      "sourceName": "main",
+      "start": 10,
+      "end": 22,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Extend the start of the letter range backward each row while keeping E as its fixed final character.",
+      "steps": [
+        "Read n and visit zero-based rows i=0 through n−1.",
+        "Initialize j to E−i on every row.",
+        "Print j followed by a space while incrementing it through E, then print a newline."
+      ],
+      "timeWhy": "For the bounded input sizes the row lengths are 1 through n, totaling n(n+1)/2 characters before separators.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The literal E makes the original agree with Practice only when n=5. For n<5 it begins with the wrong suffix; for n>5 it includes characters before A. The reference computes the final letter from n. Trailing spaces alone do not fix this mismatch.",
+      "relatedOnly": true
+    }
+  ],
+  "cpp-basics-28": [
+    {
+      "id": "source-main",
+      "name": "Two phases — hollow hourglass wings",
+      "sourceName": "main",
+      "start": 15,
+      "end": 62,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Shrink the two star blocks while the gap expands, then mirror by growing both blocks.",
+      "steps": [
+        "For i=0 through N−1, print N−i stars, 2i spaces and N−i stars.",
+        "For i=0 through N−1 again, print i+1 stars, 2(N−i)−2 spaces and i+1 stars.",
+        "End each row with a newline; the two narrowest rows are consecutive duplicates."
+      ],
+      "timeWhy": "Both phases print N rows of 2N characters, for 4N² output cells.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The original uses separate phase loops rather than a reflected row index. It prints 2N rows including both narrowest rows; for N=1 the two rows are both **."
+    }
+  ],
+  "cpp-basics-29": [
+    {
+      "id": "source-main",
+      "name": "Two phases — butterfly wings",
+      "sourceName": "main",
+      "start": 14,
+      "end": 53,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Grow paired star wings to a fully filled middle row, then shrink them without repeating that middle.",
+      "steps": [
+        "For i=1 through n, print i stars, 2(n−i) spaces and i stars.",
+        "For i=1 through n−1, print n−i stars, 2i spaces and n−i stars.",
+        "Print a newline per row; the second phase excludes the widest row."
+      ],
+      "timeWhy": "The combined 2n−1 rows each contain 2n characters.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The original uses separate growing and shrinking phases; the reference computes a reflected width in one outer loop. For n=1 the shrinking phase is empty and the output is one row **."
+    }
+  ],
+  "cpp-basics-30": [
+    {
+      "id": "source-main",
+      "name": "Boundary predicate — hollow square",
+      "sourceName": "main",
+      "start": 10,
+      "end": 27,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Check every coordinate for membership in any one of the four outside edges.",
+      "steps": [
+        "Read n and iterate i and j from zero to n−1.",
+        "Print a star if i or j is zero or n−1; otherwise print one space.",
+        "After all n columns, emit a newline before moving to the next row."
+      ],
+      "timeWhy": "Both nested loops run n iterations, making n² constant-time boundary tests.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source writes one character per grid position, no extra inter-star spaces. For n=1 every coordinate is an edge; for n=2 there are no interior cells.",
+      "editorialIndex": 0
+    }
+  ],
+  "cpp-basics-31": [
+    {
+      "id": "source-main",
+      "name": "Nearest-edge distance — concentric numbers",
+      "sourceName": "main",
+      "start": 12,
+      "end": 30,
+      "sourceKind": "program",
+      "time": "Θ(n²) output cells/tokens",
+      "space": "O(1) auxiliary (streamed output)",
+      "idea": "Compute the number at each cell from its minimum distance to the four boundaries.",
+      "steps": [
+        "Read n and visit all (2n−1)² coordinates.",
+        "Compute top=i, left=j, down=2n−2−i and right=2n−2−j.",
+        "Print n minus the minimum of those four distances and terminate each row with a newline."
+      ],
+      "timeWhy": "There are (2n−1)² cells and four scalar distance calculations per cell; bounded numbers have constant output width.",
+      "spaceWhy": "Only a few scalar loop counters are stored; rows are streamed directly without a matrix or string buffer.",
+      "note": "The source prints a trailing space after each token; the pattern grader ignores trailing spaces but preserves internal spaces and row breaks. Unlike the authored maximum distance from the center, this source measures minimum distance to an edge. Both place n on the border and 1 at the center."
+    }
   ]
 }
