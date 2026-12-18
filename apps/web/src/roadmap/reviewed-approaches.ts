@@ -17740,5 +17740,251 @@ export const reviewedApproaches: Record<string, ReviewedApproach[]> = {
       "note": "Unstable due to nonadjacent exchanges. The practice reference skips self-swaps and uses vector storage instead of the nonstandard VLA in the original driver.",
       "editorialIndex": 0
     }
+  ],
+  "maths-count-digits": [
+    {
+      "id": "source-main",
+      "name": "Original program — repeated division",
+      "sourceName": "main",
+      "start": 4,
+      "end": 18,
+      "time": "Θ(d) for nonzero n; Θ(1) for zero",
+      "space": "Θ(1) auxiliary",
+      "idea": "Repeatedly divide the signed integer by ten and count removed digits.",
+      "steps": [
+        "Start count at zero and read the signed integer.",
+        "While n is nonzero, take its remainder, increment count, and divide n by ten.",
+        "Print count after the remaining integer reaches zero."
+      ],
+      "timeWhy": "Every division removes a decimal digit from a nonzero integer; the loop never runs for zero.",
+      "spaceWhy": "Only fixed-width input, count and remainder variables are allocated.",
+      "note": "The original prints 0 for input 0, whereas zero has one decimal digit. Signed division truncates toward zero, so negative values, including INT_MIN, need no abs conversion. Use the independent Practice reference for the full contract.",
+      "sourceKind": "program",
+      "relatedOnly": true
+    }
+  ],
+  "maths-reverse-number": [
+    {
+      "id": "source-main",
+      "name": "Original program — checked signed reversal",
+      "sourceName": "main",
+      "start": 4,
+      "end": 21,
+      "time": "O(d) worst case",
+      "space": "Θ(1) auxiliary",
+      "idea": "Append signed decimal remainders to a 32-bit accumulator only when the next multiplication and addition fit.",
+      "steps": [
+        "Initialize rev to zero and take n % 10 from the remaining signed input.",
+        "Divide n by ten and guard against crossing either signed 32-bit boundary before appending the digit.",
+        "Append rev*10+digit, then print rev when no digits remain."
+      ],
+      "timeWhy": "Each completed iteration removes one decimal digit; an overflow guard can terminate earlier.",
+      "spaceWhy": "The input, reversal and digit occupy a constant number of fixed-width integer variables.",
+      "note": "The boundary digits 7 and −8 assume 32-bit signed integers. For overflow, this original returns from main without printing anything, not 0 as Arena requires. The reference instead accumulates in a wide integer.",
+      "sourceKind": "program",
+      "relatedOnly": true
+    }
+  ],
+  "maths-palindrome": [
+    {
+      "id": "source-main",
+      "name": "Original program — reverse and compare",
+      "sourceName": "main",
+      "start": 4,
+      "end": 23,
+      "time": "O(d) worst case",
+      "space": "Θ(1) auxiliary",
+      "idea": "Reverse the signed decimal representation with overflow guards and compare the result with the saved original.",
+      "steps": [
+        "Save the input before removing any digits.",
+        "Build the signed reversal one digit at a time, checking both overflow boundaries.",
+        "Compare the saved input with the reversal and print the original textual verdict."
+      ],
+      "timeWhy": "Each digit is processed at most once, although the overflow guard may exit sooner.",
+      "spaceWhy": "The original value, working input, reversal and remainder use constant fixed-width storage.",
+      "note": "The original accepts symmetric negative inputs such as −121 and prints lowercase text rather than YES/NO. Overflow can produce no output. The reference rejects negatives and uses a wider accumulator.",
+      "sourceKind": "program",
+      "relatedOnly": true
+    }
+  ],
+  "maths-armstrong": [
+    {
+      "id": "source-isarmst",
+      "name": "Original — rounded floating-point powers",
+      "sourceName": "isArmst",
+      "start": 3,
+      "end": 17,
+      "time": "O(d) fixed-width arithmetic",
+      "space": "O(d) temporary digit string",
+      "idea": "Count decimal digits via to_string and sum rounded floating-point powers of individual digits.",
+      "steps": [
+        "Convert the nonnegative integer to a decimal string and record its length d.",
+        "Extract each digit using remainder and add round(pow(digit,d)) to sum.",
+        "Divide away the digit and compare the final sum with the original number."
+      ],
+      "timeWhy": "String conversion and at most d loop iterations dominate under the fixed-width arithmetic model; each iteration calls library pow and round.",
+      "spaceWhy": "The decimal conversion allocates a temporary string of length d; the running sum and other scalars occupy constant space.",
+      "note": "Floating-point rounding does not make conversion to int safe: a 10-digit input such as 1999999999 has digit powers exceeding INT_MAX, so the conversion can be undefined. Zero happens to return true. The exact wide-integer reference avoids both issues.",
+      "relatedOnly": true
+    }
+  ],
+  "maths-divisors": [
+    {
+      "id": "source-div",
+      "name": "Factor pairs — collect then sort in driver",
+      "sourceName": "div",
+      "start": 24,
+      "end": 39,
+      "time": "O(√n) function; O(√n + k log k) with driver sort",
+      "space": "O(k) returned vector; O(log k) typical sort stack",
+      "idea": "Enumerate small divisors and their paired large divisors without duplicating a square root.",
+      "steps": [
+        "Compute the integer bound floor(sqrt(n)) for a positive input.",
+        "For every i up to that bound, append i and append n/i only if the factors differ.",
+        "Return the collected vector; the original main sorts it before printing."
+      ],
+      "timeWhy": "There are floor(√n) divisibility probes. The driver separately sorts k=τ(n) returned factors; std::sort adds O(k log k) comparisons.",
+      "spaceWhy": "The function stores all k divisors in its returned vector. Apart from this output the function has O(1) auxiliary space; the driver sort typically uses logarithmic stack.",
+      "note": "The function alone returns discovery order, not sorted order. For n=36 it includes 6 only once. Unlike the independent two-pass Practice reference, the original stores and sorts factors."
+    }
+  ],
+  "maths-gcd": [
+    {
+      "id": "source-euclidiean",
+      "name": "Iterative Euclidean algorithm — modulo",
+      "sourceName": "euclidiean",
+      "start": 46,
+      "end": 54,
+      "time": "O(log(min(a,b)+1)+1) modulo operations",
+      "space": "Θ(1) auxiliary",
+      "idea": "Replace the larger positive value with its remainder modulo the smaller until one value is zero.",
+      "steps": [
+        "While both inputs are positive, identify the larger value.",
+        "Replace the larger value with its remainder modulo the other.",
+        "Return the nonzero remaining value, or zero if both are zero."
+      ],
+      "timeWhy": "Each modulo step preserves the gcd; at most two steps reduce the smaller-scale operand by at least half. Zero inputs take constant time.",
+      "spaceWhy": "Only two mutable fixed-width operands are needed; the loop uses no recursion or allocated container.",
+      "note": "This function handles nonnegative inputs including (0,0). The original full file does not compile because main calls undefined GCD instead of gcd; use the excerpt with suitable includes or the independent Practice reference.",
+      "editorialIndex": 1
+    },
+    {
+      "id": "source-gcd",
+      "name": "Recursive Euclidean algorithm",
+      "sourceName": "gcd",
+      "start": 16,
+      "end": 20,
+      "time": "O(log(min(a,b)+1)+1) modulo operations",
+      "space": "O(log(min(a,b)+1)+1) stack",
+      "idea": "Recursively call gcd(b,a%b) until the second operand becomes zero.",
+      "steps": [
+        "Check whether b is zero; if so, return a.",
+        "Compute a % b, then recurse with b and the remainder.",
+        "Return the recursive result unchanged to the caller."
+      ],
+      "timeWhy": "The gcd invariant follows from divisibility of a and b being equivalent to divisibility of b and a%b; the remainder sequence has logarithmic worst-case length.",
+      "spaceWhy": "Each recursive call stores constant-sized arguments and return state. Without assuming tail-call elimination, stack depth follows the number of modulo steps.",
+      "note": "Correct for nonnegative inputs, including (0,0); the driver misspells the name as GCD, so its full file does not compile. The Practice reference is iterative and has constant auxiliary space."
+    },
+    {
+      "id": "source-better",
+      "name": "Descending divisor scan — positive inputs only",
+      "sourceName": "better",
+      "start": 22,
+      "end": 34,
+      "time": "O(min(a,b)) worst case for positive inputs",
+      "space": "Θ(1) auxiliary",
+      "idea": "Try candidate divisors from the smaller positive operand downward, returning the first common divisor.",
+      "steps": [
+        "Initialize the candidate to min(a,b) and gcd to one.",
+        "Test both operands for divisibility and stop at the first match.",
+        "Return the found divisor, or the initial value if no loop iteration occurs."
+      ],
+      "timeWhy": "The search makes at most min(a,b) tests and can stop much earlier if a large common divisor is found.",
+      "spaceWhy": "Only the candidate, gcd and two scalar inputs are stored.",
+      "note": "For positive operands the descending order guarantees maximality. With either operand zero, no iterations occur and it incorrectly returns 1 (except when the expected result is 1). The authored descending approach handles zero separately; the original driver also fails to compile.",
+      "relatedOnly": true
+    },
+    {
+      "id": "source-brutforce",
+      "name": "Ascending divisor scan — positive inputs only",
+      "sourceName": "brutforce",
+      "start": 4,
+      "end": 15,
+      "time": "Θ(min(a,b)) for positive inputs",
+      "space": "Θ(1) auxiliary",
+      "idea": "Visit every possible common divisor from one upward and retain the largest discovered divisor.",
+      "steps": [
+        "Initialize gcd to one for positive operands.",
+        "Scan each candidate through min(a,b) and test both remainders.",
+        "Replace gcd on every match, then return the last match."
+      ],
+      "timeWhy": "Unlike the descending loop, this function checks every candidate even if a large gcd is found early.",
+      "spaceWhy": "Only the current candidate and latest common divisor are kept alongside the two operands.",
+      "note": "The initial value 1 is wrong for (0,0) and for (0,b) when b ≠ 1. It is correct for positive operands within Arena bounds; the full source driver still has undefined GCD.",
+      "relatedOnly": true
+    }
+  ],
+  "maths-prime": [
+    {
+      "id": "source-isprime",
+      "name": "Square-root trial division",
+      "sourceName": "isPrime",
+      "start": 4,
+      "end": 15,
+      "time": "O(√n) worst case for n≥2",
+      "space": "Θ(1) auxiliary",
+      "idea": "Reject values below two and check possible divisors up to the square root.",
+      "steps": [
+        "Return false for n≤1 and true for n=2.",
+        "For every i from two through sqrt(n), reject if n%i equals zero.",
+        "Return true if no divisor is found."
+      ],
+      "timeWhy": "Any composite n has a factor at most √n. A prime needs all trial divisions; a composite may terminate after the first divisor.",
+      "spaceWhy": "The function stores only n and a loop counter, with no collection or recursive calls.",
+      "note": "The original repeatedly evaluates floating-point sqrt rather than the integer-safe i<=n/i used in the reference. Its main prints Prime or Not Prime instead of YES/NO.",
+      "editorialIndex": 1
+    }
+  ],
+  "maths-prime-factorization": [
+    {
+      "id": "source-primefac",
+      "name": "Shrinking remainder — collect unique primes",
+      "sourceName": "primeFac",
+      "start": 17,
+      "end": 42,
+      "time": "O(√N) worst case (N = original input)",
+      "space": "O(k) returned vector; O(1) auxiliary",
+      "idea": "Find trial divisors against a shrinking remainder and remove every copy of each discovered prime.",
+      "steps": [
+        "Test i starting at two while i≤sqrt(remaining n).",
+        "When i divides the remainder, append i once and divide out all its powers.",
+        "Append a final remaining value greater than one and return the vector."
+      ],
+      "timeWhy": "The outer loop never exceeds √N trials and each successful division at least halves the remainder, so stripping factors adds at most O(log N) divisions.",
+      "spaceWhy": "The returned vector contains k distinct prime factors; all other variables use constant auxiliary space.",
+      "note": "For positive inputs the final nonunit remainder is prime. The function returns an empty vector for 1. The example driver hard-codes 84 and labels the output; the Practice reference reads input, streams factors, and prints NONE for 1."
+    }
+  ],
+  "maths-sieve": [
+    {
+      "id": "source-countprimes",
+      "name": "Sieve of Eratosthenes — mark multiples",
+      "sourceName": "countPrimes",
+      "start": 17,
+      "end": 48,
+      "time": "O(n log log n) for large n; Θ(1) for n≤2",
+      "space": "O(n) bits for vector<bool>",
+      "idea": "Mark composite indices below n, beginning at each prime’s square, then count the remaining candidates.",
+      "steps": [
+        "Return zero for n≤2; otherwise initialize n flags and clear indices zero and one.",
+        "For each still-prime i with i*i<n, clear multiples from i*i through n−1.",
+        "Scan indices two through n−1 and count flags still true."
+      ],
+      "timeWhy": "Flag initialization and the final scan are linear; composite marking over primes contributes O(n log log n) total visits.",
+      "spaceWhy": "The packed vector<bool> stores n logical flags, O(n) bits, plus fixed-width indices and a count.",
+      "note": "The upper endpoint n is strictly excluded. int multiplication i*i is safe within the stated Arena limit of 1,000,000; widen or guard it for much larger inputs. The driver hard-codes n=10 and prints a label rather than reading a case.",
+      "editorialIndex": 1
+    }
   ]
 }
