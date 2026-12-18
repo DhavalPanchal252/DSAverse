@@ -13,15 +13,16 @@ export function isCatalog(x:unknown): x is Catalog {
  return c.version===1&&c.repository==='https://github.com/DhavalPanchal252/DSA-CPP'&&typeof c.commit==='string'&&/^[a-f0-9]{40,64}$/.test(c.commit)&&!!c.counts&&typeof c.counts==='object'&&Array.isArray(c.items)&&c.items.every(isEntry)
 }
 let catalogPromise:Promise<Catalog>|undefined
+let resolvedCatalog:Catalog|null=null
 function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/catalog/index.json').then(async r=>{
   if(!r.ok)throw Error('Catalog is not available')
-  const data:unknown=await r.json();if(!isCatalog(data))throw Error('Invalid catalog');return data
+  const data:unknown=await r.json();if(!isCatalog(data))throw Error('Invalid catalog');resolvedCatalog=data;return data
  }).catch(e=>{catalogPromise=undefined;throw e})
  return catalogPromise
 }
 export function useCatalog(){
- const [state,setState]=useState<{data:Catalog|null;error:boolean}>({data:null,error:false})
+ const [state,setState]=useState<{data:Catalog|null;error:boolean}>(()=>({data:resolvedCatalog,error:false}))
  useEffect(()=>{let active=true;loadCatalog().then(data=>{if(active)setState({data,error:false})}).catch(()=>{if(active)setState({data:null,error:true})});return()=>{active=false}},[])
  return state
 }

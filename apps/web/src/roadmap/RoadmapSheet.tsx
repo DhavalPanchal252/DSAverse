@@ -12,9 +12,17 @@ import { formatCompletion } from '../overview/model'
 import { roadmapView } from './presentation'
 import type { Filters, RowState, SheetRow } from './model'
 import { ResourceCells } from './ResourceCells'
+import { useSessionState } from '../navigation/useSessionState'
+import { isFlags,isText,oneOf } from '../navigation/session'
+import { RememberedRegion } from '../navigation/ScrollMemory'
 import './sheet.css'
 
 const defaults:Filters={query:'',module:'all',level:'all',status:'all'}
+function isFilters(value:unknown):value is Filters{
+ if(!value||typeof value!=='object')return false
+ const f=value as Filters
+ return isText(f.query)&&oneOf(['all',...modules.map(m=>m.slug)])(f.module)&&oneOf(['all','Foundation','Intermediate','Advanced','unrated'])(f.level)&&oneOf(['all','todo','done','bookmarked','ready','pending'])(f.status)
+}
 
 function SheetIcon({name}:{name:'search'|'arrow'|'chevron'|'close'|'expand'|'collapse'}){
  const paths={
@@ -37,9 +45,9 @@ export function RoadmapSheet(){
  const sheet=useMemo(()=>buildSheet(data?.items??[]),[data])
  const {snapshot,store,user}=useWorkspace()
  const {state,storageError}=snapshot
- const [filters,setFilters]=useState(defaults)
- const [expanded,setExpanded]=useState<Record<string,boolean>>({})
- const [groups,setGroups]=useState<Record<string,boolean>>({})
+ const [filters,setFilters]=useSessionState('roadmap:filters',defaults,isFilters)
+ const [expanded,setExpanded]=useSessionState<Record<string,boolean>>('roadmap:expanded',{},isFlags)
+ const [groups,setGroups]=useSessionState<Record<string,boolean>>('roadmap:groups',{},isFlags)
  const [noteKey,setNoteKey]=useState<string|null>(null)
  const [draft,setDraft]=useState('')
  const view=useMemo(()=>roadmapView(sheet,filters,state),[sheet,filters,state])
@@ -66,7 +74,7 @@ export function RoadmapSheet(){
    }))
  }
 
- return <section className="page sheet-page">
+ return <section className="page sheet-page" data-navigation-loading={!data&&!error?true:undefined}>
    <header className="sheet-page-heading">
      <div><h1>Roadmap</h1><p className="sheet-page-context">{modules.length} modules <span aria-hidden="true">/</span> {totals.total} lessons</p></div>
      {next&&<Link className="btn primary sheet-resume" to={`/problem/${next.problemId}`}>Continue learning <SheetIcon name="arrow"/></Link>}
@@ -144,10 +152,10 @@ export function RoadmapSheet(){
                    <span className="sheet-group-name"><strong>{g.name}</strong>{filtered&&<small> · {g.rows.length} matching</small>}</span>
                    <Meter done={gs.done} total={gs.total}/>
                  </button>
-                 <div id={gid} hidden={!groupOpen} className="sheet-table-wrap" tabIndex={groupOpen?0:undefined} role="region" aria-label={`${m.module.title}: ${g.name} problem checklist`}>
+                 <RememberedRegion memoryKey={JSON.stringify([groupKey,filters])} open={groupOpen} id={gid} hidden={!groupOpen} className="sheet-table-wrap" tabIndex={groupOpen?0:undefined} role="region" aria-label={`${m.module.title}: ${g.name} problem checklist`}>
                    {groupOpen&&<table className="sheet-table">
-                     <colgroup><col className="sheet-col-check"/><col className="sheet-col-topic"/><col className="sheet-col-level"/><col className="sheet-col-video"/><col className="sheet-col-external"/><col className="sheet-col-practice"/><col className="sheet-col-source"/><col className="sheet-col-notes"/><col className="sheet-col-save"/></colgroup>
-                     <thead><tr><th scope="col">Done</th><th scope="col">Problem / topic</th><th scope="col">Difficulty</th><th scope="col" className="sheet-resource-heading">YouTube</th><th scope="col" className="sheet-resource-heading">LeetCode / GFG</th><th scope="col">Practice</th><th scope="col">Source</th><th scope="col">Notes</th><th scope="col">Save</th></tr></thead>
+                     <colgroup><col className="sheet-col-check"/><col className="sheet-col-topic"/><col className="sheet-col-level"/><col className="sheet-col-video"/><col className="sheet-col-external"/><col className="sheet-col-practice"/><col className="sheet-col-notes"/><col className="sheet-col-save"/></colgroup>
+                     <thead><tr><th scope="col">Done</th><th scope="col">Problem / topic</th><th scope="col">Difficulty</th><th scope="col" className="sheet-resource-heading">YouTube</th><th scope="col" className="sheet-resource-heading">LeetCode / GFG</th><th scope="col">Practice</th><th scope="col">Notes</th><th scope="col">Save</th></tr></thead>
                      <tbody>
                        {g.rows.map(row=>{
                          const s=state[row.key]??{}
@@ -155,7 +163,7 @@ export function RoadmapSheet(){
                        })}
                      </tbody>
                    </table>}
-                 </div>
+                 </RememberedRegion>
                </section>
              })}
            </>}
@@ -195,11 +203,10 @@ function Row({row,state,isNext,change,noteOpen,draft,setDraft,openNote,closeNote
      <td>{row.level?<span className={`sheet-level ${row.level.toLowerCase()}`}>{row.level}</span>:<span className="sheet-caption">Unrated</span>}</td>
      <ResourceCells problemId={p} title={row.title}/>
      <td>{p?<Link className="sheet-action" to={`/playground?problem=${p}`} aria-label={`Solve ${row.title} in Coding Arena`}>Solve ↗</Link>:<span className="sheet-unavailable" title="Practice contract not authored">—</span>}</td>
-     <td>{row.source?<Link className="sheet-action sheet-source-action" to={`/source/${row.source.id}`} aria-label={`View C++ source for ${row.title}`}>C++</Link>:<span className="sheet-unavailable">—</span>}</td>
      <td><button type="button" className={`sheet-small${state.note?' sheet-has-note':''}`} ref={noteButtonRef} aria-expanded={noteOpen} aria-label={`${state.note?'Edit':'Add'} notes for ${row.title}`} onClick={noteOpen?closeEditor:openEditor}>{state.note?'Edit':'Add'}</button></td>
      <td><button type="button" className={`sheet-small ${state.bookmark?'saved':''}`} aria-pressed={!!state.bookmark} aria-label={`${state.bookmark?'Remove bookmark for':'Bookmark'} ${row.title}`} onClick={()=>change({bookmark:!state.bookmark})}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill={state.bookmark?'currentColor':'none'} stroke="currentColor" strokeWidth="1.7"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button></td>
    </tr>
-   {noteOpen&&<tr className="sheet-note-row"><td colSpan={9}><div className="sheet-note"><label htmlFor="sheet-note-input">Personal notes — {row.title}</label><textarea ref={editorRef} id="sheet-note-input" value={draft} maxLength={4000} rows={4} onChange={e=>setDraft(e.target.value)} placeholder="What did you learn? What should you revise?"/><div className="actions"><button className="btn primary" type="button" onClick={()=>{change({note:draft});closeEditor()}}>Save note</button><button className="btn secondary" type="button" onClick={closeEditor}>Cancel</button><span className="sheet-caption">{draft.length}/4000</span></div></div></td></tr>}
+   {noteOpen&&<tr className="sheet-note-row"><td colSpan={8}><div className="sheet-note"><label htmlFor="sheet-note-input">Personal notes — {row.title}</label><textarea ref={editorRef} id="sheet-note-input" value={draft} maxLength={4000} rows={4} onChange={e=>setDraft(e.target.value)} placeholder="What did you learn? What should you revise?"/><div className="actions"><button className="btn primary" type="button" onClick={()=>{change({note:draft});closeEditor()}}>Save note</button><button className="btn secondary" type="button" onClick={closeEditor}>Cancel</button><span className="sheet-caption">{draft.length}/4000</span></div></div></td></tr>}
  </Fragment>
 }
 export function RoadmapProblem(){

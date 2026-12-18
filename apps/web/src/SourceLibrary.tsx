@@ -6,12 +6,14 @@ import type { SourceEntry } from './catalog'
 import { pilotLessons } from './pilotLessons'
 import { ProblemBank, ProblemGuide } from './arena/ProblemGuide'
 import { problemForSource } from './arena/problems'
+import { useSessionState } from './navigation/useSessionState'
+import { isText,isPage,oneOf } from './navigation/session'
 import './library.css'
 
-export function LibraryState({error}:{error:boolean}){return <div className="panel contentpanel" role="status">{error?<><h2>Source catalog not available</h2><p>Generate the catalog from the project root, then refresh this page.</p><code>node scripts/ingest-dsa/ingest.mjs</code></>:<p>Loading source catalog…</p>}</div>}
+export function LibraryState({error}:{error:boolean}){return <div className="panel contentpanel" role="status" data-navigation-loading={!error?true:undefined}>{error?<><h2>Source catalog not available</h2><p>Generate the catalog from the project root, then refresh this page.</p><code>node scripts/ingest-dsa/ingest.mjs</code></>:<p>Loading source catalog…</p>}</div>}
 function SourceRow({item}:{item:SourceEntry}){return <Link className="source-row" to={`/source/${item.id}`}><span className="source-symbol mono">C++</span><span className="source-name"><strong>{pilotLessons[item.path]?.title??item.title}</strong><small>{item.path}</small></span><span className="source-meta">{problemForSource(item.path)?'Complete practice':pilotLessons[item.path]?'Lesson notes':'Original source'}</span><span aria-hidden="true">→</span></Link>}
 function RawSourceLibrary({module}:{module?:string}){
- const {data,error}=useCatalog(),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[page,setPage]=useState(1)
+ const {data,error}=useCatalog(),scope='sources:'+(module??'all'),[query,setQuery]=useSessionState(scope+':query','',isText),[filter,setFilter]=useSessionState(scope+':filter','all',oneOf(['all','notes',...modules.map(m=>m.slug)])),[page,setPage]=useSessionState(scope+':page',1,isPage)
  if(!data)return <LibraryState error={error}/>
  const term=query.trim().toLowerCase(),items=data.items.filter(e=>(module?e.module===module:filter==='all'||(filter==='notes'?!!problemForSource(e.path)||!!pilotLessons[e.path]:e.module===filter))&&(!term||`${e.title} ${e.path} ${pilotLessons[e.path]?.title??''}`.toLowerCase().includes(term)))
  const totalPages=Math.max(1,Math.ceil(items.length/25)),current=Math.min(page,totalPages),visible=items.slice((current-1)*25,current*25)

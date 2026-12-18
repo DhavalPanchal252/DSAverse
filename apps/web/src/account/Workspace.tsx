@@ -47,7 +47,7 @@ function Scoped({account,children}:{account:Account;children:ReactNode}){
  const snapshot=useSyncExternalStore(store.subscribe,store.getSnapshot,store.getSnapshot)
  useEffect(()=>{
    store.start()
-   const retry=()=>{void store.sync()}
+   const retry=()=>{if(store.uid)void store.sync();else store.refreshFromStorage()}
    const change=(e:StorageEvent)=>{if(!e.key||e.key.startsWith('dsaverse:outbox:v1:')||e.key.startsWith('dsaverse:cloud-cache:v1:')||e.key==='dsaverse:sheet:v1:guest')store.refreshFromStorage()}
    window.addEventListener('focus',retry);window.addEventListener('online',retry);window.addEventListener('storage',change)
    const timer=window.setInterval(()=>{if(document.visibilityState==='visible'&&store.getSnapshot().pending)retry()},15000)

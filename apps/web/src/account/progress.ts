@@ -24,6 +24,7 @@ function validMutation(value:unknown):value is Mutation{
 export class ProgressStore{
  private listeners=new Set<()=>void>()
  private base:SheetState={}
+ private guestPending:SheetState={}
  private memory=new Map<string,Mutation>()
  private snapshot:ProgressSnapshot
  private busy=false
@@ -38,11 +39,11 @@ export class ProgressStore{
  readonly onSessionChanged:()=>void
  constructor(uid:string|null,storage:Storage,send:typeof fetch,onSessionChanged:()=>void){
    this.uid=uid;this.storage=storage;this.send=send;this.onSessionChanged=onSessionChanged
-   this.base=this.read(uid?cacheKey(uid):storageKey(null))
+   this.base=this.read(uid?cacheKey(uid):storageKey(null))??{}
    this.snapshot={state:this.base,status:uid?'loading':'guest',pending:0,storageError:this.failedStorage}
    this.publish(this.snapshot.status)
  }
- private read(key:string){try{return parseState(this.storage.getItem(key))}catch{this.failedStorage=true;return {}}}
+ private read(key:string):SheetState|undefined{try{return parseState(this.storage.getItem(key))}catch{this.failedStorage=true;return undefined}}
  private write(key:string,value:unknown){try{this.storage.setItem(key,JSON.stringify(value));return true}catch{this.failedStorage=true;return false}}
  private pending(){
    const items=new Map(this.memory)
@@ -68,25 +69,39 @@ export class ProgressStore{
    // Each operation has its own storage key; tabs never overwrite each other's queues.
    if(!this.write(outboxPrefix(this.uid)+m.id,m))this.memory.set(m.id,m)
  }
+ private refreshGuest(){
+   const key=storageKey(null),latest=this.read(key)
+   // A failed read is not an empty database. Preserve the last known state.
+   // Merge pending local edits into a successful read, including other tabs' edits.
+   if(latest!==undefined)this.base=latest
+   const edits=Object.entries(this.guestPending)
+   if(edits.length){
+     const state={...this.base}
+     for(const [row,patch] of edits)state[row]={...state[row],...patch}
+     this.base=state
+     // Do not overwrite unknown stored state after a failed read. Retry on recovery.
+     if(latest!==undefined&&this.write(key,state)){this.guestPending={};this.failedStorage=false}
+   }else if(latest!==undefined)this.failedStorage=false
+   this.publish('guest')
+ }
  change=(key:string,patch:RowState)=>{
    if(!rowKey(key))return
    if(!this.uid){
-     const latest=this.read(storageKey(null));const previous=this.failedStorage?this.base:latest
-     this.base={...previous,[key]:{...previous[key],...patch}}
-     this.write(storageKey(null),this.base);this.publish('guest');return
+     this.guestPending={...this.guestPending,[key]:{...this.guestPending[key],...patch}}
+     this.refreshGuest();return
    }
    this.enqueue(key,patch,'edit');this.publish();this.schedule()
  }
  importGuest=(known:ReadonlySet<string>)=>{
    if(!this.uid)return 0
-   const rows=guestRows(this.read(storageKey(null)),known)
+   const rows=guestRows(this.read(storageKey(null))??{},known)
    for(const [key,p] of rows)this.enqueue(key,p,'import')
    this.publish();this.schedule();return rows.length
  }
  private schedule(){clearTimeout(this.timer);this.timer=setTimeout(()=>void this.sync(),180)}
  refreshFromStorage=()=>{
-   if(this.uid){this.base=this.read(cacheKey(this.uid));this.publish();if(this.snapshot.pending)this.schedule()}
-   else{this.base=this.read(storageKey(null));this.publish('guest')}
+   if(this.uid){const latest=this.read(cacheKey(this.uid));if(latest!==undefined)this.base=latest;this.publish();if(this.snapshot.pending)this.schedule()}
+   else this.refreshGuest()
  }
  start(){this.stopped=false;if(this.uid)this.schedule()}
  stop(){this.stopped=true;clearTimeout(this.timer);this.controller?.abort()}

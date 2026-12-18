@@ -7,7 +7,7 @@ import './editor'
 import { playground, problems, matchesProblemOutput } from './problems'
 import type { Problem } from './problems'
 import { ProblemGuide } from './ProblemGuide'
-import { COMPILE_TIMEOUT, RUN_TIMEOUT } from './protocol'
+import { COMPILE_TIMEOUT, RUN_TIMEOUT, jobValidationError } from './protocol'
 import type { Execution, WorkerMessage } from './protocol'
 import { sourceUrl, useCatalog } from '../catalog'
 import './arena.css'
@@ -27,7 +27,11 @@ function Workspace({id,title,initial,problem,sourcePath}:{id:string;title:string
  function stop(){cleanup();setBusy(false);setStatus('Cancelled');setError('Execution cancelled by you.')}
  function run(kind:'custom'|'samples'){
   if(worker.current)return
-  setResults([]);setDiagnostics('');setError('');setMode(kind);setBusy(true);setStatus('Loading compiler / compiling…')
+  setResults([]);setDiagnostics('');setError('');setMode(kind)
+  const job={source:code,inputs:kind==='samples'&&problem?problem.samples.map(s=>s.input):[input]}
+  const invalid=jobValidationError(job)
+  if(invalid){setBusy(false);setStatus('Invalid input');setError(invalid);return}
+  setBusy(true);setStatus('Loading compiler / compiling…')
   let w:Worker
   try{w=new Worker(new URL('./compiler.worker.ts',import.meta.url),{type:'module'})}catch(e){setBusy(false);setStatus('Failed');setError(String(e));return}
   worker.current=w
@@ -42,7 +46,7 @@ function Workspace({id,title,initial,problem,sourcePath}:{id:string;title:string
   }
   w.onerror=e=>finish('Failed',e.message||'Compiler worker failed. Check that the compiler assets are prepared.')
   w.onmessageerror=()=>finish('Failed','Invalid compiler worker response.')
-  w.postMessage({source:code,inputs:kind==='samples'&&problem?problem.samples.map(s=>s.input):[input]})
+  try{w.postMessage(job)}catch(e){finish('Failed',e instanceof Error?e.message:String(e))}
  }
  function update(value:string){setCode(value);save(key,value)}
  const passed=mode==='samples'&&problem?results.filter((r,i)=>!r.error&&r.exitCode===0&&matchesProblemOutput(r.stdout,problem.samples[i].expected,problem.id)).length:0
@@ -55,4 +59,11 @@ function Imported({source}:{source:string}){
  if(!entry||state.code===null)return <section className="page" role="status">Loading original source…</section>
  return <Workspace key={entry.id} id={entry.id} title={entry.title} initial={state.code} sourcePath={entry.path}/>
 }
-export default function CodingArena(){const [params]=useSearchParams();const source=params.get('source');const problem=problems.find(p=>p.id===params.get('problem'));if(source)return <Imported key={source} source={source}/>;return <Workspace key={problem?.id??'playground'} id={problem?.id??'playground'} title={problem?.title??'C++ playground'} initial={problem?.starter??playground} problem={problem}/>}
+export default function CodingArena(){
+ const [params]=useSearchParams()
+ const source=params.get('source'),problemId=params.get('problem')
+ const problem=problems.find(p=>p.id===problemId)
+ if(source)return <Imported key={source} source={source}/>
+ if(problemId!==null&&!problem)return <section className="page"><h1>Practice problem not found.</h1><p>The requested lesson is unavailable. Choose a practice problem or open the free playground.</p><div className="actions"><Link className="btn primary" to="/practice">Browse practice</Link><Link className="btn secondary" to="/playground">Free playground</Link></div></section>
+ return <Workspace key={problem?.id??'playground'} id={problem?.id??'playground'} title={problem?.title??'C++ playground'} initial={problem?.starter??playground} problem={problem}/>
+}

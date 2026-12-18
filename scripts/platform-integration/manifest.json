@@ -1,0 +1,67 @@
+{
+  "version": "54.1",
+  "files": {
+    "README_MILESTONE_54_1.md": {
+      "before": null,
+      "after": "622d423b6e2999f14697da7d1bc4695b52de37b264700de89303ded096f09375"
+    },
+    "package.json": {
+      "before": "ad501c3fdf162c6d4302984127cc6b603df484d0cde8de7c3201f219716f21f7",
+      "after": "ac97cfda74af6644de3102473029a0d0e2db23bd623231188fd9c68dc2246e8f"
+    },
+    "apps/web/package.json": {
+      "before": "e86b98fe9adc98043882e937ea0c7495fd815293095734f2ef66ff9b458acd5f",
+      "after": "416252d4762c1726cb578862a86f7bc9470f171dbbcf0f777148bd8d871fd630"
+    },
+    "scripts/compiler/prepare.mjs": {
+      "before": "5b0e1e3e03a2c64252eaf65f2029205bdaf1d5b9b97d685287d62face51cb9a3",
+      "after": "a27db9aa39d2aaa9499ec7bccee2cc195b91df53f14c6242e4ea13214feb9765"
+    },
+    "apps/web/src/arena/protocol.ts": {
+      "before": "8f5d87f4f8e7bbf71f19e6015f9079a1a6e29302f4aeca4ad5b2e9d296855968",
+      "after": "a05c80cfcac75ee9d50b9ddaa0e8552852ad421a5fef396a75022757e3d47336"
+    },
+    "apps/web/src/arena/compiler.worker.ts": {
+      "before": "a0a7d74338da713036458c1f951cebf3a2566de7bba30f451596660f58555524",
+      "after": "2844671ab755ec3d54d9b8aaf42ec50e4a247991df6e2d0c9f88fe5a972c4226"
+    },
+    "apps/web/src/arena/CodingArena.tsx": {
+      "before": "cbc4fcacc72a0c99450cac29fc4637b44a4bc65f6428fc6118b256600a6b62f5",
+      "after": "c2bb02f29eb09a70da9c5de7dd653eb0e177734ece0b8f3f14d1b585d1ad1dc6"
+    },
+    "apps/web/src/account/progress.ts": {
+      "before": "78a8da10cec149e15ccb2f1317194b59ad797fe93eb7bb9c4916c13ec9de7ee7",
+      "after": "cacef3303cb819563948db9c98c31ea8d27e08595db2b3ca44f2e820e1a05d8b"
+    },
+    "apps/web/src/account/Workspace.tsx": {
+      "before": "9920aaeae599b8e966336732e64a850c33ff2a97253168b3acc40ed924da8b90",
+      "after": "7bc1a16158d0458fd3a253c47b4940d2f2c1cd4223f2ab9a6cd89c81eef92c24"
+    },
+    "scripts/platform-integration/platform.test.mjs": {
+      "before": null,
+      "after": "d26bd53c1c8b180e1c40fa786b75ef807b23c9bca925e718e037b044990051d9"
+    },
+    "scripts/platform-integration/smoke.test.mjs": {
+      "before": null,
+      "after": "5e04e0fcac92a215de40d2036a087d9b24694e945205186fc2495c0ef5c70e34"
+    },
+    "scripts/platform-integration/run.mjs": {
+      "before": null,
+      "after": "44396f631591d3b8e1d546f948ee87002ec8dfeda052136c4f621404eba80349"
+    },
+    "scripts/platform-integration/smoke.mjs": {
+      "before": null,
+      "after": "d5da4d2e101f076ec9304692c5463aad8490b1eca38cd4f4a7792091fd290a63"
+    }
+  },
+  "required": {
+    "apps/web/src/arena/problems.ts": "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55",
+    "apps/web/src/roadmap/reviewed-approaches.ts": "d73451b62761d272d12ff6a4c22d38f55c9e642d99615c4f172e2f1f6459596b",
+    "apps/web/src/roadmap/approach-model.ts": "30bc990517465cf2526d1d15e1776f3e8a55cdcb84dd88fea1db3af392a938e9",
+    "apps/web/public/catalog/index.json": "42a2259b61d64e55aba86ded9852674b2a88b354a1ce29da1ef3560a2338ce32",
+    "scripts/curriculum-audit/curriculum-audit.test.mjs": "bd8bfe8cc85a75944030e351702e610c841b671e5481d122902d6caedba2ced9",
+    "pnpm-lock.yaml": "fa2070eb9df071657d030c7cd853a99149d679fb1316b340ab7c44ef3360a2a2",
+    "apps/api/src/account.ts": "32c6886bb2025aef7daa3bacd18852c87273c9f45bc2c14480ec28e9be05c48d",
+    "apps/api/src/allowed-rows.ts": "f189da20428ba65755db1c8025a106642dd69d427c214088ac364bd33291ca27"
+  }
+}

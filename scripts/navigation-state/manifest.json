@@ -1,0 +1,57 @@
+{
+  "version": "54.1.1",
+  "files": {
+    "README_MILESTONE_54_1_1.md": {
+      "before": null,
+      "after": "a9b6beea71517d4961a18a26e692512e371b3a94479c1f71ed61119afacb5674"
+    },
+    "apps/web/src/App.tsx": {
+      "before": "0835b9dc4eff964db9b8d76d1feafcb2234e839b894dda102ea56e8e1dab200c",
+      "after": "5d0dd32365a58bc9440480976a8763b0536a8ff3fe947b0e78703fe5d1cb4b6c"
+    },
+    "apps/web/src/main.tsx": {
+      "before": "64d79c10f78217b5376ea9d787ed4787d095510a6348711dc69a0c7d3a20b0f4",
+      "after": "37f05a0705a280968f06474a0cbc5b99812ed7c5e16f4731197a0ddb2659f5f8"
+    },
+    "apps/web/src/catalog.ts": {
+      "before": "85a29da38f5fcc78dad81147158858c71c4a28afe089e9a3442cf2171d79372f",
+      "after": "b0be176853dd72d28e8f98fb6f3750560e19e5b5960f14db24e3e74bcf494c2c"
+    },
+    "apps/web/src/roadmap/RoadmapSheet.tsx": {
+      "before": "cd40cdfe5040131c83fc7677fe9b12cd3ccaa4c750dc00062273e1159722b102",
+      "after": "8e2b4e350653e2b98274b1e5f4cc899ca4b499e537cda3ee0111e38b4bddf1d2"
+    },
+    "apps/web/src/arena/ProblemGuide.tsx": {
+      "before": "7730766432b5cbc36ab2996aa22f06189154133a1ee7d487f87405778984fff9",
+      "after": "75cc689bd80598c7b4b76c96888c0a171e398df3c5fc93ddfaa314d5da3ef136"
+    },
+    "apps/web/src/SourceLibrary.tsx": {
+      "before": "a8c0e0c32050278de55643ca2a984c18a4241228363a8156def2247e81179ff0",
+      "after": "30aaa7f872a315078949cbbc0166231605646f98313bf5cf965020735443a520"
+    },
+    "apps/web/src/navigation/session.ts": {
+      "before": null,
+      "after": "57b425a33d224ce8d83a174d01ad0ffb9628cb853ea6d957353c5f06368f9cd3"
+    },
+    "apps/web/src/navigation/useSessionState.ts": {
+      "before": null,
+      "after": "f65e56003068f9beba166f53726d63a5e2ea5621e813514ce2a615589675949c"
+    },
+    "apps/web/src/navigation/ScrollMemory.tsx": {
+      "before": null,
+      "after": "cc9ce7a75e53c8f9be4d1f8fec441925cb0dfbfaf2de97079e6113c50220de9f"
+    },
+    "scripts/navigation-state/navigation-state.test.mjs": {
+      "before": null,
+      "after": "163d3079b849af0e9a2870959cdf851c0d4d8d3103934ff6ce2942f20d8eed36"
+    }
+  },
+  "required": {
+    "apps/web/src/roadmap/model.ts": "64df31429f635d4fe6d4881a2b69e3b68fcc68da77dfd0d457dc077fe9ed4caf",
+    "apps/web/src/curriculum.ts": "8d724b5e65bc65456d45607ad2f06e9b8239afe27c87de85b4d3841b55231525",
+    "apps/web/src/roadmap/approach-model.ts": "30bc990517465cf2526d1d15e1776f3e8a55cdcb84dd88fea1db3af392a938e9",
+    "apps/web/src/roadmap/lesson-model.ts": "41fca6e8f14f5db0eb1b1365f2e9ccf3d644ec2d5f3d15dbf50891c04fc3855a",
+    "apps/web/src/arena/problems.ts": "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55",
+    "scripts/curriculum-audit/curriculum-audit.test.mjs": "bd8bfe8cc85a75944030e351702e610c841b671e5481d122902d6caedba2ced9"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "version": "54.1.2",
+  "files": {
+    "README_MILESTONE_54_1_2.md": {
+      "before": null,
+      "after": "dd28f4c8d8d7c5408da50fb6e5b3bdb0106c740368b5094cc01fae94721c2caf"
+    },
+    "apps/web/src/roadmap/RoadmapSheet.tsx": {
+      "before": "8e2b4e350653e2b98274b1e5f4cc899ca4b499e537cda3ee0111e38b4bddf1d2",
+      "after": "494ef137debd063f9f70755b580a0e725d7b00fa728226a7a7230f64a0bea3c4"
+    },
+    "apps/web/src/roadmap/sheet.css": {
+      "before": "435471418511f82b679f7d9db0d3d9a0aa9ead0738e3b6f965d952017d744ae9",
+      "after": "5df585486136d62420f18d25380c9f91dada5f78b6fe7bc08a8a8198401c118d"
+    },
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": "ecfa4c89de1a1e80c0ed769f7eb56d1cdc9bb10f24f1aab59afa49d8064f0099",
+      "after": "41e24a4dd54d19fb47696aa34937f6f2384d2d39b5f54b02718e5d8e86594646"
+    },
+    "scripts/roadmap-ui/roadmap-ui.test.mjs": {
+      "before": "a36418a501739b899141f7b2b7e88cef30d127ee173f5aecb27334c74f0c613a",
+      "after": "3809a0fd06d284d6e2355e70e3174291714a2776a9103e7b6420600ccdae3b09"
+    },
+    "scripts/roadmap-polish/roadmap-polish.test.mjs": {
+      "before": "f555278dbdc5425523f7ffee776ecfda1eea123a698fb60ab0a0499d8761a828",
+      "after": "932083d5b91357e416dd67c15919f57b726d57f953c6a324b97520a16faa5327"
+    },
+    "scripts/roadmap-resources/resources.test.mjs": {
+      "before": "db987f0914472e791cdd01e5096e3c6585eaec9236a29be81cc61ab540ea185c",
+      "after": "839a58f700fc8290c7d804167ac5aa5335333aa6c20a594672a0785333f0d68b"
+    },
+    "scripts/roadmap-source-cleanup/source-cleanup.test.mjs": {
+      "before": null,
+      "after": "958456a5ebd7118c63b1c403782c37655d17f502336d0c879a3609fde15a3e03"
+    }
+  },
+  "required": {
+    "apps/web/src/roadmap/model.ts": "64df31429f635d4fe6d4881a2b69e3b68fcc68da77dfd0d457dc077fe9ed4caf",
+    "apps/web/src/roadmap/approach-model.ts": "30bc990517465cf2526d1d15e1776f3e8a55cdcb84dd88fea1db3af392a938e9",
+    "apps/web/src/arena/problems.ts": "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55",
+    "apps/web/public/catalog/index.json": "42a2259b61d64e55aba86ded9852674b2a88b354a1ce29da1ef3560a2338ce32",
+    "apps/web/src/navigation/session.ts": "57b425a33d224ce8d83a174d01ad0ffb9628cb853ea6d957353c5f06368f9cd3",
+    "apps/web/src/navigation/ScrollMemory.tsx": "cc9ce7a75e53c8f9be4d1f8fec441925cb0dfbfaf2de97079e6113c50220de9f",
+    "scripts/navigation-state/navigation-state.test.mjs": "163d3079b849af0e9a2870959cdf851c0d4d8d3103934ff6ce2942f20d8eed36"
+  }
+}

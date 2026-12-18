@@ -1,0 +1,19 @@
+{
+  "name": "dsaverse",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "dev:web": "pnpm --dir apps/web dev",
+    "dev:api": "pnpm --dir apps/api dev",
+    "build": "pnpm --dir apps/web build",
+    "lint": "pnpm --dir apps/web lint",
+    "qa:integration": "node scripts/platform-integration/run.mjs",
+    "qa:smoke": "node scripts/platform-integration/smoke.mjs",
+    "compiler:prepare": "node scripts/compiler/prepare.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

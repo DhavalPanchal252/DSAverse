@@ -55,13 +55,13 @@ test('Next module and completed-module counts follow the actual checklist',()=>{
  const empty=roadmapView([],defaults,{})
  assert.equal(empty.totals.total,0);assert.equal(empty.completedModules,0);assert.equal(empty.next,undefined)
 })
-test('View preserves all nine semantic columns, stable progress writes, and editable note actions',()=>{
+test('View preserves all eight semantic columns, stable progress writes, and editable note actions',()=>{
  const ui=read('apps/web/src/roadmap/RoadmapSheet.tsx')
- assert.equal((ui.match(/<th scope="col"/g)||[]).length,9)
- assert.equal((ui.match(/<col className=/g)||[]).length,9)
- for(const marker of ['ResourceCells problemId={p} title={row.title}','store.change(rowKey,patch)','colSpan={9}','maxLength={4000}','change({note:draft})','change({done:e.target.checked})','change({bookmark:!state.bookmark})','aria-pressed={!!state.bookmark}','formatCompletion(percent)','role="status" aria-live="polite"','aria-controls={gid}','aria-controls={id}','hidden={!groupOpen}','hidden={!open}','aria-label="Clear search"','Current module','scrollIntoView','editorRef.current?.focus','noteButtonRef.current?.focus','initialTab={tab}'])assert.ok(ui.includes(marker),marker)
+ assert.equal((ui.match(/<th scope="col"/g)||[]).length,8)
+ assert.equal((ui.match(/<col className=/g)||[]).length,8)
+ for(const marker of ['ResourceCells problemId={p} title={row.title}','store.change(rowKey,patch)','colSpan={8}','maxLength={4000}','change({note:draft})','change({done:e.target.checked})','change({bookmark:!state.bookmark})','aria-pressed={!!state.bookmark}','formatCompletion(percent)','role="status" aria-live="polite"','aria-controls={gid}','aria-controls={id}','hidden={!groupOpen}','hidden={!open}','aria-label="Clear search"','Current module','scrollIntoView','editorRef.current?.focus','noteButtonRef.current?.focus','initialTab={tab}'])assert.ok(ui.includes(marker),marker)
  assert.doesNotMatch(ui,/localStorage.setItem/)
- assert.doesNotMatch(ui,/>Statement<\/th>|>Editorial<\/th>/)
+ assert.doesNotMatch(ui,/>Statement<\/th>|>Editorial<\/th>|>Source<\/th>/)
 })
 test('The roadmap styles stay scoped and include glass fallbacks, sticky controls and keyboard focus',()=>{
  const css=read('apps/web/src/roadmap/sheet.css')
@@ -72,7 +72,7 @@ test('The roadmap styles stay scoped and include glass fallbacks, sticky control
  assert.match(css,/backdrop-filter:blur\(16px\)/);assert.match(css,/backdrop-filter:blur\(12px\)/)
  assert.match(css,/\.sheet-table-wrap:focus-visible/);assert.match(css,/\.sheet-problem-row>td:first-child \{position:sticky;left:0/)
  assert.match(css,/@media\(max-width:900px\)[\s\S]+\.sheet-toolbar \{position:static/)
- assert.match(css,/@media\(max-width:640px\)[\s\S]+\.sheet-table \{min-width:776px/)
+ assert.match(css,/@media\(max-width:640px\)[\s\S]+\.sheet-table \{min-width:720px/)
  assert.match(css,/prefers-reduced-motion:reduce/)
  assert.doesNotMatch(css,/animation[^;{}]*infinite/)
 })

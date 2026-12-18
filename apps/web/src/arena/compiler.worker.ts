@@ -1,5 +1,5 @@
 import { WASI, File, OpenFile, ConsoleStdout } from '@bjorn3/browser_wasi_shim'
-import { MAX_OUTPUT, MAX_INPUT, MAX_SOURCE } from './protocol'
+import { MAX_OUTPUT, jobValidationError } from './protocol'
 import type { Job, WorkerMessage, Execution } from './protocol'
 
 type Compiler = {compile(job:{source:string;fileName:string;flags:string[]}):Promise<{module:WebAssembly.Module|null;compileOutput:string}>}
@@ -22,11 +22,12 @@ async function execute(module:WebAssembly.Module,input:string):Promise<Execution
 }
 self.onmessage=async (event:MessageEvent<Job>)=>{
  try{
-  const {source,inputs}=event.data;const encoder=new TextEncoder()
-  if(!source.trim()||encoder.encode(source).length>MAX_SOURCE||inputs.length<1||inputs.length>10||inputs.some(s=>encoder.encode(s).length>MAX_INPUT))throw Error('Source or input exceeds the arena limits')
+  const invalid=jobValidationError(event.data)
+  if(invalid)throw Error(invalid)
+  const {source,inputs}=event.data
   send({type:'phase',phase:'compiling'})
   // Keep the original Emscripten JS and WASM files together outside Vite bundling.
-  const url=new URL('/compiler/browsercc/index.js',self.location.origin).href
+  const url=new URL('compiler/browsercc/index.js',new URL(import.meta.env.BASE_URL,self.location.origin)).href
   const compiler:Compiler=await import(/* @vite-ignore */ url)
   const {module,compileOutput}=await compiler.compile({source,fileName:'main.cpp',flags:['-std=c++20','-O0','-fno-exceptions','-Wl,--max-memory=67108864']})
   const diagnostics=compileOutput.slice(0,MAX_OUTPUT)

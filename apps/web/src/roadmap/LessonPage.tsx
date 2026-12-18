@@ -264,7 +264,7 @@ export function LessonPage({problem,editorial,initialTab:tab,initialApproach,onT
  const saved=row?state[row.key]:undefined
  const module=modules.find(m=>m.slug===editorial.module)
  const resources=getResourceLinks(problem.id)
- const hasResources=!!(resources.youtube||resources.practice||row?.source)
+ const hasResources=!!(resources.youtube||resources.practice)
  const labelId=useId()
  const headingRef=useRef<HTMLHeadingElement>(null)
  const readerRef=useRef<HTMLDivElement>(null)
@@ -332,7 +332,6 @@ export function LessonPage({problem,editorial,initialTab:tab,initialApproach,onT
        {hasResources&&<div className="lesson-resources"><h2>Study resources</h2>
          {resources.youtube&&<a href={resources.youtube} target="_blank" rel="noopener noreferrer" aria-label="Watch explanation on YouTube (opens in a new tab)"><LessonIcon name="play"/><span>YouTube explanation</span><LessonIcon name="external"/></a>}
          {resources.practice&&<a href={resources.practice.url} target="_blank" rel="noopener noreferrer" aria-label={`Practice on ${resources.practice.platform==='leetcode'?'LeetCode':'GeeksforGeeks'}${resources.practice.premium?' (Premium may be required)':''} (opens in a new tab)`}><LessonIcon name="code"/><span>{resources.practice.platform==='leetcode'?'LeetCode':'GeeksforGeeks'}{resources.practice.premium&&<small>Premium may be required</small>}</span><LessonIcon name="external"/></a>}
-         {row?.source&&<Link to={`/source/${row.source.id}`}><LessonIcon name="code"/><span>Original C++ source</span><LessonIcon name="arrow"/></Link>}
        </div>}
      </aside>}
    </div>

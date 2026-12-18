@@ -45,10 +45,10 @@ test('external mapping is specific to the lesson, including corrected variants',
 test('resource columns replace duplicate columns; title, internal practice, notes and progress remain',()=>{
   const view=read('apps/web/src/roadmap/RoadmapSheet.tsx')
   assert.match(view,/>YouTube<\/th>/);assert.match(view,/>LeetCode \/ GFG<\/th>/)
-  assert.doesNotMatch(view,/>Statement<\/th>|>Editorial<\/th>/)
+  assert.doesNotMatch(view,/>Statement<\/th>|>Editorial<\/th>|>Source<\/th>/)
   assert.match(view,/<ResourceCells problemId=\{p\} title=\{row.title\}\/>/)
   assert.match(view,/<Link to=\{path\}>\{row.title\}<\/Link>/)
-  assert.match(view,/\/playground\?problem=/);assert.match(view,/colSpan=\{9\}/)
+  assert.match(view,/\/playground\?problem=/);assert.match(view,/colSpan=\{8\}/)
   assert.match(view,/store.change\(rowKey,patch\)/);assert.match(view,/Save note/)
   assert.match(view,/initialTab=\{tab\}/)
   const cells=read('apps/web/src/roadmap/ResourceCells.tsx')

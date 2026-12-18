@@ -168,7 +168,7 @@
   #root .lesson-page .lesson-line-text {padding-inline:9px}
 }
 @media(max-width:1080px) {
-  #root .lesson-page .lesson-rail:has(>.lesson-resources:first-child) {grid-template-columns:minmax(0,1fr)}
+  #root .lesson-page .lesson-rail:has(>:only-child) {grid-template-columns:minmax(0,1fr)}
 }
 
 /* Lesson-only accessibility polish, without changing the shared shell. */
