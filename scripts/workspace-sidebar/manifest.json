@@ -1,0 +1,28 @@
+{
+  "version": "54.1.4",
+  "files": {
+    "README_MILESTONE_54_1_4.md": {
+      "before": null,
+      "after": "32e12b4a24c764f14af76744dc8d5f9c6d69a40755a561c5b585e8d57fa444d6"
+    },
+    "apps/web/src/App.tsx": {
+      "before": "5d0dd32365a58bc9440480976a8763b0536a8ff3fe947b0e78703fe5d1cb4b6c",
+      "after": "5342b1788c4c988f16f953f0e6572abeebb13e203ace62414583a24112500eb4"
+    },
+    "apps/web/src/premium.css": {
+      "before": "6037dc86c504d8bba69feba273cc0058399b023fdbd193caa2cf11fbc02d958f",
+      "after": "d80438d72e60590a5fad6dd031237b4a29c8338e3208d5ab8de99258b9c7c6a4"
+    },
+    "scripts/workspace-sidebar/sidebar.test.mjs": {
+      "before": null,
+      "after": "f6313d6172978acc10d4252385175f9748ac0da6f393f36daa12f683e26597ea"
+    }
+  },
+  "required": {
+    "apps/web/src/roadmap/LessonPage.tsx": "b9f7fbdc33d75bf771fd4cc682e95408d46455be0055b0ff0c31267edc225fb7",
+    "apps/web/src/roadmap/lesson-page.css": "1c53bc759ed6db28cea8b681f54450eb72d5d400fbde08599d5585eefaab2e4c",
+    "apps/web/src/navigation/session.ts": "57b425a33d224ce8d83a174d01ad0ffb9628cb853ea6d957353c5f06368f9cd3",
+    "apps/web/src/navigation/ScrollMemory.tsx": "cc9ce7a75e53c8f9be4d1f8fec441925cb0dfbfaf2de97079e6113c50220de9f",
+    "apps/web/src/roadmap/RoadmapSheet.tsx": "494ef137debd063f9f70755b580a0e725d7b00fa728226a7a7230f64a0bea3c4"
+  }
+}

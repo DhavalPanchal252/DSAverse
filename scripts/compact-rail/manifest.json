@@ -1,0 +1,29 @@
+{
+  "version": "54.1.6",
+  "files": {
+    "README_MILESTONE_54_1_6.md": {
+      "before": null,
+      "after": "3a5bdcc9cef485f070e967b64c696be63c24516f2f2a0c6417107148e5048f82"
+    },
+    "apps/web/src/App.tsx": {
+      "before": "f4b27f74d2468d7a23343044cc5d177d24e8e6af4172b3a7666cd829cc892bc2",
+      "after": "0cb657ef59799ff5e6badc89ba7f63711e2976ff2b72fedf3593c84706932b26"
+    },
+    "apps/web/src/premium.css": {
+      "before": "f791a3e4c6960b19b84117d291ebdbdcd81d6f5fb612427f39e3fbe6479607f5",
+      "after": "80f2bf4e145037ec7eae11f420a536858243a40e0aa829623e5dec303521f21d"
+    },
+    "scripts/workspace-sidebar/sidebar.test.mjs": {
+      "before": "8e5a273359fbe9ce4dba210073599918eee80aac0b9f2d9febbe64d6c4fe0327",
+      "after": "a3f7db0cd03c57ea5b0af697a98d48d05a345f3adf8d1be637b5edb8ddbcd32f"
+    }
+  },
+  "required": {
+    "README_MILESTONE_54_1_5.md": "1aa8ca4f6c6ecd203c4b667442ff78c46ed2681c973e6064acaeeeab91d1f404",
+    "apps/web/src/roadmap/LessonPage.tsx": "b9f7fbdc33d75bf771fd4cc682e95408d46455be0055b0ff0c31267edc225fb7",
+    "apps/web/src/roadmap/lesson-page.css": "1c53bc759ed6db28cea8b681f54450eb72d5d400fbde08599d5585eefaab2e4c",
+    "apps/web/src/navigation/session.ts": "57b425a33d224ce8d83a174d01ad0ffb9628cb853ea6d957353c5f06368f9cd3",
+    "apps/web/src/navigation/ScrollMemory.tsx": "cc9ce7a75e53c8f9be4d1f8fec441925cb0dfbfaf2de97079e6113c50220de9f",
+    "apps/web/src/roadmap/RoadmapSheet.tsx": "494ef137debd063f9f70755b580a0e725d7b00fa728226a7a7230f64a0bea3c4"
+  }
+}

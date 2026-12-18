@@ -1,0 +1,334 @@
+/* DSAverse — warm workspace
+   Reference: the user's research workspace stylesheet (warm paper, charcoal,
+   amber, restrained glass). App and legacy route selectors stay compatible. */
+:root, :root[data-theme=dark] {
+  --bg:#101011; --sidebar:#151516; --panel:#19191b; --panel2:#222225;
+  --text:#eae6df; --muted:#aca7a0; --line:#343237; --hover:#242326;
+  --accent:#e8a04a; --accent2:#edb677; --ink:#21170c; --focus:#f1b66a;
+  --success:#8dd3a9; --warning:#edbf80; --danger:#f09b9b;
+  --accent-subtle:#36291c; --hero-tint:#251e17;
+  --glass:rgba(19,19,20,.80); --glass-line:rgba(255,255,255,.10);
+  --ambient:rgba(232,160,74,.064); --warm-wash:rgba(232,160,74,.05);
+  --ring-track:#333035; --bar-base:#524d49; --bar-ink:#f4eee6;
+  --brand-solid:#e8a04a; --brand-ink:#21170c;
+  --surface-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.13);
+  --shadow:0 18px 56px rgba(0,0,0,.47),0 3px 8px rgba(0,0,0,.2);
+  --font-display:Fraunces,Georgia,'Times New Roman',serif;
+  --font-mono:'DM Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
+  --radius:9px; --sidebar-width:216px; --topbar-height:54px;
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  color-scheme:dark; background:var(--bg); color:var(--text);
+}
+:root[data-theme=light] {
+  --bg:#f4f3ef; --sidebar:#efede8; --panel:#fffefa; --panel2:#eeece6;
+  --text:#211e1a; --muted:#625d55; --line:#dedad2; --hover:#eae7df;
+  --accent:#89520c; --accent2:#89520c; --ink:#fffefa; --focus:#985b13;
+  --success:#236b47; --warning:#82500f; --danger:#ac3434;
+  --accent-subtle:#f4e8d3; --hero-tint:#faf2e4;
+  --glass:rgba(248,246,241,.84); --glass-line:rgba(42,36,24,.12);
+  --ambient:rgba(181,114,26,.075); --warm-wash:rgba(181,114,26,.04);
+  --ring-track:#e5dfd5; --bar-base:#71685e; --bar-ink:#fffefa;
+  --brand-solid:#89520c; --brand-ink:#fffefa;
+  --surface-shadow:0 1px 2px rgba(44,33,19,.04),0 6px 20px rgba(44,33,19,.045);
+  --shadow:0 16px 48px rgba(49,36,21,.16),0 3px 8px rgba(49,36,21,.06);
+  color-scheme:light;
+}
+:root {font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px}
+body {background:var(--bg);color:var(--text)}
+#root .mono,#root kbd {font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* Shell: quiet nav; glass reserved for elevated UI. */
+#root .workspace-shell {grid-template-columns:var(--sidebar-width) minmax(0,1fr)}
+#root .workspace-main {background:radial-gradient(ellipse 720px 390px at 78% 0,var(--ambient),transparent 100%),var(--bg)}
+#root .workspace-sidebar {padding:17px 12px 13px;scrollbar-width:thin;background:var(--sidebar);box-shadow:1px 0 0 var(--glass-line)}
+#root .workspace-brand {padding:4px 8px 26px}
+#root .brand {gap:10px;font-size:20px;font-weight:680;letter-spacing:-.045em}
+#root .brandmark {width:32px;height:32px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:7px;color:var(--accent);background:var(--accent-subtle);font:600 13px var(--font-mono);letter-spacing:-.1em}
+#root .brand .accent {color:var(--accent)}
+#root .workspace-nav-label {font:500 10px var(--font-mono);letter-spacing:.07em;padding:4px 10px 10px;color:var(--muted);text-transform:uppercase}
+#root .workspace-nav {gap:3px}
+#root .workspace-nav a {gap:11px;min-height:40px;font-size:13px;font-weight:500;padding:9px 10px;border-radius:6px;transition:background .16s,color .16s}
+#root .workspace-nav a.active {background:var(--accent-subtle);color:var(--accent);box-shadow:inset 2px 0 var(--accent);font-weight:600}
+#root .workspace-nav a.active svg {color:var(--accent)}
+#root .workspace-sidebar-bottom {gap:5px;padding-top:10px}
+#root .workspace-account {padding:9px 7px;gap:9px;background:transparent;border:1px solid transparent;border-radius:7px}
+#root .workspace-account:hover,#root .workspace-account.active {background:var(--panel2);border-color:var(--line)}
+#root .workspace-account .workspace-avatar {width:32px;height:32px;flex:none;display:grid;place-items:center;background:var(--panel2);color:var(--accent);border:1px solid var(--line);border-radius:7px;font:500 11px var(--font-mono)}
+#root .workspace-account>span:not(.workspace-avatar) {min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block;font-size:12px;font-weight:600}
+#root .workspace-account small {display:block;margin-top:3px;font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+#root .workspace-avatar svg {width:17px;height:17px}
+#root .workspace-repo {font-size:12px;padding:9px 8px}
+#root .workspace-topbar {min-height:var(--topbar-height);padding:8px clamp(18px,2.4vw,34px);background:var(--sidebar);border-color:var(--glass-line)}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))) {
+  #root .workspace-topbar {background:var(--glass);backdrop-filter:blur(16px) saturate(125%);-webkit-backdrop-filter:blur(16px) saturate(125%)}
+}
+#root .workspace-breadcrumb {font-size:12px;gap:9px;min-width:0}
+#root .workspace-breadcrumb strong {color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+#root .header-actions {gap:7px;flex-shrink:0}
+#root .header-actions .btn {min-height:34px;padding:7px 10px;border-radius:7px;font-size:12px;font-weight:500}
+#root .header-actions .searchbtn {min-width:190px;justify-content:flex-start;background:var(--warm-wash);color:var(--muted)}
+#root .searchbtn kbd {font-size:10px;padding:2px 5px;background:var(--panel2);color:var(--muted)}
+#root .themebtn {gap:6px}
+#root .themebtn svg {flex:none}
+#root .mobile-account {display:none}
+#root .container {max-width:1460px;padding-inline:clamp(22px,2.7vw,38px)}
+#root .page {padding-top:24px}
+#root .page h1 {font-size:27px;font-weight:620;letter-spacing:-.035em}
+#root .btn {border-radius:7px;font-weight:560;transition:background .16s,border-color .16s,box-shadow .16s,transform .10s}
+#root .btn:not(:disabled):active {transform:translateY(1px)}
+#root .btn.primary {background:var(--accent);color:var(--ink);box-shadow:0 1px 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+#root .btn.primary:not(:disabled):hover {filter:none;background:color-mix(in srgb,var(--accent) 91%,var(--text));box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 22%,transparent)}
+#root .btn.secondary:not(:disabled):hover {border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+#root .panel {border-radius:var(--radius)}
+#root a:focus-visible,#root button:focus-visible,#root input:not(.monaco-editor *):focus-visible,#root select:focus-visible,#root textarea:not(.monaco-editor *):focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+#root .footer {font-size:11px;padding:14px clamp(22px,2.7vw,38px)}
+#root .api i.online {background:var(--success);box-shadow:0 0 7px color-mix(in srgb,var(--success) 38%,transparent)}
+/* Compact overview: one resume surface and one real progress summary. */
+#root .premium-overview {padding-top:28px;padding-bottom:4px}
+#root .overview-heading {display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:21px}
+#root .overview-heading h1 {font-family:var(--font-display);font-size:clamp(30px,2.7vw,38px);line-height:1.08;font-weight:400;letter-spacing:-.05em;margin:0 0 7px}
+#root .overview-context {font:400 11.5px/1.5 var(--font-mono);color:var(--muted)}
+#root .overview-context>span {color:var(--accent);margin-inline:4px}
+#root .overview-roadmap {min-height:36px;gap:9px;white-space:nowrap}
+#root .overview-notice {padding:10px 13px;margin-bottom:12px;font-size:12px;color:var(--muted)}
+#root .overview-top {display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:15px;margin-bottom:24px}
+#root .overview-resume {position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:20px 22px;overflow:hidden;min-height:170px;background:linear-gradient(120deg,var(--panel) 38%,var(--hero-tint));box-shadow:var(--surface-shadow);border-color:color-mix(in srgb,var(--accent) 19%,var(--line))}
+#root .overview-resume::before {position:absolute;top:0;left:20px;right:20px;height:1px;content:'';background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 45%,transparent),transparent);pointer-events:none}
+#root .overview-resume-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--accent);font:500 11px/1.4 var(--font-mono)}
+#root .overview-module-label {color:var(--muted);font-size:11px}
+#root .overview-resume h2 {font-size:clamp(19px,1.65vw,24px);font-weight:560;line-height:1.27;letter-spacing:-.035em;overflow-wrap:anywhere}
+#root .overview-resume-bottom {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#root .overview-difficulty {display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+#root .overview-difficulty i {width:6px;height:6px;border-radius:50%;background:currentColor}
+#root .overview-difficulty.foundation {color:var(--success)}
+#root .overview-difficulty.intermediate {color:var(--warning)}
+#root .overview-difficulty.advanced {color:var(--danger)}
+#root .overview-resume-bottom>.btn {min-height:36px;margin-left:auto;gap:10px;white-space:nowrap}
+#root .overview-summary {display:flex;flex-direction:column;justify-content:center;padding:17px 19px;background:var(--panel);box-shadow:var(--surface-shadow);min-width:0}
+#root .overview-summary-head {display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:12px}
+#root .overview-summary-head h2 {font-size:13px;font-weight:600;letter-spacing:0}
+#root .overview-summary-head .textlink,#root .overview-section-heading .textlink {display:inline-flex;align-items:center;gap:4px;font-size:11.5px;white-space:nowrap;font-weight:500}
+#root .overview-summary-head .textlink svg,#root .overview-section-heading .textlink svg {width:14px;height:14px}
+#root .overview-distribution {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+#root .overview-distribution strong {font-size:24px;line-height:1.15;font-weight:500}
+#root .overview-outof {font-size:11.5px;color:var(--muted)}
+#root .overview-percent {font-size:12px;color:var(--accent)}
+#root .overview-total-progress,#root .overview-module-progress progress {appearance:none;-webkit-appearance:none;display:block;width:100%;height:6px;border:0;overflow:hidden;border-radius:10px;background:var(--ring-track);color:var(--accent)}
+#root .overview-total-progress::-webkit-progress-bar,#root .overview-module-progress progress::-webkit-progress-bar {background:var(--ring-track)}
+#root .overview-total-progress::-webkit-progress-value,#root .overview-module-progress progress::-webkit-progress-value {background:var(--accent);border-radius:10px}
+#root .overview-total-progress::-moz-progress-bar,#root .overview-module-progress progress::-moz-progress-bar {background:var(--accent);border-radius:10px}
+#root .overview-progress-caption {font-size:10px;color:var(--muted);margin:6px 0 11px}
+#root .overview-summary-stats {display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin:0;padding:11px 0 0;border-top:1px solid var(--line)}
+#root .overview-summary-stats>div {min-width:0}
+#root .overview-summary-stats>div+div {border-left:1px solid var(--line);padding-left:12px}
+#root .overview-summary-stats dt {font-size:11px;color:var(--muted);margin-bottom:3px}
+#root .overview-summary-stats dd {font:500 17px/1.2 var(--font-mono);margin:0;color:var(--text)}
+#root .overview-summary-stats dd span {font-size:11px;color:var(--muted)}
+/* Learning list: flat rows instead of repeated decorative cards. */
+#root .overview-body {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:19px}
+#root .overview-body>section {min-width:0}
+#root .overview-section-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+#root .overview-section-heading h2 {font-size:19px;font-weight:570;letter-spacing:-.035em}
+#root .overview-modules {overflow:hidden;box-shadow:var(--surface-shadow)}
+#root .overview-module-row {min-height:57px;display:grid;grid-template-columns:21px minmax(0,1fr) minmax(45px,77px) 13px;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);transition:background .16s}
+#root .overview-module-row:last-child {border-bottom:0}
+#root .overview-module-row:hover {background:var(--hover)}
+#root .overview-module-row.is-current {background:color-mix(in srgb,var(--accent-subtle) 60%,var(--panel));box-shadow:inset 2px 0 var(--accent)}
+#root .overview-module-row.is-current:hover {background:var(--accent-subtle)}
+#root .overview-module-row:focus-visible {outline-offset:-3px}
+#root .overview-module-index {color:var(--muted);font:400 11px var(--font-mono)}
+#root .is-current .overview-module-index {color:var(--accent);font-weight:500}
+#root .overview-module-index.is-finished {color:var(--success)}
+#root .overview-module-index svg {width:15px;height:15px;vertical-align:middle}
+#root .overview-module-copy {min-width:0;display:grid;gap:4px}
+#root .overview-module-copy strong {font-size:13px;line-height:1.35;font-weight:570;overflow-wrap:anywhere}
+#root .overview-module-copy small {font-size:11px;color:var(--muted)}
+#root .is-current .overview-module-copy small {color:var(--accent)}
+#root .overview-module-progress {display:grid;gap:5px;font:400 11px var(--font-mono);text-align:right;color:var(--muted)}
+#root .overview-module-progress progress {height:4px}
+#root .overview-chevron {color:var(--muted)}
+#root .overview-chevron svg {width:14px;height:14px}
+#root .overview-shortcuts {display:flex;gap:10px;margin-top:11px}
+#root .overview-shortcut {min-width:0;flex:1;display:flex;align-items:center;gap:8px;padding:10px 11px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:12px;transition:background .16s,border-color .16s,color .16s}
+#root .overview-shortcut:hover {background:var(--panel);color:var(--text);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+#root .overview-shortcut svg {flex:none;width:15px;height:15px;color:var(--accent)}
+#root .overview-shortcut svg:last-child {color:var(--muted);margin-left:auto}
+#root .overview-shortcut span {overflow-wrap:anywhere}
+/* Existing working visualizer, not a decorative illustration. */
+#root .overview-lab .visual {max-width:none;box-shadow:var(--surface-shadow);background:var(--panel);border-radius:var(--radius)}
+#root .overview-lab .panelhead {background:var(--panel2);padding:10px 14px;font-size:11px}
+#root .overview-lab .panelhead .live {border:0;background:transparent;color:var(--success);font:400 10px var(--font-mono);letter-spacing:0;display:flex;align-items:center;gap:6px;padding:0}
+#root .overview-lab .panelhead .live::before {content:'';height:5px;width:5px;flex:none;border-radius:50%;background:var(--success)}
+#root .overview-lab .visualbody {padding:15px 16px}
+#root .overview-lab .visualtitle .eyebrow {display:none}
+#root .overview-lab .visualtitle h2 {font-size:19px;font-weight:560}
+#root .overview-lab .complexity {border:1px solid var(--line);background:transparent;border-radius:5px;padding:4px 7px;font-size:11px;color:var(--muted)}
+#root .overview-lab .bars {height:160px;margin:12px 0 10px;background:repeating-linear-gradient(to top,transparent 0,transparent 36px,color-mix(in srgb,var(--line) 60%,transparent) 37px,transparent 38px);border-color:var(--line)}
+#root .overview-lab .bar {max-width:54px;border-radius:4px 4px 2px 2px;color:var(--bar-ink);background:var(--bar-base);box-shadow:inset 0 2px color-mix(in srgb,var(--accent) 38%,var(--bar-base));font:500 11px var(--font-mono)}
+#root .overview-lab .bar.active {background:var(--accent);color:var(--ink);box-shadow:none}
+#root .overview-lab .bar.sorted {background:var(--success);color:var(--bg);box-shadow:none}
+#root .overview-lab .trace-message {background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:36px;font-size:11.5px}
+#root .overview-lab .range {margin:10px 0;accent-color:var(--accent)}
+#root .overview-lab .controls {gap:6px;flex-wrap:wrap}
+#root .overview-lab .controls .btn {font-size:12px;min-height:33px;min-width:48px}
+#root .overview-lab .metrics {padding-top:12px;margin-top:14px;gap:8px}
+#root .overview-lab .metrics>div+div {padding-left:11px;border-left:1px solid var(--line)}
+#root .overview-lab .metrics small {font:400 9px var(--font-mono);letter-spacing:.02em}
+#root .overview-lab .metrics strong {font:500 15px var(--font-mono)}
+/* Frosted command palette: backdrop blur plus a readable solid fallback. */
+#root .searchdialog {width:min(630px,calc(100vw - 24px));max-height:min(76dvh,660px);padding:0;overflow:hidden;border:1px solid var(--glass-line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow)}
+@keyframes command-palette-enter {
+  from {opacity:0;transform:translateY(-5px) scale(.99)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+#root .searchdialog[open] {animation:command-palette-enter .18s var(--ease-out) both}
+#root .searchdialog::backdrop {background:rgba(12,10,9,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))) {
+  #root .searchdialog {background:var(--glass);backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%)}
+}
+#root .command-dialog-head {display:flex;align-items:center;gap:10px;padding:13px;border-bottom:1px solid var(--glass-line)}
+#root .command-dialog-head>svg {color:var(--muted);flex:none}
+#root .command-dialog-head input {flex:1;min-width:0;border:0!important;background:transparent!important;padding:8px 2px!important;box-shadow:none}
+#root .command-dialog-head .btn {min-height:30px;font-size:11px}
+#root .searchdialog .results {margin:0;padding:9px;max-height:min(58dvh,480px);gap:3px}
+#root .command-label {font:500 10px var(--font-mono);color:var(--muted);padding:8px 10px 4px}
+#root .command-result {display:flex;align-items:center;gap:10px;padding:10px;border-radius:6px}
+#root .command-result>svg {color:var(--accent);flex:none}
+#root .command-result>span {min-width:0;overflow-wrap:anywhere;flex:1}
+#root .command-result strong {display:block;font-size:13px;font-weight:570}
+#root .command-result small {display:block;font-size:11px;margin-top:3px}
+#root .command-result .command-end {flex:none;width:14px;align-self:center;color:var(--muted);font-size:12px}
+#root .command-empty {padding:16px 10px;color:var(--muted);font-size:12px}
+@media(min-width:901px) and (min-height:620px) {
+  #root .workspace-shell:has(.arena-focused) {grid-template-columns:minmax(0,1fr)}
+  #root .workspace-shell:has(.arena-page) .container {max-width:none;padding:0 12px 12px}
+}
+@media(max-width:1150px) and (min-width:901px) {
+  #root .workspace-shell {grid-template-columns:192px minmax(0,1fr)}
+  #root .workspace-sidebar {padding-inline:10px}
+  #root .container {padding-inline:19px}
+  #root .overview-top {gap:12px}
+  #root .overview-resume {padding:17px}
+  #root .overview-summary {padding:15px}
+  #root .overview-body {gap:13px}
+  #root .overview-module-row {grid-template-columns:17px minmax(0,1fr) 45px 12px;gap:8px;padding-inline:11px}
+  #root .overview-shortcuts {flex-direction:column;gap:6px}
+}
+@media(max-width:900px) {
+  #root .workspace-shell {grid-template-columns:minmax(0,1fr)}
+  #root .workspace-sidebar {position:static;height:auto;padding:11px 12px 0;overflow:visible;border-right:0}
+  #root .workspace-brand {padding:0 4px 10px}
+  #root .workspace-nav {gap:3px;padding-bottom:7px;overflow-x:auto;scrollbar-width:thin}
+  #root .workspace-nav a {min-height:38px;padding:8px 9px;gap:8px}
+  #root .workspace-nav a.active {box-shadow:inset 0 -2px var(--accent)}
+  #root .workspace-topbar {min-height:48px;padding:7px 14px}
+  #root .header-actions .mobile-account {display:inline-flex}
+  #root .container {padding-inline:18px}
+  #root .premium-overview {padding-top:23px}
+  #root .overview-body {grid-template-columns:minmax(0,1fr);gap:23px}
+  #root .overview-lab .bars {height:190px}
+}
+@media(max-width:640px) {
+  #root .workspace-topbar {padding:7px 12px}
+  #root .header-actions {gap:5px}
+  #root .header-actions .btn {min-height:35px;padding:7px}
+  #root .header-actions .searchbtn {min-width:0}
+  #root .header-actions .searchbtn span,#root .header-actions .searchbtn kbd,#root .themebtn span {display:none}
+  #root .workspace-breadcrumb>span {display:none}
+  #root .workspace-breadcrumb strong {max-width:105px}
+  #root .container {padding-inline:14px}
+  #root .overview-heading {margin-bottom:16px}
+  #root .overview-heading h1 {font-size:31px}
+  #root .overview-context {font-size:10px}
+  #root .overview-roadmap {font-size:11px;min-height:35px;gap:5px}
+  #root .overview-top {grid-template-columns:minmax(0,1fr);gap:11px;margin-bottom:22px}
+  #root .overview-resume {padding:17px;min-height:150px;gap:15px}
+  #root .overview-summary {padding:15px 17px}
+  #root .overview-module-row {grid-template-columns:19px minmax(0,1fr) 48px 13px;gap:8px;padding-inline:11px}
+  #root .overview-module-copy strong {font-size:12.5px}
+  #root .overview-shortcuts {gap:6px}
+  #root .overview-shortcut {padding:10px 8px;font-size:11px;gap:6px}
+  #root .overview-lab .visualbody {padding:13px}
+  #root .overview-lab .bars {height:155px}
+  #root .overview-lab .metrics>div+div {padding-left:7px}
+}
+@media(prefers-reduced-motion:reduce) {#root *,#root *::before,#root *::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Workspace navigation: a single visible disclosure control, placed in the brand
+   row on desktop and the persistent header when navigation is hidden or mobile. */
+#root .workspace-topbar-start {display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+#root .workspace-breadcrumb>span {flex:none}
+#root .workspace-sidebar {padding:9px 12px 12px;box-shadow:none}
+#root .workspace-brand {display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:36px;padding:0 1px 0 5px;margin:0 0 27px}
+#root .workspace-brand .brand {font-size:18px;gap:8px;min-width:0;flex:none;line-height:1}
+#root .workspace-brand .brandmark {width:29px;height:29px;flex:none;border-radius:8px}
+#root .workspace-sidebar-toggle {display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:36px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);transition:background .16s,color .16s,border-color .16s}
+#root .workspace-sidebar-toggle svg {width:19px;height:19px}
+#root .workspace-sidebar-toggle:hover {background:var(--hover);border-color:var(--glass-line);color:var(--text)}
+#root .workspace-sidebar-toggle:active {background:var(--panel2)}
+#root .workspace-sidebar-reveal {display:none}
+#root .workspace-sidebar-close:focus-visible,#root .workspace-sidebar-reveal:focus-visible {outline-offset:1px}
+#root .workspace-nav-label {padding:0 10px 12px;color:var(--muted);font:500 10px/1.25 var(--font-mono);letter-spacing:.085em}
+#root .workspace-nav {gap:4px}
+#root .workspace-nav a {position:relative;gap:11px;min-height:42px;padding:9px 10px;font-weight:500;border:1px solid transparent;border-radius:8px;box-shadow:none}
+#root .workspace-nav a svg {width:18px;height:18px;opacity:.85}
+#root .workspace-nav a.active {background:linear-gradient(100deg,var(--accent-subtle),color-mix(in srgb,var(--accent-subtle) 64%,var(--sidebar)));color:var(--accent);border-color:color-mix(in srgb,var(--accent) 18%,var(--line));box-shadow:none;font-weight:600}
+#root .workspace-nav a.active::before {content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:2px;border-radius:0 2px 2px 0;background:var(--accent)}
+#root .workspace-nav a.active svg {opacity:1}
+#root .workspace-sidebar-bottom {padding-top:13px;gap:6px}
+#root .workspace-account {width:100%;padding:9px 7px;gap:8px;background:color-mix(in srgb,var(--panel2) 45%,var(--sidebar));border:1px solid var(--glass-line);border-radius:9px;min-width:0}
+#root .workspace-account .workspace-avatar {width:31px;height:31px;border-radius:8px;background:var(--accent-subtle);border-color:color-mix(in srgb,var(--accent) 20%,var(--line))}
+#root .workspace-account>span:not(.workspace-avatar) {flex:1}
+#root .workspace-account>svg {width:14px;height:14px;color:var(--muted)}
+#root .workspace-account:hover,#root .workspace-account.active {border-color:color-mix(in srgb,var(--accent) 24%,var(--line))}
+#root .workspace-repo {border-radius:8px;gap:8px;padding:9px 7px;min-width:0;font-size:11.5px}
+#root .workspace-repo>span {flex:1;min-width:0}
+#root .workspace-repo>svg:first-child {width:16px;height:16px}
+#root .workspace-repo>svg:last-child {width:13px;height:13px}
+#root .workspace-shell.workspace-sidebar-collapsed {grid-template-columns:minmax(0,1fr)}
+#root .workspace-sidebar[hidden] {display:none}
+#root .workspace-shell.workspace-sidebar-collapsed .workspace-main>.container {max-width:none}
+#root .workspace-shell.workspace-sidebar-collapsed .header-actions .mobile-account {display:inline-flex}
+#root .workspace-shell.workspace-sidebar-collapsed .workspace-sidebar-reveal {display:inline-flex}
+#root .workspace-compact-brand {display:flex;align-items:center;flex:none}
+#root .workspace-compact-brand .brand {font-size:16px;gap:7px;letter-spacing:-.035em}
+#root .workspace-compact-brand .brandmark {width:26px;height:26px;border-radius:7px;font-size:12px}
+#root .workspace-shell.workspace-sidebar-collapsed .workspace-breadcrumb>span:first-child {display:none}
+@media(min-width:901px) and (max-width:1150px) {
+  #root .workspace-sidebar {padding-inline:9px}
+  #root .workspace-brand .brand {font-size:17px;gap:6px}
+  #root .workspace-brand .brandmark {width:27px;height:27px}
+  #root .workspace-brand {padding-left:2px}
+  #root .workspace-sidebar-close {width:30px}
+}
+@media(min-width:901px) and (min-height:620px) {
+  /* Focus mode already hides navigation; don't mutate the saved preference. */
+  #root .workspace-shell:has(.arena-focused) .workspace-sidebar-toggle {display:none}
+  #root .workspace-shell.workspace-sidebar-collapsed .arena-focus-toggle {display:none}
+}
+@media(max-width:900px) {
+  #root .workspace-sidebar {padding:9px 12px 0}
+  #root .workspace-brand {padding:0 4px;margin:0 0 8px}
+  #root .workspace-sidebar-close {display:none}
+  #root .workspace-sidebar-reveal {display:inline-flex}
+  #root .workspace-nav {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding-bottom:8px;overflow:visible}
+  #root .workspace-nav a {justify-content:center;min-width:0;min-height:38px;gap:6px;padding:7px 5px;font-size:12px}
+  #root .workspace-nav a svg {width:16px;height:16px}
+  #root .workspace-nav a.active::before {left:9px;right:9px;top:auto;bottom:-1px;width:auto;height:2px;border-radius:2px 2px 0 0}
+  #root .workspace-compact-brand .brand {font-size:15px}
+}
+@media(max-width:740px) {
+  #root .workspace-nav {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:640px) {
+  #root .workspace-topbar-start {gap:8px}
+  #root .workspace-sidebar-toggle {width:36px;height:36px}
+  #root .workspace-breadcrumb strong {max-width:100%}
+  #root .workspace-compact-brand {display:none}
+}
+@media(max-width:360px) {
+  #root .workspace-nav a {font-size:11px;gap:5px;padding-inline:3px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #root .workspace-sidebar-toggle {transition:none}
+}
