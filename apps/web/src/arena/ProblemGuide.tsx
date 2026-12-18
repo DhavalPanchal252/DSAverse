@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router'
 import { editorials, problems } from './problems'
 import type { Problem } from './problems'
@@ -10,7 +9,7 @@ import { isText,oneOf } from '../navigation/session'
 import { RememberedRegion } from '../navigation/ScrollMemory'
 
 export function ProblemGuide({problem,onInput,busy=false,initialTab='statement'}:{problem:Problem;onInput?:(input:string)=>void;busy?:boolean;initialTab?:'statement'|'hints'|'editorial'}){
- const [tab,setTab]=useState<'statement'|'hints'|'editorial'>(initialTab)
+ const [tab,setTab]=useSessionState(`guide:${onInput?'arena':'source'}:${problem.id}:tab`,initialTab,oneOf(['statement','hints','editorial'] as const))
  const editorial=editorials[problem.id]
  if(!editorial)return null
  return <section className="problem-guide" aria-label="Problem learning guide">

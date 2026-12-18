@@ -1,1 +1,188 @@
-.arena-layout{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:20px;margin-top:26px;align-items:start}.arena-side{padding:20px;display:grid;gap:12px;min-width:0}.arena-side h2{font-size:1.25rem}.arena-side h3,.arena-console h3{font-size:1rem}.arena-side p{font-size:.9rem}.arena-choice{display:grid;gap:4px;border:1px solid var(--line);border-radius:9px;padding:10px 12px}.arena-choice small{color:var(--muted)}.arena-choice.chosen{border-color:var(--accent);color:var(--accent)}.arena-rule{border-top:1px solid var(--line)}.arena-main{display:grid;gap:16px;min-width:0}.arena-editor,.arena-console{min-width:0;overflow:hidden}.arena-toolbar{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line)}.arena-toolbar .actions{margin:0;display:flex;gap:8px;flex-wrap:wrap}.arena-foot,.arena-pad{padding:14px 16px}.arena-foot{font-size:.8rem;border-top:1px solid var(--line)}.arena-pad{display:grid;gap:12px}.arena-pad textarea{font:inherit;font-family:ui-monospace,Consolas,monospace;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical;width:100%}.arena-pad pre,.arena-sample pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;margin:0;font-size:.85rem;max-height:320px;overflow:auto}.arena-sample,.arena-result{display:grid;gap:8px}.arena-result{border-top:1px solid var(--line);padding-top:12px}.arena-result small,.arena-sample small{color:var(--muted)}@media(max-width:800px){.arena-layout{grid-template-columns:1fr}.arena-side{order:0}.arena-toolbar .btn{padding:8px 10px}}
+/* Arena 54.3: a full-height, independently scrolling workbench. */
+#root .arena-v2 {padding-top:12px;min-width:0}
+#root .arena-v2 .arena-heading {margin:0 0 11px;gap:10px;align-items:center;flex:none}
+#root .arena-title {min-width:0}
+#root .arena-context {display:flex;gap:7px;align-items:center;color:var(--muted);font:500 10.5px var(--font-mono);margin-bottom:4px}
+#root .arena-context-divider {color:var(--accent)}
+#root .arena-v2 .arena-heading h1 {font-size:clamp(19px,2vw,25px);font-weight:630;line-height:1.2;overflow-wrap:anywhere}
+#root .arena-heading-actions {display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#root .arena-heading-actions .btn {min-height:34px;padding:7px 10px;font-size:11.5px;gap:6px;white-space:nowrap}
+#root .arena-v2 .arena-layout {margin:0;gap:0;align-items:stretch;min-width:0;min-height:0}
+#root .arena-v2 .panel {min-width:0;border-radius:9px;box-shadow:var(--surface-shadow)}
+#root .arena-v2 .arena-side {padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden;min-width:0;min-height:0}
+#root .arena-side-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 13px;border-bottom:1px solid var(--line);background:var(--panel2);flex:none}
+#root .arena-side-head>div:first-child {display:grid;gap:3px}
+#root .arena-side-head strong {font-size:12px;font-weight:650}
+#root .arena-side-head small {font-size:10px;color:var(--muted)}
+#root .arena-guide-links {display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#root .arena-guide-links a {display:inline-flex;align-items:center;gap:3px;font-size:10.5px;white-space:nowrap}
+#root .arena-guide-links svg {width:12px;height:12px}
+#root .arena-guide-scroll {min-height:0;min-width:0;flex:1;overflow:auto;scrollbar-width:thin;padding:13px}
+#root .arena-v2 .problem-guide {gap:12px;font-size:12px}
+#root .arena-v2 .problem-guide h2 {font-size:16px;font-weight:650;margin:0}
+#root .arena-v2 .problem-guide h3 {font-size:12.5px;font-weight:650;margin:3px 0 0}
+#root .arena-v2 .problem-guide p,#root .arena-v2 .problem-guide li {font-size:12px;line-height:1.65}
+#root .arena-v2 .problem-guide>.pill {font-size:10px;padding:3px 7px;color:var(--accent2)}
+#root .arena-v2 .guide-tabs {display:flex;gap:3px;border-bottom:1px solid var(--line);padding-bottom:5px;background:var(--panel);position:sticky;top:-13px;z-index:2;padding-top:7px;margin-top:-7px}
+#root .arena-v2 .guide-tabs .btn {flex:1;min-height:31px;padding:5px 5px;font-size:11px;border-radius:5px;background:transparent;border:1px solid transparent;box-shadow:none;color:var(--muted)}
+#root .arena-v2 .guide-tabs .btn.primary {background:var(--accent-subtle);border-color:color-mix(in srgb,var(--accent) 25%,var(--line));color:var(--accent)}
+#root .arena-v2 .guide-tabs .btn:hover {background:var(--hover);color:var(--text)}
+#root .arena-v2 .guide-example,#root .arena-v2 .guide-approach,#root .arena-v2 .problem-guide details {padding:11px;border-radius:7px}
+#root .arena-v2 .problem-guide pre {font-size:11.5px;border-radius:6px}
+#root .arena-v2 .guide-example .btn {justify-self:start;min-height:28px;padding:5px 9px;font-size:11px}
+#root .arena-guide-disclaimer {font-size:11px!important;color:var(--muted);border-top:1px solid var(--glass-line);padding-top:12px;margin-top:17px!important}
+#root .arena-playground-guide {display:grid;gap:13px}
+#root .arena-guide-symbol {background:var(--accent-subtle);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));border-radius:9px;height:44px;width:44px;display:grid;place-items:center}
+#root .arena-guide-symbol svg {width:23px;height:23px}
+#root .arena-playground-guide>h2 {margin:0}
+#root .arena-playground-guide p {font-size:12px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+#root .arena-guide-feature {border-top:1px solid var(--glass-line);padding-top:10px;display:grid;gap:4px}
+#root .arena-guide-feature strong {font-size:12px}
+#root .arena-v2 .arena-main {min-width:0;min-height:0;gap:0}
+#root .arena-v2 .arena-editor,#root .arena-v2 .arena-console {display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+#root .arena-v2 .arena-editor-toolbar {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;padding:7px 9px;flex:none;background:var(--panel2);border-bottom:1px solid var(--line)}
+#root .arena-file {display:flex;align-items:center;gap:6px;font:600 12px var(--font-mono);color:var(--text);white-space:nowrap}
+#root .arena-file svg {color:var(--accent)}
+#root .arena-language {font:500 10px var(--font-mono);color:var(--muted);margin-left:2px;padding:3px 5px;border:1px solid var(--glass-line);background:var(--panel);border-radius:4px}
+#root .arena-editor-actions {display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+#root .arena-v2 .arena-editor-actions .btn {min-height:32px;padding:6px 9px;font-size:11px;gap:5px}
+#root .arena-icon-btn {display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:30px;height:30px;padding:0 6px;color:var(--muted);border:1px solid var(--line);border-radius:5px;background:var(--panel);transition:background .16s,color .16s}
+#root .arena-icon-btn:hover:not(:disabled) {background:var(--hover);color:var(--text);border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+#root .arena-icon-btn:disabled {opacity:.4}
+#root .arena-stop {color:var(--danger)}
+#root .arena-editor-settings {display:flex;align-items:center;gap:12px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;flex:none}
+#root .arena-editor-settings label {display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+#root .arena-editor-settings select {font-size:11px;padding:5px 7px}
+#root .arena-editor-settings>.arena-icon-btn {margin-left:auto}
+#root .arena-v2 input[type=checkbox] {accent-color:var(--accent);width:14px;height:14px;padding:0;flex:none;margin:0}
+#root .arena-v2 .arena-editor-host {min-height:0;min-width:0;flex:1;position:relative;background:var(--bg)}
+#root .arena-v2 .arena-foot {display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:26px;flex:none;padding:5px 9px;background:var(--panel2);color:var(--muted);border-top:1px solid var(--line);font-size:10px}
+#root .arena-foot>span:first-child {display:inline-flex;gap:5px;align-items:center;min-width:0}
+#root .arena-foot svg {width:12px;height:12px;flex:none}
+#root .arena-draft-saved svg {color:var(--success)}
+#root .arena-v2 .arena-divider {display:grid;place-items:center;border:0;background:transparent;touch-action:none;min-width:0;min-height:0;cursor:col-resize;padding:0}
+#root .arena-v2 .arena-divider:before {content:"";height:28px;width:3px;border-radius:10px;background:var(--line);transition:background .16s}
+#root .arena-v2 .arena-divider.horizontal {cursor:row-resize}
+#root .arena-v2 .arena-divider.horizontal:before {height:3px;width:28px}
+#root .arena-v2 .arena-divider:hover:before,#root .arena-v2 .arena-divider:focus-visible:before {background:var(--accent)}
+#root .arena-console-head {display:flex;justify-content:space-between;align-items:center;gap:7px;padding:0 10px;flex:none;min-height:39px;border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap}
+#root .arena-console-tabs {display:flex;gap:13px;align-items:stretch}
+#root .arena-console-tabs button {display:flex;align-items:center;gap:5px;min-height:39px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:550;padding:5px 2px}
+#root .arena-console-tabs button.is-current {color:var(--accent);border-bottom-color:var(--accent)}
+#root .arena-console-tabs button:hover {color:var(--text)}
+#root .arena-console-tabs button>span {border-radius:4px;background:var(--panel);color:var(--muted);padding:2px 5px;font:10px var(--font-mono)}
+#root .arena-console-status {font:500 10px/1.4 var(--font-mono);color:var(--muted);display:flex;align-items:center;gap:5px;max-width:45%;overflow-wrap:anywhere}
+#root .arena-console-status i {height:6px;width:6px;border-radius:50%;background:var(--muted);flex:none}
+#root .arena-console-status.is-busy i {background:var(--accent);box-shadow:0 0 7px var(--accent)}
+#root .arena-console-body {overflow:auto;scrollbar-width:thin;flex:1;min-height:0;min-width:0;padding:11px}
+#root .arena-cases,#root .arena-results,#root .arena-history {display:grid;gap:10px;min-width:0}
+#root .arena-case-strip {display:flex;align-items:center;gap:6px;min-width:0}
+#root .arena-case-list,#root .arena-result-case-list {display:flex;gap:5px;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:2px;align-items:stretch;flex:1}
+#root .arena-case-list button,#root .arena-result-case-list button {display:flex;flex:none;align-items:center;gap:6px;padding:6px 9px;min-height:29px;border:1px solid var(--line);border-radius:5px;background:var(--panel2);color:var(--muted);font-size:11px;max-width:165px}
+#root .arena-case-list button span,#root .arena-result-case-list button span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#root .arena-case-list button svg {width:12px;height:12px;color:var(--success);flex:none}
+#root .arena-case-list button.is-current,#root .arena-result-case-list button.is-current {border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--text);background:var(--accent-subtle)}
+#root .arena-case-tools {display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+#root .arena-case-count {font:10px var(--font-mono);color:var(--muted)}
+#root .arena-case-tools>div {display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#root .arena-case-tools .btn,#root .arena-history .btn {font-size:11px;padding:6px 8px;min-height:29px}
+#root .arena-case-tools select {font-size:11px;padding:6px 7px;max-width:150px}
+#root .arena-case-name {display:flex;gap:7px;align-items:center}
+#root .arena-case-name label {font-size:11px;color:var(--muted);white-space:nowrap}
+#root .arena-case-name input {font-size:11px;padding:5px 8px;width:min(180px,100%);min-width:0}
+#root .arena-case-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#root .arena-case-fields>div {display:grid;gap:5px;align-content:start;min-width:0}
+#root .arena-case-fields label {font-size:11px;font-weight:550;color:var(--muted);min-height:16px}
+#root .arena-check-label {display:flex;align-items:center;gap:6px}
+#root .arena-case-fields textarea {height:84px;min-height:52px;max-height:200px;width:100%;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;font:12px/1.5 var(--font-mono);padding:8px;white-space:pre}
+#root .arena-unchecked {min-height:84px;display:grid;place-items:center;text-align:center;padding:8px;border:1px dashed var(--line);border-radius:6px;color:var(--muted);font-size:11px}
+#root .arena-storage-note {color:var(--muted);font-size:10.5px;line-height:1.5;overflow-wrap:anywhere}
+#root .arena-warning {color:var(--danger);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+#root .arena-empty-result {min-height:100px;display:grid;gap:5px;align-content:center;justify-items:center;text-align:center;color:var(--muted);padding:14px}
+#root .arena-empty-result>svg {height:22px;width:22px;color:var(--accent)}
+#root .arena-empty-result strong {font-size:12px;color:var(--text)}
+#root .arena-empty-result p {font-size:11px;line-height:1.5}
+#root .arena-result-overview {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px;border:1px solid var(--glass-line);border-radius:7px;background:var(--panel2)}
+#root .arena-result-overview>div:first-child {display:grid;gap:5px;justify-items:start}
+#root .arena-result-overview small {color:var(--muted);font-size:10px}
+#root .arena-verdict {font-weight:650;font-size:11.5px;border-radius:4px;padding:4px 7px;display:inline-flex;white-space:nowrap;max-width:100%}
+#root .arena-verdict.is-success {background:color-mix(in srgb,var(--success) 15%,transparent);color:var(--success)}
+#root .arena-verdict.is-error {background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
+#root .arena-verdict.is-busy {background:var(--accent-subtle);color:var(--accent)}
+#root .arena-verdict.is-neutral {background:var(--panel);color:var(--muted)}
+#root .arena-result-counts {display:flex;gap:8px;flex-wrap:wrap;font:10.5px var(--font-mono);color:var(--muted)}
+#root .arena-v2 .is-pass {color:var(--success)}
+#root .arena-v2 .is-fail {color:var(--danger)}
+#root .arena-result-case-list button {display:grid;justify-items:start;gap:3px}
+#root .arena-result-case-list button small {font:10px var(--font-mono)}
+#root .arena-result-detail {display:grid;gap:8px}
+#root .arena-result-detail>header {display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-size:11.5px}
+#root .arena-result-detail>header span {font-size:10px;color:var(--muted)}
+#root .arena-output-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#root .arena-output-grid>div:only-child {grid-column:1/-1}
+#root .arena-output-box {min-width:0;display:grid;gap:5px}
+#root .arena-output-box h4 {font-size:10.5px;font-weight:550;color:var(--muted);margin:0}
+#root .arena-v2 .arena-results pre {white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);background:var(--bg);border-radius:6px;font:11.5px/1.5 var(--font-mono);padding:9px;margin:0;max-height:180px;overflow:auto}
+#root .arena-result-detail details,#root .arena-diagnostics {border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:11px}
+#root .arena-result-detail details[open] pre,#root .arena-diagnostics[open] pre {margin-top:7px}
+#root .arena-result-detail summary,#root .arena-diagnostics summary {cursor:pointer;color:var(--muted)}
+#root .arena-history-head {display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+#root .arena-history-head strong {font-size:12px}
+#root .arena-history-head p {font-size:10.5px;color:var(--muted);margin-top:3px}
+#root .arena-history-row {display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:7px;padding:9px}
+#root .arena-history-info {display:grid;gap:5px;justify-items:start;min-width:0}
+#root .arena-history-info strong {font-size:11.5px;font-weight:550}
+#root .arena-history-info>span:last-child {font-size:10px;color:var(--muted)}
+#root .arena-history-actions {display:flex;gap:5px;flex-wrap:wrap}
+#root .arena-problem-dialog {width:min(640px,calc(100vw - 24px));max-width:none;max-height:min(690px,calc(100dvh - 32px));margin:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:0;overflow:auto;box-shadow:var(--shadow)}
+#root .arena-problem-dialog::backdrop {background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}
+#root .arena-dialog-head {display:flex;justify-content:space-between;align-items:center;padding:17px 18px 10px;gap:10px}
+#root .arena-dialog-head h2 {font-size:21px;letter-spacing:-.025em;margin:0}
+#root .arena-dialog-head p {font-size:11px;color:var(--muted);margin-top:3px}
+#root .arena-dialog-filters {display:flex;gap:7px;margin:0 18px 10px;min-width:0}
+#root .arena-search-input {display:flex;flex:1;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:0 8px;min-width:0;color:var(--muted)}
+#root .arena-search-input input {border:0;background:transparent;padding:10px 0;width:100%;min-width:0;outline:none;font-size:12px}
+#root .arena-search-input:focus-within {border-color:var(--focus)}
+#root .arena-search-input input:focus {outline:none}
+#root .arena-dialog-filters select {max-width:180px;font-size:11.5px;padding:6px}
+#root .arena-dialog-list {display:grid;gap:5px;padding:0 18px 16px;max-height:min(510px,calc(100dvh - 170px));overflow:auto;scrollbar-width:thin}
+#root .arena-dialog-count {font:10px var(--font-mono);padding:5px 0;color:var(--muted)}
+#root .arena-dialog-list>button {display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;color:var(--text);border:1px solid var(--glass-line);background:transparent;border-radius:6px;padding:9px 10px}
+#root .arena-dialog-list>button:hover,#root .arena-dialog-list>button.is-current {background:var(--accent-subtle);border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+#root .arena-dialog-list>button>span {display:grid;gap:4px;min-width:0}
+#root .arena-dialog-list strong {font-size:12px;font-weight:600;overflow-wrap:anywhere}
+#root .arena-dialog-list small {font-size:10.5px;color:var(--muted)}
+#root .arena-dialog-list svg {color:var(--accent);flex:none}
+#root .arena-empty {font-size:12px;color:var(--muted);padding:14px;text-align:center}
+@media(min-width:901px) and (min-height:620px){
+ #root .arena-v2 .arena-layout {grid-template-columns:minmax(0,var(--arena-left)) 8px minmax(0,1fr);flex:1}
+ #root .arena-v2 .arena-main {grid-template-rows:minmax(150px,var(--arena-editor)) 8px minmax(130px,1fr)}
+}
+@media(max-width:900px),(max-height:619px){
+ #root .arena-v2 .arena-layout {grid-template-columns:minmax(0,1fr);gap:10px}
+ #root .arena-v2 .arena-main {grid-template-rows:auto auto;gap:10px}
+ #root .arena-v2 .arena-divider {display:none}
+ #root .arena-v2 .arena-guide-scroll {max-height:340px}
+ #root .arena-v2 .arena-editor-host {height:340px;flex:none}
+ #root .arena-v2 .arena-console-body {max-height:430px;min-height:180px}
+}
+@media(max-width:550px){
+ #root .arena-v2 .arena-heading {align-items:flex-start}
+ #root .arena-heading-actions {width:100%}
+ #root .arena-heading-actions .btn {flex:1}
+ #root .arena-v2 .arena-guide-scroll {max-height:280px;padding:10px}
+ #root .arena-v2 .arena-main {min-width:0}
+ #root .arena-v2 .arena-editor-host {height:310px}
+ #root .arena-editor-actions {width:100%}
+ #root .arena-v2 .arena-editor-actions .btn {flex:1}
+ #root .arena-case-fields,#root .arena-output-grid {grid-template-columns:minmax(0,1fr)}
+ #root .arena-console-head {gap:3px}
+ #root .arena-console-tabs {gap:7px}
+ #root .arena-console-status {max-width:100%;padding-bottom:4px}
+ #root .arena-dialog-filters {flex-wrap:wrap}
+ #root .arena-dialog-filters>select {max-width:100%;width:100%}
+}
+
+#root .arena-case-meta {min-width:0;flex-wrap:wrap}
+#root .arena-case-meta .arena-case-name input {width:128px;min-height:29px}
+#root .arena-case-meta .arena-case-count {white-space:nowrap}

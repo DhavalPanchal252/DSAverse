@@ -1,0 +1,89 @@
+{
+  "version": "54.3",
+  "required": {
+    "README_MILESTONE_54_2_2.md": "ec7981b52050927405457a50934273c1a5b2c75bd3f2ea21084566f739f831db",
+    "apps/web/src/visual/advanced.ts": "cbc3a67496625aa8922158e956f694f35173416443b6fcac1361ab700a985791",
+    "apps/web/src/visual/studio-model.ts": "0cc5fc5c06f82cb3be17b4c35ca5a8aa6db646f5148d6103205612257f7f8516",
+    "apps/web/src/premium.css": "80f2bf4e145037ec7eae11f420a536858243a40e0aa829623e5dec303521f21d",
+    "apps/web/src/workspace.css": "a5c7976996d038a3fb086f22c0f9531a85bd22d19c9f5fc30fb4230a5a973277",
+    "apps/web/src/navigation/useSessionState.ts": "f65e56003068f9beba166f53726d63a5e2ea5621e813514ce2a615589675949c",
+    "apps/web/src/arena/problems.ts": "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55"
+  },
+  "optional": [
+    "scripts/platform-integration/platform.test.mjs",
+    "scripts/platform-integration/run.mjs"
+  ],
+  "files": {
+    "README_MILESTONE_54_3.md": {
+      "before": [
+        null
+      ],
+      "after": "47f449f748b663c55588ea5df73b3a331eb4bf96d6ac84116bfbd42986117c14"
+    },
+    "apps/web/src/arena/CodingArena.tsx": {
+      "before": [
+        "c2bb02f29eb09a70da9c5de7dd653eb0e177734ece0b8f3f14d1b585d1ad1dc6",
+        "cbc4fcacc72a0c99450cac29fc4637b44a4bc65f6428fc6118b256600a6b62f5"
+      ],
+      "after": "83ff97635c5e90d861fd1ae10d4df1d67ce65d922c12e2bed430ef7ba926ea22"
+    },
+    "apps/web/src/arena/ArenaPanels.tsx": {
+      "before": [
+        null
+      ],
+      "after": "85cd15443021400b52e60cb2c95ef0e9953618e44c59f51cc53449639afc90dd"
+    },
+    "apps/web/src/arena/arena-model.ts": {
+      "before": [
+        null
+      ],
+      "after": "b1ef6fa97c4ae644db78f950c40980b94c4d418a2671552f5a4e9d18f25dc775"
+    },
+    "apps/web/src/arena/arena.css": {
+      "before": [
+        "dd89737dc5e11d13e756290135cfd2196e7e78f6b49ee5146d8b53aa40115af3"
+      ],
+      "after": "8b9e039ffe85db8e04295f27e86e55b18d43ee7c2239b3e27802b387f33bc346"
+    },
+    "apps/web/src/arena/ProblemGuide.tsx": {
+      "before": [
+        "75cc689bd80598c7b4b76c96888c0a171e398df3c5fc93ddfaa314d5da3ef136"
+      ],
+      "after": "c7a78e2b2e2ba2919445cee1f72d0bd378c6ce57e99476e2c9eb0044afebe9d6"
+    },
+    "apps/web/src/arena/protocol.ts": {
+      "before": [
+        "a05c80cfcac75ee9d50b9ddaa0e8552852ad421a5fef396a75022757e3d47336",
+        "8f5d87f4f8e7bbf71f19e6015f9079a1a6e29302f4aeca4ad5b2e9d296855968"
+      ],
+      "after": "a05c80cfcac75ee9d50b9ddaa0e8552852ad421a5fef396a75022757e3d47336"
+    },
+    "apps/web/src/arena/compiler.worker.ts": {
+      "before": [
+        "2844671ab755ec3d54d9b8aaf42ec50e4a247991df6e2d0c9f88fe5a972c4226",
+        "a0a7d74338da713036458c1f951cebf3a2566de7bba30f451596660f58555524"
+      ],
+      "after": "2844671ab755ec3d54d9b8aaf42ec50e4a247991df6e2d0c9f88fe5a972c4226"
+    },
+    "scripts/arena-workspace/arena-workspace.test.mjs": {
+      "before": [
+        null
+      ],
+      "after": "c1b09437a8b97f59e37846593a0b4728ee1d78291eb8e55fd0952c4c091ad7d0"
+    },
+    "scripts/platform-integration/platform.test.mjs": {
+      "before": [
+        "d26bd53c1c8b180e1c40fa786b75ef807b23c9bca925e718e037b044990051d9",
+        null
+      ],
+      "after": "f9c26b0913930edb3250f5a5cd5cea4fa73900da8b7dc8dff3fc5226eaf62d7e"
+    },
+    "scripts/platform-integration/run.mjs": {
+      "before": [
+        "44396f631591d3b8e1d546f948ee87002ec8dfeda052136c4f621404eba80349",
+        null
+      ],
+      "after": "6290a4fadf315d28da827765f05489589f7602b542eccc1bd4627987f43aeb99"
+    }
+  }
+}

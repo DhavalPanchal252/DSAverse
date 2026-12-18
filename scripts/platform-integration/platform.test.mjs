@@ -100,7 +100,8 @@ test('web development and build prepare compiler assets before Vite; the Worker 
  assert.match(worker,/import.meta.env.BASE_URL/)
  assert.match(arena,/problemId!==null&&!problem/)
  assert.match(arena,/try\{w.postMessage\(job\)\}catch/)
- assert.match(arena,/matchesProblemOutput\(r.stdout/)
+ assert.match(read('apps/web/src/arena/arena-model.ts'),/matchesProblemOutput\(r.stdout/)
+ assert.match(arena,/putResult\(active,m.index,m.result,problem\?\.id\)/)
  assert.match(arena,/worker.current\?\.terminate\(\)/)
 })
 class FlakyStorage{
