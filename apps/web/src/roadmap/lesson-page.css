@@ -214,3 +214,5 @@
   #root .lesson-page .lesson-approach-selector button {flex:1 1 140px}
   #root .lesson-page .lesson-code-modes button {flex:1}
 }
+
+#root .lesson-page .lesson-heading-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;max-width:100%}

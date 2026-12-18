@@ -6,6 +6,7 @@ import { useWorkspace } from '../account/Workspace'
 import { modules } from '../curriculum'
 import type { Problem, Editorial } from '../arena/problems'
 import { getResourceLinks } from './resource-links'
+import { studioAlgorithmsForLesson } from '../visual/studio-links'
 import { adjacentLessonTab, lessonNavigation, lessonTabs, tokenizeCpp } from './lesson-model'
 import type { LessonTab } from './lesson-model'
 import type { SheetRow } from './model'
@@ -264,6 +265,7 @@ export function LessonPage({problem,editorial,initialTab:tab,initialApproach,onT
  const saved=row?state[row.key]:undefined
  const module=modules.find(m=>m.slug===editorial.module)
  const resources=getResourceLinks(problem.id)
+ const studioAlgorithms=studioAlgorithmsForLesson(problem.id)
  const hasResources=!!(resources.youtube||resources.practice)
  const labelId=useId()
  const headingRef=useRef<HTMLHeadingElement>(null)
@@ -308,7 +310,7 @@ export function LessonPage({problem,editorial,initialTab:tab,initialApproach,onT
        <h1 ref={headingRef} tabIndex={-1}>{problem.title}</h1>
        <div className="lesson-meta"><span className={`lesson-level ${problem.level.toLowerCase()}`}>{problem.level}</span>{!loading&&navigation.position>0&&<span className="lesson-position">Lesson {navigation.position} of {navigation.total}</span>}</div>
      </div>
-     <Link to={`/playground?problem=${problem.id}`} className="btn primary lesson-arena"><LessonIcon name="code"/> Open in Arena <LessonIcon name="arrow"/></Link>
+     <div className="lesson-heading-actions">{studioAlgorithms.length>0&&<Link to={`/visualize?algorithm=${studioAlgorithms[0]}`} className="btn secondary lesson-arena"><LessonIcon name="play"/> Visualize concept</Link>}<Link to={`/playground?problem=${problem.id}`} className="btn primary lesson-arena"><LessonIcon name="code"/> Open in Arena <LessonIcon name="arrow"/></Link></div>
    </header>
    <div className="lesson-checklist"><label className="lesson-completion"><input type="checkbox" checked={!!saved?.done} disabled={!row} onChange={e=>{if(row)store.change(row.key,{done:e.target.checked})}}/><span>{saved?.done?'Marked complete':'Mark complete'}</span></label><span className="lesson-checklist-caption">Self-reported completion</span><button type="button" className={`btn secondary lesson-bookmark${saved?.bookmark?' is-saved':''}`} disabled={!row} aria-pressed={!!saved?.bookmark} onClick={()=>{if(row)store.change(row.key,{bookmark:!saved?.bookmark})}}><LessonIcon name="bookmark"/>{saved?.bookmark?'Saved':'Save lesson'}</button></div>
    {storageError&&<p className="lesson-storage-error" role="alert">Browser storage is unavailable. Unsynced changes may be lost on refresh.</p>}

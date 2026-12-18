@@ -1,0 +1,27 @@
+/** Related learning contracts, not claims that the demonstration runs submitted C++. */
+export const studioLessonLinks:Record<string,{id:string;title:string}>={
+ bubble:{id:'bubble-sort',title:'Bubble sort'},
+ selection:{id:'selection-sort',title:'Selection sort'},
+ insertion:{id:'insertion-sort',title:'Insertion sort'},
+ binary:{id:'binary-search',title:'Binary search'},
+ stack:{id:'sq-array-stack',title:'Implement a stack'},
+ queue:{id:'sq-circular-queue',title:'Implement a queue'},
+ list:{id:'ll-search',title:'Search in a linked list'},
+ factorial:{id:'recursion-factorial',title:'Factorial with recursion'},
+ preorder:{id:'bt-recursive-orders',title:'Recursive tree traversals'},
+ inorder:{id:'bt-recursive-orders',title:'Recursive tree traversals'},
+ bfs:{id:'graph-bfs',title:'Breadth-first search'},
+ dfs:{id:'graph-dfs',title:'Depth-first search'},
+ dijkstra:{id:'graph-dijkstra-heap',title:'Dijkstra (heap variant)'},
+ fib:{id:'dp-fibonacci',title:'Fibonacci — DP foundations'},
+ merge:{id:'sorting-merge',title:'Merge sort'},
+ quick:{id:'sorting-quick',title:'Quicksort with three-way partition'},
+ 'two-pointers':{id:'two-sum',title:'Two sum (general unsorted variant)'},
+ 'sliding-max':{id:'sq2-window-max',title:'Sliding window maximum'},
+ 'subset-sums':{id:'backtracking-subset-sums',title:'All subset sums'},
+ 'n-queens':{id:'backtracking-n-queens',title:'N-Queens arrangements'},
+ 'min-heap':{id:'heap-min-heap-insert',title:'Min-heap insertion (related operation)'},
+ knapsack:{id:'dp-knapsack-01',title:'0/1 knapsack'},
+ lcs:{id:'dp-lcs-length',title:'Longest common subsequence — length'},
+}
+export const studioAlgorithmsForLesson=(id:string)=>Object.entries(studioLessonLinks).filter(([,lesson])=>lesson.id===id).map(([algorithm])=>algorithm)

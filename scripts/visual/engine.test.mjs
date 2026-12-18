@@ -4,8 +4,8 @@ import {buildTrace,specs,graphInput} from '../../apps/web/src/visual/engine.ts';
 const last=(id,input)=>buildTrace(id,input).frames.at(-1);
 let seed=241;
 const random=(n)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n};
-test('all 14 default traces are nonempty, independent snapshots with valid pseudocode positions',()=>{
- assert.equal(specs.length,14);
+test('all 23 default traces are nonempty, independent snapshots with valid pseudocode positions',()=>{
+ assert.equal(specs.length,23);
  for(const s of specs){const t=buildTrace(s.id,s.input);assert.ok(t.frames.length>1);assert.notEqual(t.frames.at(-1).result,undefined);for(let i=0;i<t.frames.length;i++){const f=t.frames[i];assert.ok(f.line>=0&&f.line<s.code.length,s.id);assert.ok(f.active.every(x=>x>=0&&x<f.cells.length),s.id);assert.ok(f.done.every(x=>x>=0&&x<f.cells.length),s.id);if(i){assert.notEqual(f.cells,t.frames[i-1].cells);assert.ok(f.operations>=t.frames[i-1].operations);assert.ok(f.writes>=t.frames[i-1].writes)}}}
 });
 test('three sorting traces agree with reference sorting on 150 seeded arrays each',()=>{

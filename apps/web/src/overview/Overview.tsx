@@ -85,7 +85,7 @@ export function Overview({visualizer}:{visualizer:ReactNode}){
        </div>
      </section>
      <section className="overview-lab">
-       <div className="overview-section-heading"><h2>Algorithm lab</h2><Link to="/visualize" className="textlink">Open lab <Glyph name="chevron"/></Link></div>
+       <div className="overview-section-heading"><h2>Algorithm Studio</h2><Link to="/visualize" className="textlink">Open studio <Glyph name="chevron"/></Link></div>
        {visualizer}
      </section>
    </div>

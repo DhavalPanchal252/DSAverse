@@ -1,0 +1,218 @@
+/* Milestone 53.3 — the standalone lesson reader, scoped to its route. */
+#root .lesson-page {
+  --reader-pad:clamp(18px,2.3vw,32px);
+  --lesson-code-bg:#151516;--lesson-token-keyword:#eab17c;--lesson-token-type:#a6cbed;
+  --lesson-token-string:#98d3ae;--lesson-token-number:#d4b5e6;--lesson-token-comment:#aaa59d;
+  --lesson-token-directive:#ebae95;--lesson-token-literal:#d4b5e6;
+  min-width:0;padding-top:26px;padding-bottom:8px;
+}
+:root[data-theme=light] #root .lesson-page {
+  --lesson-code-bg:#f0eee9;--lesson-token-keyword:#824c0b;--lesson-token-type:#285b7c;
+  --lesson-token-string:#246642;--lesson-token-number:#70458a;--lesson-token-comment:#665f56;
+  --lesson-token-directive:#934525;--lesson-token-literal:#70458a;
+}
+#root .lesson-page .lesson-breadcrumb {display:flex;flex-wrap:wrap;align-items:center;gap:9px;color:var(--muted);font-size:12px;margin-bottom:20px}
+#root .lesson-page .lesson-breadcrumb a {display:inline-flex;align-items:center;gap:6px;min-height:24px}
+#root .lesson-page .lesson-breadcrumb a:hover {color:var(--accent)}
+#root .lesson-page .lesson-heading {display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+#root .lesson-page .lesson-heading-copy {min-width:0;flex:1 1 340px}
+#root .lesson-page .lesson-heading h1 {font-family:var(--font-display);font-size:clamp(29px,3.1vw,40px);font-weight:440;line-height:1.13;overflow-wrap:anywhere;letter-spacing:-.04em}
+#root .lesson-page .lesson-meta {display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px}
+#root .lesson-page .lesson-level {padding:0;border:0;background:transparent;font-weight:600;color:var(--muted)}
+#root .lesson-page .lesson-level.foundation {color:var(--success)}
+#root .lesson-page .lesson-level.intermediate {color:var(--warning)}
+#root .lesson-page .lesson-level.advanced {color:var(--danger)}
+#root .lesson-page .lesson-position {font:400 12px var(--font-mono);color:var(--muted);border-left:1px solid var(--line);padding-left:14px}
+#root .lesson-page .lesson-arena {display:inline-flex;align-items:center;gap:9px;min-height:40px;white-space:nowrap;flex:none}
+#root .lesson-page .lesson-checklist {display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:18px 0 22px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px}
+#root .lesson-page .lesson-completion {display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:500}
+#root .lesson-page .lesson-completion input {margin:0;width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#root .lesson-page .lesson-checklist-caption {font-size:11.5px;color:var(--muted)}
+#root .lesson-page .lesson-bookmark {margin-left:auto;display:inline-flex;gap:7px;align-items:center;min-height:33px;padding:6px 10px;font-size:12px}
+#root .lesson-page .lesson-bookmark.is-saved {color:var(--accent);border-color:var(--accent);background:var(--accent-subtle)}
+#root .lesson-page .lesson-bookmark.is-saved svg {fill:currentColor}
+#root .lesson-page .lesson-storage-error {margin-bottom:16px;color:var(--danger);font-size:12px}
+#root .lesson-page .lesson-layout-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(186px,228px);gap:24px;align-items:start}
+#root .lesson-page .lesson-main {min-width:0}
+#root .lesson-page .lesson-reader {min-width:0;overflow:visible;padding:0;background:var(--panel);border:1px solid var(--line);box-shadow:var(--surface-shadow);scroll-margin-top:calc(var(--topbar-height) + 10px)}
+#root .lesson-page .lesson-tabs {position:sticky;top:var(--topbar-height);z-index:3;display:flex;align-items:stretch;gap:24px;padding:0 var(--reader-pad);min-height:49px;background:var(--panel);border:0;border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))) {
+  #root .lesson-page .lesson-tabs {background:var(--glass);backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%)}
+}
+#root .lesson-page .lesson-tabs button {position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:49px;margin:0;padding:0 2px;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);font:inherit;line-height:1.25;font-size:13px;font-weight:500;white-space:nowrap}
+#root .lesson-page .lesson-tabs button:hover {color:var(--text)}
+#root .lesson-page .lesson-tabs button[aria-selected=true] {color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+#root .lesson-page .lesson-tab-count {font:400 10px var(--font-mono);color:var(--muted)}
+#root .lesson-page .lesson-tab-panel {display:grid;gap:25px;padding:var(--reader-pad);min-width:0}
+#root .lesson-page [hidden] {display:none!important}
+#root .lesson-page .lesson-section {display:grid;align-content:start;gap:11px;min-width:0}
+#root .lesson-page .lesson-section h2 {font-size:17px;font-weight:620;letter-spacing:-.025em;line-height:1.35;scroll-margin-top:calc(var(--topbar-height) + 70px)}
+#root .lesson-page .lesson-prose {max-width:88ch;color:var(--text);font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+#root .lesson-page .lesson-prerequisites,#root .lesson-page .lesson-step-list,#root .lesson-page .lesson-mistakes {display:grid;gap:8px;margin:0;padding-left:21px;color:var(--text);font-size:14px;line-height:1.65;overflow-wrap:anywhere;min-width:0}
+#root .lesson-page li::marker {color:var(--muted)}
+#root .lesson-page .lesson-format-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-top:17px;border-top:1px solid var(--line)}
+#root .lesson-page .lesson-constraints {border-left:2px solid var(--line);padding:2px 0 2px 13px}
+#root .lesson-page .lesson-examples,#root .lesson-page .lesson-approaches,#root .lesson-page .lesson-hints {display:grid;gap:14px;min-width:0}
+#root .lesson-page .lesson-example {display:grid;gap:12px;padding:15px;border:1px solid var(--line);border-radius:8px;min-width:0}
+#root .lesson-page .lesson-example h3 {font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted)}
+#root .lesson-page .lesson-example-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#root .lesson-page .lesson-code-block {min-width:0;border:1px solid var(--line);border-radius:7px;background:var(--lesson-code-bg);overflow:hidden}
+#root .lesson-page .lesson-code-header {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:3px 9px 3px 12px;border-bottom:1px solid var(--line);font:400 11px var(--font-mono);color:var(--muted)}
+#root .lesson-page .lesson-copy {display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:3px 6px;background:transparent;border:0;border-radius:4px;color:var(--muted);font:500 11px system-ui,sans-serif}
+#root .lesson-page .lesson-copy svg {width:14px;height:14px}
+#root .lesson-page .lesson-copy:hover {color:var(--accent);background:var(--panel2)}
+#root .lesson-page .lesson-code,#root .lesson-page .lesson-dry-code {min-width:0;max-width:100%;overflow:auto;overscroll-behavior:contain;white-space:pre;font:400 12.5px/1.65 var(--font-mono);color:var(--text);tab-size:4;scrollbar-width:thin}
+#root .lesson-page .lesson-code {max-height:235px;padding:12px 14px;margin:0}
+#root .lesson-page .lesson-code code {font:inherit}
+#root .lesson-page .lesson-dry-code {background:var(--lesson-code-bg);border:1px solid var(--line);border-radius:6px;margin:8px 0 3px;padding:10px;max-height:235px}
+#root .lesson-page .lesson-token-keyword {color:var(--lesson-token-keyword)}
+#root .lesson-page .lesson-token-type {color:var(--lesson-token-type)}
+#root .lesson-page .lesson-token-string {color:var(--lesson-token-string)}
+#root .lesson-page .lesson-token-number {color:var(--lesson-token-number)}
+#root .lesson-page .lesson-token-comment {color:var(--lesson-token-comment)}
+#root .lesson-page .lesson-token-directive {color:var(--lesson-token-directive)}
+#root .lesson-page .lesson-token-literal {color:var(--lesson-token-literal)}
+#root .lesson-page .lesson-copy-error {color:var(--danger);font-size:12px;padding:8px 12px;border-top:1px solid var(--line)}
+#root .lesson-page .lesson-note-text,#root .lesson-page .lesson-footnote {font-size:12px;line-height:1.65;color:var(--muted)}
+#root .lesson-page .lesson-footnote {padding-top:14px;border-top:1px solid var(--line)}
+#root .lesson-page .lesson-disclosure {min-width:0;border:1px solid var(--line);border-radius:7px}
+#root .lesson-page .lesson-disclosure summary {display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;padding:13px 15px;min-height:45px;cursor:pointer;font-size:13px;font-weight:550;color:var(--text)}
+#root .lesson-page .lesson-disclosure summary::-webkit-details-marker {display:none}
+#root .lesson-page .lesson-disclosure summary:hover {background:var(--warm-wash)}
+#root .lesson-page .lesson-disclosure summary svg {flex:none;color:var(--muted);transition:transform .15s var(--ease-out)}
+#root .lesson-page .lesson-disclosure[open] summary svg {transform:rotate(90deg)}
+#root .lesson-page .lesson-disclosure-body {display:grid;gap:12px;min-width:0;border-top:1px solid var(--line);padding:15px}
+#root .lesson-page .lesson-approach {display:grid;gap:14px;min-width:0;border:1px solid var(--line);border-radius:8px;padding:18px}
+#root .lesson-page .lesson-approach h3 {font-size:16px;font-weight:610;letter-spacing:-.025em;overflow-wrap:anywhere}
+#root .lesson-page .lesson-complexity {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:0;padding:12px 0 0;border-top:1px solid var(--line)}
+#root .lesson-page .lesson-complexity div {min-width:0}
+#root .lesson-page .lesson-complexity dt {font-size:11px;color:var(--muted)}
+#root .lesson-page .lesson-complexity dd {margin:5px 0 0;font:400 12px/1.5 var(--font-mono);color:var(--accent);overflow-wrap:anywhere}
+#root .lesson-page .lesson-source-note {border-left:2px solid var(--accent);background:var(--warm-wash);padding:10px 14px}
+/* Milestone 53.3.2 — symmetric, semantic lesson navigation. */
+#root .lesson-page .lesson-neighbors {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;margin-top:18px}
+#root .lesson-page .lesson-neighbor {display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-areas:"icon copy";align-items:center;gap:12px;padding:14px 16px;min-width:0;min-height:76px;border:1px solid var(--line);border-radius:var(--radius);color:var(--text);background:var(--panel);box-shadow:none;text-decoration:none;transition:background .15s,border-color .15s}
+#root .lesson-page .lesson-neighbor-next {grid-template-columns:minmax(0,1fr) 36px;grid-template-areas:"copy icon";text-align:right}
+#root .lesson-page .lesson-neighbor:only-child {grid-column:1/-1}
+#root .lesson-page .lesson-neighbor:hover {border-color:var(--accent);background:var(--panel2)}
+#root .lesson-page .lesson-neighbor-icon {grid-area:icon;display:grid;place-items:center;width:36px;height:36px;border-radius:7px;color:var(--accent);background:var(--warm-wash)}
+#root .lesson-page .lesson-neighbor-icon svg {width:18px;height:18px}
+#root .lesson-page .lesson-neighbor-copy {grid-area:copy;display:grid;justify-items:stretch;align-content:center;gap:4px;min-width:0;text-align:inherit}
+#root .lesson-page .lesson-neighbor-copy small {font-size:11px;line-height:1.25;font-weight:500;color:var(--muted)}
+#root .lesson-page .lesson-neighbor-copy strong {font-size:13px;line-height:1.4;font-weight:600;color:var(--text);overflow-wrap:anywhere}
+#root .lesson-page .lesson-neighbor:hover strong {color:var(--accent)}
+#root .lesson-page .lesson-rail {position:sticky;top:calc(var(--topbar-height) + 20px);align-self:start;min-width:0;max-height:calc(100vh - var(--topbar-height) - 40px);overflow:auto;scrollbar-width:thin}
+#root .lesson-page .lesson-contents,#root .lesson-page .lesson-resources {display:grid;gap:3px;min-width:0}
+#root .lesson-page .lesson-rail h2 {font-size:12px;font-weight:650;color:var(--text);letter-spacing:0;margin:0 0 9px}
+#root .lesson-page .lesson-contents a {display:block;border-left:1px solid var(--line);padding:7px 11px;font-size:12px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+#root .lesson-page .lesson-contents a:hover,#root .lesson-page .lesson-contents a:focus-visible {color:var(--accent);border-left-color:var(--accent);background:var(--warm-wash)}
+#root .lesson-page .lesson-resources {border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+#root .lesson-page .lesson-resources a {display:grid;grid-template-columns:16px minmax(0,1fr) 14px;gap:8px;align-items:center;padding:9px 5px;border-radius:5px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#root .lesson-page .lesson-resources a:hover {color:var(--accent);background:var(--warm-wash)}
+#root .lesson-page .lesson-resources a svg {width:14px;height:14px}
+#root .lesson-page .lesson-resources a small {display:block;margin-top:3px;font-size:10px}
+#root .lesson-page :is(a,button,input,summary,pre,[role=tabpanel]):focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+#root .lesson-page .lesson-code:focus-visible {outline-offset:-3px}
+@media(max-width:1080px) {
+  #root .lesson-page .lesson-layout-grid {grid-template-columns:minmax(0,1fr)}
+  #root .lesson-page .lesson-rail {position:static;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:18px}
+  #root .lesson-page .lesson-resources {margin:0;padding:0;border:0}
+}
+@media(max-width:600px) {
+  #root .lesson-page {--reader-pad:16px}
+  #root .lesson-page .lesson-heading-copy {flex-basis:100%}
+  #root .lesson-page .lesson-heading h1 {font-size:30px}
+  #root .lesson-page .lesson-checklist-caption {order:3;flex-basis:100%}
+  #root .lesson-page .lesson-tabs {gap:14px;justify-content:space-between}
+  #root .lesson-page .lesson-tabs button {font-size:12px}
+  #root .lesson-page .lesson-tab-panel {gap:21px}
+  #root .lesson-page .lesson-format-grid,#root .lesson-page .lesson-example-grid,#root .lesson-page .lesson-neighbors,#root .lesson-page .lesson-rail,#root .lesson-page .lesson-complexity {grid-template-columns:minmax(0,1fr)}
+  #root .lesson-page .lesson-approach,#root .lesson-page .lesson-example,#root .lesson-page .lesson-disclosure-body {padding:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #root .lesson-page .lesson-disclosure summary svg {transition:none}
+}
+
+/* Milestone 53.3.1 — dedicated read-only Solution tab. */
+#root .lesson-page .lesson-layout-grid.lesson-no-rail {grid-template-columns:minmax(0,1fr)}
+#root .lesson-page .lesson-resources:first-child {border-top:0;margin-top:0;padding-top:0}
+#root .lesson-page .lesson-editorial-end {display:flex;justify-content:flex-end;border-top:1px solid var(--line);padding-top:16px}
+#root .lesson-page .lesson-editorial-end .btn {display:inline-flex;align-items:center;gap:8px}
+#root .lesson-page .lesson-solution-frame {min-width:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--lesson-code-bg)}
+#root .lesson-page .lesson-solution-toolbar {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+#root .lesson-page .lesson-solution-language {display:inline-flex;align-items:center;gap:7px;color:var(--muted);font:500 12px var(--font-mono)}
+#root .lesson-page .lesson-solution-language svg {width:16px;height:16px;color:var(--accent)}
+#root .lesson-page .lesson-solution-view {display:inline-flex;align-items:center;padding:2px;gap:2px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+#root .lesson-page .lesson-solution-view button,#root .lesson-page .lesson-solution-tool {display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--muted);font:500 12px system-ui,sans-serif;min-height:30px;padding:5px 8px;white-space:nowrap}
+#root .lesson-page .lesson-solution-view button[aria-pressed=true] {background:var(--panel2);border-color:var(--line);color:var(--text)}
+#root .lesson-page .lesson-solution-tool[aria-pressed=true] {color:var(--accent);background:var(--warm-wash);border-color:var(--line)}
+#root .lesson-page .lesson-solution-actions {display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin-left:auto}
+#root .lesson-page .lesson-solution-tool:hover,#root .lesson-page .lesson-solution-view button:hover {color:var(--accent)}
+#root .lesson-page .lesson-solution-copy {color:var(--accent);border-color:var(--line);background:var(--warm-wash)}
+#root .lesson-page .lesson-solution-copy svg {width:15px;height:15px}
+#root .lesson-page .lesson-numbered-code {padding:12px 0;max-height:min(740px,72vh);margin:0;min-height:0;overflow:auto;scrollbar-width:thin;white-space:pre;font-size:13px;line-height:1.7}
+#root .lesson-page .lesson-numbered-code>code {display:block;min-width:100%;width:max-content;font:inherit}
+#root .lesson-page .lesson-solution-line {display:grid;grid-template-columns:4.6ch minmax(0,1fr);min-height:1.7em;align-items:start}
+#root .lesson-page .lesson-line-number {position:sticky;left:0;z-index:1;align-self:stretch;display:block;text-align:right;padding:0 1ch 0 .35ch;border-right:1px solid var(--line);color:var(--muted);background:var(--lesson-code-bg);user-select:none;font-variant-numeric:tabular-nums}
+#root .lesson-page .lesson-line-text {display:block;min-width:0;padding:0 15px 0 12px;white-space:pre;tab-size:4}
+#root .lesson-page .lesson-numbered-code.is-wrapped>code {width:100%;min-width:0}
+#root .lesson-page .lesson-numbered-code.is-wrapped .lesson-line-text {white-space:pre-wrap;overflow-wrap:anywhere}
+#root .lesson-page .lesson-solution-line:hover {background:var(--warm-wash)}
+@media(max-width:600px) {
+  #root .lesson-page .lesson-tabs {gap:8px;padding-inline:10px;overflow-x:auto}
+  #root .lesson-page .lesson-tabs button {flex:1 0 auto;font-size:12px;min-height:46px;padding-inline:2px}
+  #root .lesson-page .lesson-solution-toolbar {padding:7px 8px;gap:6px}
+  #root .lesson-page .lesson-solution-actions {margin-left:0;flex:1 1 100%;justify-content:flex-end}
+  #root .lesson-page .lesson-numbered-code {font-size:12px;max-height:65vh}
+  #root .lesson-page .lesson-solution-line {grid-template-columns:4ch minmax(0,1fr)}
+  #root .lesson-page .lesson-line-text {padding-inline:9px}
+}
+@media(max-width:1080px) {
+  #root .lesson-page .lesson-rail:has(>:only-child) {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Lesson-only accessibility polish, without changing the shared shell. */
+#root .lesson-page .lesson-completion {min-height:32px;padding-block:4px}
+#root .lesson-page .lesson-tabs button:focus-visible,#root .lesson-page .lesson-rail a:focus-visible {outline-offset:-3px}
+#root .lesson-page .lesson-heading h1:focus-visible {outline:2px solid var(--focus);outline-offset:4px;border-radius:3px}
+@media(max-width:600px) {
+  #root .lesson-page .lesson-neighbor {min-height:72px;gap:10px;padding:12px}
+  #root .lesson-page .lesson-bookmark {min-height:40px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #root .lesson-page .lesson-neighbor {transition:none}
+}
+
+/* Milestone 53.3.3 — source-aware approach study. */
+#root .lesson-page .lesson-approach-heading {display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+#root .lesson-page .lesson-approach-heading h3 {margin:0}
+#root .lesson-page .lesson-approach-heading small,#root .lesson-page .lesson-comparison small {font-size:11px;color:var(--muted);font-weight:400}
+#root .lesson-page .lesson-approach-selector,#root .lesson-page .lesson-code-modes {display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-width:0}
+#root .lesson-page :is(.lesson-approach-selector,.lesson-code-modes) button {min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--muted);font:inherit;font-size:13px;text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+#root .lesson-page :is(.lesson-approach-selector,.lesson-code-modes) button:hover {color:var(--text);background:var(--panel2)}
+#root .lesson-page :is(.lesson-approach-selector,.lesson-code-modes) button[aria-pressed=true] {color:var(--accent);border-color:var(--accent);background:var(--warm-wash);font-weight:600}
+#root .lesson-page .lesson-selected-approach {border-inline-start:2px solid var(--accent)}
+#root .lesson-page .lesson-complexity dd {overflow-wrap:anywhere}
+#root .lesson-page .lesson-complexity p {font-size:12px;color:var(--muted);line-height:1.55;margin:6px 0 0;overflow-wrap:anywhere}
+#root .lesson-page .lesson-approach-caution {font-size:13px;line-height:1.6;color:var(--text);background:var(--warm-wash);border-left:2px solid var(--accent);padding:9px 12px;margin:0;border-radius:0 4px 4px 0}
+#root .lesson-page .lesson-approach-link {display:inline-flex;align-items:center;gap:6px;justify-self:start;text-align:left;color:var(--accent);background:none;border:0;padding:4px 0;font-size:13px;font-weight:600;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+#root .lesson-page .lesson-approach-link:hover {text-decoration:underline}
+#root .lesson-page .lesson-source-meta {display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;font:12px var(--font-mono);color:var(--muted);overflow-wrap:anywhere}
+#root .lesson-page .lesson-source-meta a {display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-family:system-ui,sans-serif}
+#root .lesson-page .lesson-source-picker {display:grid;gap:6px;color:var(--muted);font-size:12px}
+#root .lesson-page .lesson-source-picker select {width:100%;min-width:0;max-width:100%;min-height:38px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font-size:13px;padding:7px 10px}
+#root .lesson-page .lesson-source-picker select:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+#root .lesson-page .lesson-comparison-scroll {max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:7px}
+#root .lesson-page .lesson-comparison {width:100%;min-width:540px;border-collapse:collapse;font-size:13px;text-align:left}
+#root .lesson-page .lesson-comparison th,#root .lesson-page .lesson-comparison td {padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+#root .lesson-page .lesson-comparison thead th {background:var(--panel2);color:var(--muted);font-size:12px;font-weight:600}
+#root .lesson-page .lesson-comparison tbody tr:last-child>* {border-bottom:0}
+#root .lesson-page .lesson-comparison tbody th small {display:block}
+#root .lesson-page .lesson-comparison tbody tr.is-current {background:var(--warm-wash)}
+#root .lesson-page .lesson-comparison td {font-family:var(--font-mono);font-size:12px}
+@media(max-width:600px) {
+  #root .lesson-page .lesson-approach-selector button {flex:1 1 140px}
+  #root .lesson-page .lesson-code-modes button {flex:1}
+}
+
+#root .lesson-page .lesson-heading-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;max-width:100%}

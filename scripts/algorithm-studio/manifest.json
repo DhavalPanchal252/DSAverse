@@ -1,0 +1,57 @@
+{
+  "version": "54.2.1",
+  "required": {
+    "README_MILESTONE_54_1_6.md": "3a5bdcc9cef485f070e967b64c696be63c24516f2f2a0c6417107148e5048f82",
+    "apps/web/src/premium.css": "80f2bf4e145037ec7eae11f420a536858243a40e0aa829623e5dec303521f21d",
+    "apps/web/src/navigation/session.ts": "57b425a33d224ce8d83a174d01ad0ffb9628cb853ea6d957353c5f06368f9cd3",
+    "apps/web/src/navigation/ScrollMemory.tsx": "cc9ce7a75e53c8f9be4d1f8fec441925cb0dfbfaf2de97079e6113c50220de9f",
+    "apps/web/src/roadmap/RoadmapSheet.tsx": "494ef137debd063f9f70755b580a0e725d7b00fa728226a7a7230f64a0bea3c4",
+    "scripts/workspace-sidebar/sidebar.test.mjs": "a3f7db0cd03c57ea5b0af697a98d48d05a345f3adf8d1be637b5edb8ddbcd32f"
+  },
+  "files": {
+    "README_MILESTONE_54_2_1.md": {
+      "before": null,
+      "after": "eca2ca3e55e87d4cfd1cf21f6de5768b50033d64fe34c111193c9b55daafd583"
+    },
+    "apps/web/src/visual/engine.ts": {
+      "before": "20e59057112e0e775b408621bb8fc26f986541ff993aabfaccfe1d0dab86b35a",
+      "after": "ba54157643eff937e78c5782fb45a806da6b026feaccbb677ec63fbc4eae45e1"
+    },
+    "apps/web/src/visual/AlgorithmLab.tsx": {
+      "before": "c54dd3ecbffdabdec57267c37302ce5a31e210e8dc870e00829d901b34d19e33",
+      "after": "d614b358caea7acc029ff98beba04b49fc84337e2360daa2c41a5ca3c0cb3e7c"
+    },
+    "apps/web/src/visual/lab.css": {
+      "before": "2bc1147f8cb90ff717e85af0ace14392e4b9a640ce3e05630cd6d08291bc67df",
+      "after": "46f81417cec57092f6605a05caa704dc2d562b9cd31f8e424fa8b59dff3d2488"
+    },
+    "apps/web/src/visual/studio-model.ts": {
+      "before": null,
+      "after": "6bbb45ceb930a8682944702746f553848f4524d7d03ce97b53fed95d8ad4d8c0"
+    },
+    "apps/web/src/visual/studio-links.ts": {
+      "before": null,
+      "after": "0ab060238fb3bb2ac3133a308b1577d071fe70bd91592672d13cd63f50e7309a"
+    },
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": "b9f7fbdc33d75bf771fd4cc682e95408d46455be0055b0ff0c31267edc225fb7",
+      "after": "b6b7fdb38e065bf921d30e5009562cb56c85408af30bc5aaa0703bb1cdfac903"
+    },
+    "apps/web/src/roadmap/lesson-page.css": {
+      "before": "1c53bc759ed6db28cea8b681f54450eb72d5d400fbde08599d5585eefaab2e4c",
+      "after": "9b0ec5d77376946fdb00c09a3e3b09e68e4d10ce3e219ac28ca8535c7c72629e"
+    },
+    "apps/web/src/overview/Overview.tsx": {
+      "before": "328deb1dc2d201bcb268e2825f576758efba22753420ca88bb33ffd7da0700d5",
+      "after": "62e6b22383bd6bc0fb2c2d7e247439663b81dc23459fdd7135c024b7bd31549c"
+    },
+    "apps/web/src/App.tsx": {
+      "before": "0cb657ef59799ff5e6badc89ba7f63711e2976ff2b72fedf3593c84706932b26",
+      "after": "9ebb4debbd1d46f1941be875c838bdd7e57be1a64de0eca479461608292d2940"
+    },
+    "scripts/visual/studio.test.mjs": {
+      "before": null,
+      "after": "ffb618269db28e71b552726125bdc9efed9a90600f40611bd875dee7565dc115"
+    }
+  }
+}
