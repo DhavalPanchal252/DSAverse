@@ -92,7 +92,7 @@ test('runner announces suite only after sandbox preflight and sends bounded verd
  await runRunner(cfg,{executor,stop:()=>stopped,send:async(path,payload)=>{
   assert.ok(preflight);sent.push(path)
   if(path==='heartbeat'){assert.deepEqual(payload.suites,releases);return {ok:true}}
-  if(path==='claim')return {job:{...job,submissionId:'s',leaseId:'l',leaseUntil:Date.now()+10000}}
+  if(path==='claim')return {job:{...job,submissionId:'s',leaseId:'l',leaseUntil:Date.now()+300000}}
   assert.equal(path,'finish');assert.equal(payload.verdict,'accepted');assert.equal(payload.passedCases,7);assert.equal('source' in payload,false);stopped=true;return {ok:true}
  }})
  assert.deepEqual(sent,['heartbeat','claim','finish'])

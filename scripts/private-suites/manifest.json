@@ -1,0 +1,111 @@
+{
+  "version": "54.6.2",
+  "required": {
+    "README_MILESTONE_54_6_1.md": "93f92e1f456511dda8c6c2ed2a7b6f1e41e5063ed2e404842890abf4575097cc",
+    "apps/api/migrations/0001_accounts_progress.sql": "eb04fc487b95261d5ae9637e491bb3862554316577c7aac114ec094899e872a2",
+    "apps/api/migrations/0002_workspace_sync.sql": "8ab5d3560a009a5d0794429f94b4b43bd59e9e1f91b41d6d33c55e5f0ef18f4e",
+    "apps/api/migrations/0003_judge_submissions.sql": "2f322328cafa1ec7205093a73b9bbf3a2d3ad7a76852fd821af5af6f248fde9d",
+    "apps/api/src/index.ts": "d9f910487b83a159b13995305932f221ea04071e3c329ce5b7d6093817ebd7cc",
+    "apps/api/src/workspace.ts": "53389d2ee07c0d6daafa7686be24329ba6fc5bf08ed257ffc1bd1ec9c5718779",
+    "apps/judge/suites.mjs": "79957203d1eb7a601d96fe856613be3495d7c67ba2f7b7b2cd43500f988359aa",
+    "apps/judge/fixtures/array-sum.v1.json": "c0330453950150cf3a7f5150b9fda708d0262529170c75e4475c3cd7e9dc5bdf",
+    "apps/web/src/arena/CodingArena.tsx": "54c9f97f649e18deea6223c0480a9f3d539e748ac0169963b4c9903f4d51521f",
+    "apps/web/src/arena/useArenaDocument.ts": "eb9c8d0aa8d9af81ea9348e7564a72aa2e3890e407b4e8a6f2948a96cb5b7700",
+    "apps/web/src/cloud/store.ts": "b9d7f54b47322c63e07aafeaf9653befebf75eae8c0fdf1407ae6b574af556aa",
+    "apps/web/src/learning/storage.ts": "b4db2657f9917d061522e1512cb46eb48e3d0b14442930df99cb759bdda85775",
+    "scripts/cloud-workspace/cloud.test.mjs": "8763526fa85b845390c9fd70ceabc23fc8147be5b3b49430a8d37c5cf5a7e4aa"
+  },
+  "files": {
+    "README_MILESTONE_54_6_2.md": {
+      "before": [
+        null
+      ],
+      "after": "e57c7e6b0aa710da0c7c09bac88fbb454104caadb79a7be3bba9a245cf04a8cf"
+    },
+    "apps/api/migrations/0004_judge_release_sets.sql": {
+      "before": [
+        null
+      ],
+      "after": "cd4248956d4c5f3495cd9d4c63609b009292e3a18a0f4e9e375c009e86fdc21b"
+    },
+    "apps/api/src/account.ts": {
+      "before": [
+        "424762be78cf8c79af97d77e1ca96cdd06ae3dcb404ab3e5b8a8c41d82c2cc61"
+      ],
+      "after": "a569d168f1306090d9141a1904d5295524fe27ef8955c9dc6cdd29a3b9515035"
+    },
+    "apps/api/src/judge/api.ts": {
+      "before": [
+        "89637ec6d9f257cb8596df06893420b7d925a7341edaf789597692f1cba64808"
+      ],
+      "after": "dc23476c4396551153fc73e8a3bd01857de0d8c593ff739e88c3d718450d13e7"
+    },
+    "apps/api/src/judge/registry.ts": {
+      "before": [
+        null
+      ],
+      "after": "1bd48c55440ce685576b9dd6bc1781f1b363cbc968ca2a0ac4bae833f410766b"
+    },
+    "apps/api/src/judge/releases.ts": {
+      "before": [
+        "780ead6adc786e5aa17e9f3cf581921910b6b2d2e4e3b05051cc1ffe2b3aa507"
+      ],
+      "after": "c1cada6094bb9b83db7e6ea60e4406d2307192307d60f76496685a99d8cb37d1"
+    },
+    "apps/judge/contracts.mjs": {
+      "before": [
+        null
+      ],
+      "after": "bd14e971746c558ee059661552c2107629f11608288bf397a4724d40aeda19df"
+    },
+    "apps/judge/executor.mjs": {
+      "before": [
+        "44b63eb6155a7fb492a9da89887d84e9029b6f919e2a5b0cbe7aa2378752177d"
+      ],
+      "after": "c70e33a224a56188f538ef8c5e591788b53481a8ba8e79e370d5ce396d7299b6"
+    },
+    "apps/judge/private-release-cli.mjs": {
+      "before": [
+        null
+      ],
+      "after": "14a72acdb4847fad9fc701f1670038b2e8ce12229378e2a546cba119693c8df2"
+    },
+    "apps/judge/private-release.mjs": {
+      "before": [
+        null
+      ],
+      "after": "917ed09947deedf4a47809853e8f77e2b7f41eaa8a832a74dac35c15254ab497"
+    },
+    "apps/judge/runner.mjs": {
+      "before": [
+        "b76da59255dcee4997d33251becad5d3f1b57d3656f7e25e914892dc1deb8508"
+      ],
+      "after": "f76a6d3a98ea58294fbf8b6cc9cfee20be9c066d8375ae2df08f1b905b0685c0"
+    },
+    "scripts/judge-infrastructure/judge.test.mjs": {
+      "before": [
+        "5a22f2b28f73f6423b2e0f692b0f65811145a943ce8072b04e39ee67c5c7e93d"
+      ],
+      "after": "fc4e1a388fbfc0854dedca4c2af607871c6bc910cff1c820564798b27f722bd7"
+    },
+    "scripts/judge-infrastructure/runner.test.mjs": {
+      "before": [
+        "8def8c4bfed12ea270532c22629a94f9dc7a2768a4a9861ce0fe01f4b128b8d6"
+      ],
+      "after": "cebf1c50be46fe8c37408df44266f1f5ef8c276211cabb092f239055626a0d4b"
+    },
+    "scripts/judge-infrastructure/worker-smoke.mjs": {
+      "before": [
+        "05377f02a6caba29931622d0a3a672d66acfb1082fa012e3efc3e5b4f95dbd4d"
+      ],
+      "after": "bb866d836dfe4fc0316b03b32494ebe0fbb73dca9e2e26c8e31ef4c1af44984b"
+    },
+    "scripts/private-suites/private-release.test.mjs": {
+      "before": [
+        null
+      ],
+      "after": "b86cc5920b6c403c69a4ae2c0f6491ea6aafeb0da81226eb4e7abccabeb53af9"
+    }
+  },
+  "optional": []
+}

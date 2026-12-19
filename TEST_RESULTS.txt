@@ -1,50 +1,65 @@
-DSAVERSE MILESTONE 54.6.1 — VERIFIED CHECKS
+DSAVERSE MILESTONE 54.6.2 — VERIFIED CHECKS
 Date: 2026-12-19
-Baseline: exact Milestone 54.5 installed project
-Runtime: Node v24.24.0, Wrangler 4.173.1, Vite 8.4.2
-Scope: separate development pilot judge infrastructure, no frontend change
+Baseline: exact installed milestone 54.6.1, using the previous guarded ZIP
+Scope: private release generation/validation, 36 reviewed contracts, release-set
+attestation, multi-problem runner dispatch; no frontend changes
 
-PASS  Guarded installer preflight, fresh installation: 18 application/test/docs files
-PASS  293 active project regression tests, 0 failed, 0 skipped (279 existing + 14 new)
-      Excludes archived scripts/*/files/* incremental update payload copies:
-      these are not standalone projects and their copied tests are not runnable in place.
-      Existing Arena, roadmap, visualizations, accounts, cloud conflict/backup,
-      learning/revision and navigation regression tests included.
-PASS  Judge SQLite tests: authentication, CSRF, ownership, disabled/unready state,
-      manifest checks, byte/field limits, concurrent idempotency and quotas,
-      leased queue, invalid/stale/duplicate receipt, cancellation, expiry,
-      keyset cursor, source privacy, history quotas and migration preservation.
-PASS  Runner unit tests: actual fixture expected values and canonical digest,
-      output matching and failure classifications, pinned sandbox argv,
-      cleanup, no runtime fallback, protocol envelope, config and preflight sequencing.
-      Sandbox execution was mocked only; no submitted code executed on host.
-PASS  TypeScript API check (tsc noEmit, bundler mode, DOM/ES2022)
-PASS  Web TypeScript and production Vite build
-PASS  Web oxlint (0 exit; existing Workspace.tsx Fast Refresh warning);
-      existing Vite bundle-size warning remains; frontend unchanged.
-PASS  Worker Wrangler deploy --dry-run (no deployment)
-PASS  Local Wrangler D1 migration (--local, isolated scratch persistence), all 3 migrations
-PASS  Repeat local migration: "No migrations to apply"
-PASS  Real bundled Worker/Miniflare D1 smoke using a fresh in-memory database:
-      health, previous workspace and progress routes, auth, heartbeat/readiness,
-      submission, replay, claim, safe terminal receipt and account history.
-      The smoke simulates a trusted runner receipt; not live sandbox execution.
-PASS  Frontend src and public assets byte-for-byte identical to 54.5;
-      root package.json and pnpm-lock.yaml unchanged.
-PASS  Pilot fixture distinctive input absent from web and Worker bundles.
-PASS  Alternate 54.5 baseline preflight; modified account.ts guard refuses overwrite.
-PASS  Repeat installer no-op; forced regression failure verified rollback
-      restored original API files and removed newly staged files.
-PASS  Zip payload manifest verifies all 18 files.
+PASS  309 active project regression tests, 0 failed, 0 skipped
+      (293 prior tests + 16 new API/pipeline cases; excludes archived/staged
+      scripts/*/files/* update-payload test copies).
+PASS  Complete external local private release generation: 36 problems, 426 cases
+      in this QA generation. Every expected value recomputed and validated.
+      A subsequent generation produces unique version IDs and fresh randomized
+      inputs. Deliberate fixed boundary cases may be shared; pattern domains
+      are exhaustive and inherently predictable.
+PASS  All 36 enrolled IDs found in the existing 509-problem catalog; all public
+      samples for these contracts agree with the local reference oracles.
+PASS  Independent brute-force tiny-array reference tests and binary search test;
+      representative wrong-solution mutations rejected; signed integer bounds,
+      factorial/Fibonacci exact BigInt results and pattern whitespace verified.
+PASS  Registry schema, key canonicalization, pinning, tamper/corruption checks,
+      invalid contract, duplicate cases, wrong checker, excessive limits;
+      external-directory path restriction, symlink, Unix file permissions,
+      no overwrite and no unexpected files.
+PASS  Private-preview API registration, exact operator registry key, readiness
+      invalidation on rotation, claim filtering, stale/mismatched heartbeat,
+      existing submission history retention, old lease completion,
+      malformed config fail-closed, reduced learner feedback on private failure.
+PASS  Runner validates corpus/key before preflight and dispatches each pinned
+      suite; checks mocked; no learner C++ executed on host.
+PASS  API TypeScript noEmit check, Worker Wrangler deploy --dry-run
+      (no remote deployment).
+PASS  Actual isolated local Wrangler D1 migration sequence, including
+      0004_judge_release_sets.sql; repeat run: No migrations to apply.
+PASS  Migration preservation tests: prior submission ledger unchanged,
+      old heartbeat attestation blank requiring fresh handshake.
+PASS  Bundled Worker/Miniflare D1 smoke in legacy pilot mode AND private-preview
+      mode with locally generated release metadata, using fresh in-memory
+      databases and simulated runner receipts.
+PASS  Web TypeScript, production Vite build and oxlint exit 0.
+      Existing Vite chunk-size warning and Workspace.tsx Fast Refresh
+      lint warning remain unchanged.
+PASS  Frontend src and public assets byte-for-byte identical to 54.6.1.
+      Root package.json and pnpm-lock.yaml unchanged.
+PASS  Private oracles/generator not bundled in Worker; new private release
+      marker not present in frontend JS. Generated corpus is not packaged.
+PASS  Guarded installer check and installation 15 payload files; repeat no-op;
+      modified runner guard rejects overwrite; forced failure verified rollback.
+PASS  ZIP manifest hashes and archive integrity verified.
 
-REMAINING VALIDATION / RELEASE RESTRICTIONS
-- Docker and gVisor not available in this execution environment. The runner cannot
-  be certified on a live isolation host here. It refuses missing runsc or failed
-  preflight; perform actual isolation, resource-limit, cleanup and restart tests
-  on a dedicated patched Linux host before allowing public user execution.
-- No production deployment or remote migration performed.
-- Pilot is deliberately opt-in and development-only. Bundled Array sum fixtures
-  are reproducible, not secret production tests. Private test release pipeline
-  for the remaining curriculum and Arena Submit UI are follow-on milestones.
-- Browser behavior is preserved by unchanged frontend code and prior state
-  regression tests; no new browser walkthrough was performed for this API-only change.
+LIMITATIONS / REMAINING RELEASE GATES
+- 36 of 509 problem contracts enrolled; remaining 473 retain existing Arena runs
+  and are not enrolled. Additional independently reviewed contracts and
+  algorithm-specific checker work are follow-on batches.
+- Cases generated from reviewed deterministic reference oracles plus locally
+  randomized inputs. Sample agreement, independent representative checks and
+  mutation tests are not proof of correct execution of every C++ solution.
+- No live Docker/gVisor isolation here (not installed); runner preflight and
+  dispatch tested with mocks. No actual untrusted code execution on host,
+  no public judge activation, no remote migration or deployment.
+- Private-preview remains opt-in/disabled by default, and acceptance is not
+  official completion. Frontend Submit/history UI is a later milestone.
+- Generation/validation works without Docker. Windows filesystem security
+  depends on access controls; POSIX permission checks verified on Linux.
+- Historical browser behavior is preserved by unchanged source and regression
+  tests, not a fresh browser walkthrough.

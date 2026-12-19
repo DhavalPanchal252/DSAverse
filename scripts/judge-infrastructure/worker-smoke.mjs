@@ -3,19 +3,34 @@
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {readFileSync} from 'node:fs'
-import {resolve} from 'node:path'
-import {releases} from '../../apps/api/src/judge/releases.ts'
+import {resolve,join} from 'node:path'
+import {mkdtemp,rm} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {releases as pilotReleases} from '../../apps/api/src/judge/releases.ts'
+import {registryKey} from '../../apps/api/src/judge/registry.ts'
+import {buildPrivateRelease,loadPrivateRelease} from '../../apps/judge/private-release.mjs'
 const scriptPath=process.argv[2]&&resolve(process.argv[2])
 if(!scriptPath)throw Error('Usage: node scripts/judge-infrastructure/worker-smoke.mjs <dry-run index.js>')
 const requireApi=createRequire(new URL('../../apps/api/package.json',import.meta.url))
 const requireWrangler=createRequire(requireApi.resolve('wrangler/package.json'))
 const {Miniflare,convertV4MiniflareOptions}=requireWrangler('miniflare')
 const origin='http://localhost:5173',runnerToken=Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64url')
-const options={modules:true,script:readFileSync(scriptPath,'utf8'),compatibilityDate:'2026-12-13',d1Databases:{DB:'judge-smoke-only'},d1Persist:false,bindings:{APP_ORIGIN:origin,JUDGE_ENABLED:'true',JUDGE_RUNNER_TOKEN:runnerToken}}
+const privateMode=process.argv[3]==='--private'
+let temporary
+let releases=pilotReleases,privateBindings={}
+if(privateMode){
+ temporary=await mkdtemp(join(tmpdir(),'dsa-worker-private-smoke-'))
+ const directory=join(temporary,'release')
+ const {problems}=await import('../../apps/web/src/arena/problems.ts')
+ await buildPrivateRelease(directory,problems,['array-sum','binary-search'])
+ releases=(await loadPrivateRelease(directory)).registry
+ privateBindings={JUDGE_MODE:'private-preview',JUDGE_PRIVATE_REGISTRY_KEY:await registryKey(releases)}
+}
+const options={modules:true,script:readFileSync(scriptPath,'utf8'),compatibilityDate:'2026-12-13',d1Databases:{DB:'judge-smoke-only'},d1Persist:false,bindings:{APP_ORIGIN:origin,JUDGE_ENABLED:'true',JUDGE_RUNNER_TOKEN:runnerToken,...privateBindings}}
 const mf=new Miniflare(convertV4MiniflareOptions?convertV4MiniflareOptions(options):options)
 try{
  const db=await mf.getD1Database('DB')
- for(const file of ['0001_accounts_progress.sql','0002_workspace_sync.sql','0003_judge_submissions.sql']){
+ for(const file of ['0001_accounts_progress.sql','0002_workspace_sync.sql','0003_judge_submissions.sql','0004_judge_release_sets.sql']){
   const raw=readFileSync(new URL('../../apps/api/migrations/'+file,import.meta.url),'utf8').replace(/^--.*$/gm,'')
   const triggers=[]
   const rest=raw.replace(/CREATE TRIGGER[\s\S]*?^END;/gm,t=>{triggers.push(t);return ''})
@@ -45,12 +60,15 @@ try{
  const claim=await req('/api/judge/runner/claim','POST',{runnerId:'smoke'},true)
  assert.equal(claim.status,200,JSON.stringify(claim.data))
  assert.equal(claim.data.job.submissionId,id)
- const receipt={runnerId:'smoke',submissionId:id,leaseId:claim.data.job.leaseId,verdict:'wrong-answer',passedCases:0,totalCases:7,timeMs:25}
+ const release=releases.find(r=>r.problemId==='array-sum')
+ const receipt={runnerId:'smoke',submissionId:id,leaseId:claim.data.job.leaseId,verdict:'wrong-answer',passedCases:0,totalCases:release.totalCases,timeMs:25}
  assert.equal((await req('/api/judge/runner/finish','POST',receipt,true)).status,200)
  assert.equal((await req('/api/judge/runner/finish','POST',receipt,true)).status,200)
- assert.equal((await req('/api/judge/submissions/'+id)).data.submission.status,'wrong-answer')
+ const detail=(await req('/api/judge/submissions/'+id)).data.submission
+ assert.equal(detail.status,'wrong-answer')
+ if(privateMode){assert.equal(detail.verification,'private-preview');assert.equal(detail.passedCases,null);assert.equal(detail.timeMs,null);assert.equal(JSON.stringify(detail).includes(release.digest),false)}
  assert.equal((await req('/api/judge/submissions')).data.submissions.length,1)
  assert.equal((await req('/api/progress')).status,200)
  assert.equal((await req('/api/workspace')).status,200)
  console.log('Worker/D1 smoke passed: existing routes, migration schema, authentication, readiness, idempotence, claim, finish and history.')
-}finally{await mf.dispose()}
+}finally{await mf.dispose();if(temporary)await rm(temporary,{recursive:true,force:true})}

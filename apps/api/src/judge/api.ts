@@ -1,5 +1,6 @@
 import type {AccountEnv,Database} from '../account.ts'
-import {releases,limits as L} from './releases.ts'
+import {selectedRegistry,validSelection,limits as L} from './releases.ts'
+import {registryKey,sameRegistry,privateVersion,validatePrivateRegistry} from './registry.ts'
 type Read=(req:Request,max?:number)=>Promise<unknown>
 type Json=(data:unknown,status?:number)=>Response
 type Row={id:string;request_id:string;problem_id:string;suite_version:string;suite_digest:string;language:string;source:string;source_hash:string;status:string;created_at:number;updated_at:number;attempts:number;runner_id:string|null;lease_id:string|null;lease_until:number|null;finished_lease:string|null;passed_cases:number|null;total_cases:number;time_ms:number|null}
@@ -10,7 +11,7 @@ const exact=(x:unknown,keys:string[]):x is Record<string,unknown>=>!!x&&typeof x
 const int=(x:unknown,min:number,max:number):x is number=>typeof x==='number'&&Number.isSafeInteger(x)&&x>=min&&x<=max
 const sha=async(s:string)=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))
 const hash=async(s:string)=>Array.from(await sha(s),x=>x.toString(16).padStart(2,'0')).join('')
-const enabled=(env:AccountEnv)=>env.JUDGE_ENABLED==='true'&&/^[A-Za-z0-9_-]{43,128}$/.test(env.JUDGE_RUNNER_TOKEN??'')
+const enabled=(env:AccountEnv)=>env.JUDGE_ENABLED==='true'&&validSelection(env)&&/^[A-Za-z0-9_-]{43,128}$/.test(env.JUDGE_RUNNER_TOKEN??'')
 function safeUrl(url:string){const u=new URL(url);return u.protocol==='https:'||u.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(u.hostname)}
 async function runnerAuth(req:Request,env:AccountEnv){
  const token=req.headers.get('Authorization')?.match(/^Bearer ([A-Za-z0-9_-]{43,128})$/)?.[1]
@@ -19,32 +20,34 @@ async function runnerAuth(req:Request,env:AccountEnv){
  for(let i=0;i<a.length;i++)diff|=a[i]^b[i]
  return diff===0
 }
-function view(r:Row,detail=false){return {id:r.id,requestId:r.request_id,problemId:r.problem_id,suiteVersion:r.suite_version,language:r.language,status:r.status,verification:'pilot',createdAt:r.created_at,updatedAt:r.updated_at,passedCases:r.passed_cases,totalCases:r.total_cases,timeMs:r.time_ms,...detail?{source:r.source}:{}}}
+function view(r:Row,detail=false){const isPrivate=privateVersion.test(r.suite_version);return {id:r.id,requestId:r.request_id,problemId:r.problem_id,suiteVersion:r.suite_version,language:r.language,status:r.status,verification:isPrivate?'private-preview':'pilot',createdAt:r.created_at,updatedAt:r.updated_at,passedCases:isPrivate&&r.status!=='accepted'?null:r.passed_cases,totalCases:r.total_cases,timeMs:isPrivate?null:r.time_ms,...detail?{source:r.source}:{}}}
 const err=(json:Json,message:string,status:number)=>json({error:message},status)
 async function body(req:Request,read:Read,max=65536){try{return await read(req,max)}catch{return null}}
 async function sweep(db:Database,now:number){
- await db.prepare("UPDATE judge_submissions SET status='judge-error',updated_at=?,lease_id=NULL,lease_until=NULL,runner_id=NULL WHERE (status='queued' AND created_at<=?) OR (status='running' AND lease_until<=? AND attempts>=?)").bind(now,now-L.queueMs,now,L.maxAttempts).run()
+ await db.prepare("UPDATE judge_submissions SET status='judge-error',updated_at=?,lease_id=NULL,lease_until=NULL,runner_id=NULL WHERE (status='queued' AND created_at<=?) OR (status='running' AND lease_until<=? AND (attempts>=? OR created_at<=?))").bind(now,now-L.queueMs,now,L.maxAttempts,now-L.queueMs).run()
 }
-async function ready(db:Database,now:number){return !!await db.prepare('SELECT runner_id FROM judge_runners WHERE last_seen>? LIMIT 1').bind(now-L.heartbeatMs).first()}
+async function ready(db:Database,now:number,key:string){return !!await db.prepare('SELECT runner_id FROM judge_runners WHERE release_set=? AND last_seen>? LIMIT 1').bind(key,now-L.heartbeatMs).first()}
 const byId=(db:Database,id:string,user:string)=>db.prepare('SELECT * FROM judge_submissions WHERE id=? AND user_id=?').bind(id,user).first<Row>()
 export async function judgeApi(req:Request,db:Database,user:string,env:AccountEnv,read:Read,json:Json):Promise<Response>{
- const u=new URL(req.url),path=u.pathname,method=req.method,now=Date.now(),on=enabled(env)
- if(path==='/api/judge/problems'&&method==='GET')return json({enabled:on,ready:on&&await ready(db,now),verification:'pilot',problems:releases.map(({problemId,version,totalCases})=>({problemId,version,totalCases})),limits:{sourceBytes:L.sourceBytes,activePerUser:L.activePerUser,history:L.history,perMinute:L.perMinute,perDay:L.perDay}})
+ const u=new URL(req.url),path=u.pathname,method=req.method,now=Date.now(),on=enabled(env),config=await selectedRegistry(db,env),releases=config?.releases??[],key=config?.key??''
+ if(path==='/api/judge/problems'&&method==='GET')return json({enabled:on,ready:on&&releases.length>0&&await ready(db,now,key),verification:config?.verification??'unconfigured',problems:releases.map(({problemId,version,totalCases})=>({problemId,version,totalCases})),limits:{sourceBytes:L.sourceBytes,activePerUser:L.activePerUser,history:L.history,perMinute:L.perMinute,perDay:L.perDay}})
  if(path==='/api/judge/submissions'&&method==='POST'){
   const data=await body(req,read,200000)
   if(!exact(data,['requestId','problemId','language','source'])||!uuid(data.requestId)||typeof data.problemId!=='string'||data.language!=='cpp20'||typeof data.source!=='string'||!data.source.trim()||data.source.includes('\0')||new TextEncoder().encode(data.source).length>L.sourceBytes)return err(json,'Invalid submission payload.',400)
   const digest=await hash(data.source),find=()=>db.prepare('SELECT * FROM judge_submissions WHERE user_id=? AND request_id=?').bind(user,data.requestId as string).first<Row>()
   const replay=(r:Row)=>r.problem_id===data.problemId&&r.language===data.language&&r.source_hash===digest?json({submission:view(r,true)},200):err(json,'Request ID already used for another submission.',409)
   const old=await find();if(old)return replay(old)
+  if(config?.verification==='private-preview'&&!releases.length)return err(json,'No matching private release runner is registered.',503)
+  if(!config)return err(json,'Judge release configuration is invalid.',503)
   const release=releases.find(r=>r.problemId===data.problemId)
-  if(!release)return err(json,'This problem is not enrolled in the judge pilot.',422)
+  if(!release)return err(json,'This problem is not enrolled in the configured judge release.',422)
   if(!on)return err(json,'Judge is disabled.',503)
   await sweep(db,now)
   const id=crypto.randomUUID()
   // All quotas and readiness are part of the same atomic INSERT; no read/check/write race.
   await db.prepare(`INSERT INTO judge_submissions(id,user_id,request_id,problem_id,suite_version,suite_digest,language,source,source_hash,status,created_at,updated_at,total_cases)
     SELECT ?,?,?,?,?,?,?,?,?,'queued',?,?,?
-    WHERE EXISTS(SELECT 1 FROM judge_runners WHERE last_seen>?)
+    WHERE EXISTS(SELECT 1 FROM judge_runners WHERE release_set=? AND last_seen>?)
     AND (SELECT count(*) FROM judge_submissions WHERE user_id=? AND status IN ('queued','running'))<?
     AND (SELECT count(*) FROM judge_submissions WHERE status IN ('queued','running'))<?
     AND (SELECT count(*) FROM judge_submissions WHERE user_id=? AND created_at>?)<?
@@ -52,10 +55,10 @@ export async function judgeApi(req:Request,db:Database,user:string,env:AccountEn
     AND (SELECT count(*) FROM judge_submissions WHERE user_id=?)<?
     AND (SELECT count(*) FROM judge_submissions WHERE created_at>?)<?
     AND (SELECT count(*) FROM judge_submissions)<?
-    ON CONFLICT(user_id,request_id) DO NOTHING`).bind(id,user,data.requestId,release.problemId,release.version,release.digest,'cpp20',data.source,digest,now,now,release.totalCases,now-L.heartbeatMs,user,L.activePerUser,L.globalActive,user,now-60000,L.perMinute,user,now-86400000,L.perDay,user,L.history,now-86400000,L.globalPerDay,L.globalHistory).run()
+    ON CONFLICT(user_id,request_id) DO NOTHING`).bind(id,user,data.requestId,release.problemId,release.version,release.digest,'cpp20',data.source,digest,now,now,release.totalCases,key,now-L.heartbeatMs,user,L.activePerUser,L.globalActive,user,now-60000,L.perMinute,user,now-86400000,L.perDay,user,L.history,now-86400000,L.globalPerDay,L.globalHistory).run()
   const row=await find()
   if(row)return row.id===id?json({submission:view(row,true)},201):replay(row)
-  if(!await ready(db,now))return err(json,'Judge runner is unavailable.',503)
+  if(!await ready(db,now,key))return err(json,'Judge runner is unavailable.',503)
   return err(json,'Submission quota reached (active, rate, or retained history limit). Try later or contact the operator.',429)
  }
  if(path==='/api/judge/submissions'&&method==='GET'){
@@ -82,22 +85,38 @@ export async function runnerApi(req:Request,env:AccountEnv,read:Read,json:Json):
  if(!enabled(env)||!env.DB)return err(json,'Judge is disabled.',503)
  if(!await runnerAuth(req,env))return err(json,'Runner authentication required.',401)
  if(req.method!=='POST')return err(json,'Route not found.',404)
- const db=env.DB,now=Date.now(),path=new URL(req.url).pathname,data=await body(req,read,8192)
+ const db=env.DB,now=Date.now(),path=new URL(req.url).pathname,data=await body(req,read,24000)
  try{
   if(path==='/api/judge/runner/heartbeat'){
-   if(!exact(data,['runnerId','suites'])||!runnerId(data.runnerId)||!Array.isArray(data.suites)||data.suites.length!==releases.length||!releases.every(r=>(data.suites as unknown[]).some(s=>exact(s,['problemId','version','digest','totalCases'])&&s.problemId===r.problemId&&s.version===r.version&&s.digest===r.digest&&s.totalCases===r.totalCases)))return err(json,'Runner suite manifest mismatch.',409)
-   await db.batch([db.prepare('DELETE FROM judge_runners WHERE last_seen<=?').bind(now-L.heartbeatMs),db.prepare('INSERT INTO judge_runners(runner_id,last_seen) VALUES(?,?) ON CONFLICT(runner_id) DO UPDATE SET last_seen=excluded.last_seen').bind(data.runnerId,now)])
+   if(!exact(data,['runnerId','suites'])||!runnerId(data.runnerId))return err(json,'Runner suite manifest mismatch.',409)
+   const config=await selectedRegistry(db,env)
+   if(!config)return err(json,'Judge release configuration is invalid.',503)
+   const suites=config.verification==='private-preview'?validatePrivateRegistry(data.suites):config.releases
+   if(!suites||!(config.verification==='private-preview'?await registryKey(suites)===config.key:sameRegistry(data.suites,suites)))return err(json,'Runner suite manifest mismatch.',409)
+   // Commit only operator-pinned metadata, never test inputs or expected outputs.
+   await db.batch([db.prepare('DELETE FROM judge_runners WHERE last_seen<=?').bind(now-L.heartbeatMs),
+     db.prepare('INSERT INTO judge_release_catalog(release_set,registry_json,created_at) VALUES(?,?,?) ON CONFLICT(release_set) DO UPDATE SET registry_json=excluded.registry_json').bind(config.key,JSON.stringify(suites),now),
+     db.prepare('INSERT INTO judge_runners(runner_id,last_seen,release_set) VALUES(?,?,?) ON CONFLICT(runner_id) DO UPDATE SET last_seen=excluded.last_seen,release_set=excluded.release_set').bind(data.runnerId,now,config.key)])
    return json({ok:true})
   }
   if(path==='/api/judge/runner/claim'){
    if(!exact(data,['runnerId'])||!runnerId(data.runnerId))return err(json,'Invalid runner payload.',400)
-   if(!await db.prepare('SELECT runner_id FROM judge_runners WHERE runner_id=? AND last_seen>?').bind(data.runnerId,now-L.heartbeatMs).first())return err(json,'Runner heartbeat required.',409)
+   const config=await selectedRegistry(db,env)
+   if(!config||!config.releases.length)return err(json,'Runner release registration required.',409)
+   const {releases,key}=config
+   if(!await db.prepare('SELECT runner_id FROM judge_runners WHERE runner_id=? AND release_set=? AND last_seen>?').bind(data.runnerId,key,now-L.heartbeatMs).first())return err(json,'Runner heartbeat required.',409)
    await sweep(db,now)
    const lease=crypto.randomUUID()
    // Each runner is single-slot. Expired leases may be reclaimed; only a current lease may finish.
    await db.prepare(`UPDATE judge_submissions SET status='running',runner_id=?,lease_id=?,lease_until=?,updated_at=?,attempts=attempts+1
-     WHERE id=(SELECT id FROM judge_submissions WHERE (status='queued' OR (status='running' AND lease_until<=?)) AND attempts<? ORDER BY created_at,id LIMIT 1)
-     AND NOT EXISTS(SELECT 1 FROM judge_submissions WHERE runner_id=? AND status='running' AND lease_until>?)`).bind(data.runnerId,lease,now+L.leaseMs,now,now,L.maxAttempts,data.runnerId,now).run()
+     WHERE id=(SELECT id FROM judge_submissions WHERE (status='queued' OR (status='running' AND lease_until<=?)) AND attempts<? AND EXISTS(SELECT 1 FROM json_each(?) AS release
+       WHERE json_extract(release.value,'$.problemId')=judge_submissions.problem_id
+       AND json_extract(release.value,'$.version')=judge_submissions.suite_version
+       AND json_extract(release.value,'$.digest')=judge_submissions.suite_digest
+       AND json_extract(release.value,'$.totalCases')=judge_submissions.total_cases)
+       ORDER BY created_at,id LIMIT 1)
+     AND NOT EXISTS(SELECT 1 FROM judge_submissions WHERE runner_id=? AND status='running' AND lease_until>?)
+     AND EXISTS(SELECT 1 FROM judge_runners WHERE runner_id=? AND release_set=? AND last_seen>?)`).bind(data.runnerId,lease,now+L.leaseMs,now,now,L.maxAttempts,JSON.stringify(releases),data.runnerId,now,data.runnerId,key,now-L.heartbeatMs).run()
    const r=await db.prepare('SELECT * FROM judge_submissions WHERE lease_id=?').bind(lease).first<Row>()
    return json({job:r?{submissionId:r.id,leaseId:lease,leaseUntil:r.lease_until,problemId:r.problem_id,version:r.suite_version,digest:r.suite_digest,language:r.language,source:r.source,totalCases:r.total_cases}:null})
   }

@@ -1,6 +1,8 @@
 import {spawn} from 'node:child_process'
 import {randomUUID} from 'node:crypto'
 import {isAbsolute} from 'node:path'
+import {checkOutput} from './contracts.mjs'
+import {privateVersion,maxPrivateCases} from '../api/src/judge/registry.ts'
 const binaryLimit=2*1024*1024
 const outputLimit=32768
 export function containerArgs(name,image,phase){
@@ -76,18 +78,21 @@ export function makeExecutor({docker='/usr/bin/docker',image,command=runCommand}
 }
 const failures=new Set(['compile-error','runtime-error','time-limit','memory-limit','output-limit','judge-error'])
 export async function grade(executor,job,suite){
- const totalCases=suite.cases.length
+ const totalCases=suite.cases.length,isPrivate=privateVersion.test(suite.version)
+ const hasTime=()=>!Number.isSafeInteger(job.leaseUntil)||Date.now()+45000<job.leaseUntil
  const result=(verdict,passedCases,timeMs)=>({verdict,passedCases,totalCases,timeMs:Math.min(120000,Math.max(0,Math.ceil(timeMs)))})
- if(job.problemId!==suite.problemId||job.version!==suite.version||job.digest!==suite.digest||job.totalCases!==totalCases||job.language!=='cpp20'||typeof job.source!=='string'||Buffer.byteLength(job.source)>32768)return result('judge-error',0,0)
+ if(totalCases<1||totalCases>maxPrivateCases||!hasTime()||job.problemId!==suite.problemId||job.version!==suite.version||job.digest!==suite.digest||job.totalCases!==totalCases||job.language!=='cpp20'||typeof job.source!=='string'||Buffer.byteLength(job.source)>32768)return result('judge-error',0,0)
  let passed=0,ms=0
  try{
   const compiled=await executor.compile(job.source)
   if(compiled.status!=='ok')return result(failures.has(compiled.status)?compiled.status:'judge-error',0,compiled.timeMs??0)
   for(const c of suite.cases){
+   if(!hasTime())return result('judge-error',0,ms)
    const r=await executor.run(compiled.output,c.input);ms+=r.timeMs??0
    if(r.status!=='ok')return result(failures.has(r.status)?r.status:'judge-error',r.status==='judge-error'?0:passed,ms)
-   // Pilot contract is exactly one decimal integer token (whitespace tolerance only).
-   if(r.output.toString('utf8').trim()!==c.expected)return result('wrong-answer',passed,ms)
+   // Pilot remains unchanged; private suites use the reviewed contract-specific checker.
+   const output=r.output.toString('utf8')
+   if(!(isPrivate?checkOutput(suite.problemId,output,c.expected):output.trim()===c.expected))return result('wrong-answer',passed,ms)
    passed++
   }
   return result('accepted',passed,ms)

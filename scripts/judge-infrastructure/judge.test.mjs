@@ -8,7 +8,7 @@ const {accountApi}=await import('../../apps/api/src/account.ts')
 const {releases,limits}=await import('../../apps/api/src/judge/releases.ts')
 const origin='http://localhost:5173',base='/api/judge',token='a'.repeat(43),runnerId='runner-test'
 class D1{
- constructor(){this.db=new DatabaseSync(':memory:');this.db.exec('PRAGMA foreign_keys=ON;'+['0001_accounts_progress.sql','0002_workspace_sync.sql','0003_judge_submissions.sql'].map(f=>readFileSync(new URL('../../apps/api/migrations/'+f,import.meta.url),'utf8')).join('\n'))}
+ constructor(){this.db=new DatabaseSync(':memory:');this.db.exec('PRAGMA foreign_keys=ON;'+['0001_accounts_progress.sql','0002_workspace_sync.sql','0003_judge_submissions.sql','0004_judge_release_sets.sql'].map(f=>readFileSync(new URL('../../apps/api/migrations/'+f,import.meta.url),'utf8')).join('\n'))}
  prepare(query){const db=this.db;return new class{params=[];bind(...v){this.params=v;return this}async first(){return db.prepare(query).get(...this.params)??null}async all(){return {results:db.prepare(query).all(...this.params)}}async run(){return db.prepare(query).run(...this.params)}}}
  async batch(stmts){this.db.exec('BEGIN');try{const out=[];for(const stmt of stmts)out.push(await stmt.run());this.db.exec('COMMIT');return out}catch(e){this.db.exec('ROLLBACK');throw e}}
 }
@@ -165,4 +165,88 @@ test('global daily and retained-history budgets deny insertion without deleting 
  db.exec('COMMIT')
  assert.equal((await f.submit()).status,429)
  assert.equal(db.prepare('SELECT count(*) AS n FROM judge_submissions').get().n,limits.globalHistory)
+})
+
+const {registryKey}=await import('../../apps/api/src/judge/registry.ts')
+const releaseA={problemId:'array-sum',version:'private-v1-'+'1'.repeat(24),digest:'a'.repeat(64),totalCases:12}
+const releaseB={problemId:'binary-search',version:'private-v1-'+'1'.repeat(24),digest:'b'.repeat(64),totalCases:10}
+test('private release requires exact operator-pinned metadata; old pilot heartbeat cannot accept or claim jobs',async()=>{
+ const f=await fixture();await f.heartbeat()
+ const legacy=(await f.submit()).data.submission.id
+ const registry=[releaseA,releaseB],key=await registryKey(registry)
+ f.env.JUDGE_MODE='private-preview';f.env.JUDGE_PRIVATE_REGISTRY_KEY=key
+ const status=(await f.req('/problems')).data
+ assert.equal(status.verification,'private-preview');assert.equal(status.ready,false);assert.deepEqual(status.problems,[])
+ assert.equal((await f.submit()).status,503)
+ assert.equal((await f.claim()).status,409)
+ assert.equal((await f.heartbeat()).status,409)
+ for(const suites of [[releaseA],[releaseA,releaseA],[releaseA,{...releaseB,digest:'c'.repeat(64)}],[releaseA,{...releaseB,expected:'hidden'}],[releaseA,{...releaseB,totalCases:13}]])assert.equal((await f.runner('heartbeat',{runnerId,suites})).status,409)
+ assert.equal((await f.runner('heartbeat',{runnerId,suites:[releaseB,releaseA]})).status,200)
+ const enrolled=(await f.req('/problems')).data
+ assert.equal(enrolled.ready,true);assert.equal(enrolled.problems.length,2)
+ assert.equal(JSON.stringify(enrolled).includes(releaseA.digest),false)
+ const old=(await f.req('/submissions/'+legacy)).data.submission
+ assert.equal(old.verification,'pilot');assert.equal(old.status,'queued')
+ const p=await f.submit(f.payload({problemId:'binary-search'}))
+ assert.equal(p.status,201);assert.equal(p.data.submission.verification,'private-preview')
+ assert.equal((await f.submit(f.payload({problemId:'two-sum'}))).status,422)
+ const job=(await f.claim()).data.job
+ assert.equal(job.submissionId,p.data.submission.id);assert.equal(job.digest,releaseB.digest);assert.equal(job.totalCases,10)
+ assert.equal((await f.finish(job,{verdict:'wrong-answer',passedCases:3,totalCases:10,timeMs:22})).status,200)
+ const detail=(await f.req('/submissions/'+job.submissionId)).data.submission
+ assert.equal(detail.status,'wrong-answer');assert.equal(detail.passedCases,null);assert.equal(detail.timeMs,null);assert.equal(detail.verification,'private-preview')
+ assert.equal((await f.req('/submissions/'+job.submissionId,'GET',undefined,'gh:2')).status,404)
+ assert.equal((await f.claim()).data.job,null)
+ const catalog=f.DB.db.prepare('SELECT registry_json FROM judge_release_catalog WHERE release_set=?').get(key).registry_json
+ assert.equal(JSON.stringify(JSON.parse(catalog)).includes('input'),false)
+})
+test('release rotation requires fresh exact heartbeat, preserves old job receipts and does not claim incompatible historical jobs',async()=>{
+ const f=await fixture(),registry=[releaseA,releaseB]
+ f.env.JUDGE_MODE='private-preview';f.env.JUDGE_PRIVATE_REGISTRY_KEY=await registryKey(registry)
+ await f.runner('heartbeat',{runnerId,suites:registry})
+ const a=(await f.submit()).data.submission.id
+ const oldJob=(await f.claim()).data.job
+ assert.equal(oldJob.submissionId,a)
+ const queued=(await f.submit()).data.submission.id
+ const newRelease={...releaseA,version:'private-v1-'+'2'.repeat(24),digest:'c'.repeat(64)}
+ f.env.JUDGE_PRIVATE_REGISTRY_KEY=await registryKey([newRelease])
+ assert.equal((await f.req('/problems')).data.ready,false)
+ assert.equal((await f.claim()).status,409)
+ assert.equal((await f.runner('heartbeat',{runnerId,suites:registry})).status,409)
+ // The already leased immutable job may complete under the original receipt.
+ assert.equal((await f.finish(oldJob,{passedCases:12,totalCases:12})).status,200)
+ assert.equal((await f.req('/submissions/'+a)).data.submission.passedCases,12)
+ assert.equal((await f.runner('heartbeat',{runnerId,suites:[newRelease]})).status,200)
+ assert.equal((await f.claim()).data.job,null)
+ const fresh=(await f.submit()).data.submission.id
+ const newJob=(await f.claim()).data.job
+ assert.equal(newJob.submissionId,fresh);assert.equal(newJob.digest,newRelease.digest)
+ assert.equal((await f.req('/submissions/'+queued)).data.submission.status,'queued')
+ f.DB.db.prepare('UPDATE judge_submissions SET created_at=? WHERE id=?').run(Date.now()-limits.queueMs-1,queued)
+ await f.req('/submissions/'+queued)
+ assert.equal((await f.req('/submissions/'+queued)).data.submission.status,'judge-error')
+ assert.equal((await f.req('/submissions/'+a)).data.submission.status,'accepted')
+})
+test('malformed/private mode config disables grading rather than falling back to pilot; history remains available',async()=>{
+ const f=await fixture();await f.heartbeat();const id=(await f.submit()).data.submission.id
+ for(const config of [{JUDGE_MODE:'private-preview'},{JUDGE_MODE:'private-preview',JUDGE_PRIVATE_REGISTRY_KEY:'bad'},{JUDGE_MODE:'pilot',JUDGE_PRIVATE_REGISTRY_KEY:'a'.repeat(64)},{JUDGE_MODE:'other'}]){
+  delete f.env.JUDGE_PRIVATE_REGISTRY_KEY;Object.assign(f.env,config)
+  const status=(await f.req('/problems')).data
+  assert.equal(status.enabled,false);assert.equal(status.ready,false);assert.equal(status.verification,'unconfigured')
+  assert.equal((await f.submit()).status,503)
+  assert.equal((await f.req('/submissions/'+id)).data.submission.id,id)
+ }
+})
+test('migration 0004 preserves the submission ledger and invalidates only stale heartbeat readiness',()=>{
+ const db=new DatabaseSync(':memory:')
+ const sql=name=>readFileSync(new URL('../../apps/api/migrations/'+name,import.meta.url),'utf8')
+ db.exec(sql('0001_accounts_progress.sql')+sql('0002_workspace_sync.sql')+sql('0003_judge_submissions.sql'))
+ db.exec("INSERT INTO users VALUES('gh:1','1','student',1,1);INSERT INTO judge_runners VALUES('old',100)")
+ db.prepare('INSERT INTO judge_submissions(id,user_id,request_id,problem_id,suite_version,suite_digest,language,source,source_hash,status,created_at,updated_at,total_cases) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run('id','gh:1','request','array-sum','pilot-v1',releases[0].digest,'cpp20','code','hash','accepted',1,2,7)
+ const before=db.prepare('SELECT * FROM judge_submissions').all()
+ db.exec(sql('0004_judge_release_sets.sql'))
+ assert.deepEqual(db.prepare('SELECT * FROM judge_submissions').all(),before)
+ assert.equal(db.prepare('SELECT release_set FROM judge_runners').get().release_set,'')
+ assert.equal(db.prepare('SELECT count(*) AS n FROM judge_release_catalog').get().n,0)
+ db.close()
 })
