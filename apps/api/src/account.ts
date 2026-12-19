@@ -1,12 +1,13 @@
+import { workspaceApi } from './workspace.ts'
 import { allowedRows } from './allowed-rows'
 
-interface Statement {
+export interface Statement {
   bind(...values: (string | number | null)[]): Statement
   first<T>(): Promise<T | null>
   all<T>(): Promise<{ results: T[] }>
   run(): Promise<unknown>
 }
-interface Database { prepare(sql: string): Statement; batch(stmts: Statement[]): Promise<unknown[]> }
+export interface Database { prepare(sql: string): Statement; batch(stmts: Statement[]): Promise<unknown[]> }
 export interface AccountEnv { DB?: Database; APP_ORIGIN?: string; GITHUB_CLIENT_ID?: string; GITHUB_CLIENT_SECRET?: string }
 type Profile = { id: string; login: string }
 type Patch = { done?: boolean; bookmark?: boolean; note?: string }
@@ -56,12 +57,12 @@ export function parseMutations(value:unknown):Mutation[]|null{
   }
   return result
 }
-async function readJson(req:Request):Promise<unknown>{
+async function readJson(req:Request,max=MAX_BODY):Promise<unknown>{
   if(!/^application\/json(?:;|$)/i.test(req.headers.get('Content-Type')??''))throw new Error('Invalid body')
-  const length=Number(req.headers.get('Content-Length')??0);if(length>MAX_BODY)throw new Error('Invalid body')
+  const length=Number(req.headers.get('Content-Length')??0);if(length>max)throw new Error('Invalid body')
   if(!req.body)throw new Error('Invalid body')
   const reader=req.body.getReader(),chunks:Uint8Array[]=[];let size=0
-  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX_BODY){await reader.cancel();throw new Error('Invalid body')}chunks.push(value)}}finally{reader.releaseLock()}
+  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw new Error('Invalid body')}chunks.push(value)}}finally{reader.releaseLock()}
   const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length}
   return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
 }
@@ -122,6 +123,14 @@ export async function accountApi(req:Request,env:AccountEnv):Promise<Response>{
    if(path==='/api/auth/logout'&&method==='POST'){
      const token=cookie(req,sessionCookie);await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await digest(token)).run()
      const response=json({ok:true});response.headers.append('Set-Cookie',setCookie(sessionCookie,'',0,secure));return response
+   }
+   if(path==='/api/workspace')return await workspaceApi(req,db,user.id,readJson,json)
+   if(path==='/api/progress/notes/history'&&method==='GET'){
+     const raw=url.searchParams.get('before'),before=raw===null?Number.MAX_SAFE_INTEGER:Number(raw)
+     if(!Number.isSafeInteger(before)||before<=0)return fail('Invalid note history cursor.',400)
+     const result=await db.prepare('SELECT id,row_key,note,replaced_at FROM roadmap_note_versions WHERE user_id=? AND id<? ORDER BY id DESC LIMIT 21').bind(user.id,before).all<{id:number;row_key:string;note:string;replaced_at:number}>()
+     const rows=result.results.slice(0,20)
+     return json({rows,next:result.results.length>20?rows.at(-1)?.id:null})
    }
    if(path==='/api/progress'&&method==='GET'){
      const result=await db.prepare('SELECT row_key,done,bookmark,note FROM roadmap_progress WHERE user_id=? ORDER BY row_key').bind(user.id).all<{row_key:string;done:number;bookmark:number;note:string}>()

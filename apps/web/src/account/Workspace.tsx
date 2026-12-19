@@ -1,11 +1,15 @@
 import { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
+import { learningStore } from '../learning/storage'
+import { createCloudStore } from '../cloud/store'
+import type { CloudStore, CloudSnapshot } from '../cloud/store'
+import { CLOUD_DIRTY, announceApplied, deviceStorage, logicalKey } from '../cloud/keys'
 import { ProgressStore } from './progress'
 import type { ProgressSnapshot } from './progress'
 type User={id:string;login:string}
 type Session={user:User|null;configured:boolean;status:'loading'|'ready'|'unavailable'}
 type Account=Session&{refresh:()=>Promise<void>;logout:()=>Promise<void>}
-type Workspace=Account&{store:ProgressStore;snapshot:ProgressSnapshot}
+type Workspace=Account&{store:ProgressStore;snapshot:ProgressSnapshot;cloud:CloudStore;cloudSnapshot:CloudSnapshot}
 const Context=createContext<Workspace|null>(null)
 function storage():Storage{
  try{return window.localStorage}catch{
@@ -45,14 +49,31 @@ export function WorkspaceProvider({children}:{children:ReactNode}){
 function Scoped({account,children}:{account:Account;children:ReactNode}){
  const [store]=useState(()=>new ProgressStore(account.user?.id??null,storage(),window.fetch.bind(window),()=>void account.refresh()))
  const snapshot=useSyncExternalStore(store.subscribe,store.getSnapshot,store.getSnapshot)
+ const scope=account.user?.id??'guest'
+ const [cloud]=useState(()=>createCloudStore(scope,deviceStorage,window.fetch.bind(window),()=>void account.refresh(),announceApplied,
+  run=>navigator.locks?navigator.locks.request('dsaverse-workspace:'+scope,run):run()))
+ const cloudSnapshot=useSyncExternalStore(cloud.subscribe,cloud.getSnapshot,cloud.getSnapshot)
+ useEffect(()=>{
+   cloud.start()
+   const dirty=()=>cloud.wake()
+   const onStorage=(e:StorageEvent)=>{if(e.key===null||logicalKey(scope,e.key))dirty()}
+   const resume=()=>{const activity=learningStore(scope);if(activity.getSnapshot().storageError)activity.refresh();void cloud.sync()}
+   window.addEventListener(CLOUD_DIRTY,dirty);window.addEventListener('storage',onStorage)
+   window.addEventListener('focus',resume);window.addEventListener('online',resume)
+   const visibility=()=>{if(document.visibilityState==='visible')resume()}
+   document.addEventListener('visibilitychange',visibility)
+   const timer=window.setInterval(()=>{if(document.visibilityState==='visible')resume()},30000)
+   return()=>{cloud.stop();window.clearInterval(timer);window.removeEventListener(CLOUD_DIRTY,dirty);window.removeEventListener('storage',onStorage);window.removeEventListener('focus',resume);window.removeEventListener('online',resume);document.removeEventListener('visibilitychange',visibility)}
+ },[cloud,scope])
  useEffect(()=>{
    store.start()
    const retry=()=>{if(store.uid)void store.sync();else store.refreshFromStorage()}
    const change=(e:StorageEvent)=>{if(!e.key||e.key.startsWith('dsaverse:outbox:v1:')||e.key.startsWith('dsaverse:cloud-cache:v1:')||e.key==='dsaverse:sheet:v1:guest')store.refreshFromStorage()}
    window.addEventListener('focus',retry);window.addEventListener('online',retry);window.addEventListener('storage',change)
-   const timer=window.setInterval(()=>{if(document.visibilityState==='visible'&&store.getSnapshot().pending)retry()},15000)
+   const timer=window.setInterval(()=>{if(document.visibilityState==='visible'&&(store.uid||store.getSnapshot().storageError))retry()},30000)
    return()=>{store.stop();window.clearInterval(timer);window.removeEventListener('focus',retry);window.removeEventListener('online',retry);window.removeEventListener('storage',change)}
  },[store])
- return <Context.Provider value={{...account,store,snapshot}}>{children}</Context.Provider>
+ return <Context.Provider value={{...account,store,snapshot,cloud,cloudSnapshot}}>{children}</Context.Provider>
 }
 export function useWorkspace(){const value=useContext(Context);if(!value)throw Error('WorkspaceProvider required');return value}
+

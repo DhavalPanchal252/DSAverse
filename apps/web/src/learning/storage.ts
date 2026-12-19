@@ -1,3 +1,4 @@
+import { announceDirty } from '../cloud/keys.ts'
 import { DEFAULT_GOAL, eventKey, isActivity, localDay, makeReview, retainedEntries, validGoal } from './model.ts'
 import type { Activity, Rating, RecordEntry } from './model.ts'
 export type LearningScope = string
@@ -49,7 +50,7 @@ export function createLearningStore(scope:LearningScope, storage:()=>StorageAcce
     if(!isActivity(event))return false
     const key=eventPrefix+eventKey(event)
     if(snapshot.events.some(e=>eventKey(e)===eventKey(event)))return false
-    pending.set(key,event);refresh()
+    pending.set(key,event);refresh();announceDirty()
     return true
   }
   function rate(problem:string,rating:Rating){
@@ -58,7 +59,7 @@ export function createLearningStore(scope:LearningScope, storage:()=>StorageAcce
     if(!event)return false
     return add(event)
   }
-  function setGoal(value:number){if(validGoal(value)){pendingGoal=value;refresh()}}
+  function setGoal(value:number){if(validGoal(value)){pendingGoal=value;refresh();announceDirty()}}
   refresh()
   return {refresh,add,rate,setGoal,getSnapshot:()=>snapshot,subscribe(fn:()=>void){listeners.add(fn);return()=>{listeners.delete(fn)}}}
 }

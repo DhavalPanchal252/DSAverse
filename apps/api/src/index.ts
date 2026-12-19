@@ -11,6 +11,8 @@ app.get("/api/health", (c) => {
   return c.json({ success: true, status: "healthy", service: "DSAverse API", timestamp: new Date().toISOString() });
 });
 app.all("/api/auth/*", (c) => accountApi(c.req.raw, c.env));
+app.all("/api/workspace", (c) => accountApi(c.req.raw, c.env));
+app.get("/api/progress/notes/history", (c) => accountApi(c.req.raw, c.env));
 app.all("/api/progress", (c) => accountApi(c.req.raw, c.env));
 app.notFound((c) => c.json({ success: false, message: "Route not found" }, 404));
 export default app;

@@ -7,7 +7,7 @@ const root=fileURLToPath(new URL('../../',import.meta.url))
 const [major,minor]=process.versions.node.split('.').map(Number)
 if(major<22||(major===22&&minor<19))throw Error('Node 22.19.0 or later is required.')
 const platform=[
- 'account-sync/account-sync.test.mjs','compiler/arena.test.mjs','visual/engine.test.mjs','visual/studio.test.mjs','visual/advanced.test.mjs','arena-workspace/arena-workspace.test.mjs','arena-workspace/resume.test.mjs','learning-revision/revision.test.mjs','roadmap/sheet.test.mjs',
+ 'account-sync/account-sync.test.mjs','compiler/arena.test.mjs','visual/engine.test.mjs','visual/studio.test.mjs','visual/advanced.test.mjs','arena-workspace/arena-workspace.test.mjs','arena-workspace/resume.test.mjs','learning-revision/revision.test.mjs','cloud-workspace/cloud.test.mjs','roadmap/sheet.test.mjs',
  'problem-content/content.test.mjs','roadmap-resources/resources.test.mjs','lesson-final/lesson-final.test.mjs',
  'solution-tab/solution-tab.test.mjs','roadmap-ui/roadmap-ui.test.mjs','roadmap-polish/roadmap-polish.test.mjs',
  'premium-ui/premium-ui.test.mjs','refined-ui/refined-ui.test.mjs','lesson-ui/lesson-ui.test.mjs','ingest-dsa/ingest.test.mjs',

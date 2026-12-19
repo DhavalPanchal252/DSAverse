@@ -1,3 +1,5 @@
+import { arenaScopeId } from '../cloud/keys'
+import { cloudLabel } from '../cloud/store'
 import { useWorkspace } from '../account/Workspace'
 import { scopeFor } from '../learning/storage'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -72,6 +74,8 @@ function Workspace({
 }) {
   const navigate = useNavigate()
   const account = useWorkspace()
+  const scope=scopeFor(account.user?.id??null), storageId=arenaScopeId(scope,id)
+  useEffect(()=>{const a=account.cloud.watch('draft:'+id),b=account.cloud.watch('cases:'+id);return()=>{a();b()}},[account.cloud,id])
   const [layout, setLayout] = useSessionState('arena:layout', initialLayout, isLayout)
   const [settings, setSettings] = useSessionState(
     'arena:editor-settings',
@@ -79,32 +83,32 @@ function Workspace({
     isEditorSettings,
   )
   const [tab, setTab] = useSessionState<ConsoleTab>(
-    `arena:${id}:console`,
+    `arena:${storageId}:console`,
     'cases',
     (v): v is ConsoleTab => v === 'cases' || v === 'results' || v === 'history',
   )
-  const [selectedResult, setSelectedResult] = useSessionState(`arena:${id}:result-index`, 0, isResultIndex)
+  const [selectedResult, setSelectedResult] = useSessionState(`arena:${storageId}:result-index`, 0, isResultIndex)
   const draft = useArenaDocument(
-    draftKey(id),
+    draftKey(storageId),
     () => {
-      const { code, saved } = readDraft(local(), id, initial)
+      const { code, saved } = readDraft(local(), storageId, initial)
       return { value: code, saved }
     },
-    (value) => writeDraft(local(), id, value),
+    (value) => writeDraft(local(), storageId, value),
   )
   const testState = useArenaDocument(
-    storageKey(id, 'cases'),
-    () => readCases(local(), id, initialCases(problem, sourcePath)),
-    (value) => writeCases(local(), id, value),
+    storageKey(storageId, 'cases'),
+    () => readCases(local(), storageId, initialCases(problem, sourcePath)),
+    (value) => writeCases(local(), storageId, value),
   )
-  const [history, setHistory] = useState(() => historyFor(id))
-  const [runId, setRunId] = useSessionState(`arena:${id}:viewed`, '', isText)
-  const [error, setError] = useSessionState(`arena:${id}:error`, '', isText)
+  const [history, setHistory] = useState(() => historyFor(storageId))
+  const [runId, setRunId] = useSessionState(`arena:${storageId}:viewed`, '', isText)
+  const [error, setError] = useSessionState(`arena:${storageId}:error`, '', isText)
   const [live, setLive] = useState(() => runner.active())
-  const running = live?.workspace === id ? live.run : null
+  const running = live?.workspace === storageId ? live.run : null
   const busy = !!running
   const record = history.value.find((r) => r.id === runId) ?? history.value[0]
-  const viewed = running ?? (!error && record ? latestFullRun(id, record) : null)
+  const viewed = running ?? (!error && record ? latestFullRun(storageId, record) : null)
   const [theme, setTheme] = useState(document.documentElement.dataset.theme)
   const [picker, setPicker] = useState(false),
     [showSettings, setShowSettings] = useState(false),
@@ -125,15 +129,15 @@ function Workspace({
     if (sourcePath) rememberArena(id, true)
     const unlisten = runner.subscribe(({ workspace, run }) => {
       setLive(runner.active())
-      if (workspace !== id) return
-      if (terminal(run.status)) setHistory(historyFor(id))
+      if (workspace !== storageId) return
+      if (terminal(run.status)) setHistory(historyFor(storageId))
       else if (run.status === 'running' && !run.results[run.active]) setSelectedResult(run.active)
     })
     return () => {
       saveEditor.current?.()
       unlisten()
     }
-  }, [id, sourcePath, setSelectedResult])
+  }, [id, storageId, sourcePath, setSelectedResult])
   useEffect(() => {
     const observer = new MutationObserver(() => setTheme(document.documentElement.dataset.theme))
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
@@ -141,11 +145,11 @@ function Workspace({
   }, [])
   useEffect(() => {
     const sync = (event: StorageEvent) => {
-      if (event.key === null || event.key === storageKey(id, 'history')) setHistory(historyFor(id))
+      if (event.key === null || event.key === storageKey(storageId, 'history')) setHistory(historyFor(storageId))
     }
     window.addEventListener('storage', sync)
     return () => window.removeEventListener('storage', sync)
-  }, [id])
+  }, [storageId])
   function updateDraft(value: string) {
     draft.edit(value)
     setCopyStatus('')
@@ -197,7 +201,7 @@ function Workspace({
     setSelectedResult(0)
     setTab('results')
     setRunId(attempt.id)
-    setError(startTrackedRun(id, attempt, problem?.id, account.status==='loading'?null:scopeFor(account.user?.id??null)) ?? '')
+    setError(startTrackedRun(storageId, attempt, problem?.id, account.status==='loading'?null:scopeFor(account.user?.id??null)) ?? '')
   }
   useLayoutEffect(() => {
     commands.current = {
@@ -210,7 +214,7 @@ function Workspace({
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.Enter, () =>
       commands.current.samples(),
     )
-    saveEditor.current = rememberEditor(id, editor)
+    saveEditor.current = rememberEditor(storageId, editor)
     const position = editor.getPosition()
     if (position) setCursor({ lineNumber: position.lineNumber, column: position.column })
     editor.onDidChangeCursorPosition((e) =>
@@ -233,7 +237,7 @@ function Workspace({
   }
   function clear() {
     if (window.confirm('Clear local run history for this workspace?')) {
-      const saved = eraseHistory(id)
+      const saved = eraseHistory(storageId)
       setHistory({ value: [], saved })
       setRunId('')
       setSelectedResult(0)
@@ -316,7 +320,7 @@ function Workspace({
             </div>
             <ArenaGuideLinks problem={problem} />
           </header>
-          <RememberedRegion className="arena-guide-scroll" memoryKey={`arena:${id}:guide`}>
+          <RememberedRegion className="arena-guide-scroll" memoryKey={`arena:${storageId}:guide`}>
             {problem ? (
               <ProblemGuide key={problem.id} problem={problem} onInput={sampleIntoCase} busy={busy} />
             ) : (
@@ -463,8 +467,8 @@ function Workspace({
             {draft.conflict && <StorageConflict name="code" document={draft} />}
             <div className="arena-editor-host">
               <Editor
-                path={modelPath(id)}
-                beforeMount={() => prepareModel(id, draft.value)}
+                path={modelPath(storageId)}
+                beforeMount={() => prepareModel(storageId, draft.value)}
                 keepCurrentModel
                 saveViewState={false}
                 height="100%"
@@ -492,6 +496,7 @@ function Workspace({
               <span className={draft.saved ? 'arena-draft-saved' : 'arena-warning'} role="status">
                 <ArenaIcon name={draft.saved ? 'check' : 'file'} />
                 {draft.saved ? 'Draft saved locally' : 'Unsaved draft · copy before closing'}
+                {account.user&&<Link to="/account" className="arena-cloud-status"> · {cloudLabel(account.cloudSnapshot)}</Link>}
               </span>
               <span className="mono">{copyStatus || `Ln ${cursor.lineNumber}, Col ${cursor.column}`}</span>
             </footer>
@@ -526,7 +531,7 @@ function Workspace({
             <RememberedRegion
               className="arena-console-body"
               key={tab}
-              memoryKey={`arena:${id}:${tab}:${tab === 'results' ? (viewed?.id ?? 'error') + ':' + selectedResult : ''}`}
+              memoryKey={`arena:${storageId}:${tab}:${tab === 'results' ? (viewed?.id ?? 'error') + ':' + selectedResult : ''}`}
             >
               {tab === 'cases' && (
                 <CasePanel
@@ -623,6 +628,8 @@ function Imported({ source }: { source: string }) {
 }
 export default function CodingArena() {
   const [params] = useSearchParams()
+  const account=useWorkspace()
+  if(account.status==='loading')return <section className="page" role="status" data-navigation-loading>Checking Arena account…</section>
   const source = params.get('source'),
     problemId = params.get('problem')
   const problem = problems.find((p) => p.id === problemId)

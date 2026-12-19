@@ -2,6 +2,8 @@ import { useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useLearning } from '../learning-state'
+import { useWorkspace } from '../account/Workspace'
+import { cloudLabel } from '../cloud/store'
 import { syncLabel } from '../account/progress'
 import { modules } from '../curriculum'
 import { useSessionState } from '../navigation/useSessionState'
@@ -114,7 +116,7 @@ function ActivityList({scope,events,today,rows}:{scope:string;events:Activity[];
  const known=new Map(rows.flatMap(r=>r.problemId?[[r.problemId,r] as const]:[]))
  const filtered=events.filter(e=>e.day<=today&&dayDifference(today,e.day)<365&&(filter==='all'||e.kind===filter))
  const current=Math.min(page,Math.max(1,Math.ceil(filtered.length/12)))
- return <section className="panel learn-panel"><header className="learn-section-heading"><div><h2>Activity log</h2><p>Recorded on this browser since the update.</p></div><select aria-label="Filter learning activity" value={filter} onChange={e=>{setFilter(e.target.value);setPage(1)}}><option value="all">All actions</option><option value="run">Arena runs</option><option value="review">Reviews</option><option value="complete">Marked complete</option></select></header>
+ return <section className="panel learn-panel"><header className="learn-section-heading"><div><h2>Activity log</h2><p>Recorded learning activity since the tracking update.</p></div><select aria-label="Filter learning activity" value={filter} onChange={e=>{setFilter(e.target.value);setPage(1)}}><option value="all">All actions</option><option value="run">Arena runs</option><option value="review">Reviews</option><option value="complete">Marked complete</option></select></header>
   {!filtered.length?<Empty title="No recorded activity yet">Your new completion actions, reviews and Arena runs will appear here.</Empty>:<div>{filtered.slice((current-1)*12,current*12).map(e=>{
     const row=e.problem?known.get(e.problem):undefined,label=e.kind==='run'?outcomeLabels[e.outcome]:e.kind==='review'?'Recall: '+ratingLabels[e.rating]:'Marked complete'
     return <div className="learn-log-row" key={e.kind+':'+e.day+':'+(e.kind==='run'?e.id:e.problem)}><span className="learn-log-icon"><Icon name={e.kind==='run'?'code':e.kind==='review'?'calendar':'check'}/></span><div>{row?<Link to={rowLink(row)}>{row.title}</Link>:<strong>{e.problem??'Free or imported workspace'}</strong>}<small>{label}{e.kind==='review'?' · next '+shortDay(e.due):''}</small></div><time dateTime={e.day}>{dateLabel(e.day)}</time></div>
@@ -148,6 +150,7 @@ export function LearningDashboard(){
 }
 function DashboardContent({scope,snapshot,ready,rate,setGoal}:{scope:string;snapshot:ReturnType<typeof useLearningActivity>['snapshot'];ready:boolean;rate:(id:string,rating:Rating)=>boolean;setGoal:(n:number)=>void}){
  const {rows,sheet,state,total,loading,error,storageError,snapshot:progress}=useLearning()
+ const {user,cloudSnapshot}=useWorkspace()
  const {events,today,goal}=snapshot
  const [tab,setTab]=useSessionState<Section>(scope+':section','overview',(v):v is Section=>typeof v==="string"&&sections.includes(v as Section))
  const [savedMode,setSavedMode]=useSessionState(scope+':saved-mode','bookmarks',oneOf(['bookmarks','notes','completed']))
@@ -160,7 +163,7 @@ function DashboardContent({scope,snapshot,ready,rate,setGoal}:{scope:string;snap
  const next=rows.find(r=>r.problemId&&!state[r.key]?.done)
  const bookmarks=rows.filter(r=>state[r.key]?.bookmark).length, notes=rows.filter(r=>state[r.key]?.note?.trim()).length
  return <div className="learn-dashboard" data-navigation-loading={!ready||loading?true:undefined}>
-  <div className="learn-sync"><span><i className="learn-sync-dot"/>{syncLabel(progress)}</span><span>Activity & revision · this browser, per account</span>{(!ready||loading)&&<span role="status">Loading learning data…</span>}</div>
+  <div className="learn-sync"><span><i className="learn-sync-dot"/>{syncLabel(progress)}</span><span>{user?<Link to="/account">Activity & revision · {cloudLabel(cloudSnapshot)}</Link>:'Activity & revision · this browser'}</span>{(!ready||loading)&&<span role="status">Loading learning data…</span>}</div>
   {(storageError||snapshot.storageError)&&<p role="alert" className="learn-warning">Browser storage is unavailable or contains unreadable data. Some activity may be missing or saved only in this tab. Keep it open until storage recovers.</p>}
   {error&&<p role="status" className="learn-warning">Source catalog unavailable. Checklist coverage uses the reviewed curriculum.</p>}
   <div className="learn-kpis">

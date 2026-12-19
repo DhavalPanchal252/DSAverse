@@ -92,6 +92,17 @@ export class ProgressStore{
    }
    this.enqueue(key,patch,'edit');this.publish();this.schedule()
  }
+ restoreMissing=(rows:SheetState,known:ReadonlySet<string>)=>{
+   let count=0
+   for(const [key,patch] of Object.entries(rows)){
+     if(!known.has(key)||Object.hasOwn(this.getSnapshot().state,key)||!Object.keys(patch).length)continue
+     if(this.uid)this.enqueue(key,patch,'import')
+     else this.change(key,patch)
+     count++
+   }
+   if(this.uid){this.publish();this.schedule()}
+   return count
+ }
  importGuest=(known:ReadonlySet<string>)=>{
    if(!this.uid)return 0
    const rows=guestRows(this.read(storageKey(null))??{},known)
