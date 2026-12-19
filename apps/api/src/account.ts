@@ -1,3 +1,4 @@
+import { judgeApi, runnerApi } from './judge/api.ts'
 import { workspaceApi } from './workspace.ts'
 import { allowedRows } from './allowed-rows'
 
@@ -8,7 +9,7 @@ export interface Statement {
   run(): Promise<unknown>
 }
 export interface Database { prepare(sql: string): Statement; batch(stmts: Statement[]): Promise<unknown[]> }
-export interface AccountEnv { DB?: Database; APP_ORIGIN?: string; GITHUB_CLIENT_ID?: string; GITHUB_CLIENT_SECRET?: string }
+export interface AccountEnv { DB?: Database; APP_ORIGIN?: string; GITHUB_CLIENT_ID?: string; GITHUB_CLIENT_SECRET?: string; JUDGE_ENABLED?: string; JUDGE_RUNNER_TOKEN?: string }
 type Profile = { id: string; login: string }
 type Patch = { done?: boolean; bookmark?: boolean; note?: string }
 export type Mutation = { id: string; key: string; patch: Patch; mode: 'edit' | 'import' }
@@ -81,6 +82,7 @@ export async function applyMutations(db:Database,user:string,changes:Mutation[])
 }
 export async function accountApi(req:Request,env:AccountEnv):Promise<Response>{
  const url=new URL(req.url),path=url.pathname,method=req.method,cfg=config(env),db=env.DB
+ if(path.startsWith('/api/judge/runner/'))return runnerApi(req,env,readJson,json)
  if(path==='/api/auth/session'&&method==='GET'){
    if(!cfg||!db)return json({user:null,configured:false})
    try{return json({user:await session(req,db,cfg.secure),configured:ready(env)})}catch{return fail('Account storage unavailable.',503)}
@@ -124,6 +126,7 @@ export async function accountApi(req:Request,env:AccountEnv):Promise<Response>{
      const token=cookie(req,sessionCookie);await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await digest(token)).run()
      const response=json({ok:true});response.headers.append('Set-Cookie',setCookie(sessionCookie,'',0,secure));return response
    }
+   if(path.startsWith('/api/judge/'))return await judgeApi(req,db,user.id,env,readJson,json)
    if(path==='/api/workspace')return await workspaceApi(req,db,user.id,readJson,json)
    if(path==='/api/progress/notes/history'&&method==='GET'){
      const raw=url.searchParams.get('before'),before=raw===null?Number.MAX_SAFE_INTEGER:Number(raw)

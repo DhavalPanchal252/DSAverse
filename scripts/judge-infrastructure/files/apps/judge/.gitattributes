@@ -1,0 +1,3 @@
+image/compile text eol=lf
+image/run.py text eol=lf
+fixtures/*.json text eol=lf

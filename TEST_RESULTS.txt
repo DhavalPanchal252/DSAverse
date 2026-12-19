@@ -1,44 +1,50 @@
-✔ all 509 actual roadmap keys are accepted; unknown keys rejected (18.336308ms)
-✔ bounded mutation validation rejects wrong types, unknown fields, duplicate IDs and oversized notes (0.74278ms)
-✔ guest session and protected cloud routes (29.385935ms)
-✔ origin, user mismatch, content-type, unknown keys are rejected before writes (13.367428ms)
-✔ two users are isolated; field patches preserve other fields and explicit false/empty (36.320692ms)
-✔ atomic receipt prevents delayed retry from overwriting newer device edit (5.13505ms)
-✔ guest import is non-destructive and idempotent (4.080507ms)
-✔ OAuth uses state and S256; wrong callback state fails without exchange (5.845431ms)
-✔ mock GitHub OAuth exchanges code, stores hashed session, and logout revokes it (12.516336ms)
-✔ unsafe origin disabled; production cookies Secure; expired session cannot access state (16.907023ms)
-✔ guest remains local and migration only selects known nonempty rows (4.522103ms)
-✔ offline queue survives reload and syncs; separate accounts never see it (12.115245ms)
-✔ queued changes from different tabs are separate, and failed acknowledgement is retried safely (9.113374ms)
-✔ static integration shares workspace across roadmap, account and dashboard; resource columns retained (1.454622ms)
-✔ Final curriculum matches all 508 original source paths and 509 practice problems (24.16048ms)
-✔ All 2,796 string fixtures agree with independent exact oracles (2659.112642ms)
-✔ Real polynomial hash collision is rejected in equality and Rabin–Karp tasks (1.068099ms)
-✔ The Arena no longer calls the obsolete sample-count comparator (0.792183ms)
-✔ output comparison tolerates whitespace but preserves case and tokens (6.53483ms)
-✔ sample answers independently agree with reference algorithms (5.494219ms)
-✔ resource limits are explicit (0.229289ms)
-✔ all practice problems have complete structured editorials (16.343819ms)
-✔ sample contracts and independent expected outputs agree (1.750026ms)
-✔ source links are unique and resolve to the correct curated problem (12.758078ms)
-✔ all 509 actual lessons have an explicit stable resource entry (21.069366ms)
-✔ all linked destinations are direct allowed HTTPS resource URLs (2.522111ms)
-✔ external mapping is specific to the lesson, including corrected variants (0.97743ms)
-✔ resource columns replace duplicate columns; title, internal practice, notes and progress remain (0.909141ms)
-✔ all modules and imported sources appear once; curated lessons merge with source rows (12.772004ms)
-✔ actual nested paths create meaningful dropdown groups (2.247226ms)
-✔ missing catalog keeps all curated problems visible with stable completion keys (14.669335ms)
-✔ search and status/difficulty filters use actual row content (24.469197ms)
-✔ progress is based on individual unique rows and does not count stale state (10.613642ms)
-✔ local state validates notes and scopes account and guest separately (0.720047ms)
-ℹ tests 34
-ℹ suites 0
-ℹ pass 34
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 3679.055225
+DSAVERSE MILESTONE 54.6.1 — VERIFIED CHECKS
+Date: 2026-12-19
+Baseline: exact Milestone 54.5 installed project
+Runtime: Node v24.24.0, Wrangler 4.173.1, Vite 8.4.2
+Scope: separate development pilot judge infrastructure, no frontend change
 
-Installer check: first install passed; second install no-op; unexpected App.tsx edits rejected without altering the application.
+PASS  Guarded installer preflight, fresh installation: 18 application/test/docs files
+PASS  293 active project regression tests, 0 failed, 0 skipped (279 existing + 14 new)
+      Excludes archived scripts/*/files/* incremental update payload copies:
+      these are not standalone projects and their copied tests are not runnable in place.
+      Existing Arena, roadmap, visualizations, accounts, cloud conflict/backup,
+      learning/revision and navigation regression tests included.
+PASS  Judge SQLite tests: authentication, CSRF, ownership, disabled/unready state,
+      manifest checks, byte/field limits, concurrent idempotency and quotas,
+      leased queue, invalid/stale/duplicate receipt, cancellation, expiry,
+      keyset cursor, source privacy, history quotas and migration preservation.
+PASS  Runner unit tests: actual fixture expected values and canonical digest,
+      output matching and failure classifications, pinned sandbox argv,
+      cleanup, no runtime fallback, protocol envelope, config and preflight sequencing.
+      Sandbox execution was mocked only; no submitted code executed on host.
+PASS  TypeScript API check (tsc noEmit, bundler mode, DOM/ES2022)
+PASS  Web TypeScript and production Vite build
+PASS  Web oxlint (0 exit; existing Workspace.tsx Fast Refresh warning);
+      existing Vite bundle-size warning remains; frontend unchanged.
+PASS  Worker Wrangler deploy --dry-run (no deployment)
+PASS  Local Wrangler D1 migration (--local, isolated scratch persistence), all 3 migrations
+PASS  Repeat local migration: "No migrations to apply"
+PASS  Real bundled Worker/Miniflare D1 smoke using a fresh in-memory database:
+      health, previous workspace and progress routes, auth, heartbeat/readiness,
+      submission, replay, claim, safe terminal receipt and account history.
+      The smoke simulates a trusted runner receipt; not live sandbox execution.
+PASS  Frontend src and public assets byte-for-byte identical to 54.5;
+      root package.json and pnpm-lock.yaml unchanged.
+PASS  Pilot fixture distinctive input absent from web and Worker bundles.
+PASS  Alternate 54.5 baseline preflight; modified account.ts guard refuses overwrite.
+PASS  Repeat installer no-op; forced regression failure verified rollback
+      restored original API files and removed newly staged files.
+PASS  Zip payload manifest verifies all 18 files.
+
+REMAINING VALIDATION / RELEASE RESTRICTIONS
+- Docker and gVisor not available in this execution environment. The runner cannot
+  be certified on a live isolation host here. It refuses missing runsc or failed
+  preflight; perform actual isolation, resource-limit, cleanup and restart tests
+  on a dedicated patched Linux host before allowing public user execution.
+- No production deployment or remote migration performed.
+- Pilot is deliberately opt-in and development-only. Bundled Array sum fixtures
+  are reproducible, not secret production tests. Private test release pipeline
+  for the remaining curriculum and Arena Submit UI are follow-on milestones.
+- Browser behavior is preserved by unchanged frontend code and prior state
+  regression tests; no new browser walkthrough was performed for this API-only change.

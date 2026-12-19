@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+umask 077
+cat > /work/main.cpp
+g++ -std=c++20 -O2 -pipe -o /work/main /work/main.cpp >&2
+cat /work/main

@@ -1,0 +1,13 @@
+{
+  "problemId": "array-sum",
+  "version": "pilot-v1",
+  "cases": [
+    {"input":"1\n-1000000\n","expected":"-1000000"},
+    {"input":"6\n1 -1 4 -4 9 -9\n","expected":"0"},
+    {"input":"5\n-1000000 -999999 -3 -2 -1\n","expected":"-2000005"},
+    {"input":"4\n1000000 1000000 1000000 1000000\n","expected":"4000000"},
+    {"input":"7\n0 13 -22 45 -100 90 4\n","expected":"30"},
+    {"input":"2\n999999 -1000000\n","expected":"-1"},
+    {"input":"3\n0 0 0\n","expected":"0"}
+  ]
+}
