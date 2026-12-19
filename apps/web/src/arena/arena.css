@@ -186,3 +186,13 @@
 #root .arena-case-meta {min-width:0;flex-wrap:wrap}
 #root .arena-case-meta .arena-case-name input {width:128px;min-height:29px}
 #root .arena-case-meta .arena-case-count {white-space:nowrap}
+
+/* 54.3.1 — navigation and storage feedback */
+#root .arena-context {flex-wrap:wrap}
+#root .arena-return {color:var(--accent);font-family:var(--font-sans);font-weight:600}
+#root .arena-return:hover {text-decoration:underline}
+#root .arena-conflict {display:flex;align-items:center;gap:6px;flex-wrap:wrap;overflow:auto;max-height:42%;padding:6px 10px;background:var(--accent-subtle);color:var(--text);font-size:12px}
+#root .arena-conflict button {border:1px solid var(--line);color:var(--accent);background:var(--panel);padding:5px;border-radius:4px}
+#root .arena-result-detail strong,#root .arena-warning {overflow-wrap:anywhere}
+#root .arena-results,#root .arena-result-detail,#root .arena-cases {grid-template-columns:minmax(0,1fr)}
+#root .arena-v2 :is(.arena-case-list,.arena-result-case-list,.arena-case-meta,.arena-case-tools) {min-width:0}

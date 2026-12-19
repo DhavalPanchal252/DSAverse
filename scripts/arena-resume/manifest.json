@@ -1,0 +1,159 @@
+{
+  "version": "54.3.1",
+  "required": {
+    "README_MILESTONE_54_3.md": "47f449f748b663c55588ea5df73b3a331eb4bf96d6ac84116bfbd42986117c14",
+    "apps/web/src/arena/problems.ts": "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55",
+    "apps/web/src/arena/compiler.worker.ts": "2844671ab755ec3d54d9b8aaf42ec50e4a247991df6e2d0c9f88fe5a972c4226",
+    "apps/web/src/arena/protocol.ts": "a05c80cfcac75ee9d50b9ddaa0e8552852ad421a5fef396a75022757e3d47336",
+    "apps/web/src/arena/editor.ts": "7ca05d0ae7feb603ffee630f091aa01dca2a642305f541e2923ab94a35348973",
+    "apps/web/src/navigation/session.ts": "57b425a33d224ce8d83a174d01ad0ffb9628cb853ea6d957353c5f06368f9cd3",
+    "apps/web/src/navigation/useSessionState.ts": "f65e56003068f9beba166f53726d63a5e2ea5621e813514ce2a615589675949c",
+    "apps/web/src/visual/studio-model.ts": "0cc5fc5c06f82cb3be17b4c35ca5a8aa6db646f5148d6103205612257f7f8516",
+    "apps/web/src/premium.css": "80f2bf4e145037ec7eae11f420a536858243a40e0aa829623e5dec303521f21d",
+    "apps/web/src/workspace.css": "a5c7976996d038a3fb086f22c0f9531a85bd22d19c9f5fc30fb4230a5a973277"
+  },
+  "optional": [
+    "scripts/platform-integration/platform.test.mjs",
+    "scripts/platform-integration/run.mjs"
+  ],
+  "files": {
+    "README_MILESTONE_54_3_1.md": {
+      "before": [
+        null
+      ],
+      "after": "53740f60fcb224d33aa2956fc1412d9d61ab2134091c1116fb9fbf2d29c367d4"
+    },
+    "apps/web/src/App.tsx": {
+      "before": [
+        "9ebb4debbd1d46f1941be875c838bdd7e57be1a64de0eca479461608292d2940"
+      ],
+      "after": "b68962aa6d8d3df672211d2abe8860d4b104ce417726f896981afc2c2c2878d7"
+    },
+    "apps/web/src/arena/ArenaPanels.tsx": {
+      "before": [
+        "85cd15443021400b52e60cb2c95ef0e9953618e44c59f51cc53449639afc90dd"
+      ],
+      "after": "efac44c5e7c686d1e2e5e459f608d920eb7340d150851d60b237249c9fd1908b"
+    },
+    "apps/web/src/arena/CodingArena.tsx": {
+      "before": [
+        "83ff97635c5e90d861fd1ae10d4df1d67ce65d922c12e2bed430ef7ba926ea22"
+      ],
+      "after": "5d5879e3278ed7b73b6b24ef88dd4b3183f24545cf844b49896653427ebfd485"
+    },
+    "apps/web/src/arena/ProblemGuide.tsx": {
+      "before": [
+        "c7a78e2b2e2ba2919445cee1f72d0bd378c6ce57e99476e2c9eb0044afebe9d6"
+      ],
+      "after": "effc0bdc1960242c063cde0035046fccbab8c0bfeba16c1e33d64f53708f6f25"
+    },
+    "apps/web/src/arena/arena-model.ts": {
+      "before": [
+        "b1ef6fa97c4ae644db78f950c40980b94c4d418a2671552f5a4e9d18f25dc775"
+      ],
+      "after": "711751789c217df35daf128e843109560032ce64a216000a91f81694188d8aad"
+    },
+    "apps/web/src/arena/arena-runner.ts": {
+      "before": [
+        null
+      ],
+      "after": "a7781508cd255fe21ac452163f40aa8e76ffc803180c34bb9587ec15fc290dc6"
+    },
+    "apps/web/src/arena/arena-runtime.ts": {
+      "before": [
+        null
+      ],
+      "after": "5830eb2eb6808cd9bfe3db4b6bbe2efeeb096632516817088b80b31ed42fa4a5"
+    },
+    "apps/web/src/arena/arena.css": {
+      "before": [
+        "8b9e039ffe85db8e04295f27e86e55b18d43ee7c2239b3e27802b387f33bc346"
+      ],
+      "after": "8cdfa67ba7843a2ef467836ce82113f2372ab0f6b0cc71a7f3b05b3d4797f3fc"
+    },
+    "apps/web/src/arena/editor-memory.ts": {
+      "before": [
+        null
+      ],
+      "after": "21471563193f19b7197b0b558b12d5b9a4a52858bd7fa2b16f7b455c66087833"
+    },
+    "apps/web/src/arena/useArenaDocument.ts": {
+      "before": [
+        null
+      ],
+      "after": "242fa62ecb32bcefdb081a978325d5431c457d073d0ed37b4c6d89ba986c4b5a"
+    },
+    "apps/web/src/navigation/RememberedDetails.tsx": {
+      "before": [
+        null
+      ],
+      "after": "2a25c035df38a8613a78ae05cace6ff577992fdd6d673740f725d63b1ab0f7b9"
+    },
+    "apps/web/src/navigation/ResumeLink.tsx": {
+      "before": [
+        null
+      ],
+      "after": "8626ce5c50751435fcbfccaa66b54d92e5f6ed18c4b934459893871a2d4b1dd2"
+    },
+    "apps/web/src/navigation/ScrollMemory.tsx": {
+      "before": [
+        "cc9ce7a75e53c8f9be4d1f8fec441925cb0dfbfaf2de97079e6113c50220de9f"
+      ],
+      "after": "a60383257b6884f658b38f9f0ca99b48097bd15e2c89cb6055a5cbd84acb0cba"
+    },
+    "apps/web/src/navigation/resume.ts": {
+      "before": [
+        null
+      ],
+      "after": "6af03ff9c670417c34900221329936eb679290be1e86e26027f8a98810077008"
+    },
+    "apps/web/src/overview/Overview.tsx": {
+      "before": [
+        "62e6b22383bd6bc0fb2c2d7e247439663b81dc23459fdd7135c024b7bd31549c"
+      ],
+      "after": "d9957315f94d12b6fd3242eb4631448706b83f550df6359bfe6c1b44f68d019f"
+    },
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": [
+        "b6b7fdb38e065bf921d30e5009562cb56c85408af30bc5aaa0703bb1cdfac903"
+      ],
+      "after": "0750c146795431d031ca52a31b63f9832ad5a830b8e3b00eb1414f5597836d40"
+    },
+    "apps/web/src/roadmap/RoadmapSheet.tsx": {
+      "before": [
+        "494ef137debd063f9f70755b580a0e725d7b00fa728226a7a7230f64a0bea3c4"
+      ],
+      "after": "36979f65238103dc36602948601ed132b461d5db59b60ff944d2004c28504aeb"
+    },
+    "scripts/arena-workspace/arena-workspace.test.mjs": {
+      "before": [
+        "c1b09437a8b97f59e37846593a0b4728ee1d78291eb8e55fd0952c4c091ad7d0"
+      ],
+      "after": "46b24eb396d18047b137a5df7fe1026780d080df0dade334e9952f14d451d34f"
+    },
+    "scripts/arena-workspace/resume.test.mjs": {
+      "before": [
+        null
+      ],
+      "after": "68fce8328f9f75ed4a149b70f026052699efddc1d922b4966b0c6723fedbfb02"
+    },
+    "scripts/lesson-ui/lesson-ui.test.mjs": {
+      "before": [
+        "4e1353dee85cadb93b7bd2564ce6d24dcb7871afe7df610cdfe4cb445bf8b5ca"
+      ],
+      "after": "c1fe8ee7a173a3fa5b17fd0f05993c20613fb79177431a85658b5e1c977538d2"
+    },
+    "scripts/platform-integration/platform.test.mjs": {
+      "before": [
+        "f9c26b0913930edb3250f5a5cd5cea4fa73900da8b7dc8dff3fc5226eaf62d7e"
+      ],
+      "after": "01da9a36d0ff1a42f3e7eca948f124ccd9d3cc9e7d1707963356b87328c1fd0a"
+    },
+    "scripts/platform-integration/run.mjs": {
+      "before": [
+        "6290a4fadf315d28da827765f05489589f7602b542eccc1bd4627987f43aeb99"
+      ],
+      "after": "44b2be7ed1b09853c0c48036797c7ebc57b66b182d5900aa3ad0fb8a4bd950fa"
+    }
+  }
+}

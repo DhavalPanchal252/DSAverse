@@ -1,3 +1,7 @@
+import { recordCompleted, scopeFor } from '../learning/storage'
+import { RememberedDetails } from '../navigation/RememberedDetails'
+import { useSessionState } from '../navigation/useSessionState'
+import { isBoolean, oneOf } from '../navigation/session'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
@@ -68,10 +72,10 @@ function Statement({editorial}:{editorial:Editorial}){
  </>
 }
 
-function Hints({editorial}:{editorial:Editorial}){
+function Hints({editorial,id}:{editorial:Editorial;id:string}){
  return <Section id="lesson-hints" title="Progressive hints">
    <p className="lesson-note-text">Reveal only as much help as you need before reading the editorial.</p>
-   <div className="lesson-hints">{editorial.hints.map((hint,i)=><details className="lesson-disclosure" key={i}><summary><span>Hint {i+1}</span><LessonIcon name="chevron"/></summary><div className="lesson-disclosure-body"><p className="lesson-prose">{hint}</p></div></details>)}</div>
+   <div className="lesson-hints">{editorial.hints.map((hint,i)=><RememberedDetails memoryKey={`lesson:${id}:hint:${i}`} className="lesson-disclosure" key={i}><summary><span>Hint {i+1}</span><LessonIcon name="chevron"/></summary><div className="lesson-disclosure-body"><p className="lesson-prose">{hint}</p></div></RememberedDetails>)}</div>
  </Section>
 }
 
@@ -108,9 +112,9 @@ function EditorialContent({editorial,options,audit,onSolution}:{editorial:Editor
  </>
 }
 
-function SolutionCodeViewer({code,firstLine=1,initialView='original'}:{code:string;firstLine?:number;initialView?:'original'|'formatted'}){
- const [view,setView]=useState<'formatted'|'original'>(initialView)
- const [wrap,setWrap]=useState(false)
+function SolutionCodeViewer({scope,code,firstLine=1,initialView='original'}:{scope:string;code:string;firstLine?:number;initialView?:'original'|'formatted'}){
+ const [view,setView]=useSessionState(scope+':view',initialView,oneOf(['formatted','original'] as const))
+ const [wrap,setWrap]=useSessionState(scope+':wrap',false,isBoolean)
  const [status,setStatus]=useState<'idle'|'copied'|'error'>('idle')
  const copyRequest=useRef(0)
  const formatted=useMemo(()=>formatSolution(code),[code])
@@ -156,7 +160,6 @@ function SolutionContent({problemId,editorial,options,approach,onApproach}:{prob
    if(!editorial.sourcePath)return
    const controller=new AbortController()
    const path=editorial.sourcePath
-   setSource({kind:'loading'})
    void (async()=>{
      try{
        const response=await fetch(`${import.meta.env.BASE_URL}approach-sources/${encodeURIComponent(editorial.module)}.json`,{signal:controller.signal})
@@ -178,7 +181,7 @@ function SolutionContent({problemId,editorial,options,approach,onApproach}:{prob
      </article>
    </Section>}
    <Section id="lesson-solution" title="C++ solution">
-     <SourceCodePanel key={approach?.id??'reference'} source={source} approach={approach} options={options} editorial={editorial} audit={exceptionalSourceAudit(problemId)} onRetry={()=>setRetry(n=>n+1)}/>
+     <SourceCodePanel key={approach?.id??'reference'} scope={`lesson:${problemId}:${approach?.id??'reference'}`} source={source} approach={approach} options={options} editorial={editorial} audit={exceptionalSourceAudit(problemId)} onRetry={()=>{setSource({kind:'loading'});setRetry(n=>n+1)}}/>
    </Section>
    {options.length>1&&<Section id="lesson-approach-comparison" title="Compare approaches">
      <div className="lesson-comparison-scroll" tabIndex={0} aria-label="Approach complexity comparison">
@@ -191,9 +194,9 @@ function SolutionContent({problemId,editorial,options,approach,onApproach}:{prob
  </>
 }
 
-function SourceCodePanel({source,approach,options,editorial,audit,onRetry}:{source:SourceState;approach:ApproachOption|undefined;options:ApproachOption[];editorial:Editorial;audit:ExceptionalSourceAudit|undefined;onRetry:()=>void}){
- const [mode,setMode]=useState<'source'|'reference'>(()=>defaultCodeMode(editorial.sourcePath,approach,options))
- const [selection,setSelection]=useState(approach?.source?'matched':'full')
+function SourceCodePanel({scope,source,approach,options,editorial,audit,onRetry}:{scope:string;source:SourceState;approach:ApproachOption|undefined;options:ApproachOption[];editorial:Editorial;audit:ExceptionalSourceAudit|undefined;onRetry:()=>void}){
+ const [mode,setMode]=useSessionState(scope+':mode',defaultCodeMode(editorial.sourcePath,approach,options),oneOf(['source','reference'] as const))
+ const [selection,setSelection]=useSessionState<string>(scope+':selection',approach?.source?'matched':'full',(v):v is string=>typeof v==='string'&&/^(matched|full|function-\d{1,5})$/.test(v))
  const original=source.kind==='ready'?source.source:undefined
  const mapped=approach?.source
  const range:SourceRange|undefined=selection==='matched'&&mapped?{name:mapped.sourceName,start:mapped.start,end:mapped.end}:selection.startsWith('function-')?original?.functions[Number(selection.slice(9))]:undefined
@@ -215,8 +218,8 @@ function SourceCodePanel({source,approach,options,editorial,audit,onRetry}:{sour
    {mode==='reference'?<>
      {audit&&<SourceAuditNotice audit={audit}/>}
      <p className="lesson-note-text">Runnable reference for the Arena input/output contract. It is not a separate implementation of every approach.</p>
-     <SolutionCodeViewer key="practice-reference" code={editorial.solution} initialView="formatted"/>
-   </>:source.kind==='loading'?<p className="lesson-note-text" role="status">Loading pinned GitHub source…</p>:source.kind==='error'?<div className="lesson-source-note" role="status"><p>Original source could not be loaded. The practice reference is still available.</p><button className="btn secondary" onClick={onRetry} type="button">Retry</button></div>:!original?<p className="lesson-note-text">No GitHub source for this lesson.</p>:<>
+     <SolutionCodeViewer key="practice-reference" scope={scope+':practice'} code={editorial.solution} initialView="formatted"/>
+   </>:source.kind==='loading'?<p className="lesson-note-text" data-navigation-loading role="status">Loading pinned GitHub source…</p>:source.kind==='error'?<div className="lesson-source-note" role="status"><p>Original source could not be loaded. The practice reference is still available.</p><button className="btn secondary" onClick={onRetry} type="button">Retry</button></div>:!original?<p className="lesson-note-text">No GitHub source for this lesson.</p>:<>
      <div className="lesson-source-meta">
        <span title={original.path}>{original.path}</span><a href={sourceUrl(original.path,rangeValid?range:undefined)} target="_blank" rel="noopener noreferrer">Open on GitHub <LessonIcon name="external"/></a>
      </div>
@@ -231,7 +234,7 @@ function SourceCodePanel({source,approach,options,editorial,audit,onRetry}:{sour
        </select>
      </label>}
      {original.code.length===0?null:isCommentOnlySource(original.code)?<>{audit?<SourceAuditNotice audit={audit}/>:<p className="lesson-source-note">The original file contains comments only, not a C++ implementation.</p>}<p className="lesson-note-text">Choose Practice reference for runnable code.</p></>:linked?<p className="lesson-note-text">Exact original excerpt, lines {range!.start}–{range!.end}. {mapped?.sourceKind==='demo'?'This original main function is a fixed demonstration, not a parameterized Arena solution. Choose Practice reference for the input/output contract.':memberOptions.length>0?'Use Source selection to inspect individual member operations; the analysis covers the whole data structure.':helperOptions.length>0?<>Use Source selection to inspect {helperOptions.map(h=>h.fn.name).join(', ')}; the analysis includes their costs. Use Full original file for any global constants and the driver.</>:'Excerpts may require helpers from the full source; they are not automatically Arena-ready.'}</p>:memberSelected?<p className="lesson-note-text">Member of the selected data structure. See the complete class for state, constructors and operation dependencies; the analysis distinguishes each operation’s cost.</p>:selectedHelper?<p className="lesson-note-text">Required helper for the selected implementation. The displayed complexity describes the complete method, including its helper calls.</p>:selectedUtility?<p className="lesson-note-text">Related utility, not a required call in this implementation. The displayed complexity belongs to the selected approach, not this standalone utility.</p>:<p className="lesson-note-text">Original repository code. The selected editorial complexity is not mapped to this code selection. Detected function names alone do not establish correctness or complexity.</p>}
-     {range&&!rangeValid?<p role="alert">This source range is unavailable. Select the full original file.</p>:original.code.length===0?<>{audit?<SourceAuditNotice audit={audit}/>:<p className="lesson-source-note">The original GitHub file is empty.</p>}<p className="lesson-note-text">Choose Practice reference for runnable code.</p></>:<SolutionCodeViewer key={selection} code={rangeValid?sourceLines(original.code,range!.start,range!.end):original.code} firstLine={rangeValid?range!.start:1}/>}
+     {range&&!rangeValid?<p role="alert">This source range is unavailable. Select the full original file.</p>:original.code.length===0?<>{audit?<SourceAuditNotice audit={audit}/>:<p className="lesson-source-note">The original GitHub file is empty.</p>}<p className="lesson-note-text">Choose Practice reference for runnable code.</p></>:<SolutionCodeViewer key={selection} scope={scope+':'+selection} code={rangeValid?sourceLines(original.code,range!.start,range!.end):original.code} firstLine={rangeValid?range!.start:1}/>}
    </>}
  </>
 }
@@ -259,7 +262,7 @@ export function LessonPage({problem,editorial,initialTab:tab,initialApproach,onT
  const audit=exceptionalSourceAudit(problem.id)
  const {sheet,state,loading,storageError}=useLearning()
  const location=useLocation()
- const {store}=useWorkspace()
+ const {store,user,status}=useWorkspace()
  const navigation=useMemo(()=>lessonNavigation(sheet,problem.id),[sheet,problem.id])
  const row=navigation.row
  const saved=row?state[row.key]:undefined
@@ -312,7 +315,7 @@ export function LessonPage({problem,editorial,initialTab:tab,initialApproach,onT
      </div>
      <div className="lesson-heading-actions">{studioAlgorithms.length>0&&<Link to={`/visualize?algorithm=${studioAlgorithms[0]}`} className="btn secondary lesson-arena"><LessonIcon name="play"/> Visualize concept</Link>}<Link to={`/playground?problem=${problem.id}`} className="btn primary lesson-arena"><LessonIcon name="code"/> Open in Arena <LessonIcon name="arrow"/></Link></div>
    </header>
-   <div className="lesson-checklist"><label className="lesson-completion"><input type="checkbox" checked={!!saved?.done} disabled={!row} onChange={e=>{if(row)store.change(row.key,{done:e.target.checked})}}/><span>{saved?.done?'Marked complete':'Mark complete'}</span></label><span className="lesson-checklist-caption">Self-reported completion</span><button type="button" className={`btn secondary lesson-bookmark${saved?.bookmark?' is-saved':''}`} disabled={!row} aria-pressed={!!saved?.bookmark} onClick={()=>{if(row)store.change(row.key,{bookmark:!saved?.bookmark})}}><LessonIcon name="bookmark"/>{saved?.bookmark?'Saved':'Save lesson'}</button></div>
+   <div className="lesson-checklist"><label className="lesson-completion"><input type="checkbox" checked={!!saved?.done} disabled={!row} onChange={e=>{if(row){const wasDone=!!store.getSnapshot().state[row.key]?.done;store.change(row.key,{done:e.target.checked});if(status!=='loading'&&e.target.checked&&!wasDone&&store.getSnapshot().state[row.key]?.done)recordCompleted(scopeFor(user?.id??null),problem.id)}}}/><span>{saved?.done?'Marked complete':'Mark complete'}</span></label><span className="lesson-checklist-caption">Self-reported completion</span><button type="button" className={`btn secondary lesson-bookmark${saved?.bookmark?' is-saved':''}`} disabled={!row} aria-pressed={!!saved?.bookmark} onClick={()=>{if(row)store.change(row.key,{bookmark:!saved?.bookmark})}}><LessonIcon name="bookmark"/>{saved?.bookmark?'Saved':'Save lesson'}</button></div>
    {storageError&&<p className="lesson-storage-error" role="alert">Browser storage is unavailable. Unsynced changes may be lost on refresh.</p>}
    <div className={`lesson-layout-grid${tab==='solution'&&!hasResources?' lesson-no-rail':''}`}>
      <div className="lesson-main">
@@ -321,7 +324,7 @@ export function LessonPage({problem,editorial,initialTab:tab,initialApproach,onT
            {lessonTabs.map(t=><button type="button" key={t} role="tab" ref={node=>{tabRefs.current[t]=node}} id={`${labelId}-tab-${t}`} aria-controls={`${labelId}-panel-${t}`} aria-selected={tab===t} tabIndex={tab===t?0:-1} onClick={()=>activate(t)} onKeyDown={event=>onTabKey(event,t)}>{tabLabels[t]}{t==='hints'&&<span className="lesson-tab-count">{editorial.hints.length}</span>}</button>)}
          </div>
          {lessonTabs.map(t=><div key={t} id={`${labelId}-panel-${t}`} role="tabpanel" aria-labelledby={`${labelId}-tab-${t}`} hidden={tab!==t} tabIndex={tab===t?0:undefined} className="lesson-tab-panel">
-           {tab===t&&(t==='statement'?<Statement editorial={editorial}/>:t==='hints'?<Hints editorial={editorial}/>:t==='editorial'?<EditorialContent editorial={editorial} options={options} audit={audit} onSolution={id=>activateAndFocus('solution',id)}/>:<SolutionContent problemId={problem.id} editorial={editorial} options={options} approach={approach} onApproach={id=>activate('solution',id)}/>)}
+           {tab===t&&(t==='statement'?<Statement editorial={editorial}/>:t==='hints'?<Hints editorial={editorial} id={problem.id}/>:t==='editorial'?<EditorialContent editorial={editorial} options={options} audit={audit} onSolution={id=>activateAndFocus('solution',id)}/>:<SolutionContent problemId={problem.id} editorial={editorial} options={options} approach={approach} onApproach={id=>activate('solution',id)}/>)}
          </div>)}
        </div>
        {(navigation.previous?.problemId||navigation.next?.problemId)&&<nav className="lesson-neighbors" aria-label="Adjacent lessons">

@@ -1,0 +1,114 @@
+{
+  "version": "54.4",
+  "required": {
+    "README_MILESTONE_54_3_1.md": "53740f60fcb224d33aa2956fc1412d9d61ab2134091c1116fb9fbf2d29c367d4",
+    "apps/web/src/arena/arena-model.ts": "711751789c217df35daf128e843109560032ce64a216000a91f81694188d8aad",
+    "apps/web/src/arena/arena-runner.ts": "a7781508cd255fe21ac452163f40aa8e76ffc803180c34bb9587ec15fc290dc6",
+    "apps/web/src/arena/compiler.worker.ts": "2844671ab755ec3d54d9b8aaf42ec50e4a247991df6e2d0c9f88fe5a972c4226",
+    "apps/web/src/arena/problems.ts": "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55",
+    "apps/web/src/navigation/ScrollMemory.tsx": "a60383257b6884f658b38f9f0ca99b48097bd15e2c89cb6055a5cbd84acb0cba",
+    "apps/web/src/navigation/session.ts": "57b425a33d224ce8d83a174d01ad0ffb9628cb853ea6d957353c5f06368f9cd3",
+    "apps/web/src/navigation/useSessionState.ts": "f65e56003068f9beba166f53726d63a5e2ea5621e813514ce2a615589675949c",
+    "apps/web/src/navigation/resume.ts": "6af03ff9c670417c34900221329936eb679290be1e86e26027f8a98810077008",
+    "apps/web/src/navigation/ResumeLink.tsx": "8626ce5c50751435fcbfccaa66b54d92e5f6ed18c4b934459893871a2d4b1dd2",
+    "apps/web/src/roadmap/model.ts": "64df31429f635d4fe6d4881a2b69e3b68fcc68da77dfd0d457dc077fe9ed4caf"
+  },
+  "optional": [
+    "scripts/platform-integration/run.mjs"
+  ],
+  "files": {
+    "README_MILESTONE_54_4.md": {
+      "before": [
+        null
+      ],
+      "after": "c05a861594d00a431a04edbf84fb23390265b42e4d892ea07795be1424d78d4a"
+    },
+    "apps/web/src/App.tsx": {
+      "before": [
+        "b68962aa6d8d3df672211d2abe8860d4b104ce417726f896981afc2c2c2878d7"
+      ],
+      "after": "69aa3115f028f90c8fc6e2de173f5600dc8a71a1aae3fdd629872f17f0552e18"
+    },
+    "apps/web/src/arena/CodingArena.tsx": {
+      "before": [
+        "5d5879e3278ed7b73b6b24ef88dd4b3183f24545cf844b49896653427ebfd485"
+      ],
+      "after": "f7082b898177b4116380c843cb0f61543479813ef7bcde0df2d2913ac55e67fe"
+    },
+    "apps/web/src/arena/arena-runtime.ts": {
+      "before": [
+        "5830eb2eb6808cd9bfe3db4b6bbe2efeeb096632516817088b80b31ed42fa4a5"
+      ],
+      "after": "9dc9e95dd2a5a06d9bd1d52eccfc7b2ec4a4ce051ec164838c4874817ea7de7e"
+    },
+    "apps/web/src/roadmap/LessonPage.tsx": {
+      "before": [
+        "0750c146795431d031ca52a31b63f9832ad5a830b8e3b00eb1414f5597836d40"
+      ],
+      "after": "75107e0da22e59e4ec359c9bd776cc643f06cb66799a638de4fe2ad3c6d64681"
+    },
+    "apps/web/src/roadmap/RoadmapSheet.tsx": {
+      "before": [
+        "36979f65238103dc36602948601ed132b461d5db59b60ff944d2004c28504aeb"
+      ],
+      "after": "76629d8ab223582eab1a9347e62a379b171322d568a650d005998647ace74e35"
+    },
+    "apps/web/src/account/progress.ts": {
+      "before": [
+        "78a8da10cec149e15ccb2f1317194b59ad797fe93eb7bb9c4916c13ec9de7ee7",
+        "cacef3303cb819563948db9c98c31ea8d27e08595db2b3ca44f2e820e1a05d8b"
+      ],
+      "after": "cacef3303cb819563948db9c98c31ea8d27e08595db2b3ca44f2e820e1a05d8b"
+    },
+    "apps/web/src/account/Workspace.tsx": {
+      "before": [
+        "9920aaeae599b8e966336732e64a850c33ff2a97253168b3acc40ed924da8b90",
+        "7bc1a16158d0458fd3a253c47b4940d2f2c1cd4223f2ab9a6cd89c81eef92c24"
+      ],
+      "after": "7bc1a16158d0458fd3a253c47b4940d2f2c1cd4223f2ab9a6cd89c81eef92c24"
+    },
+    "apps/web/src/learning/LearningDashboard.tsx": {
+      "before": [
+        null
+      ],
+      "after": "7c3127977d6601709d2db58e1be01655bc10a4522470f7af65184285bf57f3d4"
+    },
+    "apps/web/src/learning/learning.css": {
+      "before": [
+        null
+      ],
+      "after": "afa37b62549e6b49c9f85c808d550edc5003ae76fd5dd3f6e9f13aec63e67d1b"
+    },
+    "apps/web/src/learning/model.ts": {
+      "before": [
+        null
+      ],
+      "after": "baae58d979930b2a7573a78c68b12e929e8620039712810e4760246513188316"
+    },
+    "apps/web/src/learning/storage.ts": {
+      "before": [
+        null
+      ],
+      "after": "5bdc2bc15fdebcc389914e46efd37fbfaf4de5acf0799e20349a1472f7bf10e9"
+    },
+    "apps/web/src/learning/useLearningActivity.ts": {
+      "before": [
+        null
+      ],
+      "after": "3b8b632536e7ae80e0d8dbcf62871ead1a834a463659bd48e2d2922eaa4dc828"
+    },
+    "scripts/learning-revision/revision.test.mjs": {
+      "before": [
+        null
+      ],
+      "after": "de7bd5435fcccf3cc82c71805eb70dd32362ac93e409841c795c6c0ca83cd134"
+    },
+    "scripts/platform-integration/run.mjs": {
+      "before": [
+        null,
+        "44b2be7ed1b09853c0c48036797c7ebc57b66b182d5900aa3ad0fb8a4bd950fa"
+      ],
+      "after": "c4847192f9377eb4be72935b1657bd8cd94bb41dbe6a4c40113e76370b127ba2"
+    }
+  }
+}

@@ -1,13 +1,31 @@
+import { useLocation } from 'react-router'
+import { destination, rememberArena, rememberPage } from './resume'
+import { problems } from '../arena/problems'
 import { useLayoutEffect,useRef,useState } from 'react'
 import type { ComponentPropsWithoutRef } from 'react'
 import { clampPosition,isPosition,navigationMemory,shouldRestore,windowKey } from './session'
 
 /** Key this component by pathname. Query-only changes (e.g. lesson tabs) retain their existing behavior. */
 export function RouteScroll({path,action}:{path:string;action:string}){
- const [arrival]=useState(()=>({path,action}))
+ const {search,state}=useLocation()
+ useLayoutEffect(()=>{
+   if(path==='/playground'){
+     // The lazy Monaco bundle can take longer than a quick round trip to another page.
+     const params=new URLSearchParams(search)
+     const requested=params.get('problem')
+     if(!params.get('source')&&(requested===null||problems.some(p=>p.id===requested)))rememberArena(requested??'playground',false)
+   }else rememberPage(path,search)
+ },[path,search])
+ const scoped=path==='/playground'||path==='/visualize'
+ const scope=scoped?destination(path,search)?.href??path:path
+ return <WindowPosition key={scope} path={scope} restore={scoped||state?.resume===true||shouldRestore(path,action)}/>
+}
+
+function WindowPosition({path,restore}:{path:string;restore:boolean}){
+ const [arrival]=useState(()=>({path,restore}))
  useLayoutEffect(()=>{
   const memory=navigationMemory(),key=windowKey(arrival.path)
-  const target=shouldRestore(arrival.path,arrival.action)?memory.read(key,{x:0,y:0},isPosition):{x:0,y:0}
+  const target=arrival.restore?memory.read(key,{x:0,y:0},isPosition):{x:0,y:0}
   let last=target,restoring=true,frame=0,timer=0,stable=0,previousHeight=-1
   const started=performance.now()
   const actual=()=>({x:window.scrollX,y:window.scrollY})

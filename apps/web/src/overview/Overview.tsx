@@ -1,3 +1,4 @@
+import { ResumeLink } from '../navigation/ResumeLink'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useLearning } from '../learning-state'
@@ -81,11 +82,11 @@ export function Overview({visualizer}:{visualizer:ReactNode}){
        </div>
        <div className="overview-shortcuts">
          <Link to="/practice" className="overview-shortcut"><Glyph name="practice"/><span>Practice library</span><Glyph name="arrow"/></Link>
-         <Link to="/playground" className="overview-shortcut"><Glyph name="code"/><span>Coding Arena</span><Glyph name="arrow"/></Link>
+         <ResumeLink to="/playground" className="overview-shortcut"><Glyph name="code"/><span>Coding Arena</span><Glyph name="arrow"/></ResumeLink>
        </div>
      </section>
      <section className="overview-lab">
-       <div className="overview-section-heading"><h2>Algorithm Studio</h2><Link to="/visualize" className="textlink">Open studio <Glyph name="chevron"/></Link></div>
+       <div className="overview-section-heading"><h2>Algorithm Studio</h2><ResumeLink to="/visualize" className="textlink">Open studio <Glyph name="chevron"/></ResumeLink></div>
        {visualizer}
      </section>
    </div>

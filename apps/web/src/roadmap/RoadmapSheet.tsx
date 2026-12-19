@@ -1,4 +1,5 @@
-import { Fragment, useMemo, useRef, useState } from 'react'
+import { recordCompleted, scopeFor } from '../learning/storage'
+import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useCatalog } from '../catalog'
 import { modules } from '../curriculum'
@@ -40,16 +41,22 @@ function Meter({done,total}:{done:number;total:number}){
  return <div className="sheet-meter"><progress value={done} max={Math.max(1,total)} aria-label={`${done} of ${total} marked complete`}/><span>{done}/{total}</span></div>
 }
 
+// Keep unsaved notes in this mounted account's memory only, including across Arena visits.
+const openNotes = new WeakMap<object,{key:string;draft:string}>()
 export function RoadmapSheet(){
  const {data,error}=useCatalog()
  const sheet=useMemo(()=>buildSheet(data?.items??[]),[data])
- const {snapshot,store,user}=useWorkspace()
+ const {snapshot,store,user,status}=useWorkspace()
  const {state,storageError}=snapshot
  const [filters,setFilters]=useSessionState('roadmap:filters',defaults,isFilters)
  const [expanded,setExpanded]=useSessionState<Record<string,boolean>>('roadmap:expanded',{},isFlags)
  const [groups,setGroups]=useSessionState<Record<string,boolean>>('roadmap:groups',{},isFlags)
- const [noteKey,setNoteKey]=useState<string|null>(null)
- const [draft,setDraft]=useState('')
+ const [noteKey,setNoteKey]=useState<string|null>(()=>openNotes.get(store)?.key??null)
+ const [draft,setDraft]=useState(()=>openNotes.get(store)?.draft??'')
+ useLayoutEffect(()=>{
+   if(noteKey)openNotes.set(store,{key:noteKey,draft})
+   else openNotes.delete(store)
+ },[noteKey,draft,store])
  const view=useMemo(()=>roadmapView(sheet,filters,state),[sheet,filters,state])
  const {filtered,totals,visible,visibleCount,next}=view
  const percent=totals.total?100*totals.done/totals.total:0
@@ -58,7 +65,13 @@ export function RoadmapSheet(){
    setFilters(f=>({...f,[field]:value}));setExpanded({});setGroups({})
  }
  function clearFilters(){setFilters(defaults);setExpanded({});setGroups({})}
- function changeRow(rowKey:string,patch:RowState){store.change(rowKey,patch)}
+ const problemByRow=useMemo(()=>new Map(sheet.flatMap(m=>m.rows.map(r=>[r.key,r.problemId] as const))),[sheet])
+ function changeRow(rowKey:string,patch:RowState){
+   const wasDone=!!store.getSnapshot().state[rowKey]?.done
+   store.change(rowKey,patch)
+   const id=problemByRow.get(rowKey)
+   if(status!=='loading'&&patch.done===true&&!wasDone&&id&&store.getSnapshot().state[rowKey]?.done)recordCompleted(scopeFor(user?.id??null),id)
+ }
  function expandAll(open:boolean){
    setExpanded(Object.fromEntries(sheet.map(m=>[m.module.slug,open])))
    setGroups(Object.fromEntries(sheet.flatMap(m=>m.groups.map(g=>[`${m.module.slug}/${g.name}`,open]))))

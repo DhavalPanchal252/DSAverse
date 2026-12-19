@@ -92,7 +92,7 @@ test('lesson page consumes authored data and existing state; no HTML injection o
  assert.doesNotMatch(page,/<details[^>]+\bopen\s*[=>]/)
  assert.match(page,/to=\{\x60\/playground\?problem=\$\{problem.id\}\x60\}/)
  const arena=read('apps/web/src/arena/ProblemGuide.tsx')
- assert.match(arena,/onInput\(s.input\)/)
+ assert.match(arena,/onInput\(s\.input,\s*s\.expected\)/)
 })
 function luminance(hex){const parts=hex.slice(1).match(/../g).map(c=>parseInt(c,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return parts[0]*.2126+parts[1]*.7152+parts[2]*.0722}
 test('both code color palettes meet normal-text 4.5:1 contrast against their actual backgrounds',()=>{
