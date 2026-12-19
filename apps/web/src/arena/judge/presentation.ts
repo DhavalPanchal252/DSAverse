@@ -1,4 +1,5 @@
-import {enrollmentReason,sourceError} from './model'
+import {active,enrollmentReason,sourceError,statusLabels} from './model.ts'
+import type {Status} from './model.ts'
 import type {JudgeState} from './store'
 export function judgeIndicator(state:JudgeState,user:string|null,sessionReady:boolean,problem:string){
  if(!sessionReady)return {label:'Session unavailable',tone:'neutral',reason:'Refresh your session before submitting. Your local practice still works.'}
@@ -18,4 +19,21 @@ export function submitBlock(state:JudgeState,user:string|null,sessionReady:boole
  if(state.storageError)return state.storageError
  if(state.pending.length)return 'Resolve the saved submission request first.'
  return enrollmentReason(state.availability,problem,state.availabilityState==='ready')||sourceError(source,state.availability?.limits.sourceBytes)
+}
+
+export const verdictTone=(status:Status)=>status==='accepted'?'success':active(status)?'busy':status==='cancelled'||status==='judge-error'?'neutral':'error'
+
+/** Do not let a cached Accepted badge imply that the judge is currently online. */
+export function submissionConsole(state:JudgeState,user:string|null,sessionReady:boolean,problem:string){
+ const indicator=judgeIndicator(state,user,sessionReady,problem)
+ if(!user||!sessionReady)return indicator
+ if(state.operation==='submit'||state.operation==='retry')return {label:'Sending submission…',tone:'busy'}
+ if(state.operation==='cancel')return {label:'Cancelling…',tone:'busy'}
+ if(state.operation==='more')return {label:'Loading older attempts…',tone:'busy'}
+ if(state.pending.length)return {label:'Recovery pending',tone:'neutral'}
+ if(indicator.tone!=='success')return indicator
+ const selected=state.rows.find(r=>r.id===state.selectedId)
+ if(state.historyState==='error')return {label:selected?'Last known: '+statusLabels[selected.status]:'History unavailable',tone:'neutral'}
+ if(selected)return {label:statusLabels[selected.status],tone:verdictTone(selected.status)}
+ return indicator
 }

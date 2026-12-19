@@ -5,11 +5,11 @@ import {describeFailure,JudgeHttpError} from './client.ts'
 import type {pendingStorage} from './pending.ts'
 export type JudgeState={
  availability:Availability|null;availabilityState:'loading'|'ready'|'error'
- rows:Submission[];historyState:'loading'|'ready'|'error';next:string|null
+ refreshing:boolean;rows:Submission[];historyState:'loading'|'ready'|'error';next:string|null
  selectedId:string;detail:Submission|null;detailState:'idle'|'loading'|'ready'|'error'
  pending:Pending[];storageError:string;operation:''|'submit'|'retry'|'cancel'|'more';message:string;error:string;lastChecked:number|null
 }
-export const emptyJudgeState:JudgeState={availability:null,availabilityState:'loading',rows:[],historyState:'loading',next:null,selectedId:'',detail:null,detailState:'idle',pending:[],storageError:'',operation:'',message:'',error:'',lastChecked:null}
+export const emptyJudgeState:JudgeState={availability:null,availabilityState:'loading',refreshing:false,rows:[],historyState:'loading',next:null,selectedId:'',detail:null,detailState:'idle',pending:[],storageError:'',operation:'',message:'',error:'',lastChecked:null}
 type Options={user:string;problem:string;client:JudgeClient;storage:ReturnType<typeof pendingStorage>;selected?:string;onAuth?:()=>void;now?:()=>number;makeId?:()=>string;lock?:<T>(run:()=>Promise<T>)=>Promise<T>}
 export function createJudgeStore({user,problem,client,storage,selected='',onAuth=()=>{},now=Date.now,makeId=()=>crypto.randomUUID(),lock=run=>run()}:Options){
  let state:JudgeState={...emptyJudgeState,selectedId:uuid(selected)?selected:''}
@@ -42,13 +42,13 @@ export function createJudgeStore({user,problem,client,storage,selected='',onAuth
   try{storage.remove(p);reloadPending()}catch{reloadPending();patch({storageError:'Server receipt confirmed, but the local recovery record could not be cleared.'})}
   patch({message:'Submission received by the judge.',error:''})
  }
- function stopRead(){read?.abort();read=null}
+ function stopRead(){read?.abort();read=null;if(state.refreshing)patch({refreshing:false})}
  function start(){if(live)return;live=true;epoch++;patch({operation:'',availabilityState:'loading'});reloadPending();void refresh()}
  function stop(){live=false;epoch++;stopRead();write?.abort();write=null}
  async function refresh(){
   if(!live||state.operation||read)return
   const turn=epoch,ctrl=new AbortController();read=ctrl
-  reloadPending()
+  patch({refreshing:true});reloadPending()
   try{
    const [available,history]=await Promise.allSettled([client.availability(ctrl.signal),client.history(ctrl.signal)])
    if(!validRead(turn,ctrl))return
@@ -80,7 +80,7 @@ export function createJudgeStore({user,problem,client,storage,selected='',onAuth
      auth(e);patch({detailState:'error'})
     }
    }
-  }finally{if(read===ctrl)read=null}
+  }finally{if(read===ctrl){read=null;if(current(turn))patch({refreshing:false})}}
  }
  function select(id:string){
   if(!uuid(id))return

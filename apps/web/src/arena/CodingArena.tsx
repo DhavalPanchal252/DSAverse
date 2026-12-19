@@ -12,7 +12,10 @@ import './editor'
 import { playground, problems } from './problems'
 import type { Problem } from './problems'
 import { ProblemGuide } from './ProblemGuide'
-import { isText } from '../navigation/session'
+import { isGuideTab } from './guide-tabs'
+import type { GuideTab } from './guide-tabs'
+import { sectionKeys } from './section-keys'
+import { isText, isBoolean, navigationMemory } from '../navigation/session'
 import { rememberArena, returnPage } from '../navigation/resume'
 import { modelPath, prepareModel, rememberEditor } from './editor-memory'
 import { useArenaDocument } from './useArenaDocument'
@@ -57,8 +60,8 @@ import {
 import './arena.css'
 import { useJudge } from './judge/useJudge'
 import { SubmissionPanel } from './judge/SubmissionPanel'
-import { judgeIndicator,submitBlock } from './judge/presentation'
-import { active as activeSubmission,statusLabels as submissionLabels } from './judge/model'
+import { submissionConsole,submitBlock } from './judge/presentation'
+import { active as activeSubmission } from './judge/model'
 
 const isResultIndex = (v: unknown): v is number =>
   typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < 10
@@ -91,6 +94,12 @@ function Workspace({
     'cases',
     (v): v is ConsoleTab => v === 'cases' || v === 'results' || v === 'history' || (!!problem && v === 'submissions'),
   )
+  // Keep the existing selected guide-tab key. Migrate only its old vertical position;
+  // subsequent tabs have independent, account/workspace-scoped scroll memory.
+  const [guideTab,setGuideTab]=useSessionState<GuideTab>(`guide:arena:${id}:tab`,'statement',isGuideTab)
+  const guideMigrationKey=`arena:${storageId}:guide-scroll-v2`
+  const [legacyGuideTab]=useState(()=>navigationMemory().read(guideMigrationKey,false,isBoolean)?null:guideTab)
+  useLayoutEffect(()=>{if(problem)navigationMemory().write(guideMigrationKey,true)},[problem,guideMigrationKey])
   const [selectedResult, setSelectedResult] = useSessionState(`arena:${storageId}:result-index`, 0, isResultIndex)
   const draft = useArenaDocument(
     draftKey(storageId),
@@ -262,9 +271,7 @@ function Workspace({
     }
   }
   const judgeBlocked=problem?submitBlock(judge.state,account.user?.id??null,account.status==='ready',problem.id,draft.value,busy):'Choose a practice problem'
-  const judgeReady=problem?judgeIndicator(judge.state,account.user?.id??null,account.status==='ready',problem.id):null
-  const selectedSubmission=judge.state.rows.find(r=>r.id===judge.state.selectedId)
-  const submitStatus=judge.state.operation==='submit'||judge.state.operation==='retry'?'Sending submission…':selectedSubmission?submissionLabels[selectedSubmission.status]:judgeReady?.label??'Ready'
+  const submitStatus=problem?submissionConsole(judge.state,account.user?.id??null,account.status==='ready',problem.id):{label:'Ready',tone:'neutral'}
   function submitSolution(){
     if(!problem)return
     setTab('submissions')
@@ -337,9 +344,11 @@ function Workspace({
             </div>
             <ArenaGuideLinks problem={problem} />
           </header>
-          <RememberedRegion className="arena-guide-scroll" memoryKey={`arena:${storageId}:guide`}>
+          <RememberedRegion className="arena-guide-scroll" memoryKey={`arena:${storageId}:guide${problem?':'+guideTab:''}`} verticalOnly
+            legacyMemoryKey={problem&&guideTab===legacyGuideTab?`arena:${storageId}:guide`:undefined}
+            role="region" aria-label="Problem guide content" tabIndex={0}>
             {problem ? (
-              <ProblemGuide key={problem.id} problem={problem} onInput={sampleIntoCase} busy={busy} />
+              <ProblemGuide key={problem.id} problem={problem} onInput={sampleIntoCase} busy={busy} selection={{tab:guideTab,setTab:setGuideTab}} />
             ) : (
               <div className="arena-playground-guide">
                 <div className="arena-guide-symbol">
@@ -531,7 +540,7 @@ function Workspace({
           />
           <section className="panel arena-console">
             <header className="arena-console-head">
-              <div className="arena-console-tabs" role="group" aria-label="Console sections">
+              <div className="arena-console-tabs" role="group" aria-label="Console sections" onKeyDown={sectionKeys}>
                 {((problem?['cases','results','history','submissions']:['cases','results','history']) as ConsoleTab[]).map((t) => (
                   <button
                     key={t}
@@ -546,14 +555,15 @@ function Workspace({
                   </button>
                 ))}
               </div>
-              <span className={`arena-console-status ${(tab==='submissions'?!!judge.state.operation||!!selectedSubmission&&activeSubmission(selectedSubmission.status):busy) ? 'is-busy' : ''}`} role="status">
+              <span className={`arena-console-status ${tab==='submissions'?'is-'+submitStatus.tone:busy?'is-busy':''}`} role="status">
                 <i />
-                {tab==='submissions'?submitStatus:status}
+                {tab==='submissions'?submitStatus.label:status}
               </span>
             </header>
             {testState.conflict && <StorageConflict name="cases" document={testState} />}
             <RememberedRegion
               className="arena-console-body"
+              role="region" aria-label={tab==='cases'?'Test cases':tab==='results'?'Run results':tab==='history'?'Local run history':'Server submissions'} tabIndex={0}
               key={tab}
               memoryKey={`arena:${storageId}:${tab}:${tab === 'results' ? (viewed?.id ?? 'error') + ':' + selectedResult : ''}`}
             >
@@ -582,7 +592,7 @@ function Workspace({
                   inputsChanged={inputsChanged}
                 />
               )}
-              {tab === 'submissions'&&problem&&<SubmissionPanel state={judge.state} store={judge.store} user={account.user?.id??null} sessionReady={account.status==='ready'} problem={problem.id} draft={draft.value} busy={busy} onRestore={restoreSubmittedCode}/>}
+              {tab === 'submissions'&&problem&&<SubmissionPanel state={judge.state} store={judge.store} user={account.user?.id??null} sessionReady={account.status==='ready'} problem={problem.id} storageId={storageId} draft={draft.value} busy={busy} onRestore={restoreSubmittedCode} onLocalHistory={()=>setTab('history')}/>}
               {tab === 'history' && (
                 <HistoryPanel
                   history={history.value}

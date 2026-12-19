@@ -65,21 +65,24 @@ function WindowPosition({path,restore}:{path:string;restore:boolean}){
 }
 
 /** Restore independent horizontal and vertical scroll for a list's own overflow container. */
-export function RememberedRegion({memoryKey,open=true,children,...props}:ComponentPropsWithoutRef<'div'>&{memoryKey:string;open?:boolean}){
+export function RememberedRegion({memoryKey,open=true,verticalOnly=false,legacyMemoryKey,children,...props}:ComponentPropsWithoutRef<'div'>&{memoryKey:string;open?:boolean;verticalOnly?:boolean;legacyMemoryKey?:string}){
  const ref=useRef<HTMLDivElement>(null)
  useLayoutEffect(()=>{
   const el=ref.current;if(!el||!open)return
   const memory=navigationMemory(),key='region:'+memoryKey
-  const target=memory.read(key,{x:0,y:0},isPosition)
-  const actual=()=>({x:el.scrollLeft,y:el.scrollTop})
+  const fallback=legacyMemoryKey?memory.read('region:'+legacyMemoryKey,{x:0,y:0},isPosition):{x:0,y:0}
+  const stored=memory.read(key,fallback,isPosition)
+  const target=verticalOnly?{x:0,y:stored.y}:stored
+  const actual=()=>({x:verticalOnly?0:el.scrollLeft,y:el.scrollTop})
   let last=target,timer=0
   const flush=()=>{window.clearTimeout(timer);memory.write(key,last)}
   const position=clampPosition(target,el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight)
   el.scrollLeft=position.x;el.scrollTop=position.y;last=actual()
-  const capture=()=>{if(!el.clientHeight||!el.clientWidth)return;last=actual();window.clearTimeout(timer);timer=window.setTimeout(flush,120)}
+  if(legacyMemoryKey)memory.write(key,last)
+  const capture=()=>{if(!el.clientHeight||!el.clientWidth)return;if(verticalOnly&&el.scrollLeft!==0)el.scrollLeft=0;last=actual();window.clearTimeout(timer);timer=window.setTimeout(flush,120)}
   const hide=()=>{if(el.clientHeight&&el.clientWidth)last=actual();flush()}
   el.addEventListener('scroll',capture,{passive:true});window.addEventListener('pagehide',hide)
   return()=>{el.removeEventListener('scroll',capture);window.removeEventListener('pagehide',hide);flush()}
- },[memoryKey,open])
+ },[memoryKey,open,verticalOnly,legacyMemoryKey])
  return <div {...props} ref={ref}>{children}</div>
 }

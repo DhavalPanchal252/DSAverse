@@ -196,3 +196,28 @@
 #root .arena-result-detail strong,#root .arena-warning {overflow-wrap:anywhere}
 #root .arena-results,#root .arena-result-detail,#root .arena-cases {grid-template-columns:minmax(0,1fr)}
 #root .arena-v2 :is(.arena-case-list,.arena-result-case-list,.arena-case-meta,.arena-case-tools) {min-width:0}
+
+/* 54.6.4 — independent scroll containers, keyboard focus and compact workbench. */
+#root .arena-v2 .arena-guide-scroll {overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+#root .arena-v2 .arena-guide-scroll .problem-guide {width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+#root .arena-v2 :is(.arena-guide-scroll,.arena-console-body,.guide-code,.judge-panel pre):focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
+#root .arena-v2 :is(button,a,summary):focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#root .arena-v2 .arena-console-body {overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+#root .arena-v2 .arena-console-tabs {min-width:0;max-width:100%}
+#root .arena-v2 .arena-console-tabs button {white-space:normal}
+#root .arena-v2 .arena-foot {flex-wrap:wrap}
+#root .arena-v2 .arena-foot>span:first-child {flex-wrap:wrap;overflow-wrap:anywhere}
+#root .arena-v2 .arena-foot>span:last-child {flex:none;margin-left:auto}
+#root .arena-v2 .arena-heading-actions {max-width:100%}
+#root .arena-v2 .arena-editor-actions .btn {min-width:0;white-space:normal}
+#root .arena-v2 .arena-verdict {white-space:normal;overflow-wrap:anywhere}
+@media(max-width:550px){
+ #root .arena-v2 .arena-guide-scroll {overscroll-behavior-y:auto}
+ #root .arena-v2 .arena-console-body {overscroll-behavior-y:auto}
+ #root .arena-v2 .arena-console-tabs {gap:6px;flex:1 1 100%;justify-content:space-between}
+ #root .arena-v2 .arena-console-tabs button {min-height:42px;max-width:100%;padding:6px 3px}
+ #root .arena-v2 .arena-console-status {min-height:23px}
+ #root .arena-v2 .arena-editor-actions .btn {min-height:38px}
+ #root .arena-v2 .arena-icon-btn {min-width:36px;height:36px}
+ #root .arena-v2 .guide-tabs .btn {min-height:38px}
+}

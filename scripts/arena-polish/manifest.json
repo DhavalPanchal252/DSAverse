@@ -1,0 +1,108 @@
+{
+  "version": "54.6.4",
+  "files": {
+    "README_MILESTONE_54_6_4.md": {
+      "before": [
+        null
+      ],
+      "after": "d406b804cb1ab8e2e0bfbb6dea8fef5e28b12c92993284223ded47426b22d382"
+    },
+    "apps/web/src/arena/CodingArena.tsx": {
+      "before": [
+        "a210f018762765c409393a206c714cd8e38a6b84c9ef569c32b53b91705f20a6"
+      ],
+      "after": "03eb79276dc4b9f500fd0e870f87963f9c88ad193b8033c645e728a1f39bfc84"
+    },
+    "apps/web/src/arena/ProblemGuide.tsx": {
+      "before": [
+        "effc0bdc1960242c063cde0035046fccbab8c0bfeba16c1e33d64f53708f6f25"
+      ],
+      "after": "a29f677b66e3e53e0e97b2d87a2def23fa781a1cc7876f2b817d9c0618075519"
+    },
+    "apps/web/src/arena/arena.css": {
+      "before": [
+        "8cdfa67ba7843a2ef467836ce82113f2372ab0f6b0cc71a7f3b05b3d4797f3fc"
+      ],
+      "after": "d89ba34c7237e3f7e4b8c464bcb8d7a85b7e56c16f15e1cc876ff52140be982e"
+    },
+    "apps/web/src/arena/problem-guide.css": {
+      "before": [
+        "df23a084169cd1917008500a322427ef330ee0b38768522f4597263dcb624054"
+      ],
+      "after": "5e218e9bb3ac81c6ca0b4977af2c4ebafc623f2d035d74ada0f96f0dc1e9ffed"
+    },
+    "apps/web/src/arena/editor-memory.ts": {
+      "before": [
+        "21471563193f19b7197b0b558b12d5b9a4a52858bd7fa2b16f7b455c66087833"
+      ],
+      "after": "cb01a1ed1c46d61f010febf1bb8c216865636c08da6cf45c7bb279f9b15de78f"
+    },
+    "apps/web/src/arena/guide-tabs.ts": {
+      "before": [
+        null
+      ],
+      "after": "ab1ad8324b46037bbac8c70d8d753b7ea58628a814ebccb7d03501dcedd12f1f"
+    },
+    "apps/web/src/arena/section-keys.ts": {
+      "before": [
+        null
+      ],
+      "after": "a17820578684e645480cbac2dd45d098cdf9c2be88b7aa3e6e021c374da22099"
+    },
+    "apps/web/src/arena/judge/SubmissionPanel.tsx": {
+      "before": [
+        "b4d337ba0167238e8c7313307f7937fff32c7ad6cfd2b5a24dbc9ed0f6984601"
+      ],
+      "after": "4aff7ef697c451a6c467522e970ae0490525797a26d08cd4899f8131c9e919ef"
+    },
+    "apps/web/src/arena/judge/presentation.ts": {
+      "before": [
+        "996c57f0d51d7a272ab9079d226b4feaddd038486711a0c3983b24f7704d432c"
+      ],
+      "after": "0ef9a46a65de6afa5bfacc0de37c0f7183dcf7de105376044569b4cc53a8e843"
+    },
+    "apps/web/src/arena/judge/store.ts": {
+      "before": [
+        "9c1dbf42fa2737143e5b690edc54f466ef4ed94d09f132b64daccc19848e4be5"
+      ],
+      "after": "a4362c65480ae0540e371c511a2a72bd983cb252aa7c96df5f2b1b677e4585de"
+    },
+    "apps/web/src/arena/judge/submission.css": {
+      "before": [
+        "f3ab8df8e71858121423729111afef0de17c3cfa40b99337ebe3cf07808dcd43"
+      ],
+      "after": "8614b444e777808d6e877b19918392646453e138d095008d6e1d52b42f70c4b9"
+    },
+    "apps/web/src/navigation/ScrollMemory.tsx": {
+      "before": [
+        "a60383257b6884f658b38f9f0ca99b48097bd15e2c89cb6055a5cbd84acb0cba"
+      ],
+      "after": "dbd2910a7560663b2b9426eb7d33afa80d67a8fc778f8b74c87f798c5a0e4088"
+    },
+    "scripts/arena-polish/polish.test.mjs": {
+      "before": [
+        null
+      ],
+      "after": "7cdfd6f351ae5ba8d18f37e8bc62b4014ec8497cf7ff45110fab734a62d7a826"
+    }
+  },
+  "required": {
+    "README_MILESTONE_54_6_3.md": "bfbb78b81df41495e8c41932b05a683ad31100f1f4e1d9a42059bfb169c19868",
+    "apps/api/src/judge/api.ts": "02f73510208ad7622d1e67884c83287454f8529847b52427ba54cc7b57f32c20",
+    "apps/api/migrations/0004_judge_release_sets.sql": "cd4248956d4c5f3495cd9d4c63609b009292e3a18a0f4e9e375c009e86fdc21b",
+    "apps/web/src/arena/judge/client.ts": "8a5bf6b235bb6b83b707d6cb3386d0b5eeb73b262ced223754dfda3ee1fdb716",
+    "apps/web/src/arena/judge/model.ts": "536544a3b9688dbaa0bd577b2297e40b78396686a9372fdd2fa9c793cc3fb0f3",
+    "apps/web/src/arena/judge/pending.ts": "46831a0111f850dd4e0f0cf7cb47596148dca0daeb81c308127b585ef32c6ce1",
+    "apps/web/src/arena/judge/useJudge.ts": "32da4256f660b440f7cb0e456bf39b4dd969ff773d705426238b599008bbfb34",
+    "apps/web/src/arena/arena-model.ts": "711751789c217df35daf128e843109560032ce64a216000a91f81694188d8aad",
+    "apps/web/src/arena/arena-runtime.ts": "9dc9e95dd2a5a06d9bd1d52eccfc7b2ec4a4ce051ec164838c4874817ea7de7e",
+    "apps/web/src/arena/useArenaDocument.ts": "eb9c8d0aa8d9af81ea9348e7564a72aa2e3890e407b4e8a6f2948a96cb5b7700",
+    "apps/web/src/navigation/session.ts": "57b425a33d224ce8d83a174d01ad0ffb9628cb853ea6d957353c5f06368f9cd3",
+    "apps/web/src/navigation/useSessionState.ts": "f65e56003068f9beba166f53726d63a5e2ea5621e813514ce2a615589675949c",
+    "apps/web/src/navigation/RememberedDetails.tsx": "2a25c035df38a8613a78ae05cace6ff577992fdd6d673740f725d63b1ab0f7b9",
+    "apps/web/src/cloud/store.ts": "b9d7f54b47322c63e07aafeaf9653befebf75eae8c0fdf1407ae6b574af556aa",
+    "scripts/submission-experience/submission.test.mjs": "6b0b475e4b812888787770822c0aef96ac62dc7a0cda247cd0b58030d86f73fb",
+    "pnpm-lock.yaml": "fa2070eb9df071657d030c7cd853a99149d679fb1316b340ab7c44ef3360a2a2"
+  },
+  "optional": []
+}

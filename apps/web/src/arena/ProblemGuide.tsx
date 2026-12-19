@@ -8,17 +8,27 @@ import { modules } from '../curriculum'
 import { useSessionState } from '../navigation/useSessionState'
 import { isText,oneOf } from '../navigation/session'
 import { RememberedRegion } from '../navigation/ScrollMemory'
+import { sectionKeys } from './section-keys'
 
-export function ProblemGuide({problem,onInput,busy=false,initialTab='statement'}:{problem:Problem;onInput?:(input:string,expected:string)=>void;busy?:boolean;initialTab?:'statement'|'hints'|'editorial'}){
- const guideKey=`guide:${onInput?'arena':'source'}:${problem.id}`
- const [tab,setTab]=useSessionState(guideKey+':tab',initialTab,oneOf(['statement','hints','editorial'] as const))
+import type { GuideTab } from './guide-tabs'
+import { isGuideTab } from './guide-tabs'
+type GuideProps={problem:Problem;onInput?:(input:string,expected:string)=>void;busy?:boolean;initialTab?:GuideTab;selection?:{tab:GuideTab;setTab:(tab:GuideTab)=>void}}
+export function ProblemGuide(props:GuideProps){
+ const guideKey=`guide:${props.onInput?'arena':'source'}:${props.problem.id}`
+ return props.selection?<GuideContent {...props} guideKey={guideKey} {...props.selection}/>:<LocalGuide {...props} guideKey={guideKey}/>
+}
+function LocalGuide(props:GuideProps&{guideKey:string}){
+ const [tab,setTab]=useSessionState(props.guideKey+':tab',props.initialTab??'statement',isGuideTab)
+ return <GuideContent {...props} tab={tab} setTab={setTab}/>
+}
+function GuideContent({problem,onInput,busy=false,guideKey,tab,setTab}:GuideProps&{guideKey:string;tab:GuideTab;setTab:(tab:GuideTab)=>void}){
  const editorial=editorials[problem.id]
  if(!editorial)return null
  return <section className="problem-guide" aria-label="Problem learning guide">
-  <div className="guide-tabs" role="group" aria-label="Learning sections">{(['statement','hints','editorial'] as const).map(t=><button key={t} type="button" className={`btn ${tab===t?'primary':'secondary'}`} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t==='statement'?'Problem':t==='hints'?'Hints':'Editorial'}</button>)}</div>
+  <div className="guide-tabs" role="group" aria-label="Learning sections" onKeyDown={sectionKeys}>{(['statement','hints','editorial'] as const).map(t=><button key={t} type="button" className={`btn ${tab===t?'primary':'secondary'}`} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t==='statement'?'Problem':t==='hints'?'Hints':'Editorial'}</button>)}</div>
   {tab==='statement'&&<><span className="pill">{problem.level}</span><h2>Problem statement</h2><p>{editorial.statement}</p><h3>Prerequisites</h3><ul>{editorial.prerequisites.map(x=><li key={x}>{x}</li>)}</ul><h3>Input format</h3><p>{editorial.input}</p><h3>Output format</h3><p>{editorial.output}</p><h3>Constraints</h3><p>{editorial.constraints}</p><h3>Examples</h3>{editorial.examples.map((s,i)=><div className="guide-example" key={i}><strong>Example {i+1}</strong><small>Input</small><pre>{s.input.trimEnd()}</pre><small>Output</small><pre>{s.expected}</pre><p>{s.explanation}</p>{onInput&&<button className="btn secondary" disabled={busy} onClick={()=>onInput(s.input,s.expected)}>Use input</button>}</div>)}<p className="muted">Try solving this yourself before opening the editorial. Sample tests are public practice, not official grading.</p></>}
   {tab==='hints'&&<><h2>Progressive hints</h2><p>Reveal only as much help as you need.</p>{editorial.hints.map((h,i)=><RememberedDetails memoryKey={guideKey+':hint:'+i} key={i}><summary>Hint {i+1}</summary><p>{h}</p></RememberedDetails>)}</>}
-  {tab==='editorial'&&<><h2>Editorial</h2>{editorial.approaches.map(a=><article className="guide-approach" key={a.name}><h3>{a.name}</h3><p>{a.idea}</p><ol>{a.steps.map(s=><li key={s}>{s}</li>)}</ol><div className="guide-complexity"><div><small>Time</small><strong>{a.time}</strong></div><div><small>Auxiliary space</small><strong>{a.space}</strong></div></div></article>)}<h3>Dry run</h3><ol>{editorial.dryRun.map(s=><li key={s}>{s.includes("\n")?<><span>{s.slice(0,s.indexOf("\n"))}</span><pre>{s.slice(s.indexOf("\n")+1)}</pre></>:s}</li>)}</ol><h3>Common mistakes</h3><ul>{editorial.mistakes.map(s=><li key={s}>{s}</li>)}</ul>{editorial.sourceCaution&&<div className="guide-example"><h3>Original source notes</h3><p>{editorial.sourceCaution}</p></div>}<RememberedDetails memoryKey={guideKey+':solution'}><summary>Reveal complete C++ solution</summary><pre className="guide-code"><code>{editorial.solution}</code></pre><p className="muted">Auxiliary space excludes storage of the input array unless stated otherwise.</p></RememberedDetails></>}
+  {tab==='editorial'&&<><h2>Editorial</h2>{editorial.approaches.map(a=><article className="guide-approach" key={a.name}><h3>{a.name}</h3><p>{a.idea}</p><ol>{a.steps.map(s=><li key={s}>{s}</li>)}</ol><div className="guide-complexity"><div><small>Time</small><strong>{a.time}</strong></div><div><small>Auxiliary space</small><strong>{a.space}</strong></div></div></article>)}<h3>Dry run</h3><ol>{editorial.dryRun.map(s=><li key={s}>{s.includes("\n")?<><span>{s.slice(0,s.indexOf("\n"))}</span><pre>{s.slice(s.indexOf("\n")+1)}</pre></>:s}</li>)}</ol><h3>Common mistakes</h3><ul>{editorial.mistakes.map(s=><li key={s}>{s}</li>)}</ul>{editorial.sourceCaution&&<div className="guide-example"><h3>Original source notes</h3><p>{editorial.sourceCaution}</p></div>}<RememberedDetails memoryKey={guideKey+':solution'}><summary>Reveal complete C++ solution</summary><pre className="guide-code" tabIndex={0} aria-label="C++ solution code, scroll horizontally for long lines"><code>{editorial.solution}</code></pre><p className="muted">Auxiliary space excludes storage of the input array unless stated otherwise.</p></RememberedDetails></>}
   {!onInput&&<Link className="btn primary" to={`/playground?problem=${problem.id}`}>Attempt this problem →</Link>}
  </section>
 }

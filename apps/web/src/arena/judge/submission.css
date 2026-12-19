@@ -63,3 +63,29 @@
  #root .arena-console-tabs button{font-size:10.5px;padding-left:1px;padding-right:1px}
 }
 @media (prefers-reduced-motion:reduce){#root .judge-pulse{animation:none}}
+
+/* 54.6.4 — keep current availability, recovery and historical verdicts distinct. */
+#root .judge-panel {grid-template-columns:minmax(0,1fr)}
+#root .judge-panel > * {min-width:0;max-width:100%}
+#root .judge-panel .judge-detail-meta {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:7px}
+#root .judge-panel .judge-detail-meta > span {display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+#root .judge-panel .judge-detail-meta strong {font-size:10px;color:var(--muted)}
+#root .judge-panel .judge-detail-meta > span {font-size:11.5px;color:var(--text)}
+#root .judge-panel .judge-detail .arena-verdict {font-size:14px;line-height:1.4;padding:5px 8px}
+#root .judge-panel .judge-detail>header>div {min-width:0}
+#root .judge-panel .judge-detail>header>div .arena-verdict {max-width:100%;width:max-content}
+#root .judge-panel .judge-detail>header p {overflow-wrap:anywhere}
+#root .judge-panel pre {max-width:100%;width:100%;min-width:0;box-sizing:border-box;overscroll-behavior-x:contain}
+#root .judge-status-box {display:grid;gap:5px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);padding:11px;color:var(--muted);font-size:11px}
+#root .judge-status-box strong {color:var(--text);font-size:12px}
+#root .judge-loading-line {height:4px;width:42%;border-radius:4px;background:var(--accent);opacity:.55}
+#root .judge-empty .btn {margin-top:4px}
+#root .arena-console-status.is-success {color:var(--success)}
+#root .arena-console-status.is-success i {background:var(--success)}
+#root .arena-console-status.is-error {color:var(--danger)}
+#root .arena-console-status.is-error i {background:var(--danger)}
+@media(max-width:550px){
+ #root .judge-panel .btn {min-height:36px}
+ #root .judge-history-row {min-height:44px}
+ #root .judge-detail {padding:9px}
+}
