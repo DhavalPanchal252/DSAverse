@@ -1,65 +1,42 @@
-DSAVERSE MILESTONE 54.6.2 — VERIFIED CHECKS
-Date: 2026-12-19
-Baseline: exact installed milestone 54.6.1, using the previous guarded ZIP
-Scope: private release generation/validation, 36 reviewed contracts, release-set
-attestation, multi-problem runner dispatch; no frontend changes
+DSAverse 54.6.3 — verified update
+Baseline: installed Milestone 54.6.2, exact prerequisite hashes.
+Node: 24.24.0
 
-PASS  309 active project regression tests, 0 failed, 0 skipped
-      (293 prior tests + 16 new API/pipeline cases; excludes archived/staged
-      scripts/*/files/* update-payload test copies).
-PASS  Complete external local private release generation: 36 problems, 426 cases
-      in this QA generation. Every expected value recomputed and validated.
-      A subsequent generation produces unique version IDs and fresh randomized
-      inputs. Deliberate fixed boundary cases may be shared; pattern domains
-      are exhaustive and inherently predictable.
-PASS  All 36 enrolled IDs found in the existing 509-problem catalog; all public
-      samples for these contracts agree with the local reference oracles.
-PASS  Independent brute-force tiny-array reference tests and binary search test;
-      representative wrong-solution mutations rejected; signed integer bounds,
-      factorial/Fibonacci exact BigInt results and pattern whitespace verified.
-PASS  Registry schema, key canonicalization, pinning, tamper/corruption checks,
-      invalid contract, duplicate cases, wrong checker, excessive limits;
-      external-directory path restriction, symlink, Unix file permissions,
-      no overwrite and no unexpected files.
-PASS  Private-preview API registration, exact operator registry key, readiness
-      invalidation on rotation, claim filtering, stale/mismatched heartbeat,
-      existing submission history retention, old lease completion,
-      malformed config fail-closed, reduced learner feedback on private failure.
-PASS  Runner validates corpus/key before preflight and dispatches each pinned
-      suite; checks mocked; no learner C++ executed on host.
-PASS  API TypeScript noEmit check, Worker Wrangler deploy --dry-run
-      (no remote deployment).
-PASS  Actual isolated local Wrangler D1 migration sequence, including
-      0004_judge_release_sets.sql; repeat run: No migrations to apply.
-PASS  Migration preservation tests: prior submission ledger unchanged,
-      old heartbeat attestation blank requiring fresh handshake.
-PASS  Bundled Worker/Miniflare D1 smoke in legacy pilot mode AND private-preview
-      mode with locally generated release metadata, using fresh in-memory
-      databases and simulated runner receipts.
-PASS  Web TypeScript, production Vite build and oxlint exit 0.
-      Existing Vite chunk-size warning and Workspace.tsx Fast Refresh
-      lint warning remain unchanged.
-PASS  Frontend src and public assets byte-for-byte identical to 54.6.1.
-      Root package.json and pnpm-lock.yaml unchanged.
-PASS  Private oracles/generator not bundled in Worker; new private release
-      marker not present in frontend JS. Generated corpus is not packaged.
-PASS  Guarded installer check and installation 15 payload files; repeat no-op;
-      modified runner guard rejects overwrite; forced failure verified rollback.
-PASS  ZIP manifest hashes and archive integrity verified.
+PASS 324/324 Node regression tests on a clean baseline installation (0 failures,
+0 skipped). Includes 14 submission client/store tests and judge API tests, plus
+curriculum, navigation, sidebar, compiler, Arena workspace, learning, revision,
+account sync, cloud workspace, runner and private-release tests.
+PASS pnpm build: compiler asset preparation, TypeScript and Vite production bundle.
+PASS pnpm lint: 0 errors; existing Workspace.tsx Fast Refresh warning remains.
+Existing large main/Monaco bundle-size warnings remain; no dependency update.
+PASS Wrangler Worker dry-run bundle (no deployment).
+PASS bundled Worker with fresh Miniflare D1 in public-pilot and private-preview:
+auth, readiness, idempotence, claim/finish, old routes, filtered history and
+request receipt lookup. No existing learner DB was touched.
+PASS HTTP integration using actual account API, real frontend client/store,
+SQLite D1-compatible fixture and simulated runner receipts: lost-ack recovery,
+remount, accepted status, private timing redaction, account isolation.
+PASS React render smoke: availability states, invalid source, private verdict,
+HTML escaping of submitted source, recovery UI.
+PASS Chromium browser with actual built frontend + isolated test API:
+- authenticated submission, queued -> accepted, read-only receipt reconciliation
+  after a lost response, correct selected recovered submission, no duplicate;
+- private wrong-answer result without hidden passed count;
+- reload and Roadmap navigation, durable pending snapshot, explicit same-ID
+  retry, cancellation, draft restore, preserved custom case name/input/output;
+- guest, second account (no prior history), unenrolled problem, 390px viewport
+  with no horizontal document overflow; desktop and mobile screenshot reviewed.
+PASS actual browser C++ compiler: all 3 Array sum public samples passed with
+server judging disabled; local History preserved, no server submissions posted.
+PASS desktop light theme switch and layout overflow check.
+PASS guarded installer preflight, backup, reinstallation/no-op, conflict refusal
+and deliberately forced test failure rollback (all original target bytes restored).
+PASS final 14 installed payload hashes match manifest.
 
-LIMITATIONS / REMAINING RELEASE GATES
-- 36 of 509 problem contracts enrolled; remaining 473 retain existing Arena runs
-  and are not enrolled. Additional independently reviewed contracts and
-  algorithm-specific checker work are follow-on batches.
-- Cases generated from reviewed deterministic reference oracles plus locally
-  randomized inputs. Sample agreement, independent representative checks and
-  mutation tests are not proof of correct execution of every C++ solution.
-- No live Docker/gVisor isolation here (not installed); runner preflight and
-  dispatch tested with mocks. No actual untrusted code execution on host,
-  no public judge activation, no remote migration or deployment.
-- Private-preview remains opt-in/disabled by default, and acceptance is not
-  official completion. Frontend Submit/history UI is a later milestone.
-- Generation/validation works without Docker. Windows filesystem security
-  depends on access controls; POSIX permission checks verified on Linux.
-- Historical browser behavior is preserved by unchanged source and regression
-  tests, not a fresh browser walkthrough.
+Limits: judge receipts were simulated using the authenticated runner API in
+isolated fixtures. No Docker/gVisor learner execution, load test, real OAuth flow,
+production deployment or actual user's live database test was performed. Browser
+checks were in headless Chromium, not a Windows or Safari compatibility matrix.
+Private preview/pilot does not mark official lesson completion. Default judge
+configuration remains disabled; use existing Milestones 54.6.1–54.6.2 to configure
+and verify the isolated runner before activating server judging.

@@ -250,3 +250,31 @@ test('migration 0004 preserves the submission ledger and invalidates only stale 
  assert.equal(db.prepare('SELECT count(*) AS n FROM judge_release_catalog').get().n,0)
  db.close()
 })
+
+test('problem-filtered history and request receipt are account-scoped, read-only and paginated',async()=>{
+ const f=await fixture()
+ const registry=[releaseA,releaseB]
+ f.env.JUDGE_MODE='private-preview';f.env.JUDGE_PRIVATE_REGISTRY_KEY=await registryKey(registry)
+ assert.equal((await f.runner('heartbeat',{runnerId,suites:registry})).status,200)
+ const a=f.payload({problemId:'array-sum'}),b=f.payload({problemId:'binary-search'})
+ const r1=await f.submit(a),r2=await f.submit(b)
+ assert.equal(r1.status,201);assert.equal(r2.status,201)
+ const first=(await f.req('/submissions?problemId=array-sum')).data
+ assert.equal(first.submissions.length,1);assert.equal(first.submissions[0].id,r1.data.submission.id);assert.equal('source' in first.submissions[0],false)
+ const receipt=await f.req('/submissions/request/'+a.requestId)
+ assert.equal(receipt.status,200);assert.equal(receipt.data.submission.source,a.source)
+ assert.equal(receipt.data.submission.id,r1.data.submission.id)
+ assert.equal((await f.req('/submissions/request/'+a.requestId,'GET',undefined,'gh:2')).status,404)
+ assert.equal((await f.req('/submissions/request/'+crypto.randomUUID())).status,404)
+ assert.equal((await f.req('/submissions?problemId=../invalid')).status,400)
+ assert.equal((await f.req('/submissions?problemId=array-sum','GET',undefined,'gh:2')).data.submissions.length,0)
+ const db=f.DB.db,insert=db.prepare("INSERT INTO judge_submissions(id,user_id,request_id,problem_id,suite_version,suite_digest,language,source,source_hash,status,created_at,updated_at,total_cases) VALUES(?,?,?,?,?,?,?,?,?,'cancelled',?,?,?)")
+ for(let i=0;i<25;i++)insert.run(crypto.randomUUID(),'gh:1',crypto.randomUUID(),'array-sum',releaseA.version,releaseA.digest,'cpp20','code','hash',100,100,releaseA.totalCases)
+ const page=(await f.req('/submissions?problemId=array-sum')).data
+ assert.equal(page.submissions.length,20);assert.ok(page.next)
+ const next=(await f.req('/submissions?problemId=array-sum&before='+encodeURIComponent(page.next))).data
+ assert.equal(next.submissions.length,6);assert.equal(next.next,null)
+ assert.equal(new Set([...page.submissions,...next.submissions].map(r=>r.id)).size,26)
+ assert.equal((await f.req('/submissions?problemId=binary-search')).data.submissions.length,1)
+ assert.equal(db.prepare('SELECT count(*) AS n FROM judge_submissions').get().n,27)
+})

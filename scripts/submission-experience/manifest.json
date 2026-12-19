@@ -1,0 +1,108 @@
+{
+  "version": "54.6.3",
+  "files": {
+    "README_MILESTONE_54_6_3.md": {
+      "before": [
+        null
+      ],
+      "after": "bfbb78b81df41495e8c41932b05a683ad31100f1f4e1d9a42059bfb169c19868"
+    },
+    "apps/api/src/judge/api.ts": {
+      "before": [
+        "dc23476c4396551153fc73e8a3bd01857de0d8c593ff739e88c3d718450d13e7"
+      ],
+      "after": "02f73510208ad7622d1e67884c83287454f8529847b52427ba54cc7b57f32c20"
+    },
+    "apps/web/src/arena/CodingArena.tsx": {
+      "before": [
+        "54c9f97f649e18deea6223c0480a9f3d539e748ac0169963b4c9903f4d51521f"
+      ],
+      "after": "a210f018762765c409393a206c714cd8e38a6b84c9ef569c32b53b91705f20a6"
+    },
+    "apps/web/src/arena/judge/SubmissionPanel.tsx": {
+      "before": [
+        null
+      ],
+      "after": "b4d337ba0167238e8c7313307f7937fff32c7ad6cfd2b5a24dbc9ed0f6984601"
+    },
+    "apps/web/src/arena/judge/client.ts": {
+      "before": [
+        null
+      ],
+      "after": "8a5bf6b235bb6b83b707d6cb3386d0b5eeb73b262ced223754dfda3ee1fdb716"
+    },
+    "apps/web/src/arena/judge/model.ts": {
+      "before": [
+        null
+      ],
+      "after": "536544a3b9688dbaa0bd577b2297e40b78396686a9372fdd2fa9c793cc3fb0f3"
+    },
+    "apps/web/src/arena/judge/pending.ts": {
+      "before": [
+        null
+      ],
+      "after": "46831a0111f850dd4e0f0cf7cb47596148dca0daeb81c308127b585ef32c6ce1"
+    },
+    "apps/web/src/arena/judge/presentation.ts": {
+      "before": [
+        null
+      ],
+      "after": "996c57f0d51d7a272ab9079d226b4feaddd038486711a0c3983b24f7704d432c"
+    },
+    "apps/web/src/arena/judge/store.ts": {
+      "before": [
+        null
+      ],
+      "after": "9c1dbf42fa2737143e5b690edc54f466ef4ed94d09f132b64daccc19848e4be5"
+    },
+    "apps/web/src/arena/judge/submission.css": {
+      "before": [
+        null
+      ],
+      "after": "f3ab8df8e71858121423729111afef0de17c3cfa40b99337ebe3cf07808dcd43"
+    },
+    "apps/web/src/arena/judge/useJudge.ts": {
+      "before": [
+        null
+      ],
+      "after": "32da4256f660b440f7cb0e456bf39b4dd969ff773d705426238b599008bbfb34"
+    },
+    "scripts/judge-infrastructure/judge.test.mjs": {
+      "before": [
+        "fc4e1a388fbfc0854dedca4c2af607871c6bc910cff1c820564798b27f722bd7"
+      ],
+      "after": "3e7a6e366ab659084f52c8d4e59edbf5ec93549db659118301ab5249c02c08ae"
+    },
+    "scripts/judge-infrastructure/worker-smoke.mjs": {
+      "before": [
+        "bb866d836dfe4fc0316b03b32494ebe0fbb73dca9e2e26c8e31ef4c1af44984b"
+      ],
+      "after": "2f1e295d290f764eee899584ed6e476b050129286f47bb5b5ab9478b3d171a2a"
+    },
+    "scripts/submission-experience/submission.test.mjs": {
+      "before": [
+        null
+      ],
+      "after": "6b0b475e4b812888787770822c0aef96ac62dc7a0cda247cd0b58030d86f73fb"
+    }
+  },
+  "required": {
+    "README_MILESTONE_54_6_2.md": "e57c7e6b0aa710da0c7c09bac88fbb454104caadb79a7be3bba9a245cf04a8cf",
+    "apps/api/migrations/0001_accounts_progress.sql": "eb04fc487b95261d5ae9637e491bb3862554316577c7aac114ec094899e872a2",
+    "apps/api/migrations/0002_workspace_sync.sql": "8ab5d3560a009a5d0794429f94b4b43bd59e9e1f91b41d6d33c55e5f0ef18f4e",
+    "apps/api/migrations/0003_judge_submissions.sql": "2f322328cafa1ec7205093a73b9bbf3a2d3ad7a76852fd821af5af6f248fde9d",
+    "apps/api/migrations/0004_judge_release_sets.sql": "cd4248956d4c5f3495cd9d4c63609b009292e3a18a0f4e9e375c009e86fdc21b",
+    "apps/api/src/account.ts": "a569d168f1306090d9141a1904d5295524fe27ef8955c9dc6cdd29a3b9515035",
+    "apps/api/src/judge/registry.ts": "1bd48c55440ce685576b9dd6bc1781f1b363cbc968ca2a0ac4bae833f410766b",
+    "apps/api/src/judge/releases.ts": "c1cada6094bb9b83db7e6ea60e4406d2307192307d60f76496685a99d8cb37d1",
+    "apps/judge/runner.mjs": "f76a6d3a98ea58294fbf8b6cc9cfee20be9c066d8375ae2df08f1b905b0685c0",
+    "apps/judge/executor.mjs": "c70e33a224a56188f538ef8c5e591788b53481a8ba8e79e370d5ce396d7299b6",
+    "apps/judge/contracts.mjs": "bd14e971746c558ee059661552c2107629f11608288bf397a4724d40aeda19df",
+    "apps/web/src/cloud/store.ts": "b9d7f54b47322c63e07aafeaf9653befebf75eae8c0fdf1407ae6b574af556aa",
+    "apps/web/src/learning/storage.ts": "b4db2657f9917d061522e1512cb46eb48e3d0b14442930df99cb759bdda85775",
+    "apps/web/src/navigation/session.ts": "57b425a33d224ce8d83a174d01ad0ffb9628cb853ea6d957353c5f06368f9cd3",
+    "scripts/private-suites/private-release.test.mjs": "b86cc5920b6c403c69a4ae2c0f6491ea6aafeb0da81226eb4e7abccabeb53af9",
+    "pnpm-lock.yaml": "fa2070eb9df071657d030c7cd853a99149d679fb1316b340ab7c44ef3360a2a2"
+  },
+  "optional": []
+}

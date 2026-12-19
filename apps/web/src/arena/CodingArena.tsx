@@ -55,10 +55,14 @@ import {
   ResultPanel,
 } from './ArenaPanels'
 import './arena.css'
+import { useJudge } from './judge/useJudge'
+import { SubmissionPanel } from './judge/SubmissionPanel'
+import { judgeIndicator,submitBlock } from './judge/presentation'
+import { active as activeSubmission,statusLabels as submissionLabels } from './judge/model'
 
 const isResultIndex = (v: unknown): v is number =>
   typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < 10
-type ConsoleTab = 'cases' | 'results' | 'history'
+type ConsoleTab = 'cases' | 'results' | 'history' | 'submissions'
 function Workspace({
   id,
   title,
@@ -85,7 +89,7 @@ function Workspace({
   const [tab, setTab] = useSessionState<ConsoleTab>(
     `arena:${storageId}:console`,
     'cases',
-    (v): v is ConsoleTab => v === 'cases' || v === 'results' || v === 'history',
+    (v): v is ConsoleTab => v === 'cases' || v === 'results' || v === 'history' || (!!problem && v === 'submissions'),
   )
   const [selectedResult, setSelectedResult] = useSessionState(`arena:${storageId}:result-index`, 0, isResultIndex)
   const draft = useArenaDocument(
@@ -101,6 +105,7 @@ function Workspace({
     () => readCases(local(), storageId, initialCases(problem, sourcePath)),
     (value) => writeCases(local(), storageId, value),
   )
+  const judge=useJudge(account.user?.id??null,problem?.id??null,account.status==='ready',storageId,account.refresh)
   const [history, setHistory] = useState(() => historyFor(storageId))
   const [runId, setRunId] = useSessionState(`arena:${storageId}:viewed`, '', isText)
   const [error, setError] = useSessionState(`arena:${storageId}:error`, '', isText)
@@ -256,6 +261,18 @@ function Workspace({
       setCopyStatus('Copy unavailable')
     }
   }
+  const judgeBlocked=problem?submitBlock(judge.state,account.user?.id??null,account.status==='ready',problem.id,draft.value,busy):'Choose a practice problem'
+  const judgeReady=problem?judgeIndicator(judge.state,account.user?.id??null,account.status==='ready',problem.id):null
+  const selectedSubmission=judge.state.rows.find(r=>r.id===judge.state.selectedId)
+  const submitStatus=judge.state.operation==='submit'||judge.state.operation==='retry'?'Sending submission…':selectedSubmission?submissionLabels[selectedSubmission.status]:judgeReady?.label??'Ready'
+  function submitSolution(){
+    if(!problem)return
+    setTab('submissions')
+    if(!judgeBlocked)void judge.store?.submit(draft.value)
+  }
+  function restoreSubmittedCode(source:string){
+    if(!busy&&source!==draft.value&&window.confirm('Replace the current draft with this submitted code snapshot? Your test cases and run history will stay unchanged.'))updateDraft(source)
+  }
   const inputsChanged = !!viewed && casesChanged(viewed, testState.value, problem)
   const stale = !!viewed && viewed.source !== draft.value
   const status = error
@@ -352,7 +369,7 @@ function Workspace({
               </div>
             )}
             <p className="arena-guide-disclaimer">
-              Public practice only. No hidden tests or trusted grading.
+              {problem?'Run code and Run samples use public inputs in your browser. Submit uses the configured server judge; preview verdicts do not mark lessons complete.':'Free practice only. Programs run locally in your browser.'}
             </p>
           </RememberedRegion>
         </aside>
@@ -417,7 +434,7 @@ function Workspace({
                 )}
                 <button
                   type="button"
-                  className="btn primary arena-check"
+                  className={`btn ${problem&&!judgeBlocked?'secondary':'primary'} arena-check`}
                   disabled={busy}
                   onClick={() => run(problem ? 'samples' : 'custom-all')}
                   title={
@@ -429,6 +446,12 @@ function Workspace({
                   <ArenaIcon name="check" />
                   {problem ? 'Run samples' : 'Run all'}
                 </button>
+                {problem&&<button type="button" className={`btn ${judgeBlocked?'secondary':'primary'} arena-submit${judgeBlocked?'':' is-ready'}`}
+                  aria-label="Submit solution" title={judgeBlocked??'Submit this exact C++ snapshot to the configured judge'}
+                  disabled={busy||judge.state.operation==='submit'||judge.state.operation==='retry'}
+                  onClick={submitSolution}>
+                  <span className="judge-submit-dot" aria-hidden="true"/>{judge.state.operation==='submit'||judge.state.operation==='retry'?'Sending…':'Submit'}
+                </button>}
               </div>
             </div>
             {showSettings && (
@@ -509,7 +532,7 @@ function Workspace({
           <section className="panel arena-console">
             <header className="arena-console-head">
               <div className="arena-console-tabs" role="group" aria-label="Console sections">
-                {(['cases', 'results', 'history'] as const).map((t) => (
+                {((problem?['cases','results','history','submissions']:['cases','results','history']) as ConsoleTab[]).map((t) => (
                   <button
                     key={t}
                     type="button"
@@ -517,14 +540,15 @@ function Workspace({
                     aria-pressed={tab === t}
                     onClick={() => setTab(t)}
                   >
-                    {t === 'cases' ? 'Test cases' : t === 'results' ? 'Results' : 'History'}
+                    {t === 'cases' ? 'Test cases' : t === 'results' ? 'Results' : t === 'history' ? 'History' : 'Submissions'}
                     {t === 'history' && history.value.length > 0 && <span>{history.value.length}</span>}
+                    {t === 'submissions' && judge.state.rows.some(r=>activeSubmission(r.status)) && <span>{judge.state.rows.filter(r=>activeSubmission(r.status)).length}</span>}
                   </button>
                 ))}
               </div>
-              <span className={`arena-console-status ${busy ? 'is-busy' : ''}`} role="status">
+              <span className={`arena-console-status ${(tab==='submissions'?!!judge.state.operation||!!selectedSubmission&&activeSubmission(selectedSubmission.status):busy) ? 'is-busy' : ''}`} role="status">
                 <i />
-                {status}
+                {tab==='submissions'?submitStatus:status}
               </span>
             </header>
             {testState.conflict && <StorageConflict name="cases" document={testState} />}
@@ -558,6 +582,7 @@ function Workspace({
                   inputsChanged={inputsChanged}
                 />
               )}
+              {tab === 'submissions'&&problem&&<SubmissionPanel state={judge.state} store={judge.store} user={account.user?.id??null} sessionReady={account.status==='ready'} problem={problem.id} draft={draft.value} busy={busy} onRestore={restoreSubmittedCode}/>}
               {tab === 'history' && (
                 <HistoryPanel
                   history={history.value}

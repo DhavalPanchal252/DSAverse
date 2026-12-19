@@ -68,7 +68,14 @@ try{
  assert.equal(detail.status,'wrong-answer')
  if(privateMode){assert.equal(detail.verification,'private-preview');assert.equal(detail.passedCases,null);assert.equal(detail.timeMs,null);assert.equal(JSON.stringify(detail).includes(release.digest),false)}
  assert.equal((await req('/api/judge/submissions')).data.submissions.length,1)
+ const filtered=await req('/api/judge/submissions?problemId=array-sum')
+ assert.equal(filtered.status,200);assert.equal(filtered.data.submissions.length,1);assert.equal(filtered.data.submissions[0].id,id)
+ assert.equal('source' in filtered.data.submissions[0],false)
+ assert.equal((await req('/api/judge/submissions?problemId=binary-search')).data.submissions.length,0)
+ const found=await req('/api/judge/submissions/request/'+payload.requestId)
+ assert.equal(found.status,200);assert.equal(found.data.submission.id,id);assert.equal(found.data.submission.source,payload.source)
+ assert.equal((await req('/api/judge/submissions/request/'+crypto.randomUUID())).status,404)
  assert.equal((await req('/api/progress')).status,200)
  assert.equal((await req('/api/workspace')).status,200)
- console.log('Worker/D1 smoke passed: existing routes, migration schema, authentication, readiness, idempotence, claim, finish and history.')
+ console.log('Worker/D1 smoke passed: existing routes, migration schema, authentication, readiness, idempotence, claim, finish, filtered history and receipt recovery.')
 }finally{await mf.dispose();if(temporary)await rm(temporary,{recursive:true,force:true})}

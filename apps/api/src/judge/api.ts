@@ -66,9 +66,20 @@ export async function judgeApi(req:Request,db:Database,user:string,env:AccountEn
   const before=u.searchParams.get('before')
   let time=Number.MAX_SAFE_INTEGER,id='ffffffff-ffff-ffff-ffff-ffffffffffff'
   if(before!==null){const parts=before.split(':');time=Number(parts[0]);id=parts[1];if(parts.length!==2||!int(time,0,Number.MAX_SAFE_INTEGER)||!uuid(id))return err(json,'Invalid history cursor.',400)}
-  const rows=(await db.prepare('SELECT * FROM judge_submissions WHERE user_id=? AND (created_at<? OR (created_at=? AND id<?)) ORDER BY created_at DESC,id DESC LIMIT 21').bind(user,time,time,id).all<Row>()).results
+  const problem=u.searchParams.get('problemId')
+  if(problem!==null&&!/^[a-z0-9][a-z0-9-]{0,127}$/.test(problem))return err(json,'Invalid problem filter.',400)
+  const rows=(await (problem===null
+   ?db.prepare('SELECT * FROM judge_submissions WHERE user_id=? AND (created_at<? OR (created_at=? AND id<?)) ORDER BY created_at DESC,id DESC LIMIT 21').bind(user,time,time,id)
+   :db.prepare('SELECT * FROM judge_submissions WHERE user_id=? AND problem_id=? AND (created_at<? OR (created_at=? AND id<?)) ORDER BY created_at DESC,id DESC LIMIT 21').bind(user,problem,time,time,id)).all<Row>()).results
   const page=rows.slice(0,20),last=page.at(-1)
   return json({submissions:page.map(r=>view(r)),next:rows.length>20&&last?last.created_at+':'+last.id:null})
+ }
+ // Read-only reconciliation of a lost POST acknowledgement. Never creates a new submission.
+ const requestMatch=path.match(/^\/api\/judge\/submissions\/request\/([^/]+)$/)
+ if(requestMatch&&method==='GET'&&uuid(requestMatch[1])){
+  if(on)await sweep(db,now)
+  const row=await db.prepare('SELECT * FROM judge_submissions WHERE user_id=? AND request_id=?').bind(user,requestMatch[1]).first<Row>()
+  return row?json({submission:view(row,true)}):err(json,'Submission receipt not found.',404)
  }
  const match=path.match(/^\/api\/judge\/submissions\/([^/]+)(\/cancel)?$/)
  if(!match||!uuid(match[1]))return err(json,'Route not found.',404)
