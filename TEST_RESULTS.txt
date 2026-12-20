@@ -1,32 +1,25 @@
-DSAverse 54.7.1 — validation on an exact installed 54.6.4 baseline
-Node 24.24.0 / Vite 8.4.2 / Chromium / same locked dependency set
+DSAverse 54.6.5 (applied after 54.7.1)
+Validation environment: Node 24.24.0, Vite 8.4.2, Wrangler 4.173.1; exact installed 54.7.1 baseline.
 
-PASS 340/340 Node regression tests across 57 test files (including five added).
-PASS TypeScript project build.
-PASS Vite production build with real browser compiler assets prepared.
-PASS asset audit: initial JS 559221 raw bytes / 153592 gzip bytes;
-     initial CSS 130586 raw bytes / 22882 gzip bytes.
-     Baseline initial JS 3367915 raw bytes / 670321 gzip bytes.
-PASS oxlint with zero errors; one pre-existing React fast-refresh warning
-     in account/Workspace.tsx.
-PASS Chromium on actual production preview:
- - Overview, Roadmap, Progress, Algorithm Studio without full lesson/editor/worker requests.
- - Lazy lesson and reviewed Solution approaches; Roadmap filter/bookmark and Practice filter resume.
- - 5.2-second delayed Practice lazy module restored remembered window position.
- - Blocked lesson chunk: interactive workspace shell, persisted filter, manual reload recovery.
- - Editorial overflow confinement and remembered per-tab scroll; keyboard tabs.
- - Exact editor backward selection, cursor, horizontal/vertical scroll and draft after
-   Roadmap navigation and reload; viewport widths 1280/768/390/320 and light theme.
- - Actual browser C++ compiler passed all three public samples; no server submission when disabled.
- - Authenticated local API fixture: queued->accepted polling, lost acknowledgement recovery,
-   private failure count redaction, navigation/reload, retry/cancel, drafts/custom cases,
-   account isolation, guest/unenrolled access and narrow viewport.
-PASS installer --check, normal installation with 340 test passes, repeat check no-op,
-     local edited-file guard, forced unrelated regression failure rolls back all 16
-     destinations and preserves unrelated local edit.
-PASS no migration, dependency lockfile, or API change.
+PASS 346/346 automated regression tests on clean installer run (58 files).
+PASS test-only Docker metadata checks: invalid runtime/config/cgroup limits prevented start and required cleanup.
+PASS known C++ smoke source syntax validation (intentional compile-error rejected). No C++ program executed on host.
+PASS unchanged frontend TypeScript, Vite production build, initial bundle performance audit.
+PASS lint with zero errors; existing React fast-refresh warning in Workspace.tsx remains.
+PASS Wrangler Worker bundle dry run (no deployment, no real D1 data accessed).
+PASS bundled Worker / disposable SQLite / real loopback HTTP / real runner workflow with SIMULATED executor outcomes:
+  accepted Array sum and Binary search, WA, CE, RE, TLE, output-limit, memory-limit;
+  idempotent request replay, private receipt redaction, cancel during claim, late receipt safety,
+  post-cancel recovery, own/account history isolation, progress/workspace API health.
+PASS live CLI fails before starting sandbox or API when explicit acknowledgement or Docker CLI missing.
+PASS exact baseline check, clean install, recheck no-op, edited-file guard; 11 payload hashes verified.
+PASS frontend, API, migrations and storage formats unchanged.
 
-Limits: local Chromium and local SQLite-backed API fixture, not a deployed D1 service.
-Private judge receipts used the fixture; real external sandbox/gVisor execution was not
-activated or tested. Vite still reports sizes of large lazy chunks. No claim of
-network timing or actual production benchmark. This is a verified incremental update.
+Important limitations:
+- No Docker or gVisor executable/socket was available in the execution workspace. Actual live sandbox probing and resource enforcement are PENDING, not passed.
+- Cloud emulator attempt was stopped after an unexpected external-connection risk was identified. The safer local HTTP + SQLite fixture was used; it is not a real deployed Cloudflare D1 integration test.
+- Initial concurrent regression run encountered one timing-sensitive, unchanged cloud sync test failure (345/346); clean installer rerun passed all 346. No cloud implementation/test change or assertion weakening.
+- The Linux live verification is strict and may refuse unsupported runtime/cgroup/inspection details or a memory failure not classified by the engine as OOM. Do not bypass this check.
+- No judge activation, production credentials, learner data, private generated corpus or production deployment included.
+
+PASS deliberate failing-test rollback restored/removed all 11 payload destinations, preserved unrelated local edit.

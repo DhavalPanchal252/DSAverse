@@ -1,0 +1,82 @@
+{
+  "version": "54.6.5",
+  "files": {
+    "README_MILESTONE_54_6_5.md": {
+      "before": [
+        null
+      ],
+      "after": "087bd1a5d3849ca231a03ec8d16ac27b43e418d0637f67daa507a6fd722aadda"
+    },
+    "apps/judge/executor.mjs": {
+      "before": [
+        "c70e33a224a56188f538ef8c5e591788b53481a8ba8e79e370d5ce396d7299b6"
+      ],
+      "after": "fe0ae08b15f6a4460a86b44589dc8b6db971d1ed959c1c1410ee96aa5168f38f"
+    },
+    "apps/judge/sandbox-policy.mjs": {
+      "before": [
+        null
+      ],
+      "after": "220f5825872136af9186f922de0df9f574af7adfa2189421d219c8b2f9f9b1d8"
+    },
+    "scripts/judge-infrastructure/runner.test.mjs": {
+      "before": [
+        "cebf1c50be46fe8c37408df44266f1f5ef8c276211cabb092f239055626a0d4b"
+      ],
+      "after": "2ddff9df84402846f33cb8bc8509483535750ea03158dccd0f864fc3955b8116"
+    },
+    "scripts/judge-live/docker-fixture.mjs": {
+      "before": [
+        null
+      ],
+      "after": "040d6719a85ecd11e4384cd8727f2ebd8cd311c7040a05facfa25243e27d3d3c"
+    },
+    "scripts/judge-live/probes.mjs": {
+      "before": [
+        null
+      ],
+      "after": "a03938cc20f66ee50ca929d7c8fe8d4b09b881febf9f7d6769e06bccfb9e1b21"
+    },
+    "scripts/judge-live/local-api.mjs": {
+      "before": [
+        null
+      ],
+      "after": "04a6959f0f0af5ba6f3a1ccd358a6f02a6d29fec1944329dc6e2e5ccce0bd683"
+    },
+    "scripts/judge-live/live-suite.mjs": {
+      "before": [
+        null
+      ],
+      "after": "25573bde2d25f26d12f2202e4e64a32f21559be18e1dd0e4d6817cba2036c67f"
+    },
+    "scripts/judge-live/live-verify.mjs": {
+      "before": [
+        null
+      ],
+      "after": "63b8324c0e426a7a161fabe6305f4208548ece3e4707ac75568a7b7c61186b06"
+    },
+    "scripts/judge-live/simulation-smoke.mjs": {
+      "before": [
+        null
+      ],
+      "after": "eefd2972de66d2b446f32f93688dd58e3bd6d67f760a2d2fce09b8011bb9150b"
+    },
+    "scripts/judge-live/live.test.mjs": {
+      "before": [
+        null
+      ],
+      "after": "ef782a51ce39b63e877fc0752505852b5384f87c8859ea5f896a98208b4d242f"
+    }
+  },
+  "required": {
+    "README_MILESTONE_54_7_1.md": "78bfcf435df60b932b989f431ac2fec468507722a7996735c68611f74b0b2425",
+    "apps/judge/runner.mjs": "f76a6d3a98ea58294fbf8b6cc9cfee20be9c066d8375ae2df08f1b905b0685c0",
+    "apps/judge/image/Dockerfile": "4e2eeceeaf34653dd6cdb96c5e6afb3a77a5d743c205c111c7ffe15b4775f10e",
+    "apps/judge/image/compile": "34a61d325b71164f7f6ec6c29ffdc3f1cf0c12c2fe330900fdc8fb0bd3dff1bd",
+    "apps/judge/image/run.py": "d520879b5c9850770ef53aa0bcf6979618699869c5413ee0479748acc91ddbf0",
+    "apps/judge/private-release.mjs": "917ed09947deedf4a47809853e8f77e2b7f41eaa8a832a74dac35c15254ab497",
+    "apps/api/src/judge/api.ts": "02f73510208ad7622d1e67884c83287454f8529847b52427ba54cc7b57f32c20",
+    "apps/api/migrations/0004_judge_release_sets.sql": "cd4248956d4c5f3495cd9d4c63609b009292e3a18a0f4e9e375c009e86fdc21b"
+  },
+  "optional": []
+}

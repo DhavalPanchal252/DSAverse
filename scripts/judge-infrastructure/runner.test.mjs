@@ -8,6 +8,7 @@ import {loadPilot,manifest} from '../../apps/judge/suites.mjs'
 import {makeExecutor,containerArgs,grade} from '../../apps/judge/executor.mjs'
 import {runnerConfig,transport,runRunner} from '../../apps/judge/runner.mjs'
 import {releases} from '../../apps/api/src/judge/releases.ts'
+import {hostInfo,sandboxInspect} from '../judge-live/docker-fixture.mjs'
 const dir=fileURLToPath(new URL('../../apps/judge/fixtures/',import.meta.url)),suite=await loadPilot(dir),image='sha256:'+'a'.repeat(64),name='dsa-judge-12345678-1234-1234-1234-123456789012'
 const job={...manifest(suite),language:'cpp20',source:'trusted test fixture'}
 const ok=(output='')=>({status:'ok',output:Buffer.from(output),timeMs:3})
@@ -44,13 +45,14 @@ test('sandbox argv enforces runtime, limits, no mounts/network/capabilities and 
 const success=(s='')=>({code:0,reason:null,stdout:Buffer.from(s),stderr:Buffer.alloc(0),timeMs:2})
 function mock({runtime='runsc',start=success('binary'),state={Status:'exited',ExitCode:0,OOMKilled:false,Error:''},removeFails=false,missingRuntime=false}={}){
  const calls=[]
+ let kind='compile'
  const command=async(_docker,args,input)=>{
   calls.push({args,input})
   switch(args[0]){
-  case 'info':return success(JSON.stringify(missingRuntime?{}:{runsc:{}}))
+  case 'info':return success(JSON.stringify(missingRuntime?{...hostInfo,Runtimes:{}}:hostInfo))
   case 'image':return success(image)
-  case 'create':return success('id')
-  case 'inspect':return success(args[2].includes('Runtime')?runtime:JSON.stringify(state))
+  case 'create':kind=args.includes('/usr/local/bin/dsa-run')?'run':'compile';return success('id')
+  case 'inspect':{if(args[2].includes('.State'))return success(JSON.stringify(state));const inspected=sandboxInspect(image,kind);inspected.HostConfig.Runtime=runtime;return success(JSON.stringify(inspected))}
   case 'start':return start
   case 'rm':return removeFails?{...success(),code:1}:success()
   case 'ps':return success(removeFails?'leftover':'')
