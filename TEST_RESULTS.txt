@@ -1,54 +1,32 @@
-DSAverse 54.6.4 — Arena UX and Reliability Polish
-Baseline: exact installed 54.6.3; Node 24.24.0.
+DSAverse 54.7.1 — validation on an exact installed 54.6.4 baseline
+Node 24.24.0 / Vite 8.4.2 / Chromium / same locked dependency set
 
-PASS 335/335 automated regression tests, 0 failures/skips, including 11 new
-Arena polish tests and all 324 existing tests. Coverage includes cursor timing,
-backwards selection, scroll clamping, disposal, user-interaction interruption,
-keyboard section controls, availability versus old verdict, recovery, refresh
-cancellation and source disclosure. Prior compiler, curriculum, private judge,
-navigation, progress, cloud/account sync and submission regression tests passed.
+PASS 340/340 Node regression tests across 57 test files (including five added).
+PASS TypeScript project build.
+PASS Vite production build with real browser compiler assets prepared.
+PASS asset audit: initial JS 559221 raw bytes / 153592 gzip bytes;
+     initial CSS 130586 raw bytes / 22882 gzip bytes.
+     Baseline initial JS 3367915 raw bytes / 670321 gzip bytes.
+PASS oxlint with zero errors; one pre-existing React fast-refresh warning
+     in account/Workspace.tsx.
+PASS Chromium on actual production preview:
+ - Overview, Roadmap, Progress, Algorithm Studio without full lesson/editor/worker requests.
+ - Lazy lesson and reviewed Solution approaches; Roadmap filter/bookmark and Practice filter resume.
+ - 5.2-second delayed Practice lazy module restored remembered window position.
+ - Blocked lesson chunk: interactive workspace shell, persisted filter, manual reload recovery.
+ - Editorial overflow confinement and remembered per-tab scroll; keyboard tabs.
+ - Exact editor backward selection, cursor, horizontal/vertical scroll and draft after
+   Roadmap navigation and reload; viewport widths 1280/768/390/320 and light theme.
+ - Actual browser C++ compiler passed all three public samples; no server submission when disabled.
+ - Authenticated local API fixture: queued->accepted polling, lost acknowledgement recovery,
+   private failure count redaction, navigation/reload, retry/cancel, drafts/custom cases,
+   account isolation, guest/unenrolled access and narrow viewport.
+PASS installer --check, normal installation with 340 test passes, repeat check no-op,
+     local edited-file guard, forced unrelated regression failure rolls back all 16
+     destinations and preserves unrelated local edit.
+PASS no migration, dependency lockfile, or API change.
 
-PASS application build steps: compiler asset generation, TypeScript (tsc -b),
-Vite production bundle; oxlint completed with zero errors. The existing
-Workspace.tsx Fast Refresh warning and large bundle warnings remain.
-
-PASS headless Chromium actual built UI (isolated SQLite account/API fixture):
-- Reproduced window-k-distinct-substring from the screenshot. At 1440px the guide
-  clientWidth and scrollWidth were both 406px: no horizontal overflow. The
-  solution code block had its own scrollable width (354px viewport, 517px
-  contents). Scroll at the code block did not move the whole guide horizontally.
-- Problem and Editorial independently preserved vertical scroll; section
-  keyboard Home/End and arrow controls worked.
-- Actual Monaco saved a backward selection with offsets 16245/16243 and
-  scrollTop 1614 / scrollLeft 1026; all four coordinates were identical after
-  Roadmap -> Arena navigation and a browser reload. The draft stayed intact.
-- Keyboard resize and console sections, direct local history navigation,
-  1280px / 768px / 390px / 320px layouts with no document/guide overflow;
-  desktop and mobile dark/light screenshots reviewed. No page errors.
-- Previous 54.6.3 real HTTP submission API regression: queued -> accepted,
-  lost acknowledgement recovered once, private failure counts hidden, retry
-  same ID after reload/navigation, cancel, draft/case preservation, account
-  isolation, guest, unenrolled problem. Submitted source disclosure stayed open
-  when switching console sections.
-- Actual browser C++ compiler passed all 3 Array sum public samples while
-  judge disabled. Local History and server history remained separate; no
-  server submission was posted. Light theme rendered.
-
-PASS guarded installer on fresh exact 54.6.3 baseline: check-only, 14 payload
-file hashes, backup, successful install, no-op reinstall, rejection of modified
-local file (bytes unchanged), and deliberately forced test failure rollback
-(restored originals, removed only its added files).
-
-PASS baseline comparison: API files, judge runner, migrations, compiler
-implementation, Arena document/draft persistence, cloud, learning storage and
-package manifests/lockfile unchanged. ZIP contains only intended frontend
-update, regression tests, installer and documentation. No generated compiler
-assets, node_modules, data, credentials, or private release contents included.
-
-Limits: server verdicts were simulated through the authenticated runner API
-in an isolated fixture; no real Docker/gVisor execution, production
-deployment, real OAuth flow, or use of the user's live D1 database was
-performed. Browser testing used headless Chromium, not a full Safari/Firefox/
-Windows matrix. Tab-local navigation state is bounded by the existing storage
-policy; it is not synchronized across devices. Keep judging disabled until
-the separately configured isolated runner and release are verified.
+Limits: local Chromium and local SQLite-backed API fixture, not a deployed D1 service.
+Private judge receipts used the fixture; real external sandbox/gVisor execution was not
+activated or tested. Vite still reports sizes of large lazy chunks. No claim of
+network timing or actual production benchmark. This is a verified incremental update.

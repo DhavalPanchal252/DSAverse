@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node ../../scripts/compiler/prepare.mjs && vite",
-    "build": "node ../../scripts/compiler/prepare.mjs && tsc -b && vite build",
+    "dev": "node ../../scripts/release-performance/generate-index.mjs && node ../../scripts/compiler/prepare.mjs && vite",
+    "build": "node ../../scripts/release-performance/generate-index.mjs && node ../../scripts/compiler/prepare.mjs && tsc -b && vite build && node ../../scripts/release-performance/audit.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "compiler:prepare": "node ../../scripts/compiler/prepare.mjs"

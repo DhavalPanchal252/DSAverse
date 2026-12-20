@@ -1,6 +1,6 @@
 import { modules } from '../curriculum'
 import type { SourceEntry } from '../catalog'
-import { editorials, problems } from '../arena/problems'
+import { problemIndex } from '../arena/problem-index.ts'
 import type { Module } from '../curriculum'
 export type SheetRow = {key:string;module:string;group:string;title:string;level:string|null;source:SourceEntry|null;problemId:string|null}
 export type SheetGroup = {name:string;rows:SheetRow[]}
@@ -18,10 +18,10 @@ function groupFor(e:SourceEntry){
  return 'Problems & examples'
 }
 export function buildSheet(entries:SourceEntry[]):SheetModule[]{
- const known=new Map<string,string>();for(const p of problems){const path=editorials[p.id]?.sourcePath;if(path)known.set(path,p.id)}
- const byId=new Map(problems.map(p=>[p.id,p]));const seenPaths=new Set<string>();const matched=new Set<string>();const rows:SheetRow[]=[]
+ const known=new Map<string,string>();for(const p of problemIndex){const path=p.sourcePath;if(path)known.set(path,p.id)}
+ const byId=new Map(problemIndex.map(p=>[p.id,p]));const seenPaths=new Set<string>();const matched=new Set<string>();const rows:SheetRow[]=[]
  for(const e of [...entries].sort((a,b)=>collator.compare(a.path,b.path))){if(seenPaths.has(e.path)||!modules.some(m=>m.slug===e.module))continue;seenPaths.add(e.path);const p=byId.get(known.get(e.path)??'');if(p)matched.add(p.id);rows.push({key:`source:${e.path}`,module:e.module,group:groupFor(e),title:p?.title??e.title,level:p?.level??null,source:e,problemId:p?.id??null})}
- for(const p of problems){const ed=editorials[p.id];if(!ed||matched.has(p.id))continue;rows.push({key:ed.sourcePath?`source:${ed.sourcePath}`:`problem:${p.id}`,module:ed.module,group:ed.sourcePath?'Curated lessons':'Additional practice',title:p.title,level:p.level,source:null,problemId:p.id})}
+ for(const p of problemIndex){if(matched.has(p.id))continue;rows.push({key:p.sourcePath?`source:${p.sourcePath}`:`problem:${p.id}`,module:p.module,group:p.sourcePath?'Curated lessons':'Additional practice',title:p.title,level:p.level,source:null,problemId:p.id})}
  return modules.map(module=>{const items=rows.filter(r=>r.module===module.slug);const groups=new Map<string,SheetRow[]>();for(const row of items){const g=groups.get(row.group)??[];g.push(row);groups.set(row.group,g)}return {module,rows:items,groups:[...groups].map(([name,rows])=>({name,rows}))}})
 }
 export function matches(row:SheetRow,module:Module,filters:Filters,state:SheetState){

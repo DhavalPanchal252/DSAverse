@@ -1,6 +1,6 @@
 import { MAX_INPUT, MAX_SOURCE, MAX_OUTPUT, jobValidationError } from './protocol.ts'
 import type { Execution, Job } from './protocol.ts'
-import { matchesProblemOutput } from './problems.ts'
+import { matchesProblemOutput } from './output.ts'
 import type { Problem } from './problems.ts'
 
 export const MAX_CASES = 10,

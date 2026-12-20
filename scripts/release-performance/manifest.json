@@ -1,0 +1,105 @@
+{
+  "version": "54.7.1",
+  "files": {
+    "README_MILESTONE_54_7_1.md": {
+      "before": [
+        null
+      ],
+      "after": "78bfcf435df60b932b989f431ac2fec468507722a7996735c68611f74b0b2425"
+    },
+    "apps/web/package.json": {
+      "before": [
+        "416252d4762c1726cb578862a86f7bc9470f171dbbcf0f777148bd8d871fd630"
+      ],
+      "after": "7f031d404495ef1dd61ffb42195d9b358e559fcf33f6e1269fe5f419a9472b3d"
+    },
+    "apps/web/vite.config.ts": {
+      "before": [
+        "ee4b1eff8696e5fda5e5ee35298d54a4f9d4d0c4e16d94be1d9a43ae42ff9ba5"
+      ],
+      "after": "32b3564b067449dc533d6a4b66c060ebf905ff413136c7693f681df7059d8100"
+    },
+    "apps/web/src/App.tsx": {
+      "before": [
+        "f1340e7965c6bc36d448c558e0c1fdb0ca926366bd66638f2602431cc7698a5b"
+      ],
+      "after": "42b646dde89781c6570e6a8aa7a33e15d047fbb50fe9fc1f9b5fb858a7e215af"
+    },
+    "apps/web/src/arena/problems.ts": {
+      "before": [
+        "c80307f66f8e11b2c21dcf24cbfa76cf60ff6d3afa8c670fc94b957f25902f55"
+      ],
+      "after": "31bb6625f1123d58cb5f5c9f442a996b31adc2ea0aba9889dacf52db278116b0"
+    },
+    "apps/web/src/arena/problem-index.ts": {
+      "before": [
+        null
+      ],
+      "after": "d688eb8b8c05ce037fbb7b534491d8ff75b3c8a5df6f1b2eb0208e4f5d3f03f1"
+    },
+    "apps/web/src/arena/output.ts": {
+      "before": [
+        null
+      ],
+      "after": "9ab68d65d3ad337b0e671302eb375d9a2fe81aa965d163a9cc2452e6bba4d10d"
+    },
+    "apps/web/src/arena/arena-model.ts": {
+      "before": [
+        "711751789c217df35daf128e843109560032ce64a216000a91f81694188d8aad"
+      ],
+      "after": "3ae37b40cd8a5a45282dc1239aac1a01d539655b75716189b73251019cb5591a"
+    },
+    "apps/web/src/roadmap/model.ts": {
+      "before": [
+        "64df31429f635d4fe6d4881a2b69e3b68fcc68da77dfd0d457dc077fe9ed4caf"
+      ],
+      "after": "4bcc5c5ad5bff6b95ed012a66fe1547ffbf37e4d77f5cd5034b7d1c4a55a7ae6"
+    },
+    "apps/web/src/roadmap/RoadmapSheet.tsx": {
+      "before": [
+        "76629d8ab223582eab1a9347e62a379b171322d568a650d005998647ace74e35"
+      ],
+      "after": "d01b637f07d489f116d792c972a48d7f2e3e4bf24bcc670d17d9e46dfce0f7dd"
+    },
+    "apps/web/src/roadmap/LessonContent.tsx": {
+      "before": [
+        null
+      ],
+      "after": "7f3dc6850532b863a8ab8a0aa46a5de9b4dccaca03ec1ee7b4ad78882fdc250f"
+    },
+    "apps/web/src/navigation/RouteContent.tsx": {
+      "before": [
+        null
+      ],
+      "after": "d58f1784c0c2b5aa41655e8d16e68bff7ad557e0db4f35f44589f725df9785ff"
+    },
+    "apps/web/src/navigation/ScrollMemory.tsx": {
+      "before": [
+        "dbd2910a7560663b2b9426eb7d33afa80d67a8fc778f8b74c87f798c5a0e4088"
+      ],
+      "after": "24981d57381c30f91e88d86c1669f2f8616cc28fb98292d41baec593cb6b5f8b"
+    },
+    "scripts/release-performance/generate-index.mjs": {
+      "before": [
+        null
+      ],
+      "after": "73af41949ca9c9c66349a2dd6c2499b1540bba7b6cfd8639f7d3af9a79a4e0ec"
+    },
+    "scripts/release-performance/audit.mjs": {
+      "before": [
+        null
+      ],
+      "after": "07d00021a73c81cf29eb47db529d8bc9c1e79311d9c8c65f521854af949248ac"
+    },
+    "scripts/release-performance/performance.test.mjs": {
+      "before": [
+        null
+      ],
+      "after": "8c4f9f0edca08ef561a5fbd1327909975c727eddc9222fa3c46789040f6b10c5"
+    }
+  },
+  "required": {
+    "README_MILESTONE_54_6_4.md": "d406b804cb1ab8e2e0bfbb6dea8fef5e28b12c92993284223ded47426b22d382"
+  },
+  "optional": []
+}

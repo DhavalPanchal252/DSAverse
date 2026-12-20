@@ -1,10 +1,10 @@
 import { recordCompleted, scopeFor } from '../learning/storage'
-import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useCatalog } from '../catalog'
 import { modules } from '../curriculum'
-import { editorials, problems } from '../arena/problems'
-import { LessonPage } from './LessonPage'
+import { hasProblem } from '../arena/problem-index'
+import './lesson-page.css'
 import { parseLessonTab } from './lesson-model'
 import { buildSheet } from './model'
 import { useWorkspace } from '../account/Workspace'
@@ -17,6 +17,8 @@ import { useSessionState } from '../navigation/useSessionState'
 import { isFlags,isText,oneOf } from '../navigation/session'
 import { RememberedRegion } from '../navigation/ScrollMemory'
 import './sheet.css'
+
+const LessonPage = lazy(() => import('./LessonContent'))
 
 const defaults:Filters={query:'',module:'all',level:'all',status:'all'}
 function isFilters(value:unknown):value is Filters{
@@ -225,9 +227,7 @@ function Row({row,state,isNext,change,noteOpen,draft,setDraft,openNote,closeNote
 export function RoadmapProblem(){
  const {id}=useParams()
  const [params,setParams]=useSearchParams()
- const p=problems.find(x=>x.id===id)
- const ed=p?editorials[p.id]:undefined
  const tab=parseLessonTab(params.get('tab'))
- if(!p||!ed)return <section className="page"><h1>Lesson not found</h1><Link className="btn secondary" to="/roadmap">Back to roadmap</Link></section>
- return <LessonPage key={p.id} problem={p} editorial={ed} initialTab={tab} initialApproach={params.get('approach')} onTabChange={(next,approach)=>setParams(current=>{const updated=new URLSearchParams(current);if(next==='statement')updated.delete('tab');else updated.set('tab',next);if(approach!==undefined)updated.set('approach',approach);return updated})}/>
+ if(!id||!hasProblem(id))return <section className="page"><h1>Lesson not found</h1><Link className="btn secondary" to="/roadmap">Back to roadmap</Link></section>
+ return <LessonPage key={id} problemId={id} initialTab={tab} initialApproach={params.get('approach')} onTabChange={(next,approach)=>setParams(current=>{const updated=new URLSearchParams(current);if(next==='statement')updated.delete('tab');else updated.set('tab',next);if(approach!==undefined)updated.set('approach',approach);return updated})}/>
 }

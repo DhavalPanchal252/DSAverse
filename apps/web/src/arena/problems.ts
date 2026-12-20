@@ -250,8 +250,6 @@ problems.push(...[
     ]
   }
 ])
-export function normalizeOutput(s:string):string {return s.trim().split(/\s+/).filter(Boolean).join(' ')}
-export function matchesOutput(actual:string,expected:string):boolean {return normalizeOutput(actual)===normalizeOutput(expected)}
 
 export type Editorial = {module:string; sourcePath:string|null; statement:string; input:string; output:string; constraints:string; prerequisites:string[]; examples:{input:string;expected:string;explanation:string}[]; hints:string[]; approaches:{name:string;idea:string;steps:string[];time:string;space:string}[]; dryRun:string[]; mistakes:string[]; solution:string; sourceCaution:string}
 export const editorials: Record<string,Editorial> = {
@@ -3624,9 +3622,6 @@ Object.assign(editorials, {
     "sourceCaution": "The original uses distance from the nearest border. Distance from the center is an equivalent formula."
   }
 })
-export function isPatternProblem(id:string|undefined):boolean { return /^cpp-basics-(09|1[0-9]|2[0-9]|3[01])$/.test(id??'') }
-export function normalizePatternOutput(s:string):string { return s.replace(/\r\n/g,'\n').split('\n').map(line=>line.replace(/[ \t]+$/g,'')).join('\n').replace(/\n+$/,'') }
-export function matchesProblemOutput(actual:string,expected:string,id?:string):boolean {return isPatternProblem(id)?normalizePatternOutput(actual)===normalizePatternOutput(expected):matchesOutput(actual,expected)}
 
 // DSAverse: STL curriculum v1
 problems.push(...[
@@ -44325,3 +44320,6 @@ Object.assign(editorials, {
     "sourceCaution": "Original four-dimensional recursive memoization has large memory and depth. Center-based pair counting uses fixed 100-entry tables and 64-bit modular arithmetic."
   }
 })
+
+// Preserve the public content module API for existing tests and tools.
+export { normalizeOutput, matchesOutput, isPatternProblem, normalizePatternOutput, matchesProblemOutput } from './output.ts'
