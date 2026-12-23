@@ -23,6 +23,11 @@ export function transport(cfg,fetcher=fetch){
   return response.json()
  }
 }
+// Jitter spreads independent hosts; bounded waits keep new submissions responsive.
+export function idlePollMs(emptyClaims,random=Math.random){
+ const base=Math.min(16000,1000*2**Math.min(4,Math.max(1,emptyClaims)))
+ return Math.floor(base*(0.75+0.5*random()))
+}
 export async function runRunner(cfg,{executor=makeExecutor(cfg),send=transport(cfg),stop=()=>false}={}){
  const runnerId=cfg.runnerId
  let suites,registry
@@ -34,14 +39,15 @@ export async function runRunner(cfg,{executor=makeExecutor(cfg),send=transport(c
  await executor.preflight()
  const heartbeat=()=>send('heartbeat',{runnerId,suites:registry})
  await heartbeat()
- let pending=false,failed=false
+ let pending=false,failed=false,emptyClaims=0
  const interval=setInterval(async()=>{if(pending||!executor.healthy())return;pending=true;try{await heartbeat();failed=false}catch{failed=true}finally{pending=false}},15000)
  try{
   while(!stop()&&executor.healthy()){
    try{
     if(failed){await heartbeat();failed=false}
     const {job}=await send('claim',{runnerId})
-    if(!job){await sleep(2000);continue}
+    if(!job){await sleep(idlePollMs(++emptyClaims));continue}
+    emptyClaims=0
     if(!job.leaseId||!job.submissionId||!Number.isSafeInteger(job.leaseUntil))throw Error('Invalid job lease')
     const suite=suites.find(s=>s.problemId===job.problemId&&s.version===job.version&&s.digest===job.digest&&s.cases.length===job.totalCases)
     if(!suite)throw Error('Runner received a job outside its pinned release')
@@ -52,7 +58,7 @@ export async function runRunner(cfg,{executor=makeExecutor(cfg),send=transport(c
      try{await send('finish',payload);break}catch(e){if(e.status===409||e.status===400)break;await sleep(2000)}
     }
     if(!executor.healthy())throw Error('Sandbox cleanup failed')
-   }catch{if(!executor.healthy())break;await sleep(3000)}
+   }catch{if(!executor.healthy())break;await sleep(idlePollMs(++emptyClaims))}
   }
  }finally{clearInterval(interval)}
  if(!executor.healthy())throw Error('Executor unhealthy; inspect host before restarting')

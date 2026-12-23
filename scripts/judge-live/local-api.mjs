@@ -12,7 +12,7 @@ import {buildPrivateRelease,loadPrivateRelease} from '../../apps/judge/private-r
 import {registryKey} from '../../apps/api/src/judge/registry.ts'
 const origin='http://localhost:5173'
 const randomToken=()=>randomBytes(32).toString('base64url')
-const migrations=['0001_accounts_progress.sql','0002_workspace_sync.sql','0003_judge_submissions.sql','0004_judge_release_sets.sql']
+const migrations=['0001_accounts_progress.sql','0002_workspace_sync.sql','0003_judge_submissions.sql','0004_judge_release_sets.sql','0005_judge_capacity.sql']
 export function databaseAdapter(db){
  return {
   prepare(sql){
@@ -30,7 +30,8 @@ export function databaseAdapter(db){
   }
  }
 }
-export async function openLocalApi(bundle){
+export async function openLocalApi(bundle,{accountCount=2,capacityProfile=undefined}={}){
+ if(!Number.isInteger(accountCount)||accountCount<2||accountCount>500||![undefined,'classroom'].includes(capacityProfile))throw Error('Invalid synthetic fixture options')
  const temporary=await mkdtemp(join(tmpdir(),'dsa-live-check-'))
  let db,server,closed=false
  async function close(){
@@ -49,9 +50,9 @@ export async function openLocalApi(bundle){
   db=new DatabaseSync(':memory:')
   db.exec('PRAGMA foreign_keys=ON')
   for(const name of migrations)db.exec(readFileSync(new URL('../../apps/api/migrations/'+name,import.meta.url),'utf8'))
-  const env={DB:databaseAdapter(db),APP_ORIGIN:origin,JUDGE_ENABLED:'true',JUDGE_RUNNER_TOKEN:runnerToken,JUDGE_MODE:'private-preview',JUDGE_PRIVATE_REGISTRY_KEY:key}
+  const env={DB:databaseAdapter(db),APP_ORIGIN:origin,JUDGE_ENABLED:'true',JUDGE_RUNNER_TOKEN:runnerToken,JUDGE_MODE:'private-preview',JUDGE_PRIVATE_REGISTRY_KEY:key,...capacityProfile?{JUDGE_CAPACITY_PROFILE:capacityProfile}:{}}
   const accounts=[]
-  for(const id of ['1','2']){
+  for(const id of Array.from({length:accountCount},(_,i)=>String(i+1))){
    const user='gh:'+id,token=randomToken()
    const hash=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))).toString('base64url')
    db.prepare('INSERT INTO users VALUES(?,?,?,?,?)').run(user,id,'verification'+id,1,1)

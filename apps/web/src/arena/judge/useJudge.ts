@@ -4,6 +4,7 @@ import {createJudgeClient} from './client'
 import {pendingPrefix,pendingStorage} from './pending'
 import {createJudgeStore,emptyJudgeState} from './store'
 import {active,uuid} from './model'
+import {judgePollMs} from './polling'
 const noSubscribe=()=>()=>{}
 const empty=()=>emptyJudgeState
 export function useJudge(user:string|null,problem:string|null,sessionReady:boolean,storageId:string,refreshAccount:()=>Promise<void>){
@@ -19,12 +20,14 @@ export function useJudge(user:string|null,problem:string|null,sessionReady:boole
  useEffect(()=>{
   if(!store||!sessionReady)return
   store.start()
-  let last=Date.now()
-  const refresh=()=>{if(document.visibilityState==='visible'){last=Date.now();void store.refresh()}}
+  let next=Date.now()+judgePollMs(store.getSnapshot())
+  const refresh=()=>{if(document.visibilityState==='visible'){next=Date.now()+judgePollMs(store.getSnapshot());void store.refresh()}}
   const changed=(e:StorageEvent)=>{if(e.key===null||e.key.startsWith(pendingPrefix+user+':'))refresh()}
   const timer=window.setInterval(()=>{
-   const s=store.getSnapshot(),fast=s.pending.length>0||s.rows.some(r=>active(r.status))
-   if(Date.now()-last>=(fast?4000:20000))refresh()
+   const s=store.getSnapshot()
+   // A new submission shouldn't wait for the previous idle interval.
+   if(s.availabilityState!=='error'&&s.historyState!=='error'&&(s.pending.length>0||s.rows.some(r=>active(r.status))))next=Math.min(next,Date.now()+judgePollMs(s))
+   if(Date.now()>=next)refresh()
   },2000)
   window.addEventListener('online',refresh);window.addEventListener('focus',refresh);window.addEventListener('storage',changed)
   document.addEventListener('visibilitychange',refresh)

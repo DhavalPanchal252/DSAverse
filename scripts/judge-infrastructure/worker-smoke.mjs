@@ -15,7 +15,9 @@ const requireApi=createRequire(new URL('../../apps/api/package.json',import.meta
 const requireWrangler=createRequire(requireApi.resolve('wrangler/package.json'))
 const {Miniflare,convertV4MiniflareOptions}=requireWrangler('miniflare')
 const origin='http://localhost:5173',runnerToken=Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64url')
-const privateMode=process.argv[3]==='--private'
+const classroom=process.argv[3]==='--classroom'
+const privateMode=classroom||process.argv[3]==='--private'
+if(process.argv[3]!==undefined&&!privateMode)throw Error('Expected --private or --classroom')
 let temporary
 let releases=pilotReleases,privateBindings={}
 if(privateMode){
@@ -24,13 +26,13 @@ if(privateMode){
  const {problems}=await import('../../apps/web/src/arena/problems.ts')
  await buildPrivateRelease(directory,problems,['array-sum','binary-search'])
  releases=(await loadPrivateRelease(directory)).registry
- privateBindings={JUDGE_MODE:'private-preview',JUDGE_PRIVATE_REGISTRY_KEY:await registryKey(releases)}
+ privateBindings={JUDGE_MODE:'private-preview',JUDGE_PRIVATE_REGISTRY_KEY:await registryKey(releases),...classroom?{JUDGE_CAPACITY_PROFILE:'classroom'}:{}}
 }
 const options={modules:true,script:readFileSync(scriptPath,'utf8'),compatibilityDate:'2026-12-13',d1Databases:{DB:'judge-smoke-only'},d1Persist:false,bindings:{APP_ORIGIN:origin,JUDGE_ENABLED:'true',JUDGE_RUNNER_TOKEN:runnerToken,...privateBindings}}
 const mf=new Miniflare(convertV4MiniflareOptions?convertV4MiniflareOptions(options):options)
 try{
  const db=await mf.getD1Database('DB')
- for(const file of ['0001_accounts_progress.sql','0002_workspace_sync.sql','0003_judge_submissions.sql','0004_judge_release_sets.sql']){
+ for(const file of ['0001_accounts_progress.sql','0002_workspace_sync.sql','0003_judge_submissions.sql','0004_judge_release_sets.sql','0005_judge_capacity.sql']){
   const raw=readFileSync(new URL('../../apps/api/migrations/'+file,import.meta.url),'utf8').replace(/^--.*$/gm,'')
   const triggers=[]
   const rest=raw.replace(/CREATE TRIGGER[\s\S]*?^END;/gm,t=>{triggers.push(t);return ''})
@@ -78,4 +80,46 @@ try{
  assert.equal((await req('/api/progress')).status,200)
  assert.equal((await req('/api/workspace')).status,200)
  console.log('Worker/D1 smoke passed: existing routes, migration schema, authentication, readiness, idempotence, claim, finish, filtered history and receipt recovery.')
+ if(classroom){
+  const synthetic=await Promise.all(Array.from({length:500},async(_,i)=>{
+   const uid='gh:'+(i+2),session=Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64url')
+   const h=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(session))).toString('base64url')
+   return {uid,session,h}
+  }))
+  for(let i=0;i<synthetic.length;i+=25){
+   await db.batch(synthetic.slice(i,i+25).flatMap(({uid,h})=>[
+    db.prepare('INSERT INTO users VALUES(?,?,?,?,?)').bind(uid,uid.slice(3),'synthetic',1,1),
+    db.prepare('INSERT INTO sessions VALUES(?,?,?)').bind(h,uid,Date.now()+600000)
+   ]))
+  }
+  const start=performance.now()
+  const submissions=await Promise.all(synthetic.map(async({uid,session})=>{
+   const response=await mf.dispatchFetch(origin+'/api/judge/submissions',{method:'POST',headers:{Cookie:'dsaverse_session='+session,'X-DSAverse-User':uid,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({...payload,requestId:crypto.randomUUID()})})
+   return {status:response.status,data:await response.json()}
+  }))
+  for(const r of submissions)assert.equal(r.status,201,JSON.stringify(r.data))
+  assert.equal(new Set(submissions.map(r=>r.data.submission.id)).size,500)
+  console.log('MINIFLARE — PASS 500 concurrent synthetic admissions ('+Math.round(performance.now()-start)+' ms local elapsed)')
+  const m=await req('/api/judge/runner/metrics','POST',{},true)
+  assert.equal(m.status,200);assert.equal(m.data.queued,500);assert.equal(m.data.retained,501);assert.equal(m.data.profile,'classroom')
+  // Only synthetic receipts: no Docker or real learner code.
+  const runners=Array.from({length:12},(_,i)=>'smoke-'+i)
+  for(const runnerId of runners)assert.equal((await req('/api/judge/runner/heartbeat','POST',{runnerId,suites:releases},true)).status,200)
+  let completed=0
+  while(completed<500){
+   if(completed%120===0)for(const runnerId of runners)assert.equal((await req('/api/judge/runner/heartbeat','POST',{runnerId,suites:releases},true)).status,200)
+   const results=await Promise.all(runners.map(runnerId=>req('/api/judge/runner/claim','POST',{runnerId},true)))
+   for(const r of results)assert.equal(r.status,200,JSON.stringify(r.data))
+   const jobs=results.map((r,i)=>({job:r.data.job,runnerId:runners[i]})).filter(x=>x.job)
+   assert.ok(jobs.length>0);assert.equal(new Set(jobs.map(x=>x.job.submissionId)).size,jobs.length)
+   const finished=await Promise.all(jobs.map(({job,runnerId})=>req('/api/judge/runner/finish','POST',{runnerId,submissionId:job.submissionId,leaseId:job.leaseId,verdict:'accepted',passedCases:job.totalCases,totalCases:job.totalCases,timeMs:10},true)))
+   for(const r of finished)assert.equal(r.status,200,JSON.stringify(r.data))
+   completed+=jobs.length
+  }
+  const end=(await req('/api/judge/runner/metrics','POST',{},true)).data
+  assert.equal(end.queued,0);assert.equal(end.running,0);assert.equal(end.retained,501)
+  assert.equal(end.recent24h.find(r=>r.status==='accepted').count,500)
+  console.log('MINIFLARE — PASS 500 synthetic terminal verdicts; local D1 emulation only, no remote or live sandbox verification')
+ }
+
 }finally{await mf.dispose();if(temporary)await rm(temporary,{recursive:true,force:true})}

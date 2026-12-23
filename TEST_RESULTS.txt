@@ -1,25 +1,28 @@
-DSAverse 54.6.5 (applied after 54.7.1)
-Validation environment: Node 24.24.0, Vite 8.4.2, Wrangler 4.173.1; exact installed 54.7.1 baseline.
+DSAverse 54.6.7 — Production Judge Scalability & Reliability
+Tested against the exact installed 54.6.5 + 54.7.1 workspace.
+No production deployment, real student account, remote D1, or untrusted Docker execution.
 
-PASS 346/346 automated regression tests on clean installer run (58 files).
-PASS test-only Docker metadata checks: invalid runtime/config/cgroup limits prevented start and required cleanup.
-PASS known C++ smoke source syntax validation (intentional compile-error rejected). No C++ program executed on host.
-PASS unchanged frontend TypeScript, Vite production build, initial bundle performance audit.
-PASS lint with zero errors; existing React fast-refresh warning in Workspace.tsx remains.
-PASS Wrangler Worker bundle dry run (no deployment, no real D1 data accessed).
-PASS bundled Worker / disposable SQLite / real loopback HTTP / real runner workflow with SIMULATED executor outcomes:
-  accepted Array sum and Binary search, WA, CE, RE, TLE, output-limit, memory-limit;
-  idempotent request replay, private receipt redaction, cancel during claim, late receipt safety,
-  post-cancel recovery, own/account history isolation, progress/workspace API health.
-PASS live CLI fails before starting sandbox or API when explicit acknowledgement or Docker CLI missing.
-PASS exact baseline check, clean install, recheck no-op, edited-file guard; 11 payload hashes verified.
-PASS frontend, API, migrations and storage formats unchanged.
+PASS — guarded installer preflight on clean prerequisite
+PASS — installer ran full regression suite: 351 passed, 0 failed
+PASS — installed file SHA-256 hashes, repeat installation no-op
+PASS — unexpected local tracked-file edit rejected without applying changes
+PASS — intentionally failing unrelated regression test triggered rollback; all 15 target paths restored, unrelated edit preserved
+PASS — additive migration 0005 applied with Wrangler to an isolated disposable local D1 database; migrations 0001–0005 complete
+PASS — preservation tests: existing submission, user, session, notes, receipt and workspace rows unmodified after migration; retained counter backfill, insert, duplicate prevention, cascade
+PASS — 300 concurrent synthetic student admissions; 600 queue saturation; overflow rejected; 600 synthetic terminal receipts via 12 virtual runners, with no duplicates
+PASS — 6,000 submissions from 300 synthetic users across 20 simulated rounds: real API handlers, simulated clock/SQLite and verdicts; 7,500 daily quota verified and history retained
+PASS — one live slot per classroom learner, cancellation hold/ack/reclaim/expiry, stale/duplicate receipt rejection, account/token isolation, metadata-only metrics
+PASS — bundled Worker + local HTTP/SQLite 500 concurrent synthetic admissions and 500 synthetic terminal receipts; workspace and progress API preserved
+PASS — bundled Worker + Miniflare/workerd D1 emulation: 500 concurrent synthetic admissions and 500 synthetic terminal receipts; legacy pilot and private release smoke passed
+PASS — 54.6.5 simulated executor regression: accepted, wrong answer, compilation error, runtime error, time/output/memory limits, cancellation/recovery, privacy
+PASS — frontend TypeScript, Vite production build, release performance audit: initial JS gzip 153586 bytes (limit 184320); CSS gzip 22882 bytes (limit 40960)
+PASS — lint exits zero; known existing Fast Refresh warning in src/account/Workspace.tsx:78:17; no new lint errors
+PASS — Wrangler Worker dry-run bundle (120.95 KiB / gzip 30.68 KiB); not deployed
 
-Important limitations:
-- No Docker or gVisor executable/socket was available in the execution workspace. Actual live sandbox probing and resource enforcement are PENDING, not passed.
-- Cloud emulator attempt was stopped after an unexpected external-connection risk was identified. The safer local HTTP + SQLite fixture was used; it is not a real deployed Cloudflare D1 integration test.
-- Initial concurrent regression run encountered one timing-sensitive, unchanged cloud sync test failure (345/346); clean installer rerun passed all 346. No cloud implementation/test change or assertion weakening.
-- The Linux live verification is strict and may refuse unsupported runtime/cgroup/inspection details or a memory failure not classified by the engine as OOM. Do not bypass this check.
-- No judge activation, production credentials, learner data, private generated corpus or production deployment included.
-
-PASS deliberate failing-test rollback restored/removed all 11 payload destinations, preserved unrelated local edit.
+LIMITATIONS / RELEASE GATES
+500-user and 6,000-job tests are local simulations/emulation, not measured cloud or real sandbox throughput.
+Runner remains single-slot per dedicated host. Add distinct verified runners horizontally only after real benchmarking.
+Existing release enrollment is unchanged; 54.6.6 private-suite coverage expansion remains separate.
+No automatic data deletion; bounded retained history and warnings are implemented. Long-term archival/retrieval and real storage/budget checks remain required before sustained usage at full daily load.
+Real isolated Linux Docker/gVisor verification, controlled authorized preview, real Cloudflare D1/load/security testing, and operator review are required before public submission launch.
+The ZIP does not enable judging, buy hosting, or modify production.

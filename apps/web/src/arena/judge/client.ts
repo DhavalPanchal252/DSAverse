@@ -3,7 +3,7 @@ import type {Payload} from './model.ts'
 export class JudgeHttpError extends Error{readonly status:number;constructor(status:number){super('Judge API request failed');this.status=status}}
 export function describeFailure(e:unknown):string{
  if(e instanceof JudgeHttpError){
-  switch(e.status){case 400:return 'The server rejected this request. Check the source and try again.';case 401:case 409:return 'The session changed or the request conflicts with server state. Refresh your account and check the submission.';case 403:return 'The server refused this request.';case 404:return 'No matching submission receipt was found.';case 422:return 'This problem is not enrolled in the current release.';case 429:return 'Submission limit reached. Try again later.';case 503:return 'The judge service is unavailable.'}
+  switch(e.status){case 400:return 'The server rejected this request. Check the source and try again.';case 401:case 409:return 'The session changed or the request conflicts with server state. Refresh your account and check the submission.';case 403:return 'The server refused this request.';case 404:return 'No matching submission receipt was found.';case 422:return 'This problem is not enrolled in the current release.';case 429:return 'Judge queue or submission limit reached. Wait for active work to finish, or contact your instructor if the limit persists.';case 503:return 'The judge service is unavailable.'}
  }
  return 'Could not confirm the server response. Check your connection and try again.'
 }

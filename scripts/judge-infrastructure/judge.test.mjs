@@ -8,7 +8,7 @@ const {accountApi}=await import('../../apps/api/src/account.ts')
 const {releases,limits}=await import('../../apps/api/src/judge/releases.ts')
 const origin='http://localhost:5173',base='/api/judge',token='a'.repeat(43),runnerId='runner-test'
 class D1{
- constructor(){this.db=new DatabaseSync(':memory:');this.db.exec('PRAGMA foreign_keys=ON;'+['0001_accounts_progress.sql','0002_workspace_sync.sql','0003_judge_submissions.sql','0004_judge_release_sets.sql'].map(f=>readFileSync(new URL('../../apps/api/migrations/'+f,import.meta.url),'utf8')).join('\n'))}
+ constructor(){this.db=new DatabaseSync(':memory:');this.db.exec('PRAGMA foreign_keys=ON;'+['0001_accounts_progress.sql','0002_workspace_sync.sql','0003_judge_submissions.sql','0004_judge_release_sets.sql','0005_judge_capacity.sql'].map(f=>readFileSync(new URL('../../apps/api/migrations/'+f,import.meta.url),'utf8')).join('\n'))}
  prepare(query){const db=this.db;return new class{params=[];bind(...v){this.params=v;return this}async first(){return db.prepare(query).get(...this.params)??null}async all(){return {results:db.prepare(query).all(...this.params)}}async run(){return db.prepare(query).run(...this.params)}}}
  async batch(stmts){this.db.exec('BEGIN');try{const out=[];for(const stmt of stmts)out.push(await stmt.run());this.db.exec('COMMIT');return out}catch(e){this.db.exec('ROLLBACK');throw e}}
 }
