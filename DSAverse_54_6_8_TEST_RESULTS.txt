@@ -1,0 +1,12 @@
+54.6.8 QA — local Linux, Node v24.24.0 (Windows/Node 22 local installation remains to be verified by the owner).
+Baseline: GitHub master 6f2748e0aac7220f1557d51456dc51e4f69dc774; exact verified Git blob matches for seven core files. Local tested 54.6.6 R1 prerequisite, 106 enrolled private contracts.
+PASS: final guarded install and full regression suite, 369/369 tests, 0 failures, idempotent repeat.
+PASS: 9 new operations tests including separate bearer credentials, restricted route and payload, no identity/source leakage, read-only review and age boundaries, fresh/stale runner state, expired/exhausted/retryable/held/anomalous leases, bounded opt-in repair preserving live/retryable/terminal records, stale receipt rejection, atomic failure rollback, sparse/review index plans, no-index behavior, CLI schema and size constraints.
+PASS: 120,000 synthetic retained records, 6,000 recent; exact retained counter and review counts, pressure and headroom, no history deletion.
+PASS: fresh local Wrangler application of all six migrations and no pending migration afterwards, disposable persistence target only.
+PASS: Miniflare Worker/D1 operator integration, new migration, readiness, aggregate review, opt-in repair and idempotence, preserved source, request IDs, original creation time, learning notes and retained count (five synthetic records).
+PASS: existing Miniflare classroom flow with full 106-problem pinned registry, 500 concurrent admissions, 500 synthetic terminal verdicts, expanded contracts and receipt redaction.
+PASS: Worker dry-run bundling (no deploy).
+PASS: frontend TypeScript/Vite production build and release performance audit. Lint: existing Workspace.tsx Fast Refresh warning, no errors.
+PASS: hash guards for locally edited files and missing R1; intentional failed regression triggered restoration of all seven changed payload destinations and preserved unrelated edit.
+No student code execution, remote database, live gVisor, live classroom load or actual data archival/purge tested. The new migration creates indexes only and is never applied by the installer. Retention pressure is advisory and existing hard caps remain; no source or submission is deleted, no archive export or automatic capacity reclamation. Operational repair is disabled unless explicitly configured.
