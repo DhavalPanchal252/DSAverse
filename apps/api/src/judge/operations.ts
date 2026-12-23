@@ -1,5 +1,6 @@
 // Operator-only diagnostics and bounded repair. Never exports, deletes or compacts student data.
 import type {AccountEnv,Database} from '../account.ts'
+import {archiveSchema,archivedCapacityReady,receiptFactor} from './archive.ts'
 import {capacity,limits as L,selectedRegistry,validSelection} from './releases.ts'
 type Read=(req:Request,max?:number)=>Promise<unknown>
 type Json=(data:unknown,status?:number)=>Response
@@ -62,7 +63,9 @@ async function repair(db:Database,now:number,limit:number){
 }
 async function snapshot(db:Database,env:AccountEnv,now:number){
  const quota=capacity(env),selection=validSelection(env)?await selectedRegistry(db,env):null
- const judgeEnabled=env.JUDGE_ENABLED==='true'&&!!quota&&!!selection&&secret.test(env.JUDGE_RUNNER_TOKEN??'')
+ const expanded=await archivedCapacityReady(db,env)
+ const archiveReady=env.JUDGE_ARCHIVE_CAPACITY!=='true'||expanded
+ const judgeEnabled=archiveReady&&env.JUDGE_ENABLED==='true'&&!!quota&&!!selection&&secret.test(env.JUDGE_RUNNER_TOKEN??'')
  const rows=(await db.prepare("SELECT status,count(*) AS n FROM judge_submissions WHERE status IN ('queued','running') GROUP BY status").all<{status:string;n:number}>()).results
  const queued=rows.find(r=>r.status==='queued')?.n??0,running=rows.find(r=>r.status==='running')?.n??0
  const oldest=await db.prepare("SELECT min(created_at) AS oldest FROM judge_submissions WHERE status='queued'").first<{oldest:number|null}>()
@@ -77,7 +80,7 @@ async function snapshot(db:Database,env:AccountEnv,now:number){
  const alerts:string[]=[]
  const oldestQueuedMs=oldest?.oldest==null?null:Math.max(0,now-oldest.oldest)
  if(!judgeEnabled)alerts.push('judge-disabled')
- if(!selection||!quota)alerts.push('invalid-judge-configuration')
+ if(!selection||!quota||!archiveReady)alerts.push('invalid-judge-configuration')
  if(judgeEnabled&&!selection?.releases.length)alerts.push('no-enrolled-release')
  if(judgeEnabled&&fresh===0)alerts.push('no-ready-runner')
  if(oldestQueuedMs!==null&&oldestQueuedMs>=120000)alerts.push('queue-delay')
@@ -85,7 +88,7 @@ async function snapshot(db:Database,env:AccountEnv,now:number){
  if(expiry.runningRetryable)alerts.push('retryable-lease')
  if(expiry.leaseAnomalies)alerts.push('lease-anomaly')
  if(recent.some(r=>r.status==='judge-error'&&r.count>0))alerts.push('recent-judge-error')
- const limits=quota?{active:quota.globalActive,daily:quota.globalPerDay,history:quota.globalHistory,perUserHistory:quota.history}:null
+ const limits=quota?{active:quota.globalActive,daily:quota.globalPerDay,history:quota.globalHistory*(expanded?receiptFactor:1),perUserHistory:quota.history*(expanded?receiptFactor:1)}:null
  const headroom=limits?Math.max(0,limits.history-retained.retained):null
  // Snapshot timestamps are observational; concurrent API writes can occur between reads.
  const remainingDays=headroom!==null&&daily>0?Math.floor(headroom/daily):null
@@ -96,18 +99,30 @@ async function snapshot(db:Database,env:AccountEnv,now:number){
   if(remainingDays!==null&&remainingDays<=7)alerts.push('history-runway')
   if(!headroom)alerts.push('history-limit')
  }
+ let sourceCapacity:undefined|{hot:number;archived:number;hotLimit:number;hotHeadroom:number;estimatedHotDays:number|null}
+ if(expanded&&quota){
+  // Read both counters in one query; the normal retained field continues to count receipts.
+  const c=await db.prepare('SELECT retained,archived FROM judge_capacity_totals CROSS JOIN judge_archive_totals WHERE judge_capacity_totals.singleton=1 AND judge_archive_totals.singleton=1').first<{retained:number;archived:number}>()
+  if(!c||!int(c.retained,0,Number.MAX_SAFE_INTEGER)||!int(c.archived,0,c.retained))throw Error('Archive counters unavailable')
+  const hot=c.retained-c.archived,hotHeadroom=Math.max(0,quota.globalHistory-hot),estimatedHotDays=daily>0?Math.floor(hotHeadroom/daily):null
+  sourceCapacity={hot,archived:c.archived,hotLimit:quota.globalHistory,hotHeadroom,estimatedHotDays}
+  if(hot>=quota.globalHistory*0.8)alerts.push('hot-pressure')
+  if(estimatedHotDays!==null&&estimatedHotDays<=7)alerts.push('hot-runway')
+  if(!hotHeadroom)alerts.push('hot-limit')
+ }
  const migrated=await retentionIndex(db)
  if(!migrated)alerts.push('retention-index-missing')
- return {mode:'status',observedAt:now,judgeEnabled,profile:quota?(env.JUDGE_CAPACITY_PROFILE??'pilot'):null,enrolledProblems:selection?.releases.length??0,queued,running,heldCancelled:held,readyRunners:fresh,staleRunners:stale,oldestQueuedMs,retained:retained.retained,daily,recent24h:recent.map(({status,count})=>({status,count})),limits,historyHeadroom:headroom,estimatedFullDays:remainingDays,expiry,retentionIndex:migrated,repairEnabled:env.JUDGE_OPERATIONS_REPAIR==='true',alerts}
+ return {mode:'status',observedAt:now,judgeEnabled,profile:quota?(env.JUDGE_CAPACITY_PROFILE??'pilot'):null,enrolledProblems:selection?.releases.length??0,queued,running,heldCancelled:held,readyRunners:fresh,staleRunners:stale,oldestQueuedMs,retained:retained.retained,daily,recent24h:recent.map(({status,count})=>({status,count})),limits,historyHeadroom:headroom,estimatedFullDays:remainingDays,expiry,retentionIndex:migrated,repairEnabled:env.JUDGE_OPERATIONS_REPAIR==='true',alerts,...sourceCapacity?{sourceCapacity}:{}}
 }
 async function retention(db:Database,env:AccountEnv,now:number,days:number){
  // Explicit full-history review, not part of frequent status polling.
  const cutoff=now-days*DAY
- const eligible=await countWhere(db,reviewWhere,cutoff,cutoff)
+ const eligible=await countWhere(db,reviewWhere+(await archiveSchema(db)?' AND archive_key IS NULL':''),cutoff,cutoff)
  const counts=await db.prepare('SELECT (SELECT count(*) FROM judge_submissions) AS measured,retained AS reported FROM judge_capacity_totals WHERE singleton=1').first<{measured:number;reported:number}>()
  if(!counts||!int(counts.measured,0,Number.MAX_SAFE_INTEGER)||!int(counts.reported,0,Number.MAX_SAFE_INTEGER))throw Error('Capacity migration required')
  const quota=capacity(env)
- const perUser=quota?await db.prepare('SELECT coalesce(max(n),0) AS maxRetained,coalesce(sum(CASE WHEN n>=? THEN 1 ELSE 0 END),0) AS nearLimit,coalesce(sum(CASE WHEN n>=? THEN 1 ELSE 0 END),0) AS atLimit FROM (SELECT count(*) AS n FROM judge_submissions GROUP BY user_id)').bind(Math.ceil(quota.history*0.8),quota.history).first<{maxRetained:number;nearLimit:number;atLimit:number}>():null
+ const receiptLimit=quota?quota.history*(await archivedCapacityReady(db,env)?receiptFactor:1):0
+ const perUser=quota?await db.prepare('SELECT coalesce(max(n),0) AS maxRetained,coalesce(sum(CASE WHEN n>=? THEN 1 ELSE 0 END),0) AS nearLimit,coalesce(sum(CASE WHEN n>=? THEN 1 ELSE 0 END),0) AS atLimit FROM (SELECT count(*) AS n FROM judge_submissions GROUP BY user_id)').bind(Math.ceil(receiptLimit*0.8),receiptLimit).first<{maxRetained:number;nearLimit:number;atLimit:number}>():null
  return {mode:'retention-review',observedAt:now,reviewDays:days,cutoff,eligible,measured:counts.measured,reported:counts.reported,perUser,retention:'preserve-all',deletionEnabled:false}
 }
 export async function operationsApi(req:Request,env:AccountEnv,read:Read,json:Json):Promise<Response>{

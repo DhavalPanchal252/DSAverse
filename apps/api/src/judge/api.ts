@@ -1,9 +1,10 @@
 import type {AccountEnv,Database} from '../account.ts'
+import {receiptSource,archivedCapacityReady,receiptFactor} from './archive.ts'
 import {selectedRegistry,validSelection,limits as L,capacity} from './releases.ts'
 import {registryKey,sameRegistry,privateVersion,validatePrivateRegistry} from './registry.ts'
 type Read=(req:Request,max?:number)=>Promise<unknown>
 type Json=(data:unknown,status?:number)=>Response
-type Row={id:string;request_id:string;problem_id:string;suite_version:string;suite_digest:string;language:string;source:string;source_hash:string;status:string;created_at:number;updated_at:number;attempts:number;runner_id:string|null;lease_id:string|null;lease_until:number|null;finished_lease:string|null;passed_cases:number|null;total_cases:number;time_ms:number|null}
+type Row={id:string;user_id:string;archive_key?:string|null;archived_at?:number|null;request_id:string;problem_id:string;suite_version:string;suite_digest:string;language:string;source:string;source_hash:string;status:string;created_at:number;updated_at:number;attempts:number;runner_id:string|null;lease_id:string|null;lease_until:number|null;finished_lease:string|null;passed_cases:number|null;total_cases:number;time_ms:number|null}
 const verdicts=['accepted','wrong-answer','compile-error','runtime-error','time-limit','memory-limit','output-limit','judge-error']
 const uuid=(x:unknown):x is string=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x)
 const runnerId=(x:unknown):x is string=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(x)
@@ -21,6 +22,7 @@ async function runnerAuth(req:Request,env:AccountEnv){
  return diff===0
 }
 function view(r:Row,detail=false){const isPrivate=privateVersion.test(r.suite_version);return {id:r.id,requestId:r.request_id,problemId:r.problem_id,suiteVersion:r.suite_version,language:r.language,status:r.status,verification:isPrivate?'private-preview':'pilot',createdAt:r.created_at,updatedAt:r.updated_at,passedCases:isPrivate&&r.status!=='accepted'?null:r.passed_cases,totalCases:r.total_cases,timeMs:isPrivate?null:r.time_ms,...detail?{source:r.source}:{}}}
+const detail=async(r:Row,env:AccountEnv)=>view({...r,source:await receiptSource(env,r)},true)
 const err=(json:Json,message:string,status:number)=>json({error:message},status)
 async function body(req:Request,read:Read,max=65536){try{return await read(req,max)}catch{return null}}
 async function sweep(db:Database,now:number,user?:string){
@@ -38,18 +40,21 @@ async function ready(db:Database,now:number,key:string){return !!await db.prepar
 const byId=(db:Database,id:string,user:string)=>db.prepare('SELECT * FROM judge_submissions WHERE id=? AND user_id=?').bind(id,user).first<Row>()
 export async function judgeApi(req:Request,db:Database,user:string,env:AccountEnv,read:Read,json:Json):Promise<Response>{
  const u=new URL(req.url),path=u.pathname,method=req.method,now=Date.now(),on=enabled(env),quota=capacity(env)??L,config=path==='/api/judge/problems'||path==='/api/judge/submissions'&&method==='POST'?await selectedRegistry(db,env):null,releases=config?.releases??[],key=config?.key??''
- if(path==='/api/judge/problems'&&method==='GET')return json({enabled:on,ready:on&&releases.length>0&&await ready(db,now,key),verification:config?.verification??'unconfigured',problems:releases.map(({problemId,version,totalCases})=>({problemId,version,totalCases})),limits:{sourceBytes:L.sourceBytes,activePerUser:L.activePerUser,history:quota.history,perMinute:quota.perMinute,perDay:quota.perDay}})
+ if(path==='/api/judge/problems'&&method==='GET'){const available=on&&(env.JUDGE_ARCHIVE_CAPACITY!=='true'||await archivedCapacityReady(db,env));return json({enabled:available,ready:available&&releases.length>0&&await ready(db,now,key),verification:config?.verification??'unconfigured',problems:releases.map(({problemId,version,totalCases})=>({problemId,version,totalCases})),limits:{sourceBytes:L.sourceBytes,activePerUser:L.activePerUser,history:quota.history,perMinute:quota.perMinute,perDay:quota.perDay}})}
  if(path==='/api/judge/submissions'&&method==='POST'){
   const data=await body(req,read,200000)
   if(!exact(data,['requestId','problemId','language','source'])||!uuid(data.requestId)||typeof data.problemId!=='string'||data.language!=='cpp20'||typeof data.source!=='string'||!data.source.trim()||data.source.includes('\0')||new TextEncoder().encode(data.source).length>L.sourceBytes)return err(json,'Invalid submission payload.',400)
   const digest=await hash(data.source),find=()=>db.prepare('SELECT * FROM judge_submissions WHERE user_id=? AND request_id=?').bind(user,data.requestId as string).first<Row>()
-  const replay=(r:Row)=>r.problem_id===data.problemId&&r.language===data.language&&r.source_hash===digest?json({submission:view(r,true)},200):err(json,'Request ID already used for another submission.',409)
+  const replay=async(r:Row)=>r.problem_id===data.problemId&&r.language===data.language&&r.source_hash===digest?json({submission:await detail(r,env)},200):err(json,'Request ID already used for another submission.',409)
   const old=await find();if(old)return replay(old)
   if(config?.verification==='private-preview'&&!releases.length)return err(json,'No matching private release runner is registered.',503)
   if(!config)return err(json,'Judge release configuration is invalid.',503)
   const release=releases.find(r=>r.problemId===data.problemId)
   if(!release)return err(json,'This problem is not enrolled in the configured judge release.',422)
   if(!on)return err(json,'Judge is disabled.',503)
+  const expanded=env.JUDGE_ARCHIVE_CAPACITY==='true'
+  if(expanded&&!await archivedCapacityReady(db,env))return err(json,'Archive capacity configuration unavailable.',503)
+  const extraLimits=expanded?' AND (SELECT count(*) FROM judge_submissions WHERE user_id=? AND archive_key IS NULL)<? AND (SELECT retained-archived FROM judge_capacity_totals CROSS JOIN judge_archive_totals WHERE judge_capacity_totals.singleton=1 AND judge_archive_totals.singleton=1)<?':''
   await sweep(db,now)
   const id=crypto.randomUUID()
   // All quotas and readiness are part of the same atomic INSERT; no read/check/write race.
@@ -63,9 +68,10 @@ export async function judgeApi(req:Request,db:Database,user:string,env:AccountEn
     AND (SELECT count(*) FROM judge_submissions WHERE user_id=?)<?
     AND (SELECT count(*) FROM judge_submissions WHERE created_at>?)<?
     AND (SELECT retained FROM judge_capacity_totals WHERE singleton=1)<?
-    ON CONFLICT(user_id,request_id) DO NOTHING`).bind(id,user,data.requestId,release.problemId,release.version,release.digest,'cpp20',data.source,digest,now,now,release.totalCases,key,now-L.heartbeatMs,user,quota.activePerUser,quota.globalActive,user,now-60000,quota.perMinute,user,now-86400000,quota.perDay,user,quota.history,now-86400000,quota.globalPerDay,quota.globalHistory).run()
+    ${extraLimits}
+    ON CONFLICT(user_id,request_id) DO NOTHING`).bind(id,user,data.requestId,release.problemId,release.version,release.digest,'cpp20',data.source,digest,now,now,release.totalCases,key,now-L.heartbeatMs,user,quota.activePerUser,quota.globalActive,user,now-60000,quota.perMinute,user,now-86400000,quota.perDay,user,quota.history*(expanded?receiptFactor:1),now-86400000,quota.globalPerDay,quota.globalHistory*(expanded?receiptFactor:1),...expanded?[user,quota.history,quota.globalHistory]:[]).run()
   const row=await find()
-  if(row)return row.id===id?json({submission:view(row,true)},201):replay(row)
+  if(row)return row.id===id?json({submission:await detail(row,env)},201):replay(row)
   if(!await ready(db,now,key))return err(json,'Judge runner is unavailable.',503)
   return err(json,'Submission quota reached (active, rate, or retained history limit). Try later or contact the operator.',429)
  }
@@ -87,7 +93,7 @@ export async function judgeApi(req:Request,db:Database,user:string,env:AccountEn
  if(requestMatch&&method==='GET'&&uuid(requestMatch[1])){
   if(on)await sweep(db,now,user)
   const row=await db.prepare('SELECT * FROM judge_submissions WHERE user_id=? AND request_id=?').bind(user,requestMatch[1]).first<Row>()
-  return row?json({submission:view(row,true)}):err(json,'Submission receipt not found.',404)
+  return row?json({submission:await detail(row,env)}):err(json,'Submission receipt not found.',404)
  }
  const match=path.match(/^\/api\/judge\/submissions\/([^/]+)(\/cancel)?$/)
  if(!match||!uuid(match[1]))return err(json,'Route not found.',404)
@@ -98,9 +104,9 @@ export async function judgeApi(req:Request,db:Database,user:string,env:AccountEn
   const hold=env.JUDGE_CAPACITY_PROFILE==='classroom'?1:0
   await db.prepare("UPDATE judge_submissions SET status='cancelled',updated_at=?,lease_id=CASE WHEN ?=1 AND status='running' THEN lease_id ELSE NULL END,lease_until=CASE WHEN ?=1 AND status='running' THEN lease_until ELSE NULL END,runner_id=CASE WHEN ?=1 AND status='running' THEN runner_id ELSE NULL END WHERE id=? AND user_id=? AND status IN ('queued','running')").bind(now,hold,hold,hold,match[1],user).run()
   const row=await byId(db,match[1],user)
-  return !row?err(json,'Submission not found.',404):row.status==='cancelled'?json({submission:view(row,true)}):err(json,'Submission is already terminal.',409)
+  return !row?err(json,'Submission not found.',404):row.status==='cancelled'?json({submission:await detail(row,env)}):err(json,'Submission is already terminal.',409)
  }
- if(!match[2]&&method==='GET'){const row=await byId(db,match[1],user);return row?json({submission:view(row,true)}):err(json,'Submission not found.',404)}
+ if(!match[2]&&method==='GET'){const row=await byId(db,match[1],user);return row?json({submission:await detail(row,env)}):err(json,'Submission not found.',404)}
  return err(json,'Route not found.',404)
 }
 export async function runnerApi(req:Request,env:AccountEnv,read:Read,json:Json):Promise<Response>{
@@ -133,7 +139,7 @@ export async function runnerApi(req:Request,env:AccountEnv,read:Read,json:Json):
    const retained=await db.prepare("SELECT retained FROM judge_capacity_totals WHERE singleton=1").first<{retained:number}>()
    if(!retained)return err(json,'Judge capacity migration required.',503)
    const queued=counts.results.find(x=>x.status==='queued')?.count??0,running=counts.results.find(x=>x.status==='running')?.count??0
-   return json({profile:env.JUDGE_CAPACITY_PROFILE??'pilot',queued,running,heldCancelled:held?.count??0,oldestQueuedMs:oldest?.oldest==null?null:Math.max(0,now-oldest.oldest),readyRunners:runners?.count??0,retained:retained.retained,recent24h:recent.results,limits:{active:quota.globalActive,daily:quota.globalPerDay,history:quota.globalHistory}})
+   return json({profile:env.JUDGE_CAPACITY_PROFILE??'pilot',queued,running,heldCancelled:held?.count??0,oldestQueuedMs:oldest?.oldest==null?null:Math.max(0,now-oldest.oldest),readyRunners:runners?.count??0,retained:retained.retained,recent24h:recent.results,limits:{active:quota.globalActive,daily:quota.globalPerDay,history:quota.globalHistory*(await archivedCapacityReady(db,env)?receiptFactor:1)}})
   }
   if(path==='/api/judge/runner/claim'){
    if(!exact(data,['runnerId'])||!runnerId(data.runnerId))return err(json,'Invalid runner payload.',400)

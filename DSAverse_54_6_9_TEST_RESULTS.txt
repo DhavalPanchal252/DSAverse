@@ -1,0 +1,28 @@
+DSAverse 54.6.9 verification report
+Baseline: GitHub master 97b1db88211b070a3b2fd33ee0988f2bbef5400f (54.6.8).
+All checks performed on separate test copies, not the user's actual database.
+
+PASS — guarded installation: 379 tests, 379 passed, 0 failed, 0 skipped.
+PASS — 10 new archive regression tests, 9 existing operations tests.
+PASS — add-only migration 0007; local migration replay reports no migrations to apply.
+PASS — bundled Worker on disposable Miniflare D1/R2: encrypted write/readback,
+  owner-only source recovery, tamper failure, duplicates, bounded restore, preserved learning data.
+PASS — existing operations Worker/D1 smoke.
+PASS — on an earlier revision, 500 concurrent synthetic admissions and 500
+  synthetic terminal verdicts in Miniflare, with full private registry. Final
+  guarded suite includes 300/500 concurrent admission and synthetic runner tests.
+  Final extra full-coverage emulator rerun was not certified because the
+  environment blocked a possible outbound Cloudflare connection. No remote verification.
+PASS — frontend TypeScript/Vite build and release-performance audit.
+  Initial JS gzip 153589 bytes (budget 184320), CSS gzip 22882 (budget 40960).
+PASS — lint zero errors; existing Workspace.tsx Fast Refresh warning remains.
+PASS — Worker dry-run bundle.
+PASS — installer rejects changed local files and missing prerequisite, and
+  is idempotent; simulated test failure restores every touched original file.
+PASS — payload and post-install hashes verified.
+
+Scope: synthetic test jobs are not executions of untrusted C++ on live gVisor.
+No real R2 bucket, remote database, production cost, backup/key rotation,
+or live classroom sandbox capacity is verified. No archive resource is provisioned
+or writes enabled by this ZIP. Receipt caps remain finite; no automatic deletion
+or bulk archival schedule. Archive only compacts source when explicitly enabled.

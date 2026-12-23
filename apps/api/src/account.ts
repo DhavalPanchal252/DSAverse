@@ -1,5 +1,6 @@
 import { judgeApi, runnerApi } from './judge/api.ts'
 import { operationsApi } from './judge/operations.ts'
+import { archiveApi,type ArchiveBucket } from './judge/archive.ts'
 import { workspaceApi } from './workspace.ts'
 import { allowedRows } from './allowed-rows'
 
@@ -10,7 +11,7 @@ export interface Statement {
   run(): Promise<unknown>
 }
 export interface Database { prepare(sql: string): Statement; batch(stmts: Statement[]): Promise<unknown[]> }
-export interface AccountEnv { DB?: Database; APP_ORIGIN?: string; GITHUB_CLIENT_ID?: string; GITHUB_CLIENT_SECRET?: string; JUDGE_ENABLED?: string; JUDGE_RUNNER_TOKEN?: string; JUDGE_MODE?: string; JUDGE_PRIVATE_REGISTRY_KEY?: string; JUDGE_CAPACITY_PROFILE?: string; JUDGE_OPERATIONS_TOKEN?: string; JUDGE_OPERATIONS_REPAIR?: string }
+export interface AccountEnv { DB?: Database; APP_ORIGIN?: string; GITHUB_CLIENT_ID?: string; GITHUB_CLIENT_SECRET?: string; JUDGE_ENABLED?: string; JUDGE_RUNNER_TOKEN?: string; JUDGE_MODE?: string; JUDGE_PRIVATE_REGISTRY_KEY?: string; JUDGE_CAPACITY_PROFILE?: string; JUDGE_OPERATIONS_TOKEN?: string; JUDGE_OPERATIONS_REPAIR?: string; JUDGE_SOURCE_ARCHIVE?: ArchiveBucket; JUDGE_ARCHIVE_TOKEN?: string; JUDGE_ARCHIVE_KEY?: string; JUDGE_ARCHIVE_RECLAIM?: string; JUDGE_ARCHIVE_RESTORE?: string; JUDGE_ARCHIVE_CAPACITY?: string }
 type Profile = { id: string; login: string }
 type Patch = { done?: boolean; bookmark?: boolean; note?: string }
 export type Mutation = { id: string; key: string; patch: Patch; mode: 'edit' | 'import' }
@@ -83,6 +84,7 @@ export async function applyMutations(db:Database,user:string,changes:Mutation[])
 }
 export async function accountApi(req:Request,env:AccountEnv):Promise<Response>{
  const url=new URL(req.url),path=url.pathname,method=req.method,cfg=config(env),db=env.DB
+ if(path.startsWith('/api/judge/archive/'))return archiveApi(req,env,readJson,json)
  if(path.startsWith('/api/judge/ops/'))return operationsApi(req,env,readJson,json)
  if(path.startsWith('/api/judge/runner/'))return runnerApi(req,env,readJson,json)
  if(path==='/api/auth/session'&&method==='GET'){
