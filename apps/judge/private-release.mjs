@@ -54,7 +54,7 @@ export function validateSuite(raw,release){
  const seen=new Set()
  for(const c of suite.cases){
   if(!exact(c,['input','expected'])||typeof c.input!=='string'||typeof c.expected!=='string'||Buffer.byteLength(c.input)>16384||Buffer.byteLength(c.expected)>32768||c.input.includes('\0')||c.expected.includes('\0'))throw Error('Invalid private case')
-  const key=canonicalInput(c.input)
+  const key=canonicalInput(c.input,suite.problemId)
   if(seen.has(key)||c.expected!==expectedFor(suite.problemId,c.input))throw Error('Duplicate or invalid private case')
   seen.add(key)
  }

@@ -1,0 +1,25 @@
+DSAverse 54.6.6 R1 — lease recovery regression correction
+Root cause reproduced: the old test changed a submission's created_at to Date.now()-1000, which can place it after other queued records when admission takes longer than one second. Production SQL orders by created_at,id. R1 uses a controlled clock, identifies the oldest actually claimed submission, explicitly simulates a 2.5-second delay, and changes only lease_until. It still checks reclaim, new lease, rejection of stale completion, idempotence, original timestamp, second attempt, full 600-job drain, privacy and queue limits.
+PASS: reproduced the original assertion failure with deterministic slow-clock scenario.
+PASS: corrected recovery test 8/8 consecutive runs.
+PASS: full installation from 54.6.7 rollback baseline, including CRLF variation: 360/360 regressions and idempotence.
+PASS: upgrade from original 54.6.6: 360/360 regressions and idempotence.
+PASS: installer rejects a locally altered capacity regression test without replacing it.
+PASS: GitHub master commit 6f2748e, original capacity test exact Git blob match.
+All eight original payload files are byte-identical. The additional payload is only scripts/judge-capacity/capacity.test.mjs. Production scheduler, security, release, database and UI code have no additional changes in R1. Tested locally with Node v24.24.0 on Linux, not on the user's Windows/Node v22.24.0 machine.
+
+Original 54.6.6 release QA (unchanged code):
+DSAverse 54.6.6 — private judge coverage QA
+Baseline: GitHub master 6f2748e0aac7220f1557d51456dc51e4f69dc774; 13 verified matching judge-related Git blobs.
+PASS: 360 regression tests, 0 failures, final guarded installation.
+PASS: 106 enrolled contracts; every enrolled public sample matches; 210 public samples for the 70 added contracts.
+PASS: 70/70 existing curated C++20 reference solutions compiled and executed locally; 1,019 public/generated comparisons, 0 failures.
+PASS: independent exhaustive tests, pattern geometry, numeric/line boundaries, mutation rejection, digest validation, legacy 36-contract release compatibility, full 106-contract pin.
+PASS: Worker dry-run bundle.
+PASS: local Miniflare D1 + Worker, full 106-contract registry, 500 concurrent synthetic admissions and terminal verdicts, four representative expanded contracts, history and private receipt redaction.
+PASS: existing classroom admission/queue bounds and scheduling tests (synthetic 300/500 users, 600 jobs drained via virtual runners).
+PASS: simulated executor verdicts, cancellation, recovery, private receipt and account isolation.
+PASS: frontend TypeScript/Vite build, release performance audit (initial JS gzip 153589 bytes; CSS gzip 22882 bytes).
+PASS with existing warning: frontend oxlint, Fast Refresh warning in src/account/Workspace.tsx:78:17.
+PASS: install hash guards, preflight, idempotence, backup, rejection of unexpected local edits, forced-test-failure rollback restoring all eight payload destinations and preserving unrelated edit.
+No new migration, no activation, no live Docker/gVisor execution of learner code, no remote D1 or real classroom throughput validation. Curated reference execution is not sandbox verification. Private release cases are generated on the operator's restricted machine and are not included in this archive. Current 4–12 cases per suite and transport limits are retained; several full-size public input domains exceed those budgets. 403 catalog problems remain outside enrollment.

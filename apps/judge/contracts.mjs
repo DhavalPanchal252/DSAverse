@@ -1,5 +1,6 @@
 import {randomInt} from 'node:crypto'
 import {privateIds,maxPrivateCases} from '../api/src/judge/registry.ts'
+import {isExpanded,isLineInput,contractLines,expandedExpected,expandedCandidates} from './coverage-contracts.mjs'
 const M=1000000,MIN=-2147483648,MAX=2147483647
 const arrayIds=new Set(['array-sum','binary-search','two-sum','largest-element','second-extrema','is-sorted','remove-duplicates','rotate-left-one','move-zeroes','linear-search','max-subarray','bubble-sort','selection-sort','insertion-sort','stl-maxelement','stl-popcount','stl-sort','stl-stack','recursion-reverse-array'])
 const patterns=new Set(['cpp-basics-09','cpp-basics-10','cpp-basics-15'])
@@ -27,7 +28,7 @@ function prime(n){if(n<2)return false;if(n%2===0)return n===2;for(let i=3;i*i<=n
 function factors(n){const out=[];for(let p=2;p*p<=n;p++)if(n%p===0){out.push(p);while(n%p===0)n/=p}if(n>1)out.push(n);return out}
 function divisors(n){const lo=[],hi=[];for(let i=1;i*i<=n;i++)if(n%i===0){lo.push(i);if(i*i!==n)hi.push(n/i)}return [...lo,...hi.reverse()]}
 function sieve(n){const marked=new Uint8Array(n);let count=0;for(let p=2;p<n;p++)if(!marked[p]){count++;for(let j=p*p;j<n;j+=p)marked[j]=1}return count}
-export function checkerFor(id){if(!privateIds.includes(id))throw Error('Unsupported contract');return patterns.has(id)?'pattern':'tokens'}
+export function checkerFor(id){if(!privateIds.includes(id))throw Error('Unsupported contract');return /^cpp-basics-(09|1[0-9]|2[0-9]|3[01])$/.test(id)?'pattern':'tokens'}
 export function checkOutput(id,actual,expected){
  if(typeof actual!=='string'||typeof expected!=='string'||actual.includes('\0')||actual.includes('\ufffd'))return false
  if(checkerFor(id)==='pattern'){
@@ -40,6 +41,7 @@ export function checkOutput(id,actual,expected){
 // Trusted, bounded reference oracles. No evaluation of learner code, shell or external programs.
 export function expectedFor(id,input){
  checkerFor(id)
+ if(isExpanded(id))return expandedExpected(id,input)
  if(arrayIds.has(id)){
   const {a,target}=arrInput(id,input),s=()=>sorted(a)
   switch(id){
@@ -95,8 +97,9 @@ const randArray=(n,lo=-M,hi=M)=>Array.from({length:n},()=>random(lo,hi))
 const uniqueSorted=n=>{const s=new Set();while(s.size<n)s.add(random(-M,M));return sorted(s)}
 const pick=a=>a[random(0,a.length-1)]
 const shuffled=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=random(0,i);[b[i],b[j]]=[b[j],b[i]]}return b}
-export const canonicalInput=input=>input.trim().split(/[ \t\r\n]+/).join(' ')
+export const canonicalInput=(input,id)=>isLineInput(id)?JSON.stringify(contractLines(id,input)):input.trim().split(/[ \t\r\n]+/).join(' ')
 function candidates(id){
+ if(isExpanded(id))return expandedCandidates(id)
  if(id==='binary-search'){
   const big=uniqueSorted(1000),mid=big[500],short=uniqueSorted(16),miss=()=>{let n;do n=random(-M,M);while(big.includes(n));return n}
   return [arr([-M],-M),arr([M],-M),arr([-M,0,M],-M),arr([-M,0,M],M),arr([-M,0,M],1),arr(big,mid),arr(big,big.at(-1)),arr(big,miss()),arr(short,short[0]),arr(short,short.at(-1)),arr(uniqueSorted(100),random(-M,M)),arr(uniqueSorted(5),random(-M,M)),arr(uniqueSorted(1000),random(-M,M))]
@@ -139,17 +142,20 @@ function candidates(id){
 }
 export function generateCases(id,publicSamples=[]){
  checkerFor(id)
- const publicKeys=new Set(publicSamples.map(s=>canonicalInput(s.input))),seen=new Set(),cases=[]
- const pool=candidates(id)
+ const publicKeys=new Set(publicSamples.map(s=>canonicalInput(s.input,id))),seen=new Set(),cases=[]
+ const pool=candidates(id).filter(input=>Buffer.byteLength(input)<=16384)
+ // Output remains bounded by the unchanged sandbox and suite limits.
  // Retain important boundary cases even when they happen to be public samples.
  // Reserve at least two slots for fresh non-public candidates when the domain permits.
  const add=input=>{
-  const key=canonicalInput(input)
+  const key=canonicalInput(input,id)
   if(seen.has(key)||cases.length>=maxPrivateCases)return
-  seen.add(key);cases.push({input,expected:expectedFor(id,input)})
+  const expected=expectedFor(id,input)
+  if(Buffer.byteLength(expected)>32768)return
+  seen.add(key);cases.push({input,expected})
  }
  for(const input of pool.slice(0,10))add(input)
- for(const input of [...pool].reverse())if(!publicKeys.has(canonicalInput(input)))add(input)
+ for(const input of [...pool].reverse())if(!publicKeys.has(canonicalInput(input,id)))add(input)
  for(const input of pool)add(input)
  if(cases.length<4)throw Error('Insufficient distinct cases')
  return shuffled(cases)

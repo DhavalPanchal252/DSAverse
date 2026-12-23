@@ -1,11 +1,27 @@
 // Only independently validated contracts are enrolled. Never accept arbitrary IDs from config.
-export const privateIds = [
+export const initialPrivateIds = [
  'array-sum','binary-search','two-sum','largest-element','second-extrema','is-sorted','remove-duplicates','rotate-left-one','move-zeroes','linear-search','max-subarray','bubble-sort','selection-sort','insertion-sort',
  'cpp-basics-04','cpp-basics-09','cpp-basics-10','cpp-basics-15',
  'stl-maxelement','stl-popcount','stl-sort','stl-stack',
  'maths-count-digits','maths-reverse-number','maths-palindrome','maths-armstrong','maths-divisors','maths-gcd','maths-prime','maths-prime-factorization','maths-sieve',
  'recursion-sum-n','recursion-factorial','recursion-fibonacci','recursion-palindrome','recursion-reverse-array'
 ] as const
+// 54.6.6: reviewed foundations, STL, recursion, sorting and line-sensitive strings.
+export const expandedPrivateIds = [
+ 'cpp-basics-01','cpp-basics-02','cpp-basics-03','cpp-basics-05','cpp-basics-06','cpp-basics-07',
+ 'cpp-basics-08','cpp-basics-11','cpp-basics-12','cpp-basics-13','cpp-basics-14','cpp-basics-16',
+ 'cpp-basics-17','cpp-basics-18','cpp-basics-19','cpp-basics-20','cpp-basics-21','cpp-basics-22',
+ 'cpp-basics-23','cpp-basics-24','cpp-basics-25','cpp-basics-26','cpp-basics-27','cpp-basics-28',
+ 'cpp-basics-29','cpp-basics-30','cpp-basics-31','stl-deque','stl-iterator-begin','stl-iterator-end',
+ 'stl-iterator-loop','stl-lists','stl-lower-bound','stl-map','stl-multisets','stl-pairs',
+ 'stl-permutation','stl-priorityqueue','stl-queue','stl-sets','stl-sort-2','stl-unorderset',
+ 'stl-vector','stl-vector-insert','stl-vector-erase','recursion-print','recursion-print-name','recursion-print-orders',
+ 'recursion-normalized-palindrome','recursion-atoi','recursion-sort-stack','recursion-reverse-stack','recursion-binary-strings','sorting-recursive-bubble',
+ 'sorting-recursive-insertion','sorting-recursive-selection','strings-remove-outer-parentheses','strings-reverse-words','strings-largest-odd','strings-common-prefix',
+ 'strings-isomorphic','strings-rotation','strings-anagram','strings-frequency-sort','strings-parentheses-depth','strings-roman-to-int',
+ 'strings-atoi','strings-exact-k-distinct','strings-beauty-sum','strings-longest-palindrome',
+] as const
+export const privateIds = [...initialPrivateIds,...expandedPrivateIds] as const
 export const privateVersion = /^private-v1-[0-9a-f]{24}$/
 export const maxPrivateCases=12
 export type Release = {problemId:string;version:string;digest:string;totalCases:number}

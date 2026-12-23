@@ -7,7 +7,7 @@ import {resolve,join} from 'node:path'
 import {mkdtemp,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {releases as pilotReleases} from '../../apps/api/src/judge/releases.ts'
-import {registryKey} from '../../apps/api/src/judge/registry.ts'
+import {registryKey,privateIds} from '../../apps/api/src/judge/registry.ts'
 import {buildPrivateRelease,loadPrivateRelease} from '../../apps/judge/private-release.mjs'
 const scriptPath=process.argv[2]&&resolve(process.argv[2])
 if(!scriptPath)throw Error('Usage: node scripts/judge-infrastructure/worker-smoke.mjs <dry-run index.js>')
@@ -15,16 +15,17 @@ const requireApi=createRequire(new URL('../../apps/api/package.json',import.meta
 const requireWrangler=createRequire(requireApi.resolve('wrangler/package.json'))
 const {Miniflare,convertV4MiniflareOptions}=requireWrangler('miniflare')
 const origin='http://localhost:5173',runnerToken=Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64url')
-const classroom=process.argv[3]==='--classroom'
+const coverage=process.argv[3]==='--coverage'
+const classroom=coverage||process.argv[3]==='--classroom'
 const privateMode=classroom||process.argv[3]==='--private'
-if(process.argv[3]!==undefined&&!privateMode)throw Error('Expected --private or --classroom')
+if(process.argv[3]!==undefined&&!privateMode)throw Error('Expected --private, --classroom or --coverage')
 let temporary
 let releases=pilotReleases,privateBindings={}
 if(privateMode){
  temporary=await mkdtemp(join(tmpdir(),'dsa-worker-private-smoke-'))
  const directory=join(temporary,'release')
  const {problems}=await import('../../apps/web/src/arena/problems.ts')
- await buildPrivateRelease(directory,problems,['array-sum','binary-search'])
+ await buildPrivateRelease(directory,problems,coverage?undefined:['array-sum','binary-search'])
  releases=(await loadPrivateRelease(directory)).registry
  privateBindings={JUDGE_MODE:'private-preview',JUDGE_PRIVATE_REGISTRY_KEY:await registryKey(releases),...classroom?{JUDGE_CAPACITY_PROFILE:'classroom'}:{}}
 }
@@ -53,7 +54,9 @@ try{
  assert.equal((await req('/api/progress')).status,200)
  assert.equal((await req('/api/judge/problems')).data.ready,false)
  assert.equal((await req('/api/judge/runner/heartbeat','POST',{runnerId:'smoke',suites:releases},true)).status,200)
- assert.equal((await req('/api/judge/problems')).data.ready,true)
+ const availability=(await req('/api/judge/problems')).data
+ assert.equal(availability.ready,true)
+ if(coverage){assert.equal(availability.problems.length,privateIds.length);for(const r of releases)assert.equal(JSON.stringify(availability).includes(r.digest),false)}
  const payload={requestId:crypto.randomUUID(),problemId:'array-sum',language:'cpp20',source:'int main(){}'}
  const sub=await req('/api/judge/submissions','POST',payload)
  assert.equal(sub.status,201,JSON.stringify(sub.data))
@@ -120,6 +123,24 @@ try{
   assert.equal(end.queued,0);assert.equal(end.running,0);assert.equal(end.retained,501)
   assert.equal(end.recent24h.find(r=>r.status==='accepted').count,500)
   console.log('MINIFLARE — PASS 500 synthetic terminal verdicts; local D1 emulation only, no remote or live sandbox verification')
+ }
+ if(coverage){
+  assert.equal((await req('/api/judge/runner/heartbeat','POST',{runnerId:'smoke',suites:releases},true)).status,200)
+  for(const problemId of ['cpp-basics-31','stl-vector-erase','strings-isomorphic','sorting-recursive-bubble']){
+   const r=await req('/api/judge/submissions','POST',{...payload,requestId:crypto.randomUUID(),problemId})
+   assert.equal(r.status,201,JSON.stringify(r.data))
+   const claim=await req('/api/judge/runner/claim','POST',{runnerId:'smoke'},true)
+   assert.equal(claim.status,200,JSON.stringify(claim.data))
+   const job=claim.data.job
+   assert.equal(job.problemId,problemId)
+   assert.equal(job.submissionId,r.data.submission.id)
+   assert.equal((await req('/api/judge/runner/finish','POST',{runnerId:'smoke',submissionId:job.submissionId,leaseId:job.leaseId,verdict:'accepted',passedCases:job.totalCases,totalCases:job.totalCases,timeMs:10},true)).status,200)
+   const detail=(await req('/api/judge/submissions/'+job.submissionId)).data.submission
+   assert.equal(detail.status,'accepted');assert.equal(detail.passedCases,job.totalCases);assert.equal(detail.timeMs,null);assert.equal(detail.verification,'private-preview')
+   assert.equal(JSON.stringify(detail).includes(releases.find(x=>x.problemId===problemId).digest),false)
+   const history=await req('/api/judge/submissions?problemId='+problemId);assert.equal(history.status,200);assert.equal(history.data.submissions[0].id,job.submissionId);assert.equal('source' in history.data.submissions[0],false)
+  }
+  console.log('MINIFLARE — PASS full private registry, representative expanded contracts, redacted receipts and history')
  }
 
 }finally{await mf.dispose();if(temporary)await rm(temporary,{recursive:true,force:true})}

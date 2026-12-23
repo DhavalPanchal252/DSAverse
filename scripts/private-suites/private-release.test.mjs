@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import {problems,matchesProblemOutput} from '../../apps/web/src/arena/problems.ts'
-import {privateIds,registryKey,validatePrivateRegistry,parsePrivateRegistry,sameRegistry} from '../../apps/api/src/judge/registry.ts'
+import {privateIds,initialPrivateIds,expandedPrivateIds,registryKey,validatePrivateRegistry,parsePrivateRegistry,sameRegistry} from '../../apps/api/src/judge/registry.ts'
 import {checkerFor,checkOutput,expectedFor,generateCases,canonicalInput} from '../../apps/judge/contracts.mjs'
 import {buildPrivateRelease,loadPrivateRelease,validateSuite,suiteFile} from '../../apps/judge/private-release.mjs'
 import {grade} from '../../apps/judge/executor.mjs'
@@ -14,20 +14,20 @@ const byId=new Map(problems.map(p=>[p.id,p]))
 const digest=s=>createHash('sha256').update(s).digest('hex')
 const fake=(output='')=>({status:'ok',output:Buffer.from(output),timeMs:1})
 async function temporary(fn){const root=await mkdtemp(join(tmpdir(),'dsa-private-test-'));try{return await fn(root)}finally{await rm(root,{recursive:true,force:true})}}
-test('all 36 supported problem IDs are stable and all reference outputs match the public Arena samples',()=>{
- assert.equal(privateIds.length,36);assert.equal(new Set(privateIds).size,36)
+test('all 106 supported problem IDs are stable and all reference outputs match the public Arena samples',()=>{
+ assert.equal(privateIds.length,106);assert.equal(new Set(privateIds).size,106);assert.equal(initialPrivateIds.length,36);assert.equal(expandedPrivateIds.length,70)
  let samples=0
  for(const id of privateIds){const p=byId.get(id);assert.ok(p,id);for(const s of p.samples){samples++;assert.ok(matchesProblemOutput(expectedFor(id,s.input),s.expected,id),id);assert.ok(checkOutput(id,expectedFor(id,s.input),s.expected),id)}}
- assert.ok(samples>=108)
+ assert.ok(samples>=318)
 })
 test('complete local generation covers enrolled contracts, validates every case and never overwrites a release',async()=>temporary(async root=>{
  const dir=join(root,'release'),report=await buildPrivateRelease(dir,problems)
- assert.equal(report.problemCount,36);assert.ok(report.totalCases>=410&&report.totalCases<=426)
+ assert.equal(report.problemCount,106);assert.ok(report.totalCases>=1200&&report.totalCases<=1272)
  const {registry,suites}=await loadPrivateRelease(dir)
- assert.equal(suites.length,36);assert.equal(registry.length,36)
+ assert.equal(suites.length,106);assert.equal(registry.length,106)
  assert.equal(suites.reduce((x,s)=>x+s.cases.length,0),report.totalCases)
  for(const s of suites){
-  assert.equal(s.checker,checkerFor(s.problemId));assert.equal(new Set(s.cases.map(c=>canonicalInput(c.input))).size,s.cases.length)
+  assert.equal(s.checker,checkerFor(s.problemId));assert.equal(new Set(s.cases.map(c=>canonicalInput(c.input,s.problemId))).size,s.cases.length)
   for(const c of s.cases)assert.equal(c.expected,expectedFor(s.problemId,c.input))
  }
  const original=await readFile(join(dir,'registry.json'),'utf8')

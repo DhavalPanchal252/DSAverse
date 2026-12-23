@@ -86,6 +86,9 @@ test('migration backfills exact retained count and preserves existing data; repl
  }finally{db.close()}
 })
 test('300 and 500 student concurrent admission, 600 queue bound, fair cross-runner claims, recovery, privacy',async t=>{
+ // Control API time, not elapsed benchmark time or random UUID order.
+ let now=Date.now()
+ t.mock.method(Date,'now',()=>now)
  const f=await fixture(t),ids=Array.from({length:12},(_,i)=>'runner-'+i)
  for(const id of ids)assert.equal((await f.heartbeat(id)).status,200)
  const start=performance.now(),first=await Promise.all(Array.from({length:300},(_,i)=>f.submit(i)))
@@ -102,24 +105,38 @@ test('300 and 500 student concurrent admission, 600 queue bound, fair cross-runn
  assert.equal((await f.request(base+'/runner/metrics','POST',{},0)).status,401)
  assert.ok(!JSON.stringify((await f.metrics()).data).includes('gh:'))
  assert.ok(!JSON.stringify((await f.metrics()).data).includes('int main'))
- const before=f.db.prepare('SELECT id,user_id FROM judge_submissions').all(),owner=new Map(before.map(r=>[r.id,r.user_id]))
+ const before=f.db.prepare('SELECT id,user_id,created_at FROM judge_submissions ORDER BY created_at,id').all(),owner=new Map(before.map(r=>[r.id,r.user_id]))
+ const oldest=before[0]
  const claims=await Promise.all(ids.map(id=>f.claim(id)))
  requireStatus(claims,200)
  const jobs=claims.map(r=>r.data.job)
  assert.equal(new Set(jobs.map(r=>r.submissionId)).size,ids.length)
  assert.equal(new Set(jobs.map(r=>owner.get(r.submissionId))).size,ids.length)
  assert.equal((await f.claim(ids[0])).data.job,null)
- // Expire a lease, reclaim it on another runner, and reject the late result.
- const a=jobs[0]
- f.db.prepare('UPDATE judge_submissions SET lease_until=?,created_at=? WHERE id=?').run(Date.now()-1,Date.now()-1000,a.submissionId)
- await f.heartbeat('replacement')
- const b=(await f.claim('replacement')).data.job
+ // Exercise the FIFO oldest submission, regardless of concurrent response ordering.
+ const originalIndex=jobs.findIndex(job=>job.submissionId===oldest.id)
+ assert.notEqual(originalIndex,-1,'the oldest eligible submission must have been claimed')
+ const a=jobs[originalIndex],originalRunner=ids[originalIndex]
+ // Explicitly reproduce a delay beyond the old one-second assumption.
+ now+=2500
+ assert.ok(now-oldest.created_at>1000)
+ // Only expire the lease: never rewrite the original submission's timestamp.
+ f.db.prepare('UPDATE judge_submissions SET lease_until=? WHERE id=?').run(now-1,a.submissionId)
+ assert.equal((await f.heartbeat('replacement')).status,200)
+ const replacement=await f.claim('replacement')
+ assert.equal(replacement.status,200,JSON.stringify(replacement.data))
+ const b=replacement.data.job
+ assert.ok(b,'replacement must reclaim an eligible job')
  assert.equal(b.submissionId,a.submissionId)
  assert.notEqual(b.leaseId,a.leaseId)
- assert.equal((await f.finish(ids[0],a)).status,409)
+ assert.equal((await f.finish(originalRunner,a)).status,409)
  assert.equal((await f.finish('replacement',b)).status,200)
  assert.equal((await f.finish('replacement',b)).status,200)
- requireStatus(await Promise.all(ids.slice(1).map((id,i)=>f.finish(id,jobs[i+1]))),200)
+ const recovered=f.db.prepare('SELECT created_at,attempts,status FROM judge_submissions WHERE id=?').get(a.submissionId)
+ assert.equal(recovered.created_at,oldest.created_at)
+ assert.equal(recovered.attempts,2)
+ assert.equal(recovered.status,'accepted')
+ requireStatus(await Promise.all(ids.map((id,i)=>({id,job:jobs[i],i})).filter(x=>x.i!==originalIndex).map(({id,job})=>f.finish(id,job))),200)
  const own=await f.history(0),other=await f.request(base+'/submissions/'+first[0].data.submission.id,'GET',undefined,1)
  assert.equal(own.status,200);assert.equal(other.status,404)
  assert.ok(!JSON.stringify(own.data).includes('source'))
