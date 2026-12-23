@@ -42,3 +42,16 @@ test-results/
 
 # Generated compiler assets
 /apps/web/public/compiler/
+
+# Ignore all README files
+[Rr][Ee][Aa][Dd][Mm][Ee]
+[Rr][Ee][Aa][Dd][Mm][Ee].*
+
+# Keep main project README
+!/README.md
+
+# Ignore README documentation and milestone files
+[Rr][Ee][Aa][Dd][Mm][Ee]*.[Mm][Dd]
+
+# Keep only the main project README
+!/README.md
