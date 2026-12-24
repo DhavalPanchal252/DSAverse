@@ -1,0 +1,27 @@
+DSAverse 54.6.10 R1 — Windows test cleanup correction
+
+Reported Windows Node.js 22.24.0 result for original ZIP: 379 passed, 12 failed.
+Each failure occurred while unlinking a disposable live.sqlite in the test
+after hook. The fixture registered directory cleanup before database.close.
+The installer reported restoring changed project files. R1 uses one ordered
+resource cleanup hook, closes each SQLite connection before removing its
+temporary directory, and uses bounded retries for transient filesystem locks.
+All 12 original assertions remain; a 13th test verifies close-before-unlink and
+that close failures surface rather than skipping cleanup checks.
+
+New R1 verification on Linux / Node.js 24.24.0:
+PASS full guarded installation from milestone 54.6.9: 392/392, zero failures,
+zero skips; second invocation is idempotent.
+PASS 13/13 maintenance tests, including explicit cross-platform close-order test.
+PASS 13/13 tests against the local offline Worker bundle.
+PASS preflight from original successfully installed 54.6.10: only the
+maintenance test file needs updating.
+PASS verified payload hashes, installed hashes, and byte identity of every
+non-test payload with the original 54.6.10 release.
+Original 54.6.10 production API TypeScript, frontend build, release performance
+and lint checks passed; the production code is unchanged in R1. Existing
+Workspace.tsx Fast Refresh warning remains.
+
+Native Windows/Node 22.24.0 rerun is still pending on the user's machine.
+No new migration, runtime change, live cloud action, or deletion of existing
+user data. Do not bypass installer tests. Use R1 instead of the original ZIP.

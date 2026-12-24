@@ -25,7 +25,9 @@ export function validateReport(action,r){
  if(action==='plan'){
   const nums=['observedAt','reviewDays','eligible','receipts','archived','hot'],limits=['hotLimit','perUserHotLimit','receiptLimit','perUserReceiptLimit'],flags=['capacityExpanded','storageConfigured','reclaimEnabled','restoreEnabled']
   valid=exact(r,['mode',...nums,...limits,...flags])&&r.mode==='archive-plan'&&nums.every(k=>int(r[k]))&&int(r.reviewDays,7,365)&&r.receipts===r.hot+r.archived&&limits.every(k=>r[k]===null||int(r[k],1))&&flags.every(k=>typeof r[k]==='boolean')
- }else if(action==='apply'){
+ }else if(action==='candidates'){
+  valid=exact(r,['mode','candidates'])&&r.mode==='archive-candidates'&&Array.isArray(r.candidates)&&r.candidates.length<=5&&r.candidates.every(c=>exact(c,['id','proof'])&&uuid(c.id)&&/^[0-9a-f]{64}$/.test(c.proof))&&new Set(r.candidates.map(c=>c.id)).size===r.candidates.length
+ }else if(action==='apply'||action==='apply-backed'){
   const nums=['attempted','archived','skipped','failed','uncertain']
   valid=exact(r,['mode','observedAt','reviewDays',...nums])&&r.mode==='archive-apply'&&int(r.observedAt)&&int(r.reviewDays,7,365)&&nums.every(k=>int(r[k],0,5))&&r.attempted===r.archived+r.skipped+r.failed+r.uncertain
  }else if(action==='verify'){

@@ -1,0 +1,12 @@
+# Template only; installation and enabling require explicit operator action.
+[Unit]
+Description=DSAverse periodic bounded maintenance
+
+[Timer]
+OnBootSec=10min
+OnUnitInactiveSec=10min
+RandomizedDelaySec=30s
+Unit=dsaverse-maintenance.service
+
+[Install]
+WantedBy=timers.target

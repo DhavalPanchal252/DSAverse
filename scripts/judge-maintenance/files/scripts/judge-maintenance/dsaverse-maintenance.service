@@ -1,0 +1,26 @@
+# Template only. Review paths, credentials and user before copying into /etc/systemd/system.
+[Unit]
+Description=DSAverse bounded judge maintenance (opt-in)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=dsaverse-maintenance
+Group=dsaverse-maintenance
+WorkingDirectory=/opt/dsaverse
+EnvironmentFile=/etc/dsaverse/maintenance.env
+Environment=DSAVERSE_MAINTENANCE_STATE_DIR=/var/lib/dsaverse-maintenance
+ExecStart=/usr/bin/node /opt/dsaverse/scripts/judge-maintenance/maintenance.mjs run --confirm-scheduled-maintenance
+TimeoutStartSec=30min
+StateDirectory=dsaverse-maintenance
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

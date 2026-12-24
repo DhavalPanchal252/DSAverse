@@ -64,6 +64,11 @@ export async function receiptSource(env:AccountEnv,row:ArchiveRow){
  if(row.source!==''||!integer(row.archived_at,0,Number.MAX_SAFE_INTEGER))throw Error('Invalid archived receipt')
  return decodeSource(env,row,row.archive_key)
 }
+// Automation receives only opaque receipt identifiers and a digest of immutable receipt identity.
+type BackedCandidate={id:string;proof:string}
+type CandidateRow=ArchiveRow & {request_id:string}
+const proof=(row:CandidateRow)=>hex(JSON.stringify(['dsaverse-backup-candidate-v1',row.id,row.user_id,row.request_id,row.source_hash,row.created_at]))
+const candidateList=(x:unknown):x is BackedCandidate[]=>Array.isArray(x)&&x.length>=1&&x.length<=5&&x.every(v=>exact(v,['id','proof'])&&uuid(v.id)&&typeof v.proof==='string'&&hexKey.test(v.proof))&&new Set(x.map(v=>v.id)).size===x.length
 const eligible="archive_key IS NULL AND status NOT IN ('queued','running') AND lease_id IS NULL AND lease_until IS NULL AND updated_at<=? AND created_at<=? AND length(source)>0"
 const count=async(db:Database,sql:string,...args:(string|number)[])=>{
  const row=await db.prepare(sql).bind(...args).first<{n:number}>()
@@ -82,11 +87,19 @@ async function plan(db:Database,env:AccountEnv,now:number,days:number){
  const n=await count(db,'SELECT count(*) AS n FROM judge_submissions WHERE '+eligible,cutoff,cutoff)
  return {mode:'archive-plan',observedAt:now,reviewDays:days,eligible:n,...await totals(db,env),storageConfigured:archiveConfigured(env),reclaimEnabled:env.JUDGE_ARCHIVE_RECLAIM==='true',restoreEnabled:env.JUDGE_ARCHIVE_RESTORE==='true'}
 }
-async function compact(db:Database,env:AccountEnv,now:number,days:number,limit:number){
+async function previewCandidates(db:Database,now:number,days:number,limit:number){
  const cutoff=now-days*DAY
- const candidates=(await db.prepare('SELECT id,user_id,source,source_hash,status,created_at,updated_at FROM judge_submissions WHERE '+eligible+' ORDER BY updated_at,id LIMIT ?').bind(cutoff,cutoff,limit).all<ArchiveRow>()).results
- let archived=0,skipped=0,failed=0,uncertain=0
+ const rows=(await db.prepare('SELECT id,user_id,request_id,source_hash,created_at FROM judge_submissions WHERE '+eligible+' ORDER BY updated_at,id LIMIT ?').bind(cutoff,cutoff,limit).all<CandidateRow>()).results
+ return {mode:'archive-candidates',candidates:await Promise.all(rows.map(async row=>({id:row.id,proof:await proof(row)})))}
+}
+async function compact(db:Database,env:AccountEnv,now:number,days:number,limit:number,backed?:BackedCandidate[]){
+ const cutoff=now-days*DAY
+ const select='SELECT id,user_id,request_id,source,source_hash,status,created_at,updated_at FROM judge_submissions WHERE '+eligible
+ const candidates=(await (backed?db.prepare(select+' AND id IN ('+backed.map(()=>'?').join(',')+') ORDER BY updated_at,id LIMIT ?').bind(cutoff,cutoff,...backed.map(c=>c.id),limit):db.prepare(select+' ORDER BY updated_at,id LIMIT ?').bind(cutoff,cutoff,limit)).all<CandidateRow>()).results
+ let archived=0,skipped=backed?backed.length-candidates.length:0,failed=0,uncertain=0
  for(const row of candidates){
+  // Never substitute another candidate if the backed receipt no longer matches.
+  if(backed){const digest=await proof(row);if(!backed.some(c=>c.id===row.id&&c.proof===digest)){skipped++;continue}}
   // Random opaque object key, conditional create; do not remove or overwrite objects on ambiguous failures.
   const objectKey='judge-source-v1/'+crypto.randomUUID()
   try{
@@ -98,7 +111,7 @@ async function compact(db:Database,env:AccountEnv,now:number,days:number,limit:n
   let result:unknown
   try{
    // Atomic CAS. Source and original receipt fields are unchanged until verified readback succeeds.
-   result=await db.prepare('UPDATE judge_submissions SET source=\'\',archive_key=?,archived_at=? WHERE id=? AND user_id=? AND source_hash=? AND source=? AND status=? AND updated_at=? AND created_at=? AND '+eligible).bind(objectKey,now,row.id,row.user_id,row.source_hash,row.source,row.status!,row.updated_at!,row.created_at!,cutoff,cutoff).run()
+   result=await db.prepare('UPDATE judge_submissions SET source=\'\',archive_key=?,archived_at=? WHERE id=? AND user_id=? AND request_id=? AND source_hash=? AND source=? AND status=? AND updated_at=? AND created_at=? AND '+eligible).bind(objectKey,now,row.id,row.user_id,row.request_id,row.source_hash,row.source,row.status!,row.updated_at!,row.created_at!,cutoff,cutoff).run()
   }catch{/* outcome may be unknown; reconcile the actual pointer without deleting anything */}
   try{
    // D1 and SQLite adapters can report trigger writes differently; verify the actual committed pointer.
@@ -108,7 +121,7 @@ async function compact(db:Database,env:AccountEnv,now:number,days:number,limit:n
    else uncertain++
   }catch{uncertain++}
  }
- return {mode:'archive-apply',observedAt:now,reviewDays:days,attempted:candidates.length,archived,skipped,failed,uncertain}
+ return {mode:'archive-apply',observedAt:now,reviewDays:days,attempted:backed?.length??candidates.length,archived,skipped,failed,uncertain}
 }
 async function verify(db:Database,env:AccountEnv,after:string|null,limit:number){
  // The cursor is an opaque-in-use receipt UUID, never a learner identifier or source. Only the archive operator receives it.
@@ -150,6 +163,16 @@ export async function archiveApi(req:Request,env:AccountEnv,read:Read,json:Json)
    if(env.JUDGE_ARCHIVE_RECLAIM!=='true')return error('Archive reclamation disabled.',403)
    if(!archiveConfigured(env))return error('Archive object storage not configured.',503)
    return json(await compact(db,env,now,payload.reviewDays,payload.limit))
+  }
+  if(url.pathname==='/api/judge/archive/candidates'||url.pathname==='/api/judge/archive/apply-backed'){
+   if(env.JUDGE_ARCHIVE_AUTOMATION!=='true'||env.JUDGE_ARCHIVE_RECLAIM!=='true')return error('Scheduled archive disabled.',403)
+   if(!archiveConfigured(env))return error('Archive object storage not configured.',503)
+   if(url.pathname.endsWith('/candidates')){
+    if(!exact(payload,['reviewDays','limit'])||!integer(payload.reviewDays,7,365)||!integer(payload.limit,1,5))return error('Invalid candidate request.',400)
+    return json(await previewCandidates(db,now,payload.reviewDays,payload.limit))
+   }
+   if(!exact(payload,['reviewDays','candidates','confirm'])||!integer(payload.reviewDays,7,365)||!candidateList(payload.candidates)||payload.confirm!=='archive-backed-source-only')return error('Explicit backed candidates required.',400)
+   return json(await compact(db,env,now,payload.reviewDays,payload.candidates.length,payload.candidates))
   }
   if(url.pathname==='/api/judge/archive/verify'){
    if(!exact(payload,['after','limit'])||!(payload.after===null||uuid(payload.after))||!integer(payload.limit,1,10))return error('Invalid verification payload.',400)
