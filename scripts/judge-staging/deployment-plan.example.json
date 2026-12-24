@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "releaseCommit": "REPLACE_WITH_REVIEWED_40_CHARACTER_GIT_COMMIT",
+  "staging": {
+    "origin": "https://dsaverse-staging.REPLACE.workers.dev",
+    "routing": "workers-dev",
+    "workerName": "dsaverse-staging",
+    "databaseName": "dsaverse-staging",
+    "databaseId": "REPLACE_WITH_STAGING_D1_ID",
+    "githubClientId": "REPLACE_WITH_STAGING_OAUTH_CLIENT_ID",
+    "archiveBucket": null
+  },
+  "production": {
+    "origin": "https://dsaverse.REPLACE.workers.dev",
+    "routing": "workers-dev",
+    "workerName": "dsaverse",
+    "databaseName": "dsaverse",
+    "databaseId": null,
+    "githubClientId": null,
+    "archiveBucket": null
+  },
+  "judge": {
+    "registryKey": "REPLACE_WITH_VALIDATED_PRIVATE_RELEASE_REGISTRY_PIN",
+    "imageId": "sha256:REPLACE_WITH_REVIEWED_LOCAL_IMAGE_ID",
+    "expectedProblems": 106
+  }
+}

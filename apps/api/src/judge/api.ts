@@ -1,5 +1,6 @@
 import type {AccountEnv,Database} from '../account.ts'
 import {receiptSource,archivedCapacityReady,receiptFactor} from './archive.ts'
+import {admissionsPaused} from '../deployment.ts'
 import {selectedRegistry,validSelection,limits as L,capacity} from './releases.ts'
 import {registryKey,sameRegistry,privateVersion,validatePrivateRegistry} from './registry.ts'
 type Read=(req:Request,max?:number)=>Promise<unknown>
@@ -40,13 +41,14 @@ async function ready(db:Database,now:number,key:string){return !!await db.prepar
 const byId=(db:Database,id:string,user:string)=>db.prepare('SELECT * FROM judge_submissions WHERE id=? AND user_id=?').bind(id,user).first<Row>()
 export async function judgeApi(req:Request,db:Database,user:string,env:AccountEnv,read:Read,json:Json):Promise<Response>{
  const u=new URL(req.url),path=u.pathname,method=req.method,now=Date.now(),on=enabled(env),quota=capacity(env)??L,config=path==='/api/judge/problems'||path==='/api/judge/submissions'&&method==='POST'?await selectedRegistry(db,env):null,releases=config?.releases??[],key=config?.key??''
- if(path==='/api/judge/problems'&&method==='GET'){const available=on&&(env.JUDGE_ARCHIVE_CAPACITY!=='true'||await archivedCapacityReady(db,env));return json({enabled:available,ready:available&&releases.length>0&&await ready(db,now,key),verification:config?.verification??'unconfigured',problems:releases.map(({problemId,version,totalCases})=>({problemId,version,totalCases})),limits:{sourceBytes:L.sourceBytes,activePerUser:L.activePerUser,history:quota.history,perMinute:quota.perMinute,perDay:quota.perDay}})}
+ if(path==='/api/judge/problems'&&method==='GET'){const available=on&&!admissionsPaused(env)&&(env.JUDGE_ARCHIVE_CAPACITY!=='true'||await archivedCapacityReady(db,env));return json({enabled:available,ready:available&&releases.length>0&&await ready(db,now,key),verification:config?.verification??'unconfigured',problems:releases.map(({problemId,version,totalCases})=>({problemId,version,totalCases})),limits:{sourceBytes:L.sourceBytes,activePerUser:L.activePerUser,history:quota.history,perMinute:quota.perMinute,perDay:quota.perDay}})}
  if(path==='/api/judge/submissions'&&method==='POST'){
   const data=await body(req,read,200000)
   if(!exact(data,['requestId','problemId','language','source'])||!uuid(data.requestId)||typeof data.problemId!=='string'||data.language!=='cpp20'||typeof data.source!=='string'||!data.source.trim()||data.source.includes('\0')||new TextEncoder().encode(data.source).length>L.sourceBytes)return err(json,'Invalid submission payload.',400)
   const digest=await hash(data.source),find=()=>db.prepare('SELECT * FROM judge_submissions WHERE user_id=? AND request_id=?').bind(user,data.requestId as string).first<Row>()
   const replay=async(r:Row)=>r.problem_id===data.problemId&&r.language===data.language&&r.source_hash===digest?json({submission:await detail(r,env)},200):err(json,'Request ID already used for another submission.',409)
   const old=await find();if(old)return replay(old)
+  if(admissionsPaused(env))return err(json,'New judge submissions are paused for maintenance.',503)
   if(config?.verification==='private-preview'&&!releases.length)return err(json,'No matching private release runner is registered.',503)
   if(!config)return err(json,'Judge release configuration is invalid.',503)
   const release=releases.find(r=>r.problemId===data.problemId)

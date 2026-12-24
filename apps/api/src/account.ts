@@ -3,6 +3,8 @@ import { operationsApi } from './judge/operations.ts'
 import { archiveApi,type ArchiveBucket } from './judge/archive.ts'
 import { workspaceApi } from './workspace.ts'
 import { allowedRows } from './allowed-rows'
+import { deploymentAccess,permitted } from './deployment.ts'
+import type { StaticAssets } from './compiler-assets.ts'
 
 export interface Statement {
   bind(...values: (string | number | null)[]): Statement
@@ -11,7 +13,7 @@ export interface Statement {
   run(): Promise<unknown>
 }
 export interface Database { prepare(sql: string): Statement; batch(stmts: Statement[]): Promise<unknown[]> }
-export interface AccountEnv { DB?: Database; APP_ORIGIN?: string; GITHUB_CLIENT_ID?: string; GITHUB_CLIENT_SECRET?: string; JUDGE_ENABLED?: string; JUDGE_RUNNER_TOKEN?: string; JUDGE_MODE?: string; JUDGE_PRIVATE_REGISTRY_KEY?: string; JUDGE_CAPACITY_PROFILE?: string; JUDGE_OPERATIONS_TOKEN?: string; JUDGE_OPERATIONS_REPAIR?: string; JUDGE_SOURCE_ARCHIVE?: ArchiveBucket; JUDGE_ARCHIVE_TOKEN?: string; JUDGE_ARCHIVE_KEY?: string; JUDGE_ARCHIVE_RECLAIM?: string; JUDGE_ARCHIVE_AUTOMATION?: string; JUDGE_ARCHIVE_RESTORE?: string; JUDGE_ARCHIVE_CAPACITY?: string }
+export interface AccountEnv { DB?: Database; ASSETS?: StaticAssets; APP_ORIGIN?: string; APP_ENVIRONMENT?: string; APP_RELEASE_ID?: string; STAGING_ALLOWED_GITHUB_IDS?: string; JUDGE_ADMISSIONS_PAUSED?: string; GITHUB_CLIENT_ID?: string; GITHUB_CLIENT_SECRET?: string; JUDGE_ENABLED?: string; JUDGE_RUNNER_TOKEN?: string; JUDGE_MODE?: string; JUDGE_PRIVATE_REGISTRY_KEY?: string; JUDGE_CAPACITY_PROFILE?: string; JUDGE_OPERATIONS_TOKEN?: string; JUDGE_OPERATIONS_REPAIR?: string; JUDGE_SOURCE_ARCHIVE?: ArchiveBucket; JUDGE_ARCHIVE_TOKEN?: string; JUDGE_ARCHIVE_KEY?: string; JUDGE_ARCHIVE_RECLAIM?: string; JUDGE_ARCHIVE_AUTOMATION?: string; JUDGE_ARCHIVE_RESTORE?: string; JUDGE_ARCHIVE_CAPACITY?: string }
 type Profile = { id: string; login: string }
 type Patch = { done?: boolean; bookmark?: boolean; note?: string }
 export type Mutation = { id: string; key: string; patch: Patch; mode: 'edit' | 'import' }
@@ -84,12 +86,14 @@ export async function applyMutations(db:Database,user:string,changes:Mutation[])
 }
 export async function accountApi(req:Request,env:AccountEnv):Promise<Response>{
  const url=new URL(req.url),path=url.pathname,method=req.method,cfg=config(env),db=env.DB
+ const access=deploymentAccess(req,env)
+ if(!access)return fail('Deployment configuration unavailable.',503)
  if(path.startsWith('/api/judge/archive/'))return archiveApi(req,env,readJson,json)
  if(path.startsWith('/api/judge/ops/'))return operationsApi(req,env,readJson,json)
  if(path.startsWith('/api/judge/runner/'))return runnerApi(req,env,readJson,json)
  if(path==='/api/auth/session'&&method==='GET'){
    if(!cfg||!db)return json({user:null,configured:false})
-   try{return json({user:await session(req,db,cfg.secure),configured:ready(env)})}catch{return fail('Account storage unavailable.',503)}
+   try{const user=await session(req,db,cfg.secure);return json({user:user&&permitted(access,user.id)?user:null,configured:ready(env)})}catch{return fail('Account storage unavailable.',503)}
  }
  if(!cfg||!db)return fail('Account storage is not configured.',503)
  const {origin,secure}=cfg,sessionCookie=sessionName(secure),flowCookie=flowName(secure)
@@ -112,7 +116,9 @@ export async function accountApi(req:Request,env:AccountEnv):Promise<Response>{
      const res=await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+token.access_token,Accept:'application/vnd.github+json','User-Agent':'DSAverse'},signal:AbortSignal.timeout(10000)})
      const gh=await res.json() as {id?:number;login?:string}
      if(!res.ok||!Number.isSafeInteger(gh.id)||!gh.id||gh.id<1||typeof gh.login!=='string'||!/^[-A-Za-z0-9]{1,39}$/.test(gh.login))return denied()
-     const id='gh:'+gh.id,now=Date.now(),newToken=random()
+     const id='gh:'+gh.id
+     if(!permitted(access,id))return denied()
+     const now=Date.now(),newToken=random()
      const stmts=[db.prepare('INSERT INTO users(id,github_id,login,created_at,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET login=excluded.login,updated_at=excluded.updated_at').bind(id,String(gh.id),gh.login,now,now),db.prepare('DELETE FROM sessions WHERE expires_at<=?').bind(now)]
      const old=cookie(req,sessionCookie);if(/^[A-Za-z0-9_-]{43}$/.test(old))stmts.push(db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await digest(old)))
      stmts.push(db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)').bind(await digest(newToken),id,now+SESSION_SECONDS*1000))
@@ -124,7 +130,7 @@ export async function accountApi(req:Request,env:AccountEnv):Promise<Response>{
    // Same-origin write checks protect cookie-authenticated requests.
    if(method!=='GET'&&!csrf(req,origin))return fail('Request origin not allowed.',403)
    const user=await session(req,db,secure)
-   if(!user)return fail('Sign in required.',401)
+   if(!user||!permitted(access,user.id))return fail('Sign in required.',401)
    if(req.headers.get('X-DSAverse-User')!==user.id)return fail('Account changed. Refresh your session.',409)
    if(path==='/api/auth/logout'&&method==='POST'){
      const token=cookie(req,sessionCookie);await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await digest(token)).run()
