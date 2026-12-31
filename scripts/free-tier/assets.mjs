@@ -11,7 +11,7 @@ export function patchCompilerIndex(source,loader){
  // Explicit integration points in the locked browsercc 0.1.1 module. Any package
  // upgrade needs a reviewed adaptation and fresh real-browser compile test.
  const before='import Clang from "./clang.js";'
- const after='import ClangCore from "./clang.js";\nimport {loadBinary} from "./'+loader+'";\nconst Clang = async (options) => ClangCore({...options, wasmBinary: await loadBinary("clang.wasm")});'
+ const after='import ClangCore from "./clang.js";\nimport {loadBinary} from "./'+loader+'";\nexport {loadBinary};\nconst Clang = async (options) => ClangCore(options.instantiateWasm ? options : {...options, wasmBinary: await loadBinary("clang.wasm")});'
  const sysroot='await (await fetch(new URL("sysroot.tar", import.meta.url).href)).arrayBuffer()'
  function replace(s,from,to){if(s.split(from).length!==2)throw Error('Unexpected browsercc integration point');return s.replace(from,to)}
  return replace(replace(source,before,after),sysroot,'await loadBinary("sysroot.tar")')

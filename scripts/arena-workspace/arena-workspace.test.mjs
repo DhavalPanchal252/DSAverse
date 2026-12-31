@@ -109,11 +109,11 @@ test('corrupt storage is rejected safely; alternate-tab history is merged and la
 test('UI preserves worker isolation, limits, explicit run modes, accessible controls and local persistence',()=>{
  const ui=read('apps/web/src/arena/CodingArena.tsx'),panels=read('apps/web/src/arena/ArenaPanels.tsx'),css=read('apps/web/src/arena/arena.css')
  const runner=read('apps/web/src/arena/arena-runner.ts').replace(/\s+/g,''),runtime=read('apps/web/src/arena/arena-runtime.ts')
- assert.ok(runner.includes('jobValidationError(job)')&&runner.indexOf('jobValidationError(job)')<runner.indexOf('makeWorker()'))
+ assert.ok(runner.includes('jobValidationError(job)')&&runner.indexOf('jobValidationError(job)')<runner.indexOf('makeWorker(workspace)'))
  for(const token of ['old?.terminate()','RUN_TIMEOUT','COMPILE_TIMEOUT'])assert.ok(runner.includes(token),token)
  for(const token of ['new Worker(', 'recordHistory','pagehide'])assert.ok(runtime.includes(token),token)
  for(const token of ["run('custom')","run('custom-all')","run('samples')",'useSessionState','CtrlCmd','ariaLabel:','draft.saved'])assert.ok(ui.includes(token),token)
  for(const token of ['Load public sample into selected case','Add test case','Check expected output','Input snapshot','Actual output','Expected output','Restore code','Local run history','Find practice problem'])assert.ok(panels.includes(token),token)
  assert.match(css,/overflow:auto/);assert.match(css,/max-width:900px/)
- assert.match(read('apps/web/src/arena/compiler.worker.ts'),/jobValidationError\(event.data\)/)
+ assert.match(read('apps/web/src/arena/compiler.worker.ts'),/jobValidationError\(job\)/)
 })

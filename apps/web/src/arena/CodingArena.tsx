@@ -19,7 +19,7 @@ import { isText, isBoolean, navigationMemory } from '../navigation/session'
 import { rememberArena, returnPage } from '../navigation/resume'
 import { modelPath, prepareModel, rememberEditor } from './editor-memory'
 import { useArenaDocument } from './useArenaDocument'
-import { runner, startTrackedRun, historyFor, eraseHistory, latestFullRun, local } from './arena-runtime'
+import { runner, prewarmCompiler, startTrackedRun, historyFor, eraseHistory, latestFullRun, local } from './arena-runtime'
 import { sourceUrl, useCatalog } from '../catalog'
 import { useSessionState } from '../navigation/useSessionState'
 import { RememberedRegion } from '../navigation/ScrollMemory'
@@ -132,6 +132,7 @@ function Workspace({
   const commands = useRef<{ run: () => void; samples: () => void }>({ run: () => {}, samples: () => {} })
   const saveEditor = useRef<(() => void) | undefined>(undefined)
   const back = returnPage()
+  useEffect(() => {const timer=window.setTimeout(prewarmCompiler,1500);return()=>window.clearTimeout(timer)}, [])
   useEffect(() => {
     const previous = document.title
     document.title = title + ' · Arena | DSAverse'

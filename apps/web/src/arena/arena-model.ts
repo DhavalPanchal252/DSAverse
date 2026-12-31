@@ -27,6 +27,7 @@ export type RunRecord = {
   cases: TestCase[]
   results: (CaseResult | null)[]
   status: RunStatus
+  compileStage?: 'initializing' | 'compiling' | 'cached'
   active: number
   diagnostics: string
   message: string
@@ -196,7 +197,11 @@ export function runSummary(run: RunRecord) {
               ? 'Execution failed'
               : run.status === 'running'
                 ? `Running case ${run.active + 1}/${run.cases.length}`
-                : 'Compiling…'
+                : run.compileStage==='initializing'
+                  ? 'Initializing compiler…'
+                  : run.compileStage==='cached'
+                    ? 'Using compiled program…'
+                    : 'Compiling…'
   return {
     passed,
     wrong,
