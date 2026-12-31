@@ -1,3 +1,4 @@
+import { isAccountId } from '../account/user-id.ts'
 import { arenaId,isObject,normalValue,validKey } from './protocol.ts'
 import { arenaScopeId,deviceEntries,deviceKey,toRaw,announceApplied,announceDirty } from './keys.ts'
 import type { DeviceStorage } from './keys.ts'
@@ -77,7 +78,7 @@ export function importMissing(storage:DeviceStorage,scope:string,records:Backup[
  return {added,skipped,failed}
 }
 export function importGuestWorkspace(storage:DeviceStorage,scope:string){
- if(!/^gh:\d+$/.test(scope))throw Error('Sign in to import.')
+ if(!isAccountId(scope))throw Error('Sign in to import.')
  const {entries,invalid}=deviceEntries(storage,'guest'),history=deviceHistories(storage,'guest')
  const r=importMissing(storage,scope,[...entries].map(([key,value])=>({key,value})))
  const h=importHistoryMissing(storage,scope,history.histories)

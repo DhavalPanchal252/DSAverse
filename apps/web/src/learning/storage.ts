@@ -1,8 +1,9 @@
+import { isAccountId } from '../account/user-id.ts'
 import { announceDirty } from '../cloud/keys.ts'
 import { DEFAULT_GOAL, eventKey, isActivity, localDay, makeReview, retainedEntries, validGoal } from './model.ts'
 import type { Activity, Rating, RecordEntry } from './model.ts'
 export type LearningScope = string
-export const scopeFor = (uid:string|null):LearningScope => uid&&/^gh:\d+$/.test(uid)?uid:'guest'
+export const scopeFor = (uid:string|null):LearningScope => uid&&isAccountId(uid)?uid:'guest'
 export const learningPrefix = (scope:LearningScope)=>'dsaverse:learning:v1:'+scope+':'
 type StorageAccess = Pick<Storage,'length'|'key'|'getItem'|'setItem'|'removeItem'>
 export type LearningSnapshot = {events:Activity[];goal:number;storageError:boolean;today:string}

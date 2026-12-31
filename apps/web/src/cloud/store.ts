@@ -1,3 +1,4 @@
+import { isAccountId } from '../account/user-id.ts'
 import { isEvent,isObject,parseItem,parseSummary,validKey,validRevision } from './protocol.ts'
 import type { Change,Item,Summary } from './protocol.ts'
 import { cloudMetaPrefix,deviceKey,deviceEntries,fromRaw,toRaw,isArenaDocument } from './keys.ts'
@@ -15,7 +16,7 @@ async function fingerprint(v:unknown){
  return Array.from(new Uint8Array(buffer),x=>x.toString(16).padStart(2,'0')).join('')
 }
 export function createCloudStore(scope:string,access:()=>DeviceStorage|undefined,send:Send,onSessionChanged=()=>{},applied=(_key:string)=>{},lock:Lock=run=>run(),browserOnly=false){
- const signed=/^gh:\d+$/.test(scope),prefix=cloudMetaPrefix(scope),cursorKey=prefix+'cursor'
+ const signed=isAccountId(scope),prefix=cloudMetaPrefix(scope),cursorKey=prefix+'cursor'
  let snapshot:CloudSnapshot={status:signed?'connecting':'guest',pending:0,conflicts:[],message:'',lastSync:null}
  let stopped=true,busy=false,requested=false,timer:ReturnType<typeof setTimeout>|undefined,controller:AbortController|undefined,generation=0
  const listeners=new Set<()=>void>(),watched=new Map<string,number>()

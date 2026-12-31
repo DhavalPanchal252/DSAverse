@@ -7,8 +7,10 @@ import { CLOUD_DIRTY, announceApplied, deviceStorage, logicalKey } from '../clou
 import { ProgressStore } from './progress'
 import type { ProgressSnapshot } from './progress'
 import { FREE_FOCUS_MS,FREE_IDLE_MS,observeVisibleRefresh } from '../network/refresh'
+import { isAccountId } from './user-id.ts'
+export type AuthProvider='github'|'google'
 type User={id:string;login:string}
-type Session={user:User|null;configured:boolean;browserOnly:boolean;status:'loading'|'ready'|'unavailable'}
+type Session={user:User|null;configured:boolean;browserOnly:boolean;publicAuth:boolean;providers:Record<AuthProvider,boolean>;linkedProviders:AuthProvider[];signupOpen:boolean;status:'loading'|'ready'|'unavailable'}
 type Account=Session&{refresh:()=>Promise<void>;logout:()=>Promise<void>}
 type Workspace=Account&{store:ProgressStore;snapshot:ProgressSnapshot;cloud:CloudStore;cloudSnapshot:CloudSnapshot}
 const Context=createContext<Workspace|null>(null)
@@ -19,7 +21,7 @@ function storage():Storage{
  }
 }
 export function WorkspaceProvider({children}:{children:ReactNode}){
- const [session,setSession]=useState<Session>({user:null,configured:false,browserOnly:document.documentElement.dataset.dsaverseDeployment==='free-pilot',status:'loading'})
+ const [session,setSession]=useState<Session>({user:null,configured:false,publicAuth:false,providers:{github:false,google:false},linkedProviders:[],signupOpen:false,browserOnly:document.documentElement.dataset.dsaverseDeployment==='free-pilot',status:'loading'})
  const account=useMemo(()=>{
    let generation=0
    return {
@@ -29,8 +31,8 @@ export function WorkspaceProvider({children}:{children:ReactNode}){
          const r=await fetch('/api/auth/session',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(8000)})
          if(!r.ok)throw Error('Session unavailable')
          const d=await r.json()
-         if(d.user!==null&&(!d.user||typeof d.user.id!=='string'||!/^gh:\d+$/.test(d.user.id)||typeof d.user.login!=='string'))throw Error('Invalid session')
-         if(turn===generation)setSession({user:d.user,configured:d.configured===true,browserOnly:d.browserOnly===true,status:'ready'})
+         if(d.user!==null&&(!d.user||!isAccountId(d.user.id)||typeof d.user.login!=='string'))throw Error('Invalid session')
+         if(turn===generation)setSession({user:d.user,configured:d.configured===true,browserOnly:d.browserOnly===true,publicAuth:d.publicAuth===true,providers:{github:d.publicAuth===true?d.providers?.github===true:d.configured===true,google:d.publicAuth===true&&d.providers?.google===true},linkedProviders:Array.isArray(d.linkedProviders)?d.linkedProviders.filter((p:unknown)=>p==='github'||p==='google'):[],signupOpen:d.signupOpen===true,status:'ready'})
        }catch{if(turn===generation)setSession(s=>({...s,status:'unavailable'}))}
      },
      logout:async(user:User)=>{
@@ -38,7 +40,7 @@ export function WorkspaceProvider({children}:{children:ReactNode}){
        const res=await fetch('/api/auth/logout',{method:'POST',credentials:'same-origin',headers:{'X-DSAverse-User':user.id},signal:AbortSignal.timeout(8000)})
        if(res.status===401||res.status===409){await account.refresh();return}
        if(!res.ok)throw Error('Could not sign out. Try again.')
-       setSession(s=>({...s,user:null,status:'ready'}))
+       setSession(s=>({...s,user:null,linkedProviders:[],status:'ready'}))
        try{localStorage.removeItem('dsaverse:cloud-cache:v1:'+user.id);localStorage.setItem('dsaverse:session-changed',crypto.randomUUID())}catch{/* account outbox remains */}
      }
    }

@@ -1,8 +1,9 @@
+import { isAccountId } from '../../account/user-id.ts'
 import {MAX_SOURCE,problemId,sourceError,uuid} from './model.ts'
 import type {Pending} from './model.ts'
 type StorageAccess=Pick<Storage,'length'|'key'|'getItem'|'setItem'|'removeItem'>
 export const pendingPrefix='dsaverse:judge:pending:v1:'
-const validUser=(s:string)=>/^gh:\d+$/.test(s)
+const validUser=(s:string)=>isAccountId(s)
 const accountPrefix=(user:string)=>pendingPrefix+user+':'
 const problemPrefix=(user:string,problem:string)=>accountPrefix(user)+problem+':'
 export const pendingKey=(p:Pending)=>problemPrefix(p.userId,p.payload.problemId)+p.payload.requestId

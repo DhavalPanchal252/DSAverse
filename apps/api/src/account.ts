@@ -7,6 +7,7 @@ import { deploymentAccess,permitted } from './deployment.ts'
 import type { StaticAssets } from './compiler-assets.ts'
 import { conditionalProgress } from './progress-validator.ts'
 import { limits as judgeLimits } from './judge/releases.ts'
+import { publicAuthRoutes } from './public-auth.ts'
 
 export interface Statement {
   bind(...values: (string | number | null)[]): Statement
@@ -15,7 +16,7 @@ export interface Statement {
   run(): Promise<unknown>
 }
 export interface Database { prepare(sql: string): Statement; batch(stmts: Statement[]): Promise<unknown[]> }
-export interface AccountEnv { DB?: Database; ASSETS?: StaticAssets; APP_ORIGIN?: string; APP_ENVIRONMENT?: string; APP_RELEASE_ID?: string; STAGING_ALLOWED_GITHUB_IDS?: string; FREE_PILOT_ALLOWED_GITHUB_IDS?: string; JUDGE_ADMISSIONS_PAUSED?: string; GITHUB_CLIENT_ID?: string; GITHUB_CLIENT_SECRET?: string; JUDGE_ENABLED?: string; JUDGE_RUNNER_TOKEN?: string; JUDGE_MODE?: string; JUDGE_PRIVATE_REGISTRY_KEY?: string; JUDGE_CAPACITY_PROFILE?: string; JUDGE_OPERATIONS_TOKEN?: string; JUDGE_OPERATIONS_REPAIR?: string; JUDGE_SOURCE_ARCHIVE?: ArchiveBucket; JUDGE_ARCHIVE_TOKEN?: string; JUDGE_ARCHIVE_KEY?: string; JUDGE_ARCHIVE_RECLAIM?: string; JUDGE_ARCHIVE_AUTOMATION?: string; JUDGE_ARCHIVE_RESTORE?: string; JUDGE_ARCHIVE_CAPACITY?: string }
+export interface AccountEnv { DB?: Database; ASSETS?: StaticAssets; APP_ORIGIN?: string; APP_ENVIRONMENT?: string; APP_RELEASE_ID?: string; STAGING_ALLOWED_GITHUB_IDS?: string; FREE_PILOT_ALLOWED_GITHUB_IDS?: string; FREE_PUBLIC_SIGNUPS?:string; FREE_PUBLIC_ACCOUNT_LIMIT?:string; FREE_PUBLIC_DAILY_ENROLLMENT?:string; GOOGLE_CLIENT_ID?:string; GOOGLE_CLIENT_SECRET?:string; JUDGE_ADMISSIONS_PAUSED?: string; GITHUB_CLIENT_ID?: string; GITHUB_CLIENT_SECRET?: string; JUDGE_ENABLED?: string; JUDGE_RUNNER_TOKEN?: string; JUDGE_MODE?: string; JUDGE_PRIVATE_REGISTRY_KEY?: string; JUDGE_CAPACITY_PROFILE?: string; JUDGE_OPERATIONS_TOKEN?: string; JUDGE_OPERATIONS_REPAIR?: string; JUDGE_SOURCE_ARCHIVE?: ArchiveBucket; JUDGE_ARCHIVE_TOKEN?: string; JUDGE_ARCHIVE_KEY?: string; JUDGE_ARCHIVE_RECLAIM?: string; JUDGE_ARCHIVE_AUTOMATION?: string; JUDGE_ARCHIVE_RESTORE?: string; JUDGE_ARCHIVE_CAPACITY?: string }
 type Profile = { id: string; login: string }
 type Patch = { done?: boolean; bookmark?: boolean; note?: string }
 export type Mutation = { id: string; key: string; patch: Patch; mode: 'edit' | 'import' }
@@ -90,11 +91,14 @@ export async function accountApi(req:Request,env:AccountEnv):Promise<Response>{
  const url=new URL(req.url),path=url.pathname,method=req.method,cfg=config(env),db=env.DB
  const access=deploymentAccess(req,env)
  if(!access)return fail('Deployment configuration unavailable.',503)
- const free=access.mode==='free-pilot'
+ const free=access.mode==='free-pilot'||access.mode==='free-public'
  if(free&&/^\/api\/judge\/(?:archive|ops|runner)(?:\/|$)/.test(path))return fail('Server judge is disabled for this browser-only pilot.',403)
  if(path.startsWith('/api/judge/archive/'))return archiveApi(req,env,readJson,json)
  if(path.startsWith('/api/judge/ops/'))return operationsApi(req,env,readJson,json)
  if(path.startsWith('/api/judge/runner/'))return runnerApi(req,env,readJson,json)
+ if(access.mode==='free-public'&&cfg&&db){
+   const result=await publicAuthRoutes(req,env,db,cfg,access,{session,cookie,setCookie,sessionName,redirect,json,fail,random,digest,eq});if(result)return result
+ }
  if(path==='/api/auth/session'&&method==='GET'){
    if(!cfg||!db)return json({user:null,configured:false,...free?{browserOnly:true}:{}})
    try{const user=await session(req,db,cfg.secure);return json({user:user&&permitted(access,user.id)?user:null,configured:ready(env),...free?{browserOnly:true}:{}})}catch{return fail('Account storage unavailable.',503)}
