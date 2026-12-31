@@ -83,7 +83,10 @@ function authorization(env:AccountEnv,provider:Provider,cfg:Cfg,state:string,non
 }
 async function providerIdentity(env:AccountEnv,provider:Provider,cfg:Cfg,code:string,verifier:string,nonce:string):Promise<Identity>{
  const google=provider==='google'
- const exchange=await fetch(google?'https://oauth2.googleapis.com/token':'https://github.com/login/oauth/access_token',{method:'POST',redirect:'error',headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:(google?env.GOOGLE_CLIENT_ID:env.GITHUB_CLIENT_ID)!,client_secret:(google?env.GOOGLE_CLIENT_SECRET:env.GITHUB_CLIENT_SECRET)!,code,redirect_uri:cfg.origin+'/api/auth/'+provider+'/callback',code_verifier:verifier,...google?{grant_type:'authorization_code'}:{}}),signal:AbortSignal.timeout(10000)})
+ // Workers with compatibility dates before 2026-12-22 may reject redirect:'error'.
+ // Manual mode never follows a redirect; boundedJson rejects all non-2xx
+ // responses before reading credentials or identity claims.
+ const exchange=await fetch(google?'https://oauth2.googleapis.com/token':'https://github.com/login/oauth/access_token',{method:'POST',redirect:'manual',headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:(google?env.GOOGLE_CLIENT_ID:env.GITHUB_CLIENT_ID)!,client_secret:(google?env.GOOGLE_CLIENT_SECRET:env.GITHUB_CLIENT_SECRET)!,code,redirect_uri:cfg.origin+'/api/auth/'+provider+'/callback',code_verifier:verifier,...google?{grant_type:'authorization_code'}:{}}),signal:AbortSignal.timeout(10000)})
  const tokens=await boundedJson(exchange,32768)
  if(google){
   if(typeof tokens.id_token!=='string')throw Error('Missing Google identity token')
@@ -91,7 +94,7 @@ async function providerIdentity(env:AccountEnv,provider:Provider,cfg:Cfg,code:st
   return {provider,subject:profile.subject,login:profile.login}
  }
  if(typeof tokens.access_token!=='string'||!tokens.access_token||tokens.access_token.length>4096)throw Error('Missing GitHub access token')
- const profile=await boundedJson(await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+tokens.access_token,Accept:'application/vnd.github+json','User-Agent':'DSAverse'},redirect:'error',signal:AbortSignal.timeout(10000)}),65536)
+ const profile=await boundedJson(await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+tokens.access_token,Accept:'application/vnd.github+json','User-Agent':'DSAverse'},redirect:'manual',signal:AbortSignal.timeout(10000)}),65536)
  if(!Number.isSafeInteger(profile.id)||Number(profile.id)<1||typeof profile.login!=='string'||! /^[-A-Za-z0-9]{1,39}$/.test(profile.login))throw Error('Invalid GitHub profile')
  return {provider,subject:String(profile.id),login:profile.login}
 }

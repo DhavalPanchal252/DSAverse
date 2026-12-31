@@ -45,9 +45,10 @@ const sessionFrom=r=>cookies(r).find(x=>x.startsWith('__Host-dsaverse_session=')
 const identityMock=(t)=>{let nonce='',subject='synthetic-google-1',gh=1,claims={},used=new Set(),fetches=0
  t.mock.method(globalThis,'fetch',async(url,opts)=>{
   fetches++
+  assert.equal(opts.redirect,'manual')
   if(url==='https://www.googleapis.com/oauth2/v3/certs')return json({keys:[jwk]})
   if(url==='https://oauth2.googleapis.com/token'||url==='https://github.com/login/oauth/access_token'){
-   assert.equal(opts.redirect,'error');assert.match(opts.body.get('code_verifier'),/^[A-Za-z0-9_-]{43}$/)
+   assert.match(opts.body.get('code_verifier'),/^[A-Za-z0-9_-]{43}$/)
    const code=opts.body.get('code');if(used.has(code))return new Response('',{status:400});used.add(code)
    if(url.includes('googleapis'))return json({id_token:jwt(nonce,{sub:subject,...claims}),access_token:'not-stored'})
    return json({access_token:'not-stored'})

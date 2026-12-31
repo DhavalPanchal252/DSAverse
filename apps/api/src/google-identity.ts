@@ -11,7 +11,7 @@ const parse=(v:string)=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(
 type Json=Record<string,unknown>
 const obj=(v:unknown):v is Json=>!!v&&typeof v==='object'&&!Array.isArray(v)
 export async function boundedJson(response:Response,max=65536):Promise<Json>{
- if(!response.ok||!response.body)throw Error('Identity service unavailable')
+ if(response.redirected||!response.ok||!response.body)throw Error('Identity service unavailable')
  const reader=response.body.getReader(),chunks:Uint8Array[]=[];let size=0
  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw Error('Oversized identity response')}chunks.push(value)}}finally{reader.releaseLock()}
  const all=new Uint8Array(size);let offset=0;for(const c of chunks){all.set(c,offset);offset+=c.length}
@@ -23,7 +23,9 @@ let pending:Promise<KeyCache>|undefined
 let refreshedAt=0
 async function loadKeys(fetcher:typeof fetch,now:number){
  if(!pending)pending=(async()=>{
-  const res=await fetcher(JWKS,{redirect:'error',signal:AbortSignal.timeout(8000)})
+  // Same no-follow policy as OAuth token/profile requests: non-2xx or
+  // already-redirected responses are rejected by boundedJson.
+  const res=await fetcher(JWKS,{redirect:'manual',signal:AbortSignal.timeout(8000)})
   const data=await boundedJson(res)
   if(!Array.isArray(data.keys)||data.keys.length<1||data.keys.length>20)throw Error('Invalid Google signing keys')
   const keys=new Map<string,JsonWebKey>()
