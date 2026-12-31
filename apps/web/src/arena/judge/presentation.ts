@@ -1,7 +1,8 @@
 import {active,enrollmentReason,sourceError,statusLabels} from './model.ts'
 import type {Status} from './model.ts'
 import type {JudgeState} from './store'
-export function judgeIndicator(state:JudgeState,user:string|null,sessionReady:boolean,problem:string){
+export function judgeIndicator(state:JudgeState,user:string|null,sessionReady:boolean,problem:string,browserOnly=false){
+ if(browserOnly)return {label:'Browser practice',tone:'neutral',reason:'Private-test judging is disabled in this pilot. Run code and Run samples locally.'}
  if(!sessionReady)return {label:'Session unavailable',tone:'neutral',reason:'Refresh your session before submitting. Your local practice still works.'}
  if(!user)return {label:'Sign in to submit',tone:'neutral',reason:'Sign in to your account to use server judging and see your submission history.'}
  if(state.availabilityState==='loading')return {label:'Checking judge',tone:'busy',reason:'Checking server judging and release availability.'}
@@ -12,7 +13,8 @@ export function judgeIndicator(state:JudgeState,user:string|null,sessionReady:bo
  if(!a.problems.some(p=>p.problemId===problem))return {label:'Not enrolled',tone:'neutral',reason:'This problem is not part of the current judge release. Public samples remain available.'}
  return {label:'Judge ready',tone:'success',reason:null}
 }
-export function submitBlock(state:JudgeState,user:string|null,sessionReady:boolean,problem:string,source:string,busy:boolean){
+export function submitBlock(state:JudgeState,user:string|null,sessionReady:boolean,problem:string,source:string,busy:boolean,browserOnly=false){
+ if(browserOnly)return judgeIndicator(state,user,sessionReady,problem,true).reason
  if(!sessionReady||!user)return judgeIndicator(state,user,sessionReady,problem).reason
  if(busy)return 'Wait for the current local run to finish.'
  if(state.operation)return 'A submission action is in progress.'
@@ -24,8 +26,9 @@ export function submitBlock(state:JudgeState,user:string|null,sessionReady:boole
 export const verdictTone=(status:Status)=>status==='accepted'?'success':active(status)?'busy':status==='cancelled'||status==='judge-error'?'neutral':'error'
 
 /** Do not let a cached Accepted badge imply that the judge is currently online. */
-export function submissionConsole(state:JudgeState,user:string|null,sessionReady:boolean,problem:string){
- const indicator=judgeIndicator(state,user,sessionReady,problem)
+export function submissionConsole(state:JudgeState,user:string|null,sessionReady:boolean,problem:string,browserOnly=false){
+ const indicator=judgeIndicator(state,user,sessionReady,problem,browserOnly)
+ if(browserOnly)return indicator
  if(!user||!sessionReady)return indicator
  if(state.operation==='submit'||state.operation==='retry')return {label:'Sending submission…',tone:'busy'}
  if(state.operation==='cancel')return {label:'Cancelling…',tone:'busy'}

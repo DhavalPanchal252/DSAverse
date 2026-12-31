@@ -114,7 +114,7 @@ function Workspace({
     () => readCases(local(), storageId, initialCases(problem, sourcePath)),
     (value) => writeCases(local(), storageId, value),
   )
-  const judge=useJudge(account.user?.id??null,problem?.id??null,account.status==='ready',storageId,account.refresh)
+  const judge=useJudge(account.user?.id??null,problem?.id??null,account.status==='ready',storageId,account.refresh,account.browserOnly)
   const [history, setHistory] = useState(() => historyFor(storageId))
   const [runId, setRunId] = useSessionState(`arena:${storageId}:viewed`, '', isText)
   const [error, setError] = useSessionState(`arena:${storageId}:error`, '', isText)
@@ -270,8 +270,8 @@ function Workspace({
       setCopyStatus('Copy unavailable')
     }
   }
-  const judgeBlocked=problem?submitBlock(judge.state,account.user?.id??null,account.status==='ready',problem.id,draft.value,busy):'Choose a practice problem'
-  const submitStatus=problem?submissionConsole(judge.state,account.user?.id??null,account.status==='ready',problem.id):{label:'Ready',tone:'neutral'}
+  const judgeBlocked=problem?submitBlock(judge.state,account.user?.id??null,account.status==='ready',problem.id,draft.value,busy,account.browserOnly):'Choose a practice problem'
+  const submitStatus=problem?submissionConsole(judge.state,account.user?.id??null,account.status==='ready',problem.id,account.browserOnly):{label:'Ready',tone:'neutral'}
   function submitSolution(){
     if(!problem)return
     setTab('submissions')
@@ -378,7 +378,7 @@ function Workspace({
               </div>
             )}
             <p className="arena-guide-disclaimer">
-              {problem?'Run code and Run samples use public inputs in your browser. Submit uses the configured server judge; preview verdicts do not mark lessons complete.':'Free practice only. Programs run locally in your browser.'}
+              {problem?(account.browserOnly?'Browser-only pilot: Run code and Run samples are local practice, not verified private-test submissions.':'Run code and Run samples use public inputs in your browser. Submit uses the configured server judge; preview verdicts do not mark lessons complete.'):'Free practice only. Programs run locally in your browser.'}
             </p>
           </RememberedRegion>
         </aside>
@@ -456,8 +456,8 @@ function Workspace({
                   {problem ? 'Run samples' : 'Run all'}
                 </button>
                 {problem&&<button type="button" className={`btn ${judgeBlocked?'secondary':'primary'} arena-submit${judgeBlocked?'':' is-ready'}`}
-                  aria-label="Submit solution" title={judgeBlocked??'Submit this exact C++ snapshot to the configured judge'}
-                  disabled={busy||judge.state.operation==='submit'||judge.state.operation==='retry'}
+                  aria-label="Submit solution" title={account.browserOnly?'Server submissions are disabled in the browser-only pilot. Run samples locally.':judgeBlocked??'Submit this exact C++ snapshot to the configured judge'}
+                  disabled={account.browserOnly||busy||judge.state.operation==='submit'||judge.state.operation==='retry'}
                   onClick={submitSolution}>
                   <span className="judge-submit-dot" aria-hidden="true"/>{judge.state.operation==='submit'||judge.state.operation==='retry'?'Sending…':'Submit'}
                 </button>}
@@ -592,7 +592,7 @@ function Workspace({
                   inputsChanged={inputsChanged}
                 />
               )}
-              {tab === 'submissions'&&problem&&<SubmissionPanel state={judge.state} store={judge.store} user={account.user?.id??null} sessionReady={account.status==='ready'} problem={problem.id} storageId={storageId} draft={draft.value} busy={busy} onRestore={restoreSubmittedCode} onLocalHistory={()=>setTab('history')}/>}
+              {tab === 'submissions'&&problem&&<SubmissionPanel browserOnly={account.browserOnly} state={judge.state} store={judge.store} user={account.user?.id??null} sessionReady={account.status==='ready'} problem={problem.id} storageId={storageId} draft={draft.value} busy={busy} onRestore={restoreSubmittedCode} onLocalHistory={()=>setTab('history')}/>}
               {tab === 'history' && (
                 <HistoryPanel
                   history={history.value}

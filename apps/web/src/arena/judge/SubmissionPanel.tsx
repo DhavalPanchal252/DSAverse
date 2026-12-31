@@ -13,20 +13,20 @@ function Verdict({row}:{row:Submission}){
  const tone=verdictTone(row.status)
  return <span className={'arena-verdict is-'+tone}>{row.status==='accepted'&&<ArenaIcon name="check"/>}{active(row.status)&&<span className="judge-pulse"/>}{statusLabels[row.status]}</span>
 }
-function Recovery({p,storageId,disabled,busy,onRetry,onDiscard,onRestore}:{p:Pending;storageId:string;disabled:boolean;busy:boolean;onRetry:()=>void;onDiscard:()=>void;onRestore:(source:string)=>void}){
+function Recovery({p,storageId,disabled,busy,onRetry,onDiscard,onRestore,browserOnly=false}:{browserOnly?:boolean;p:Pending;storageId:string;disabled:boolean;busy:boolean;onRetry:()=>void;onDiscard:()=>void;onRestore:(source:string)=>void}){
  return <article className="judge-recovery">
   <div className="judge-recovery-head"><strong>Submission awaiting confirmation</strong><span className="mono">{date(p.createdAt)}</span></div>
   <p>The exact code and request ID are saved here. Retry uses the same ID, so a lost response does not create a duplicate.</p>
   <div className="judge-controls">
-   <button type="button" className="btn secondary" disabled={disabled} onClick={onRetry}>Retry same request</button>
+   <button type="button" className="btn secondary" disabled={disabled||browserOnly} title={browserOnly?'Private judging is disabled':undefined} onClick={onRetry}>Retry same request</button>
    <button type="button" className="btn secondary" disabled={busy} onClick={()=>onRestore(p.payload.source)}>Restore snapshot</button>
    <button type="button" className="btn secondary judge-discard" disabled={disabled} onClick={onDiscard}>Discard recovery</button>
   </div>
   <RememberedDetails memoryKey={`judge:${storageId}:recovery:${p.payload.requestId}`}><summary>View saved source</summary><pre tabIndex={0} aria-label="Saved submission source">{p.payload.source}</pre></RememberedDetails>
  </article>
 }
-export function SubmissionPanel({state,store,user,sessionReady,problem,storageId,draft,busy,onRestore,onLocalHistory}:{state:JudgeState;store:Store|null;user:string|null;sessionReady:boolean;problem:string;storageId:string;draft:string;busy:boolean;onRestore:(source:string)=>void;onLocalHistory:()=>void}){
- const indicator=judgeIndicator(state,user,sessionReady,problem),enrollment=state.availability?.problems.find(r=>r.problemId===problem)
+export function SubmissionPanel({state,store,user,sessionReady,problem,storageId,draft,busy,onRestore,onLocalHistory,browserOnly=false}:{browserOnly?:boolean;state:JudgeState;store:Store|null;user:string|null;sessionReady:boolean;problem:string;storageId:string;draft:string;busy:boolean;onRestore:(source:string)=>void;onLocalHistory:()=>void}){
+ const indicator=judgeIndicator(state,user,sessionReady,problem,browserOnly),enrollment=state.availability?.problems.find(r=>r.problemId===problem)
  const blocked=!store||!sessionReady||!!state.operation,detail=state.detail?.id===state.selectedId?state.detail:null
  const viewRow=state.rows.find(r=>r.id===state.selectedId)
  const selected=detail??viewRow
@@ -37,13 +37,13 @@ export function SubmissionPanel({state,store,user,sessionReady,problem,storageId
    </div>
    <button type="button" className="btn secondary judge-refresh" disabled={blocked||state.refreshing} aria-busy={state.refreshing} onClick={()=>void store?.refresh()}><ArenaIcon name="reset"/> Refresh</button>
   </div>
-  {!user&&sessionReady&&<Link className="btn secondary judge-sign-in" to="/account">Sign in <ArenaIcon name="arrow"/></Link>}
+  {!user&&sessionReady&&!browserOnly&&<Link className="btn secondary judge-sign-in" to="/account">Sign in <ArenaIcon name="arrow"/></Link>}
   {user&&state.availability&&state.availability.ready&&state.availability.enabled&&enrollment&&<p className="judge-preview-note">Preview verdicts are server results, not official lesson completion. Local runs and roadmap progress are unchanged.</p>}
   {indicator.tone==='success'&&sourceError(draft,state.availability?.limits.sourceBytes)&&<p className="judge-muted">{sourceError(draft,state.availability?.limits.sourceBytes)}</p>}
   {state.error&&<div className="judge-alert" role="alert">{state.error}</div>}
   {state.message&&<div className="judge-notice" role="status">{state.message}</div>}
   {state.storageError&&<div className="judge-alert" role="alert">{state.storageError}</div>}
-  {state.pending.map(p=><Recovery key={p.payload.requestId} p={p} storageId={storageId} disabled={blocked} busy={busy||!sessionReady} onRetry={()=>void store?.retry(p)} onRestore={onRestore}
+  {state.pending.map(p=><Recovery browserOnly={browserOnly} key={p.payload.requestId} p={p} storageId={storageId} disabled={blocked} busy={busy||!sessionReady} onRetry={()=>{if(!browserOnly)void store?.retry(p)}} onRestore={onRestore}
    onDiscard={()=>{if(window.confirm('Remove the local recovery snapshot? A submission may already exist on the server and will remain in history.'))store?.discard(p)}}/>)}
   {user&&<>
    <div className="judge-history-heading"><h3>Submission history</h3><span>{sessionReady&&state.lastChecked&&state.historyState==='ready'?'Updated '+date(state.lastChecked):!sessionReady||state.historyState==='error'?'Last known results':'Account history'}</span></div>
@@ -59,7 +59,7 @@ export function SubmissionPanel({state,store,user,sessionReady,problem,storageId
    {selected&&<article className="judge-detail" aria-label="Selected submission">
     <header>
      <div><div role="status" aria-live="polite" aria-atomic="true"><Verdict row={selected}/></div><p>{mode(selected)} · {date(selected.createdAt)}</p></div>
-     {active(selected.status)&&<button type="button" className="btn secondary" disabled={blocked} onClick={()=>{if(window.confirm('Cancel this server submission? The current isolated run may take a moment to stop.'))void store?.cancel(selected.id)}}>Cancel submission</button>}
+     {active(selected.status)&&!browserOnly&&<button type="button" className="btn secondary" disabled={blocked} onClick={()=>{if(window.confirm('Cancel this server submission? The current isolated run may take a moment to stop.'))void store?.cancel(selected.id)}}>Cancel submission</button>}
     </header>
     <p>{statusDetail[selected.status]}</p>
     <div className="judge-detail-meta">

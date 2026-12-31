@@ -11,10 +11,14 @@ app.use('/api/*', async(c,next)=>{
   if(!deploymentAccess(c.req.raw,c.env??{}))return c.json({error:'Deployment configuration unavailable.'},503,{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
   await next()
 });
-app.get('/api/deployment',(c)=>{
+app.get('/api/deployment',async(c)=>{
   const access=deploymentAccess(c.req.raw,c.env??{});
-  if(access?.mode!=='staging')return c.json({error:'Route not found.'},404,{'Cache-Control':'no-store'});
-  return c.json({environment:'staging',release:access.release,judgeEnabled:access.judgeEnabled,admissionsPaused:access.admissionsPaused},200,{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+  if(!access||access.mode==='legacy')return c.json({error:'Route not found.'},404,{'Cache-Control':'no-store'});
+  let progressValidatorReady=false;
+  if(access.mode==='free-pilot'){
+    try{const result=await c.env.DB?.prepare("SELECT name FROM sqlite_master WHERE type IN ('table','trigger') AND name IN ('progress_sync_versions','progress_sync_insert','progress_sync_update','progress_sync_delete')").all<{name:string}>();progressValidatorReady=result?.results.length===4;}catch{/* readiness must fail closed */}
+  }
+  return c.json({environment:access.mode,release:access.release,judgeEnabled:access.judgeEnabled,admissionsPaused:access.admissionsPaused,...access.mode==='free-pilot'?{progressValidatorReady}:{}},200,{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
 });
 
 for(const path of ['/compiler/browsercc/clang.wasm','/compiler/browsercc/sysroot.tar']){

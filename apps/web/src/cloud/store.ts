@@ -14,7 +14,7 @@ async function fingerprint(v:unknown){
  const buffer=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical(v)))
  return Array.from(new Uint8Array(buffer),x=>x.toString(16).padStart(2,'0')).join('')
 }
-export function createCloudStore(scope:string,access:()=>DeviceStorage|undefined,send:Send,onSessionChanged=()=>{},applied=(_key:string)=>{},lock:Lock=run=>run()){
+export function createCloudStore(scope:string,access:()=>DeviceStorage|undefined,send:Send,onSessionChanged=()=>{},applied=(_key:string)=>{},lock:Lock=run=>run(),browserOnly=false){
  const signed=/^gh:\d+$/.test(scope),prefix=cloudMetaPrefix(scope),cursorKey=prefix+'cursor'
  let snapshot:CloudSnapshot={status:signed?'connecting':'guest',pending:0,conflicts:[],message:'',lastSync:null}
  let stopped=true,busy=false,requested=false,timer:ReturnType<typeof setTimeout>|undefined,controller:AbortController|undefined,generation=0
@@ -189,7 +189,7 @@ export function createCloudStore(scope:string,access:()=>DeviceStorage|undefined
  }
  async function run(task:(s:DeviceStorage,g:number)=>Promise<void>){
   if(!signed||stopped||busy)return
-  busy=true;clearTimeout(timer);const g=generation
+  busy=true;clearTimeout(timer);timer=undefined;const g=generation
   controller=new AbortController()
   const timeout=setTimeout(()=>controller?.abort(),120000)
   refresh({status:'syncing',message:''})
@@ -213,7 +213,8 @@ export function createCloudStore(scope:string,access:()=>DeviceStorage|undefined
   if(!signed||stopped)return
   if(busy){requested=true;return}
   refresh({status:'pending'})
-  clearTimeout(timer);timer=setTimeout(()=>void sync(),750)
+  if(browserOnly&&timer!==undefined)return
+  clearTimeout(timer);timer=setTimeout(()=>{timer=undefined;void sync()},browserOnly?5000:750)
  }
  function watch(key:string){
   if(signed&&isArenaDocument(key)&&validKey(key)){watched.set(key,(watched.get(key)??0)+1);wake()}
@@ -283,7 +284,7 @@ export function createCloudStore(scope:string,access:()=>DeviceStorage|undefined
   return {records:[...items].map(([key,value])=>({key,value})),checklist:progress.state}
  }
  return {getSnapshot:()=>snapshot,subscribe(fn:()=>void){listeners.add(fn);return()=>{listeners.delete(fn)}},
-  start(){stopped=false;generation++;wake()},stop(){stopped=true;generation++;requested=false;clearTimeout(timer);controller?.abort()},
+  start(){stopped=false;generation++;wake()},stop(){stopped=true;generation++;requested=false;clearTimeout(timer);timer=undefined;controller?.abort()},
   sync,wake,watch,compare,resolve,exportCloud,scope}
 }
 export type CloudStore=ReturnType<typeof createCloudStore>

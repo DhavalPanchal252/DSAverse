@@ -1,0 +1,214 @@
+{
+  "version": "54.6.12",
+  "prerequisite": "54.6.11",
+  "baseGitCommit": "f15e75e467a612f84b84d9a4c301077c808d11dc",
+  "files": {
+    "apps/api/migrations/0008_progress_sync_versions.sql": {
+      "before": [
+        null
+      ],
+      "after": "fab57f5f7397f535095f7b869b31f4744329d5a5e16eb2f6ba9acc585a148309"
+    },
+    "apps/api/src/account.ts": {
+      "before": [
+        "30fa2cd8771c9cd353fd27de76b02141c24869aeff659a6619eaafe3d1e39601"
+      ],
+      "after": "6a7bf1d3a2342d39eb65e32b892cda115e191ad743970f849fe464955c2e1c30"
+    },
+    "apps/api/src/deployment.ts": {
+      "before": [
+        "d64aa2d4ddc7a196fe34345287b7b7778fa1b8e4e50e90a10c842b4a72c284d7"
+      ],
+      "after": "5094594f383c01c01857efab242bc34886df3a0b57a1448eca4c4205cfb1b721"
+    },
+    "apps/api/src/index.ts": {
+      "before": [
+        "9f4a317d25d1b2334df4f4604cd78af1cf7c184c8d21886a8d188abff2f8cf75"
+      ],
+      "after": "cecedc8712229301d0263a5597d157f6911c30a6e24873863526d13b887346ca"
+    },
+    "apps/api/src/progress-validator.ts": {
+      "before": [
+        null
+      ],
+      "after": "743b603ca436c878b557f8b8bc0688e1b5016814b2a3803269839e691f2705ed"
+    },
+    "apps/web/src/App.tsx": {
+      "before": [
+        "42b646dde89781c6570e6a8aa7a33e15d047fbb50fe9fc1f9b5fb858a7e215af"
+      ],
+      "after": "eea185f8bdd88ca80e4c06dc34929562151ddfcc13727cd6c29126be3ea18fa2"
+    },
+    "apps/web/src/account/Workspace.tsx": {
+      "before": [
+        "fc14f9e128ee40108aad94d4a6278b4cc1b909302374f5a25104db1e98cb720a"
+      ],
+      "after": "ba8b460341b52d8a66a61bfc0496c9908829dd10b133ee165566900d982126b4"
+    },
+    "apps/web/src/account/progress.ts": {
+      "before": [
+        "a5c68b7c5327a464b9c628212ab8982d98f85df3ea5d122b067bf24eb5090fc7"
+      ],
+      "after": "c00887494c6e7e3d2d2bf8429d78e4d4393265e57daffc586366318b0d0035d2"
+    },
+    "apps/web/src/arena/CodingArena.tsx": {
+      "before": [
+        "03eb79276dc4b9f500fd0e870f87963f9c88ad193b8033c645e728a1f39bfc84"
+      ],
+      "after": "740fad18570e6ab0381b2cd0c2c0e9bdbebee92612f70633fb42e74237f5b753"
+    },
+    "apps/web/src/arena/judge/SubmissionPanel.tsx": {
+      "before": [
+        "4aff7ef697c451a6c467522e970ae0490525797a26d08cd4899f8131c9e919ef"
+      ],
+      "after": "36042096e1d92a0258afaf7c94b78bfdcbfa45ff1e2da29d676fa9145a380af9"
+    },
+    "apps/web/src/arena/judge/presentation.ts": {
+      "before": [
+        "0ef9a46a65de6afa5bfacc0de37c0f7183dcf7de105376044569b4cc53a8e843"
+      ],
+      "after": "06d243a72f028a8c77c258f1ccf57e4c06d5a7bc114cdb07e0e750d68c63ac39"
+    },
+    "apps/web/src/arena/judge/useJudge.ts": {
+      "before": [
+        "e77a4049c6b12c66aedadefc79428262fa5f064b557408403e3354052282b985"
+      ],
+      "after": "dde090b545fbd6f96182ad88914dcfb7c792da1177e32a64a17c508fe2cc18bd"
+    },
+    "apps/web/src/cloud/store.ts": {
+      "before": [
+        "b9d7f54b47322c63e07aafeaf9653befebf75eae8c0fdf1407ae6b574af556aa"
+      ],
+      "after": "ca3d931861c4b45ca85a3c3fd0a50a01cd8c46971f1ff6197bee61aab0c70957"
+    },
+    "apps/web/src/network/refresh.ts": {
+      "before": [
+        null
+      ],
+      "after": "81bef175ca9fb96b304c351a25c616e941eb4ad2f955539ae95d176f2cdbeeb5"
+    },
+    "scripts/free-tier/asset-smoke.mjs": {
+      "before": [
+        null
+      ],
+      "after": "a7ec4117417f2b8f0ebf69dd87a5cf741bd77b3cd92eb0c4e7699a4862f1fb58"
+    },
+    "scripts/free-tier/assets.mjs": {
+      "before": [
+        null
+      ],
+      "after": "133da7a4f3885560b5c2865adbf26b634477eb0a6d47e44b681df4cb4c3eb06a"
+    },
+    "scripts/free-tier/browser-loader.mjs": {
+      "before": [
+        null
+      ],
+      "after": "61139eb34f6c90fa5e17d069e291fee96209c2236c27ad9c8d873efb1f6c1838"
+    },
+    "scripts/free-tier/budget.mjs": {
+      "before": [
+        null
+      ],
+      "after": "9a539d719bf804511c806ad7db495e3d906ae6504a0afaad432ac2679ee5f9c6"
+    },
+    "scripts/free-tier/deployment-plan.example.json": {
+      "before": [
+        null
+      ],
+      "after": "f0e6b2319716ebf8d94836538d368b7c171ecf15a8fd02d0153781bb150f14a2"
+    },
+    "scripts/free-tier/free-tier.test.mjs": {
+      "before": [
+        null
+      ],
+      "after": "9f53f19d3be78f5d116f48bbfc905fcf0fc480abcab790f884e73b023b9b57df"
+    },
+    "scripts/free-tier/guide.md": {
+      "before": [
+        null
+      ],
+      "after": "ca1a3c6d88573f978ed907bde5d1cf1a2f886d54ca80ffe40d68c8b2d51f509e"
+    },
+    "scripts/free-tier/plan.mjs": {
+      "before": [
+        null
+      ],
+      "after": "39e470ddc86410416193300bd2670a3685475e90ef8d6386cb382d0f48a165ee"
+    },
+    "scripts/free-tier/smoke.mjs": {
+      "before": [
+        null
+      ],
+      "after": "d4a9e18c78a257bb4a8c2b126332899013f6a5ab1db976c3e660e5294a6ee3f7"
+    }
+  },
+  "required": {
+    "apps/api/migrations/0001_accounts_progress.sql": "eb04fc487b95261d5ae9637e491bb3862554316577c7aac114ec094899e872a2",
+    "apps/api/migrations/0002_workspace_sync.sql": "8ab5d3560a009a5d0794429f94b4b43bd59e9e1f91b41d6d33c55e5f0ef18f4e",
+    "apps/api/migrations/0003_judge_submissions.sql": "2f322328cafa1ec7205093a73b9bbf3a2d3ad7a76852fd821af5af6f248fde9d",
+    "apps/api/migrations/0004_judge_release_sets.sql": "cd4248956d4c5f3495cd9d4c63609b009292e3a18a0f4e9e375c009e86fdc21b",
+    "apps/api/migrations/0005_judge_capacity.sql": "e5c3d7e824b75ea60e5a8d08a4da908e1863c4eb51fa43bfd54694a189a2edd7",
+    "apps/api/migrations/0006_judge_operations.sql": "3e6584baa1022f97a46e66215e7d391be489a02fc0eda17e792e554c2d4605ab",
+    "apps/api/migrations/0007_judge_source_archive.sql": "24744571f02f110c142b7b0cccaa7a34710b2f038eb0d7b49d527367a3f0863f",
+    "apps/api/package.json": "0baa21cae400a0922f1821f96718115c30411f26eeed3fe20242c1dcac8427a6",
+    "apps/api/src/allowed-rows.ts": "f189da20428ba65755db1c8025a106642dd69d427c214088ac364bd33291ca27",
+    "apps/api/src/compiler-assets.ts": "ea4c1369a9d111474a15fae55b64b15f17b3c945e092411d78c06f9becdff6b1",
+    "apps/api/src/judge/api.ts": "1f358085ebf191dbc23a58ed53c546aac005c7b176eacd91cb54a6a7d413f8e2",
+    "apps/api/src/judge/archive.ts": "362d02121e59b815d9217438d23d649e21df6ffc0d53e177b307e7795ca783da",
+    "apps/api/src/judge/operations.ts": "4aecab34125e18a7d5af3c17d344eaf4447b867e855e2d425539dc9611788ce6",
+    "apps/api/src/judge/registry.ts": "3c768c4226e8de398754e808cebca13064dcfa9b66a3c54dd35bfe8335dae4fc",
+    "apps/api/src/judge/releases.ts": "b96c392a277ab55fc01f29fb212050fe091950608e2dcc7b5a82b5534508da13",
+    "apps/api/src/workspace.ts": "53389d2ee07c0d6daafa7686be24329ba6fc5bf08ed257ffc1bd1ec9c5718779",
+    "apps/api/wrangler.jsonc": "85ac1e590f47548d950d72968a1a77a14194d041db12ac9b30fb961c86c8e77f",
+    "apps/judge/contracts.mjs": "23e5780ff57ba00c10e7bfc3058c62eab6ebada746ae4ca3d5fcddb5db69c151",
+    "apps/judge/coverage-contracts.mjs": "2fdfcb7594a3d40c4d7bb48ee4a85a6746afcfaa385d24a14db9061c24f4fa27",
+    "apps/judge/executor.mjs": "fe0ae08b15f6a4460a86b44589dc8b6db971d1ed959c1c1410ee96aa5168f38f",
+    "apps/judge/image/Dockerfile": "4e2eeceeaf34653dd6cdb96c5e6afb3a77a5d743c205c111c7ffe15b4775f10e",
+    "apps/judge/image/compile": "34a61d325b71164f7f6ec6c29ffdc3f1cf0c12c2fe330900fdc8fb0bd3dff1bd",
+    "apps/judge/image/run.py": "d520879b5c9850770ef53aa0bcf6979618699869c5413ee0479748acc91ddbf0",
+    "apps/judge/private-release-cli.mjs": "14a72acdb4847fad9fc701f1670038b2e8ce12229378e2a546cba119693c8df2",
+    "apps/judge/private-release.mjs": "5620117f48964f8296563ab6510485003651084405b9493cb022ec3f78bf2597",
+    "apps/judge/runner.mjs": "67a2f13eb5e396d8fa91f9d0c3e707b120dee9793272d8e6784b05516e4c9b98",
+    "apps/judge/sandbox-policy.mjs": "220f5825872136af9186f922de0df9f574af7adfa2189421d219c8b2f9f9b1d8",
+    "apps/web/index.html": "b77d6f4f830531b3af04f257fa5a016ebf457f51a66d5ba0f912aa8230afd49a",
+    "apps/web/package.json": "7f031d404495ef1dd61ffb42195d9b358e559fcf33f6e1269fe5f419a9472b3d",
+    "apps/web/src/arena/compiler.worker.ts": "2844671ab755ec3d54d9b8aaf42ec50e4a247991df6e2d0c9f88fe5a972c4226",
+    "apps/web/src/arena/problems.ts": "31bb6625f1123d58cb5f5c9f442a996b31adc2ea0aba9889dacf52db278116b0",
+    "apps/web/vite.config.ts": "32b3564b067449dc533d6a4b66c060ebf905ff413136c7693f681df7059d8100",
+    "pnpm-lock.yaml": "fa2070eb9df071657d030c7cd853a99149d679fb1316b340ab7c44ef3360a2a2",
+    "scripts/compiler/prepare.mjs": "a27db9aa39d2aaa9499ec7bccee2cc195b91df53f14c6242e4ea13214feb9765",
+    "scripts/judge-archive/archive.mjs": "d75b2936b88868d67c90f2e72688a29bfdbe1989d7d2e975a505c9d400379135",
+    "scripts/judge-archive/archive.test.mjs": "39e20a59c2b600fc2063ae7eb7f6df53a51f626da00e9a2c92bdfc2bab80cc24",
+    "scripts/judge-archive/guide.md": "a9e1316caa1d5c49a64c28446648b6e3aad33e8965d37d86423105e2d25e7e2c",
+    "scripts/judge-archive/worker-smoke.mjs": "cbef3b88d49d6c242e48c98dff36e005948cc452281787159c6c9f23b4d0184a",
+    "scripts/judge-capacity/capacity.test.mjs": "3174f63bf8c792a3a7abbde171689ddf386d4c2d840ec8afb4bc6338b90847b3",
+    "scripts/judge-coverage/coverage.test.mjs": "485cc8df60398f92df7f630a8ae11db93d0fe75c7849ef49c9dbdd9a811f51f9",
+    "scripts/judge-infrastructure/worker-smoke.mjs": "9d8172835c48247abafea69a8805b81b75ebef0acd2024fdd0368b182620f306",
+    "scripts/judge-live/live-suite.mjs": "25573bde2d25f26d12f2202e4e64a32f21559be18e1dd0e4d6817cba2036c67f",
+    "scripts/judge-live/live-verify.mjs": "63b8324c0e426a7a161fabe6305f4208548ece3e4707ac75568a7b7c61186b06",
+    "scripts/judge-live/probes.mjs": "a03938cc20f66ee50ca929d7c8fe8d4b09b881febf9f7d6769e06bccfb9e1b21",
+    "scripts/judge-maintenance/backup.mjs": "7ab2eb75d51786019706b4dcad5872e5e59fb0006c27c83f66d8aa8d4c0a563a",
+    "scripts/judge-maintenance/dsaverse-maintenance.service": "cdd67023b174402fda36dd4761b401b0f7f72a4c920ee46d33776a8d5d59bfd4",
+    "scripts/judge-maintenance/dsaverse-maintenance.timer": "304bb7ca3fe33ee6ff3d14b23dc7e17d9901cf04a54c2c52ea3df0388e62f7a7",
+    "scripts/judge-maintenance/guide.md": "6c9b2e764c080bee2a59d45ce9efec9da6c84103506a60caedcb91d52451f908",
+    "scripts/judge-maintenance/maintenance.env.example": "247677e24e89183938534077e45ec92a35827da7ed888cf7674877d6f06fddbc",
+    "scripts/judge-maintenance/maintenance.mjs": "3354338b2d6007f527e564eff9c7686ab8ae56789f22053c603687783fa90e47",
+    "scripts/judge-maintenance/maintenance.test.mjs": "ecf54aec9af9fa8b953edee7dfedf34fbe22719adb5805f37fa61ecb5dd8ad90",
+    "scripts/judge-maintenance/state.mjs": "bbc406707e8d72d3d68bc41d316d979f9757c65dd958c476ae3f6c18c75646d4",
+    "scripts/judge-operations/operations.test.mjs": "d17dfd2b01b87719fe91996484b5c70cf7f4bf70e81429f4d1f63e9c36cd154e",
+    "scripts/judge-operations/ops.mjs": "39b6794a9f129db254163794dcbddeb27f820b6ed49104b20fa082c9d902a7b0",
+    "scripts/judge-operations/worker-smoke.mjs": "15040f4519905c1cf1f515f105e11fe9040431ebee49ed30b392198f8c9fe1b4",
+    "scripts/judge-staging/asset-smoke.mjs": "71eb7d501c82769df613b0381288af9680b5c649c80d581c24b5d0408452321f",
+    "scripts/judge-staging/assets.mjs": "d87632883f2228c30e048398e42625474d3c2d04858985e029cb613a5765afa7",
+    "scripts/judge-staging/deployment-plan.example.json": "f0770c9aeeb0fe90e51b4126c85ab178395f1aa91b3b49424241cda7c4551184",
+    "scripts/judge-staging/dsaverse-staging-runner.service": "dd8f4301559876227f8b90e6bc1d70c6220e50741605e13d4a8e4aaab34fcdf7",
+    "scripts/judge-staging/guide.md": "0482ba15f96168b3db69c6dc3677a602a46ff708eb1e2da89f04e3be1130dd79",
+    "scripts/judge-staging/host.mjs": "621007f7a8b9db4f7898f3d1e77e834c57c204f807fc99540b45d821530d5eea",
+    "scripts/judge-staging/plan.mjs": "652883d9357692aac3deda3d5730fdcfd233abbe0648d458dcd2a8ddec39563c",
+    "scripts/judge-staging/smoke.mjs": "c69a3d7847a4bb7017419776dc810fb0d3447224da5b4dfb4f86a86492bc75b0",
+    "scripts/judge-staging/staging-runner.env.example": "7d4c2d435e0e53b0444b389883ceff565b4123af72cc8f56ddbca4ff88207173",
+    "scripts/judge-staging/staging.test.mjs": "3ea2eef670a3c1f3ccd7bcc78e07837648f2e3879473bf7031cdcb72e0ff667f",
+    "scripts/private-suites/private-release.test.mjs": "58a948efd147bb95980e87de6302d67c02e386d9e4439b38f10a5a76ba11ab21"
+  },
+  "optional": []
+}

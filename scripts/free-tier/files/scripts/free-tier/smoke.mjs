@@ -1,0 +1,52 @@
+// Read-only smoke; exact free-pilot endpoint, no credentials, no response dumps.
+import {fileURLToPath} from 'node:url'
+import {resolve,join} from 'node:path'
+import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {readFreePlan,validateFreePlan} from './plan.mjs'
+import {root} from '../judge-staging/plan.mjs'
+const sha=b=>createHash('sha256').update(b).digest('hex')
+const check=(ok,stage)=>{if(!ok)throw Error(stage)}
+async function bounded(r,max){
+ if(!r.body)throw Error('Missing response')
+ const reader=r.body.getReader(),chunks=[];let bytes=0
+ try{while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>max){await reader.cancel();throw Error('Oversized response')}chunks.push(value)}}finally{reader.releaseLock()}
+ return Buffer.concat(chunks)
+}
+async function json(r,status=200){check(r.status===status&&r.headers.get('content-type')?.includes('application/json'),'JSON route');return JSON.parse(await bounded(r,32768))}
+export async function smokeFree({plan,expected,manifest,fetcher=fetch}){
+ const p=validateFreePlan(plan),get=(path,method='GET',redirect='error',headers={})=>fetcher(p.origin+path,{method,headers,redirect,credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)})
+ const idRes=await get('/api/deployment'),id=await json(idRes)
+ check(id.environment==='free-pilot'&&id.release===p.releaseCommit&&id.judgeEnabled===false&&id.admissionsPaused===true&&id.progressValidatorReady===true&&idRes.headers.get('cache-control')?.includes('no-store'),'Release identity / D1 migration')
+ for(const path of ['/','/roadmap','/playground?problem=array-sum']){
+  const r=await get(path,'GET','error',{Accept:'text/html'})
+  check(r.status===200&&r.headers.get('content-type')?.includes('text/html')&&sha(await bounded(r,131072))===expected.indexSha256,'SPA / release HTML')
+ }
+ const s=await get('/api/auth/session'),session=await json(s)
+ check(session.user===null&&session.configured===true&&session.browserOnly===true&&s.headers.get('cache-control')?.includes('no-store'),'Anonymous session configuration')
+ for(const p of ['/api/progress','/api/workspace','/api/judge/submissions'])await json(await get(p),401)
+ for(const p of ['/api/judge/runner/claim','/api/judge/ops/status','/api/judge/archive/status'])await json(await get(p),403)
+ await json(await get('/api/__dsaverse_free_missing'),404)
+ const oauth=await get('/api/auth/github/start','GET','manual'),location=new URL(oauth.headers.get('location')??''),cookie=oauth.headers.get('set-cookie')??''
+ check(oauth.status===302&&location.origin==='https://github.com'&&location.pathname==='/login/oauth/authorize'&&location.searchParams.get('redirect_uri')===p.origin+'/api/auth/github/callback'&&location.searchParams.get('client_id')===p.githubClientId&&location.searchParams.get('code_challenge_method')==='S256'&&/^[A-Za-z0-9_-]{43}$/.test(location.searchParams.get('state')??'')&&/^[A-Za-z0-9_-]{43}$/.test(location.searchParams.get('code_challenge')??'')&&cookie.startsWith('__Host-dsaverse_oauth=')&&/;\s*Secure(?:;|$)/i.test(cookie)&&/;\s*HttpOnly(?:;|$)/i.test(cookie)&&/;\s*SameSite=Lax(?:;|$)/i.test(cookie)&&/;\s*Path=\/(?:;|$)/i.test(cookie)&&!/;\s*Domain=/i.test(cookie),'OAuth redirect/cookie')
+ check(/^free-loader\.[a-f0-9]{24}\.js$/.test(expected.loader),'Loader name')
+ const loaderRes=await get('/compiler/browsercc/'+expected.loader)
+ check(loaderRes.status===200&&loaderRes.headers.get('cache-control')?.includes('immutable')&&sha(await bounded(loaderRes,32768)).startsWith(expected.loader.split('.')[1]),'Static compiler loader')
+ for(const name of ['index.js','clang.js','lld.js','lld.wasm']){
+  const r=await get('/compiler/browsercc/'+name,'HEAD');check(r.status===200&&!r.headers.get('content-type')?.includes('text/html'),'Static compiler asset')
+ }
+ for(const name of ['clang.wasm','sysroot.tar']){
+  const parts=manifest[name]?.parts;check(Array.isArray(parts)&&parts.length>=1&&parts.length<=16,'Manifest')
+  for(const [i,c] of parts.entries()){
+   check(typeof c.sha256==='string'&&/^[a-f0-9]{64}$/.test(c.sha256)&&c.path==='/compiler/browsercc/chunks/'+name+'.'+i+'.'+c.sha256.slice(0,24)+'.bin','Manifest chunk path')
+   const r=await get(c.path,'HEAD');check(r.status===200&&!r.headers.get('content-type')?.includes('text/html')&&r.headers.get('cache-control')?.includes('immutable'),'Immutable static compiler chunk')
+  }
+ }
+ return {mode:'free-pilot-read-smoke',release:p.releaseCommit,checks:['release identity and D1 schema','deep-link SPA','anonymous account isolation','all judge operations disabled','OAuth redirect and secure cookie','compiler asset headers and loader hash'],privateJudgeEnabled:false,liveLoginAndBrowserCompileRequired:true}
+}
+async function main(){
+ const [file,ack,...rest]=process.argv.slice(2);if(!file||ack!=='--confirm-free-read-only'||rest.length)throw Error('Explicit free read-only confirmation required')
+ const plan=readFreePlan(file),dir=join(root,'apps/api/.wrangler'),expected=JSON.parse(readFileSync(join(dir,'dsaverse-free-'+plan.releaseCommit+'-assets.json'),'utf8')),manifest=JSON.parse(readFileSync(join(dir,'dsaverse-free-assets-'+plan.releaseCommit,'compiler/browsercc/chunks/manifest.json'),'utf8')).files
+ console.log(JSON.stringify(await smokeFree({plan,expected,manifest}),null,2))
+}
+if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1]))main().catch(()=>{console.error('Free smoke stopped. Verify the reviewed URL/release, migration, OAuth and static asset headers. No response bodies or credentials printed.');process.exitCode=1})

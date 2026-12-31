@@ -32,13 +32,15 @@ export class ProgressStore{
  private failedStorage=false
  private lastCreated=0
  private timer:ReturnType<typeof setTimeout>|undefined
+ private etag:string|undefined
+ private readonly browserOnly:boolean
  private controller:AbortController|undefined
  readonly uid:string|null
  readonly storage:Storage
  readonly send:typeof fetch
  readonly onSessionChanged:()=>void
- constructor(uid:string|null,storage:Storage,send:typeof fetch,onSessionChanged:()=>void){
-   this.uid=uid;this.storage=storage;this.send=send;this.onSessionChanged=onSessionChanged
+ constructor(uid:string|null,storage:Storage,send:typeof fetch,onSessionChanged:()=>void,browserOnly=false){
+   this.browserOnly=browserOnly;this.uid=uid;this.storage=storage;this.send=send;this.onSessionChanged=onSessionChanged
    this.base=this.read(uid?cacheKey(uid):storageKey(null))??{}
    this.snapshot={state:this.base,status:uid?'loading':'guest',pending:0,storageError:this.failedStorage}
    this.publish(this.snapshot.status)
@@ -109,24 +111,28 @@ export class ProgressStore{
    for(const [key,p] of rows)this.enqueue(key,p,'import')
    this.publish();this.schedule();return rows.length
  }
- private schedule(){clearTimeout(this.timer);this.timer=setTimeout(()=>void this.sync(),180)}
+ private schedule(){if(this.browserOnly&&this.timer!==undefined)return;clearTimeout(this.timer);this.timer=setTimeout(()=>{this.timer=undefined;void this.sync()},this.browserOnly?3000:180)}
  refreshFromStorage=()=>{
-   if(this.uid){const latest=this.read(cacheKey(this.uid));if(latest!==undefined)this.base=latest;this.publish();if(this.snapshot.pending)this.schedule()}
+   if(this.uid){this.etag=undefined;const latest=this.read(cacheKey(this.uid));if(latest!==undefined)this.base=latest;this.publish();if(this.snapshot.pending)this.schedule()}
    else this.refreshGuest()
  }
  start(){this.stopped=false;if(this.uid)this.schedule()}
- stop(){this.stopped=true;clearTimeout(this.timer);this.controller?.abort()}
+ stop(){this.stopped=true;clearTimeout(this.timer);this.timer=undefined;this.controller?.abort()}
  sync=async()=>{
    if(!this.uid||this.busy||this.stopped)return
-   this.busy=true;this.publish('syncing')
+   this.busy=true;clearTimeout(this.timer);this.timer=undefined;this.publish('syncing')
    const ctrl=new AbortController();this.controller=ctrl
    const timeout=setTimeout(()=>ctrl.abort(),15000)
    const headers={'X-DSAverse-User':this.uid,'Content-Type':'application/json'}
    const request=async(method:string,body?:unknown)=>{
-     const res=await this.send('/api/progress',{method,headers,body:body?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store',signal:ctrl.signal})
+     const validator=method==='GET'?this.etag:undefined
+     const res=await this.send('/api/progress',{method,headers:{...headers,...validator?{'If-None-Match':validator}:{}},body:body?JSON.stringify(body):undefined,credentials:'same-origin',cache:'no-store',signal:ctrl.signal})
      if(res.status===401||res.status===409){this.publish('session-changed');this.onSessionChanged();throw new Error('session-changed')}
+     if(res.status===304){if(!validator||this.etag!==validator||res.headers.get('ETag')!==validator)throw new Error('Progress snapshot changed; retry synchronization');return {unchanged:true}}
      if(!res.ok)throw new Error('Sync failed')
-     return res.json()
+     const data=await res.json()
+     if(method==='GET'){const tag=res.headers.get('ETag');return {data,tag:tag&&/^"progress-(?:empty-v1|v1-[a-f0-9]{32})"$/.test(tag)?tag:undefined}}
+     return data
    }
    try{
      // Send at most 20 per request. A receipt makes a retry after lost acknowledgement safe.
@@ -138,7 +144,7 @@ export class ProgressStore{
        const r=await request('PATCH',{changes:batch.map(({id,key,patch,mode})=>({id,key,patch,mode}))})
        if(!Array.isArray(r.accepted)||batch.some(m=>!r.accepted.includes(m.id)))throw new Error('Incomplete acknowledgement')
        if(this.stopped)return
-       this.base=applyPending(this.base,batch);this.write(cacheKey(this.uid),this.base)
+       this.etag=undefined;this.base=applyPending(this.base,batch);this.write(cacheKey(this.uid),this.base)
        for(const m of batch){
          this.memory.delete(m.id)
          try{this.storage.removeItem(outboxPrefix(this.uid)+m.id)}catch{this.failedStorage=true}
@@ -147,8 +153,8 @@ export class ProgressStore{
      }
      const r=await request('GET')
      if(this.stopped)return
-     if(!r.state||typeof r.state!=='object'||Array.isArray(r.state))throw new Error('Invalid progress response')
-     this.base=parseState(JSON.stringify(r.state));this.write(cacheKey(this.uid),this.base);this.publish('synced')
+     if(!r.unchanged){const state=r.data?.state;if(!state||typeof state!=='object'||Array.isArray(state))throw new Error('Invalid progress response');this.base=parseState(JSON.stringify(state));this.etag=r.tag;this.write(cacheKey(this.uid),this.base)}
+     this.publish('synced')
    }catch(e){
      if(!this.stopped&&!(e instanceof Error&&e.message==='session-changed'))this.publish('offline')
    }finally{

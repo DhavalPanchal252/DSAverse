@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "releaseCommit": "REPLACE_WITH_EXACT_CLEAN_GIT_COMMIT",
+  "origin": "https://dsaverse-free.REPLACE_WITH_WORKERS_SUBDOMAIN.workers.dev",
+  "workerName": "dsaverse-free",
+  "databaseName": "dsaverse-free",
+  "databaseId": "REPLACE_WITH_NEW_FREE_PILOT_D1_ID",
+  "githubClientId": "REPLACE_WITH_SEPARATE_OAUTH_CLIENT_ID"
+}
