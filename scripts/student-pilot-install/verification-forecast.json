@@ -1,0 +1,453 @@
+{
+  "typical": [
+    {
+      "students": 20,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 1,
+        "refreshMinutes": 10,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 5625,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsRead": {
+          "projected": 44665,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 8775,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    },
+    {
+      "students": 50,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 1,
+        "refreshMinutes": 10,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 14063,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsRead": {
+          "projected": 111661,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 21938,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    },
+    {
+      "students": 100,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 1,
+        "refreshMinutes": 10,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 28125,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsRead": {
+          "projected": 223321,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 43875,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    },
+    {
+      "students": 300,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 1,
+        "refreshMinutes": 10,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 84375,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": false
+        },
+        "d1RowsRead": {
+          "projected": 669963,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 131625,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": false
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    }
+  ],
+  "focusHeavy": [
+    {
+      "students": 20,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 1,
+        "refreshMinutes": 5,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 9225,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsRead": {
+          "projected": 57861,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 8775,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    },
+    {
+      "students": 50,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 1,
+        "refreshMinutes": 5,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 23063,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsRead": {
+          "projected": 144651,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 21938,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    },
+    {
+      "students": 100,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 1,
+        "refreshMinutes": 5,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 46125,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsRead": {
+          "projected": 289301,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 43875,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    },
+    {
+      "students": 300,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 1,
+        "refreshMinutes": 5,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 138375,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": false
+        },
+        "d1RowsRead": {
+          "projected": 867903,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 131625,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": false
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    }
+  ],
+  "twoTabs": [
+    {
+      "students": 20,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 2,
+        "refreshMinutes": 10,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 9300,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsRead": {
+          "projected": 58985,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 8775,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    },
+    {
+      "students": 50,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 2,
+        "refreshMinutes": 10,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 23250,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsRead": {
+          "projected": 147463,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 21938,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    },
+    {
+      "students": 100,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 2,
+        "refreshMinutes": 10,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 46500,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsRead": {
+          "projected": 294925,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 43875,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": true
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    },
+    {
+      "students": 300,
+      "assumptions": {
+        "hours": 8,
+        "tabs": 2,
+        "refreshMinutes": 10,
+        "progressBatches": 8,
+        "draftSaves": 12,
+        "caseSaves": 4,
+        "eventBatches": 5,
+        "recoveryBundles": 1,
+        "safetyMultiplier": 1.25
+      },
+      "daily": {
+        "workerRequests": {
+          "projected": 139500,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": false
+        },
+        "d1RowsRead": {
+          "projected": 884774,
+          "limit": 5000000,
+          "planningCeiling": 3500000,
+          "withinPlanningCeiling": true
+        },
+        "d1RowsWritten": {
+          "projected": 131625,
+          "limit": 100000,
+          "planningCeiling": 70000,
+          "withinPlanningCeiling": false
+        }
+      },
+      "storage": "Use observed production database and account storage in the rollout gate. No extrapolation from experimental SQLite pages.",
+      "estimateOnly": true,
+      "eligibleForExpansion": false
+    }
+  ],
+  "note": "Refresh rates model timer/focus traffic; reconnect, reload and manual actions can exceed these examples. No production measurement."
+}

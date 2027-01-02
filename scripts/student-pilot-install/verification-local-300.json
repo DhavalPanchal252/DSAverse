@@ -1,0 +1,81 @@
+{
+  "kind": "local-synthetic-pilot-v1",
+  "students": 300,
+  "concurrency": 30,
+  "seedProgressRows": 20,
+  "seedWorkspaceItems": 12,
+  "measurements": {
+    "launch": {
+      "requests": 900,
+      "rowsRead": 13497,
+      "rowsWritten": 0,
+      "maxQueries": 3,
+      "maxStatements": 4,
+      "p95Ms": 191.7
+    },
+    "idle": {
+      "requests": 900,
+      "rowsRead": 3299,
+      "rowsWritten": 0,
+      "maxQueries": 3,
+      "maxStatements": 3,
+      "p95Ms": 222.9
+    },
+    "progress": {
+      "requests": 600,
+      "rowsRead": 17995,
+      "rowsWritten": 7200,
+      "maxQueries": 3,
+      "maxStatements": 7,
+      "p95Ms": 276.3
+    },
+    "draft": {
+      "requests": 900,
+      "rowsRead": 7199,
+      "rowsWritten": 900,
+      "maxQueries": 3,
+      "maxStatements": 4,
+      "p95Ms": 214.3
+    },
+    "cases": {
+      "requests": 600,
+      "rowsRead": 8699,
+      "rowsWritten": 1800,
+      "maxQueries": 3,
+      "maxStatements": 4,
+      "p95Ms": 233.6
+    },
+    "events": {
+      "requests": 600,
+      "rowsRead": 15896,
+      "rowsWritten": 5400,
+      "maxQueries": 3,
+      "maxStatements": 10,
+      "p95Ms": 235.3
+    },
+    "recovery": {
+      "requests": 2400,
+      "rowsRead": 19497,
+      "rowsWritten": 2700,
+      "maxQueries": 3,
+      "maxStatements": 7,
+      "p95Ms": 180
+    }
+  },
+  "seedBytes": null,
+  "finalBytes": null,
+  "elapsedMs": 114370,
+  "checks": {
+    "isolated": true,
+    "conditionalProgress": true,
+    "receiptReplay": true,
+    "staleDraft": true,
+    "quotaFailureRecovery": true,
+    "testCasesPreserved": true
+  },
+  "limitations": [
+    "No production traffic, student data, OAuth, real account quotas or actual C++ execution",
+    "Local D1 metadata (first uses all for measurement); estimates are not billed usage.",
+    "Bounded local request waves, not simultaneous 300 browser sessions; runtime latency is not production latency."
+  ]
+}
